@@ -30,6 +30,7 @@ import java.util.List;
 import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
 
+import mod.hey.studios.util.Helper;
 import sketchware.next.R;
 import sketchware.next.databinding.ActivityMcpManagerBinding;
 import sketchware.plus.utility.SketchwareUtil;
@@ -80,12 +81,12 @@ public class McpManagerActivity extends BaseAppCompatActivity
         binding.btnTokenSettings.setOnClickListener(v -> showAccessTokenDialog());
         binding.btnNewUrl.setOnClickListener(v -> {
             if (isServerRunning()) {
-                SketchwareUtil.toast("Stop bridge first to generate new tunnel URL");
+                SketchwareUtil.toast(Helper.getResString(R.string.mcp_stop_first_url));
                 return;
             }
             TunnelManager.clearSavedCredentials(this);
             TunnelManager.getInstance().prewarm(this);
-            SketchwareUtil.toast("Generating fresh endpoint in background. Tap Start to connect.");
+            SketchwareUtil.toast(Helper.getResString(R.string.mcp_generating_endpoint));
         });
         binding.btnCopyUrl.setOnClickListener(v -> {
             String pub = TunnelManager.getInstance().getPublicMcpUrl();
@@ -175,7 +176,7 @@ public class McpManagerActivity extends BaseAppCompatActivity
 
     private void copyWithFeedback(MaterialButton button, String defaultLabel, String clipLabel, String text) {
         copyText(clipLabel, text);
-        button.setText("Copied");
+        button.setText(Helper.getResString(R.string.mcp_copied));
         button.postDelayed(() -> {
             if (!isFinishing() && !isDestroyed()) {
                 button.setText(defaultLabel);
@@ -193,25 +194,25 @@ public class McpManagerActivity extends BaseAppCompatActivity
 
         btnRegen.setOnClickListener(v -> {
             if (isServerRunning()) {
-                SketchwareUtil.toast("Stop bridge first to change access token");
+                SketchwareUtil.toast(Helper.getResString(R.string.mcp_stop_first_token));
                 return;
             }
             String fresh = generateApiKey();
             tokenInput.setText(fresh);
             prefs.edit().putString(KEY_API_KEY, fresh).apply();
             McpServer.getInstance().onApiKeyChanged(fresh);
-            SketchwareUtil.toast("New Access Token generated");
+            SketchwareUtil.toast(Helper.getResString(R.string.mcp_new_token));
         });
 
         new MaterialAlertDialogBuilder(this)
-                .setTitle("Access Token Settings")
+                .setTitle(Helper.getResString(R.string.mcp_token_settings))
                 .setView(dialogView)
-                .setPositiveButton("Save", (d, w) -> {
+                .setPositiveButton(Helper.getResString(R.string.mcp_save), (d, w) -> {
                     String val = tokenInput.getText() != null ? tokenInput.getText().toString().trim() : "";
                     if (!val.isEmpty()) {
                         prefs.edit().putString(KEY_API_KEY, val).apply();
                         McpServer.getInstance().onApiKeyChanged(val);
-                        SketchwareUtil.toast("Access Token saved");
+                        SketchwareUtil.toast(Helper.getResString(R.string.mcp_token_saved));
                     }
                 })
                 .setNegativeButton(R.string.common_word_cancel, null)
@@ -266,9 +267,9 @@ public class McpManagerActivity extends BaseAppCompatActivity
             PowerManager pm = (PowerManager) getSystemService(Context.POWER_SERVICE);
             if (pm != null && !pm.isIgnoringBatteryOptimizations(getPackageName())) {
                 new MaterialAlertDialogBuilder(this)
-                        .setTitle("Unrestricted Battery Recommended")
-                        .setMessage("To ensure the AI Remote Bridge stays connected in the background when your phone screen turns off, please allow Sketchware-Next to ignore battery optimizations.")
-                        .setPositiveButton("Allow Unrestricted", (d, w) -> {
+                        .setTitle(R.string.mcp_battery_title)
+                        .setMessage(R.string.mcp_battery_message)
+                        .setPositiveButton(R.string.mcp_battery_allow, (d, w) -> {
                             try {
                                 Intent intent = new Intent(Settings.ACTION_REQUEST_IGNORE_BATTERY_OPTIMIZATIONS);
                                 intent.setData(Uri.parse("package:" + getPackageName()));
@@ -280,7 +281,7 @@ public class McpManagerActivity extends BaseAppCompatActivity
                                 } catch (Exception ignored) {}
                             }
                         })
-                        .setNegativeButton("Later", null)
+                        .setNegativeButton(Helper.getResString(R.string.mcp_later), null)
                         .show();
             }
         }
@@ -296,18 +297,18 @@ public class McpManagerActivity extends BaseAppCompatActivity
         }
         checkAndRequestBatteryOptimization();
         startServerService(McpServer.DEFAULT_PORT);
-        SketchwareUtil.toast("Starting AI Remote Bridge...");
+        SketchwareUtil.toast(Helper.getResString(R.string.mcp_starting));
     }
 
     private void confirmAndUndo(McpLog.Entry entry) {
         new MaterialAlertDialogBuilder(this)
-                .setTitle("Undo Action?")
-                .setMessage("Revert \"" + entry.tool + "\" (" + entry.summary + ") and restore previous files?")
-                .setPositiveButton("Undo", (d, w) -> ioExecutor.execute(() -> {
+                .setTitle(Helper.getResString(R.string.mcp_undo_title))
+                .setMessage(getString(R.string.mcp_undo_message, entry.tool, entry.summary))
+                .setPositiveButton(Helper.getResString(R.string.mcp_undo), (d, w) -> ioExecutor.execute(() -> {
                     String err = McpLog.undo(scId, entry.id);
                     runOnUiThread(() -> {
                         if (err == null) {
-                            SketchwareUtil.toast("Action undone & files restored");
+                            SketchwareUtil.toast(Helper.getResString(R.string.mcp_undone));
                         } else {
                             SketchwareUtil.toastError(err);
                         }
@@ -328,16 +329,16 @@ public class McpManagerActivity extends BaseAppCompatActivity
         boolean isFailed = !activeState && status != null && (status.contains("failed") || status.contains("error") || status.contains("missing") || status.contains("timeout"));
 
         if (isOnline) {
-            binding.serverStatusText.setText("ONLINE • " + pub);
+            binding.serverStatusText.setText(getString(R.string.mcp_online, pub));
             if (TunnelManager.getInstance().consumeDomainRenewedFlag()) {
                 showDomainRenewedDialog(pub);
             }
         } else if (isConnecting) {
-            binding.serverStatusText.setText("CONNECTING • " + (status != null && !status.isEmpty() ? status : "Establishing Secure Tunnel..."));
+            binding.serverStatusText.setText(getString(R.string.mcp_connecting, status != null && !status.isEmpty() ? status : Helper.getResString(R.string.mcp_establishing)));
         } else if (isFailed) {
             binding.serverStatusText.setText(status);
         } else {
-            binding.serverStatusText.setText("OFFLINE • Bridge Disconnected");
+            binding.serverStatusText.setText(R.string.mcp_offline);
         }
 
         binding.btnToggleServer.setText(activeState ? R.string.mcp_manager_stop : R.string.mcp_manager_start);
@@ -345,18 +346,17 @@ public class McpManagerActivity extends BaseAppCompatActivity
 
     private void showDomainRenewedDialog(String newUrl) {
         new MaterialAlertDialogBuilder(this)
-                .setTitle("New Endpoint URL Generated")
-                .setMessage("Your previous AI Bridge domain expired after a long period of inactivity. A new endpoint URL has been generated:\n\n"
-                        + newUrl + "\n\nPlease update the URL/configuration in Gemini, Claude, Cursor, or Windsurf.")
-                .setPositiveButton("Copy URL", (d, w) -> copyText("Bridge Endpoint URL", newUrl))
-                .setNeutralButton("Copy JSON Config", (d, w) -> {
+                .setTitle(R.string.mcp_new_endpoint_title)
+                .setMessage(getString(R.string.mcp_new_endpoint_message, newUrl))
+                .setPositiveButton(R.string.mcp_copy_url, (d, w) -> copyText("Bridge Endpoint URL", newUrl))
+                .setNeutralButton(R.string.mcp_copy_json, (d, w) -> {
                     String key = currentApiKeyText();
                     String json = "{\n  \"mcpServers\": {\n    \"sketchware-plus\": {\n      \"url\": \""
                             + newUrl + "\",\n      \"headers\": {\n        \"X-API-Key\": \""
                             + key + "\"\n      }\n    }\n  }\n}";
                     copyText("MCP JSON Config", json);
                 })
-                .setNegativeButton("OK", null)
+                .setNegativeButton(Helper.getResString(R.string.mcp_ok), null)
                 .show();
     }
 
@@ -424,7 +424,7 @@ public class McpManagerActivity extends BaseAppCompatActivity
         @Override
         public void onBindViewHolder(@NonNull VH h, int position) {
             McpLog.Entry e = items.get(position);
-            String badge = e.undone ? "UNDONE" : (e.success ? "OK" : "ERROR");
+            String badge = e.undone ? "UNDONE" : (e.success ? Helper.getResString(R.string.mcp_ok) : "ERROR");
             h.title.setText(e.tool + "  •  " + badge);
             h.subtitle.setText("[" + e.timestamp + "] " + e.summary + (e.error != null ? "\n" + e.error : ""));
             h.btnUndo.setVisibility(e.canUndo() ? View.VISIBLE : View.GONE);

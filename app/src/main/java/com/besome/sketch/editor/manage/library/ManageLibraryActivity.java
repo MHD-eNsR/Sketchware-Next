@@ -156,7 +156,7 @@ public class ManageLibraryActivity extends BaseAppCompatActivity implements View
             bean.useYn = enable ? ProjectLibraryBean.LIB_USE_Y : ProjectLibraryBean.LIB_USE_N;
             ((LibraryItemView) row).setData(bean);
         }
-        SketchwareUtil.toast("Supabase " + (enable ? "enabled" : "disabled"));
+        SketchwareUtil.toast(Helper.getResString(enable ? R.string.library_supabase_enabled : R.string.library_supabase_disabled));
     }
 
     private void initializeLibrary(@Nullable ProjectLibraryBean libraryBean) {

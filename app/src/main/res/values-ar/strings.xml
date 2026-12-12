@@ -848,4 +848,38 @@ Sketchware-Next يقدر يعمله %1$s</string>
     <string name="design_run">تشغيل</string>
     <string name="design_stop">إيقاف</string>
     <string name="design_initializing">بنجهّز المشروع…</string>
+    <string name="mcp_stop_first_url">اقفل الجسر الأول عشان نعمل رابط نفق جديد</string>
+    <string name="mcp_generating_endpoint">بنعمل رابط جديد في الخلفية
+اضغط تشغيل عشان تتوصل</string>
+    <string name="mcp_copied">اتنسخ</string>
+    <string name="mcp_stop_first_token">اقفل الجسر الأول عشان تغيّر التوكن</string>
+    <string name="mcp_new_token">اتعمل توكن جديد</string>
+    <string name="mcp_token_settings">إعدادات التوكن</string>
+    <string name="mcp_save">حفظ</string>
+    <string name="mcp_token_saved">التوكن اتحفظ</string>
+    <string name="mcp_battery_title">ننصح بإلغاء توفير البطارية</string>
+    <string name="mcp_battery_message">عشان جسر الذكاء الاصطناعي يفضل متوصل والشاشة مقفولة اسمح لـ Sketchware-Next يتجاهل توفير البطارية</string>
+    <string name="mcp_battery_allow">اسمح بدون قيود</string>
+    <string name="mcp_later">بعدين</string>
+    <string name="mcp_starting">بنشغّل جسر الذكاء الاصطناعي…</string>
+    <string name="mcp_undo_title">ترجع الخطوة</string>
+    <string name="mcp_revert">رجّع</string>
+    <string name="mcp_undo">تراجع</string>
+    <string name="mcp_undone">الخطوة اترجعت والملفات رجعت</string>
+    <string name="mcp_online">متصل • %1$s</string>
+    <string name="mcp_connecting">بيتوصل • %1$s</string>
+    <string name="mcp_offline">مش متصل • الجسر مقفول</string>
+    <string name="mcp_establishing">بنفتح نفق آمن…</string>
+    <string name="mcp_new_endpoint_title">اتعمل رابط نهاية جديد</string>
+    <string name="mcp_new_endpoint_message">رابط الجسر القديم انتهت صلاحيته بعد فترة سكون
+اتعمل رابط جديد
+%1$s
+حدّث الرابط في Gemini أو Claude أو Cursor أو Windsurf</string>
+    <string name="mcp_copy_url">انسخ الرابط</string>
+    <string name="mcp_copy_json">انسخ إعداد JSON</string>
+    <string name="mcp_ok">تمام</string>
+    <string name="mcp_undo_message">ترجّع %1$s (%2$s) وترجّع الملفات اللي قبلها</string>
+    <string name="library_supabase_enabled">Supabase اتفعّلت</string>
+    <string name="library_supabase_disabled">Supabase اتقفلت</string>
+    <string name="update_language_toggle">English / العربية</string>
 </resources>

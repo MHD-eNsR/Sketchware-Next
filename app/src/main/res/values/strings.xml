@@ -2494,4 +2494,37 @@ Put the right file back to %1$s and build again</string>
     <string name="design_run">Run</string>
     <string name="design_stop">Stop</string>
     <string name="design_initializing">Preparing the project…</string>
+    <string name="mcp_stop_first_url">Stop the bridge first to generate a new tunnel URL</string>
+    <string name="mcp_generating_endpoint">Generating a fresh endpoint in the background. Tap Start to connect</string>
+    <string name="mcp_copied">Copied</string>
+    <string name="mcp_stop_first_token">Stop the bridge first to change the access token</string>
+    <string name="mcp_new_token">New access token generated</string>
+    <string name="mcp_token_settings">Access token settings</string>
+    <string name="mcp_save">Save</string>
+    <string name="mcp_token_saved">Access token saved</string>
+    <string name="mcp_battery_title">Unrestricted battery recommended</string>
+    <string name="mcp_battery_message">To keep the AI Remote Bridge connected while the screen is off, allow Sketchware-Next to ignore battery optimizations</string>
+    <string name="mcp_battery_allow">Allow unrestricted</string>
+    <string name="mcp_later">Later</string>
+    <string name="mcp_starting">Starting the AI Remote Bridge…</string>
+    <string name="mcp_undo_title">Undo action?</string>
+    <string name="mcp_revert">Revert</string>
+    <string name="mcp_undo">Undo</string>
+    <string name="mcp_undone">Action undone and files restored</string>
+    <string name="mcp_online">ONLINE • %1$s</string>
+    <string name="mcp_connecting">CONNECTING • %1$s</string>
+    <string name="mcp_offline">OFFLINE • bridge disconnected</string>
+    <string name="mcp_establishing">Opening a secure tunnel…</string>
+    <string name="mcp_new_endpoint_title">New endpoint URL generated</string>
+    <string name="mcp_new_endpoint_message">The previous bridge domain expired after a long idle period
+A new endpoint URL has been generated
+%1$s
+Update the URL in Gemini, Claude, Cursor or Windsurf</string>
+    <string name="mcp_copy_url">Copy URL</string>
+    <string name="mcp_copy_json">Copy JSON config</string>
+    <string name="mcp_ok">OK</string>
+    <string name="mcp_undo_message">Revert %1$s (%2$s) and restore the previous files?</string>
+    <string name="library_supabase_enabled">Supabase enabled</string>
+    <string name="library_supabase_disabled">Supabase disabled</string>
+    <string name="update_language_toggle">English / العربية</string>
 </resources>

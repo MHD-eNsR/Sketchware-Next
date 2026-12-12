@@ -15,6 +15,7 @@ import com.besome.sketch.lib.base.BaseAppCompatActivity;
 import java.util.List;
 import java.util.Locale;
 
+import sketchware.next.R;
 import sketchware.plus.utility.LanguageManager;
 
 /**
@@ -66,7 +67,7 @@ public class UpdateActivity extends BaseAppCompatActivity {
 
         language = new Button(this);
         language.setVisibility(View.GONE);
-        language.setText("English / العربية");
+        language.setText(R.string.update_language_toggle);
         root.addView(language, new LinearLayout.LayoutParams(
                 ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT));
 
