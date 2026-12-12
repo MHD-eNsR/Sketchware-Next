@@ -80,7 +80,7 @@ public class BuildSettingsBottomSheet extends BottomSheetDialogFragment {
 
     public static void handleJavaVersionChange(String choice) {
         if (!choice.equals(SETTING_JAVA_VERSION_1_7)) {
-            SketchwareUtil.toast(getString(R.string.ui_don_t_forget_to_enable_d8_to_be_able_to_compile_));
+            SketchwareUtil.toast(Helper.getResString(R.string.ui_don_t_forget_to_enable_d8_to_be_able_to_compile_));
         }
     }
 
