@@ -20,6 +20,7 @@ import sys
 import zlib
 
 BLOCK = 512
+STRIDE = 64  # overlapping index, so a shift inside the file still resyncs
 
 
 def sha256(path):
@@ -38,7 +39,7 @@ def build_patch(old_path, new_path):
 
     # Hash every block of the old file once, so matching is a dict lookup per block.
     index = {}
-    for offset in range(0, len(old) - BLOCK + 1, BLOCK):
+    for offset in range(0, len(old) - BLOCK + 1, STRIDE):
         index.setdefault(hashlib.blake2b(old[offset:offset + BLOCK], digest_size=8).digest(), []).append(offset)
 
     ops = bytearray()

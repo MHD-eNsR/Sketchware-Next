@@ -197,6 +197,17 @@ jobs:
           name: app-release-${{ steps.apk.outputs.short_sha }}
           path: app-release.apk
 
+      - name: Keep the previous release APK for the delta
+        if: ${{ env.POST_ONLY != 'true' && env.PREVIEW != 'true' }}
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          set -uo pipefail
+          mkdir -p prev
+          gh release download "$RELEASE_TAG" --pattern app-release.apk --dir prev --clobber 2>/dev/null || echo "no previous APK"
+          gh release download "$RELEASE_TAG" --pattern update.json --dir prev --clobber 2>/dev/null || echo "no previous manifest"
+          ls -lh prev || true
+
       - name: Publish preview release
         if: ${{ env.PREVIEW == 'true' }}
         env:
@@ -229,6 +240,51 @@ jobs:
             gh release create "$RELEASE_TAG" "$ASSET_NAME" --title "$TITLE" --notes-file /tmp/notes.md --target "$GITHUB_SHA" --latest
           fi
           echo "Release: https://github.com/${{ github.repository }}/releases/tag/$RELEASE_TAG"
+
+      - name: Publish update manifest and delta patch
+        if: ${{ env.POST_ONLY != 'true' && env.PREVIEW != 'true' }}
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          set -euo pipefail
+          NEW_VERSION="$(grep -oP 'versionCode\s*=\s*\K[0-9]+' app/build.gradle | head -n1)"
+          VERSION_NAME="$(grep -oP 'versionName\s*=\s*"\K[^"]+' app/build.gradle | head -n1)"
+          PREV_VERSION=""
+          if [ -f prev/update.json ]; then
+            PREV_VERSION="$(python3 -c "import json;print(json.load(open('prev/update.json'))['versionCode'])")"
+          fi
+          python3 - <<'PY' > /tmp/changelog.json
+          import json, os, re
+          ar_title, ar_items = "", []
+          try:
+              caption = open('/tmp/caption.txt', encoding='utf-8').read().splitlines()
+              for line in caption:
+                  line = line.strip()
+                  if not line:
+                      continue
+                  if line.startswith('•') or line.startswith('-'):
+                      ar_items.append(line.lstrip('•- ').strip())
+                  elif not ar_title and not line.lower().startswith('download') and 'http' not in line:
+                      ar_title = line
+          except FileNotFoundError:
+              pass
+          en_items = []
+          try:
+              en_items = [l.strip() for l in open('/tmp/subjects.txt', encoding='utf-8') if l.strip()]
+          except FileNotFoundError:
+              pass
+          print(json.dumps({
+              "ar": {"title": ar_title or "تحديث جديد", "items": ar_items[:12]},
+              "en": {"title": "What is new", "items": en_items[:12]},
+          }, ensure_ascii=False))
+          PY
+          cat /tmp/changelog.json
+          python3 .github/scripts/make_delta.py prev/app-release.apk "$ASSET_NAME" out "${PREV_VERSION:-0}" "$NEW_VERSION" "$VERSION_NAME" /tmp/changelog.json
+          gh release upload "$RELEASE_TAG" out/update.json --clobber
+          for patch in out/patch-*.bin; do
+            [ -e "$patch" ] && gh release upload "$RELEASE_TAG" "$patch" --clobber
+          done
+          echo "Manifest: https://github.com/${{ github.repository }}/releases/latest/download/update.json"
 
       - name: Post APK and changelog to Telegram channel
         if: ${{ env.PREVIEW != 'true' }}
