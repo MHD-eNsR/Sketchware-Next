@@ -48,7 +48,9 @@ final class McpManifestTools {
                 "Supabase built-in library: read its state, turn it on or off, and choose which Supabase modules are "
                         + "added. The Library Manager shows the same switch right under Firebase, and the enabled modules "
                         + "are written into the generated build.gradle.");
-        McpProjectTools.prop(supabase, "action", "string", "status | enable | disable | set_modules");
+        McpProjectTools.prop(supabase, "action", "string", "status | enable | disable | set_modules | set_credentials");
+        McpProjectTools.prop(supabase, "url", "string", "Supabase project URL, https://<ref>.supabase.co");
+        McpProjectTools.prop(supabase, "anon_key", "string", "Supabase anon key (JWT) from the project dashboard");
         McpProjectTools.prop(supabase, "modules", "array", "postgrest | auth | storage | realtime | functions");
         McpProjectTools.require(supabase, "action");
         out.add(supabase);
@@ -150,6 +152,23 @@ final class McpManifestTools {
                     (enable ? "Enabled" : "Disabled") + " the Supabase library", snaps);
         }
 
+        if ("set_credentials".equals(action)) {
+            String url = McpProjectTools.str(args, "url", "").trim();
+            String anonKey = McpProjectTools.str(args, "anon_key", "").trim();
+            if (url.isEmpty() || anonKey.isEmpty()) {
+                return McpProjectTools.fail("Pass both 'url' and 'anon_key'");
+            }
+            if (!SupabaseLibraryHandler.isValidUrl(url)) {
+                return McpProjectTools.fail("Invalid Supabase URL '" + url
+                        + "'. Expected https://<project-ref>.supabase.co");
+            }
+            if (!SupabaseLibraryHandler.isValidAnonKey(anonKey)) {
+                return McpProjectTools.fail("Invalid anon key: expected the JWT from the Supabase dashboard");
+            }
+            handler.setCredentials(url, anonKey);
+            return McpProjectTools.ok(statusJson(handler).toString(), "Saved Supabase credentials", snaps);
+        }
+
         if ("set_modules".equals(action)) {
             JsonArray modules = args != null && args.has("modules") ? args.getAsJsonArray("modules") : new JsonArray();
             ArrayList<String> wanted = new ArrayList<>();
@@ -166,7 +185,7 @@ final class McpManifestTools {
             return McpProjectTools.ok(statusJson(handler).toString(), "Updated Supabase modules", snaps);
         }
 
-        return McpProjectTools.fail("Unknown action '" + action + "'. Use status, enable, disable or set_modules.");
+        return McpProjectTools.fail("Unknown action '" + action + "'. Use status, enable, disable, set_modules or set_credentials.");
     }
 
     private static JsonObject statusJson(SupabaseLibraryHandler handler) {
@@ -174,6 +193,9 @@ final class McpManifestTools {
         out.addProperty("enabled", handler.isEnabled());
         out.addProperty("client", handler.getClient());
         out.addProperty("version", SupabaseLibraryHandler.CLIENT_VERSION);
+        out.addProperty("url", handler.getUrl());
+        out.addProperty("has_anon_key", !handler.getAnonKey().isEmpty());
+        out.addProperty("credentials_valid", handler.hasCredentials());
         JsonArray modules = new JsonArray();
         for (String module : handler.getModules()) modules.add(module);
         out.add("modules", modules);

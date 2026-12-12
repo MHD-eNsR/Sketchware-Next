@@ -442,6 +442,11 @@
             android:name="mod.hilal.saif.activities.tools.AppSettings"
             android:configChanges="orientation|screenSize" />
         <activity
+            android:name="sketchware.plus.activities.library.supabase.SupabaseSetupActivity"
+            android:exported="false"
+            android:windowSoftInputMode="adjustResize" />
+
+    <activity
             android:name="sketchware.plus.activities.about.AboutActivity"
             android:configChanges="orientation|screenSize" />
         <activity android:name="mod.jbk.editor.manage.library.ExcludeBuiltInLibrariesActivity" />

@@ -803,7 +803,8 @@ public class yq {
         for (SrcCodeBean bean : srcCodeBeans) {
             a(bean.srcFileName, bean.source);
         }
-        if (N.isFirebaseEnabled || N.isAdMobEnabled || N.isMapUsed) {
+        if (N.isFirebaseEnabled || N.isAdMobEnabled || N.isMapUsed
+                || sketchware.plus.util.library.SupabaseLibraryHandler.isEnabled(N.sc_id)) {
             ProjectLibraryBean firebaseLibrary = cachedFirebaseBean != null ? cachedFirebaseBean : projectLibraryManager.d();
             // Fallback: old projects may have Firebase credentials stored in the compat slot.
             // Check the compat slot silently if the real Firebase slot is empty.
@@ -845,6 +846,18 @@ public class yq {
                 String storageBucket = cleanStringValue(firebaseLibrary.reserved3);
                 if (!storageBucket.isEmpty()) {
                     mx.addString("google_storage_bucket", storageBucket, false);
+                }
+            }
+            if (sketchware.plus.util.library.SupabaseLibraryHandler.isEnabled(N.sc_id)) {
+                sketchware.plus.util.library.SupabaseLibraryHandler supabase =
+                        new sketchware.plus.util.library.SupabaseLibraryHandler(N.sc_id);
+                String supabaseUrl = cleanStringValue(supabase.getUrl());
+                if (!supabaseUrl.isEmpty()) {
+                    mx.addString("supabase_url", supabaseUrl, false);
+                }
+                String supabaseAnonKey = cleanStringValue(supabase.getAnonKey());
+                if (!supabaseAnonKey.isEmpty()) {
+                    mx.addString("supabase_anon_key", supabaseAnonKey, false);
                 }
             }
             if (N.isMapUsed) {

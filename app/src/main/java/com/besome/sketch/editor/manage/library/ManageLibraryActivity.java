@@ -52,6 +52,7 @@ public class ManageLibraryActivity extends BaseAppCompatActivity implements View
     private final int REQUEST_CODE_GOOGLE_MAPS_ACTIVITY = 241;
     private final int REQUEST_CODE_MATERIAL3_ACTIVITY = 242;
     private final int REQUEST_CODE_CUSTOM_ITEM_LIBRARY_ACTIVITY = 243;
+    private final int REQUEST_CODE_SUPABASE_ACTIVITY = 244;
 
     private String sc_id;
     private LinearLayout libraryItemLayout;
@@ -124,6 +125,26 @@ public class ManageLibraryActivity extends BaseAppCompatActivity implements View
         intent.putExtra("compat", compatLibraryBean);
         intent.putExtra("firebase", firebaseLibraryBean);
         startActivityForResult(intent, REQUEST_CODE_APPCOMPAT_ACTIVITY);
+    }
+
+    private void toSupabaseActivity() {
+        Intent intent = new Intent(getApplicationContext(),
+                sketchware.plus.activities.library.supabase.SupabaseSetupActivity.class);
+        intent.setFlags(Intent.FLAG_ACTIVITY_SINGLE_TOP);
+        intent.putExtra("sc_id", sc_id);
+        startActivityForResult(intent, REQUEST_CODE_SUPABASE_ACTIVITY);
+    }
+
+    private void refreshSupabaseRow() {
+        boolean enabled = new SupabaseLibraryHandler(sc_id).isEnabled();
+        for (LibraryItemView itemView : libraryItems) {
+            Object tag = itemView.getTag();
+            if (tag instanceof Integer && ((Integer) tag) == ProjectLibraryBean.PROJECT_LIB_TYPE_SUPABASE) {
+                ProjectLibraryBean bean = new ProjectLibraryBean(ProjectLibraryBean.PROJECT_LIB_TYPE_SUPABASE);
+                bean.useYn = enabled ? ProjectLibraryBean.LIB_USE_Y : ProjectLibraryBean.LIB_USE_N;
+                itemView.setData(bean);
+            }
+        }
     }
 
     private void toggleSupabase(View row) {
@@ -253,6 +274,10 @@ public class ManageLibraryActivity extends BaseAppCompatActivity implements View
                     initializeLibrary(data.getParcelableExtra("admob"));
                     break;
 
+                case REQUEST_CODE_SUPABASE_ACTIVITY:
+                    refreshSupabaseRow();
+                    break;
+
                 case REQUEST_CODE_GOOGLE_MAPS_ACTIVITY:
                     initializeLibrary(data.getParcelableExtra("google_map"));
                     break;
@@ -295,7 +320,7 @@ public class ManageLibraryActivity extends BaseAppCompatActivity implements View
                         break;
 
                     case ProjectLibraryBean.PROJECT_LIB_TYPE_SUPABASE:
-                        toggleSupabase(v);
+                        toSupabaseActivity();
                         break;
 
                     case ProjectLibraryBean.PROJECT_LIB_TYPE_ADMOB:

@@ -112,6 +112,42 @@ public class SupabaseLibraryHandler {
         put("modules", modules);
     }
 
+    public String getUrl() {
+        Object value = getConfig().get("url");
+        return value instanceof String ? (String) value : "";
+    }
+
+    public String getAnonKey() {
+        Object value = getConfig().get("anon_key");
+        return value instanceof String ? (String) value : "";
+    }
+
+    public void setCredentials(String url, String anonKey) {
+        HashMap<String, Object> config = getConfig();
+        config.put("url", url == null ? "" : url.trim());
+        config.put("anon_key", anonKey == null ? "" : anonKey.trim());
+        FileUtil.writeFile(configPath, GSON.toJson(config));
+    }
+
+    /** Same shape the Supabase dashboard gives you: https://<ref>.supabase.co */
+    public static boolean isValidUrl(String url) {
+        if (url == null) return false;
+        String value = url.trim();
+        return value.startsWith("https://") && value.indexOf('.') > 8 && !value.contains(" ");
+    }
+
+    /** The anon key is a JWT: three dot separated parts, the first two base64url. */
+    public static boolean isValidAnonKey(String key) {
+        if (key == null) return false;
+        String value = key.trim();
+        String[] parts = value.split("\\.");
+        return parts.length == 3 && parts[0].length() > 10 && parts[1].length() > 10 && value.length() > 80;
+    }
+
+    public boolean hasCredentials() {
+        return isValidUrl(getUrl()) && isValidAnonKey(getAnonKey());
+    }
+
     /** Maven artifact id for one module name, or null when the module is unknown. */
     public static String artifactOf(String module) {
         if (MODULE_POSTGREST.equals(module)) return "postgrest-kt";
