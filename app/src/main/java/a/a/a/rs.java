@@ -168,7 +168,7 @@ public class rs extends qA implements View.OnClickListener, MoreblockImporterDia
             boolean directJavaEnabled = requireContext()
                     .getSharedPreferences("P12", Context.MODE_PRIVATE)
                     .getBoolean("PREF_DIRECT_JAVA_EDITING_ENABLED", false);
-            btnEditClass.setText("Edit " + currentActivity.getJavaName());
+            btnEditClass.setText(Helper.getResString(R.string.ui_edit) + currentActivity.getJavaName());
             btnEditClass.setOnClickListener(v -> openDirectClassEditor());
             if (getPaletteIndex() == 0 && directJavaEnabled) {
                 btnEditClass.setVisibility(View.VISIBLE);

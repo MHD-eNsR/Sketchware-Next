@@ -312,7 +312,7 @@ public class ManageJavaActivity extends BaseAppCompatActivity {
         var inputText = dialogBinding.inputText;
         var renameOccurrencesCheckBox = dialogBinding.renameOccurrencesCheckBox;
 
-        var dialog = new MaterialAlertDialogBuilder(this).setTitle("Rename " + filesAdapter.getFileName(position)).setView(dialogBinding.getRoot()).setNegativeButton(getString(R.string.common_word_cancel),  (dialogInterface, i) -> dialogInterface.dismiss()).setPositiveButton(getString(R.string.ui_rename),  (dialogInterface, i) -> {
+        var dialog = new MaterialAlertDialogBuilder(this).setTitle(getString(R.string.ui_rename) + filesAdapter.getFileName(position)).setView(dialogBinding.getRoot()).setNegativeButton(getString(R.string.common_word_cancel),  (dialogInterface, i) -> dialogInterface.dismiss()).setPositiveButton(getString(R.string.ui_rename),  (dialogInterface, i) -> {
             if (!Helper.getText(inputText).isEmpty()) {
                 if (!filesAdapter.isFolder(position)) {
                     if (frc.getJavaManifestList().contains(filesAdapter.getFullName(position))) {
@@ -532,12 +532,12 @@ public class ManageJavaActivity extends BaseAppCompatActivity {
                     case "Add as Activity to manifest" -> {
                         frc.getJavaManifestList().add(getFullName(position));
                         FileUtil.writeFile(fpu.getManifestJava(sc_id), new Gson().toJson(frc.listJavaManifest));
-                        SketchwareUtil.toast("Successfully added " + getFileNameWoExt(position) + " as Activity to AndroidManifest");
+                        SketchwareUtil.toast(getString(R.string.ui_successfully_added) + getFileNameWoExt(position) + " as Activity to AndroidManifest");
                     }
                     case "Remove Activity from manifest" -> {
                         if (frc.getJavaManifestList().remove(getFullName(position))) {
                             FileUtil.writeFile(fpu.getManifestJava(sc_id), new Gson().toJson(frc.listJavaManifest));
-                            SketchwareUtil.toast("Successfully removed Activity " + getFileNameWoExt(position) + " from AndroidManifest");
+                            SketchwareUtil.toast(getString(R.string.ui_successfully_removed_activity) + getFileNameWoExt(position) + " from AndroidManifest");
                         } else {
                             SketchwareUtil.toast(getString(R.string.ui_activity_was_not_defined_in_androidmanifest));
                         }
@@ -545,12 +545,12 @@ public class ManageJavaActivity extends BaseAppCompatActivity {
                     case "Add as Service to manifest" -> {
                         frc.getServiceManifestList().add(getFullName(position));
                         FileUtil.writeFile(fpu.getManifestService(sc_id), new Gson().toJson(frc.listServiceManifest));
-                        SketchwareUtil.toast("Successfully added " + getFileNameWoExt(position) + " as Service to AndroidManifest");
+                        SketchwareUtil.toast(getString(R.string.ui_successfully_added) + getFileNameWoExt(position) + " as Service to AndroidManifest");
                     }
                     case "Remove Service from manifest" -> {
                         if (frc.getServiceManifestList().remove(getFullName(position))) {
                             FileUtil.writeFile(fpu.getManifestService(sc_id), new Gson().toJson(frc.listServiceManifest));
-                            SketchwareUtil.toast("Successfully removed Service " + getFileNameWoExt(position) + " from AndroidManifest");
+                            SketchwareUtil.toast(getString(R.string.ui_successfully_removed_service) + getFileNameWoExt(position) + " from AndroidManifest");
                         } else {
                             SketchwareUtil.toast(getString(R.string.ui_service_was_not_defined_in_androidmanifest));
                         }

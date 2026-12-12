@@ -1,5 +1,6 @@
 package com.besome.sketch.editor.view.item;
 
+import mod.hey.studios.util.Helper;
 import android.content.Context;
 import android.graphics.Canvas;
 import android.graphics.Paint;
@@ -40,7 +41,7 @@ public class ItemBottomNavigationView extends BottomNavigationView implements It
                 .setIcon(R.drawable.ic_mtrl_home);
         menu.add(Menu.NONE, 2, Menu.NONE, "Chat")
                 .setIcon(R.drawable.ic_mtrl_chat);
-        menu.add(Menu.NONE, 3, Menu.NONE, "Profile")
+        menu.add(Menu.NONE, 3, Menu.NONE, Helper.getResString(R.string.ui_profile))
                 .setIcon(R.drawable.ic_mtrl_profile);
     }
 

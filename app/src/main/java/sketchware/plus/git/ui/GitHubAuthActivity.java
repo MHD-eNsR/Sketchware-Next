@@ -194,7 +194,7 @@ public class GitHubAuthActivity extends AppCompatActivity {
         etEmail.setText(email);
 
         if (GitHubApiClient.isLoggedIn(this)) {
-            tvStatus.setText("Status: Signed in as " + (username.isEmpty() ? "GitHub User" : username));
+            tvStatus.setText(getString(R.string.ui_status_signed_in_as) + (username.isEmpty() ? "GitHub User" : username));
         } else {
             tvStatus.setText(R.string.ui_status_not_signed_in);
         }
@@ -247,8 +247,8 @@ public class GitHubAuthActivity extends AppCompatActivity {
                 mainHandler.post(() -> {
                     btnSave.setEnabled(true);
                     progressBar.setVisibility(View.GONE);
-                    tvStatus.setText("Verification failed: " + errorMessage);
-                    Toast.makeText(GitHubAuthActivity.this, "Verification failed: " + errorMessage, Toast.LENGTH_LONG).show();
+                    tvStatus.setText(getString(R.string.ui_verification_failed) + errorMessage);
+                    Toast.makeText(GitHubAuthActivity.this, getString(R.string.ui_verification_failed) + errorMessage, Toast.LENGTH_LONG).show();
                 });
             }
         });

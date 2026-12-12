@@ -243,7 +243,7 @@ public class ViewCodeEditorActivity extends BaseAppCompatActivity {
                 }
                 SketchwareUtil.toast(getString(R.string.ui_saved));
             } else {
-                SketchwareUtil.toast("No changes to save");
+                SketchwareUtil.toast(getString(R.string.ui_no_changes_to_save));
             }
         } catch (Exception e) {
             SketchwareUtil.toastError(e.toString());

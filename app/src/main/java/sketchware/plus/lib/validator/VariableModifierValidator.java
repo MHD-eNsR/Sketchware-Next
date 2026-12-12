@@ -29,7 +29,7 @@ public class VariableModifierValidator extends MB {
         String reconsInput = String.join(" ", words);
 
         if (!input.equals(reconsInput)) {
-            b.setError("Extra spaces between words or at the end are not allowed.");
+            b.setError(Helper.getResString(R.string.ui_extra_spaces_between_words_or_at_the_end_are_not));
             d = false;
             return;
         }
@@ -38,12 +38,12 @@ public class VariableModifierValidator extends MB {
 
         for (String word : words) {
             if (!PATTERN_MODIFIER.matcher(word).matches()) {
-                b.setError("Invalid modifier: " + word);
+                b.setError(Helper.getResString(R.string.ui_invalid_modifier) + word);
                 d = false;
                 return;
             }
             if (!usedModifiers.add(word)) {
-                b.setError("Duplicate modifier: " + word);
+                b.setError(Helper.getResString(R.string.ui_duplicate_modifier) + word);
                 d = false;
                 return;
             }

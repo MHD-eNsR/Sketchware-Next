@@ -2708,7 +2708,7 @@ public class LogicEditorActivity extends BaseAppCompatActivity implements View.O
         pendingDirectEditSegments = null;
         if (!createdMoreBlocks.isEmpty()) {
             a(8, 0xff8a55d7);
-            SketchwareUtil.toast("Created custom block(s): " + String.join(", ", createdMoreBlocks));
+            SketchwareUtil.toast(getString(R.string.ui_created_custom_block_s) + String.join(", ", createdMoreBlocks));
         }
 
         if (!mergedBlocks.isEmpty()) {

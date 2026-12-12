@@ -190,7 +190,7 @@ public class ManageAssetsActivity extends BaseAppCompatActivity {
         var inputText = dialogBinding.inputText;
 
         var dialog = new MaterialAlertDialogBuilder(this)
-                .setTitle("Rename " + assetsAdapter.getFileName(position))
+                .setTitle(getString(R.string.ui_rename) + assetsAdapter.getFileName(position))
                 .setView(dialogBinding.getRoot())
                 .setNegativeButton(getString(R.string.common_word_cancel),  (dialogInterface, i) -> dialogInterface.dismiss())
                 .setPositiveButton(getString(R.string.ui_rename),  (dialogInterface, i) -> {
@@ -213,8 +213,8 @@ public class ManageAssetsActivity extends BaseAppCompatActivity {
 
     private void showDeleteDialog(int position) {
         new MaterialAlertDialogBuilder(this)
-                .setTitle("Delete " + assetsAdapter.getFileName(position) + "?")
-                .setMessage("Are you sure you want to delete this " + (assetsAdapter.isFolder(position) ? "folder" : "file") + "? "
+                .setTitle(getString(R.string.common_word_delete) + assetsAdapter.getFileName(position) + "?")
+                .setMessage(getString(R.string.ui_are_you_sure_you_want_to_delete_this) + (assetsAdapter.isFolder(position) ? "folder" : "file") + "? "
                         + "This action cannot be undone.")
                 .setPositiveButton(R.string.common_word_delete, (dialog, which) -> {
                     FileUtil.deleteFile(assetsAdapter.getItem(position));

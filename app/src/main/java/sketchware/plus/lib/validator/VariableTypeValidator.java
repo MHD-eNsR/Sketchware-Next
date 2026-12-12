@@ -1,5 +1,7 @@
 package sketchware.plus.lib.validator;
 
+import mod.hey.studios.util.Helper;
+import sketchware.next.R;
 import android.content.Context;
 import android.text.TextUtils;
 
@@ -26,33 +28,33 @@ public class VariableTypeValidator extends MB {
         String reconsInput = String.join(" ", words);
 
         if (!variableType.equals(reconsInput)) {
-            b.setError("Extra spaces between or at the end are not allowed.");
+            b.setError(Helper.getResString(R.string.ui_extra_spaces_between_or_at_the_end_are_not_allow));
             d = false;
             return;
         }
 
         if (!TextUtils.isEmpty(charSequence)) {
             if (!Character.isLetter(charSequence.charAt(0))) {
-                b.setError("Variable data type must start with a letter");
+                b.setError(Helper.getResString(R.string.ui_variable_data_type_must_start_with_a_letter));
                 d = false;
                 return;
             }
         }
 
         if (!isValidAngleBracket(variableType)) {
-            b.setError("Angle bracket not matched");
+            b.setError(Helper.getResString(R.string.ui_angle_bracket_not_matched));
             d = false;
             return;
         }
 
         if (!isValidBoxBracket(variableType)) {
-            b.setError("Box bracket not matched");
+            b.setError(Helper.getResString(R.string.ui_box_bracket_not_matched));
             d = false;
             return;
         }
 
         if (!PATTERN_TYPE.matcher(variableType).matches()) {
-            b.setError("Invalid variable data type");
+            b.setError(Helper.getResString(R.string.ui_invalid_variable_data_type));
             d = false;
             return;
         }

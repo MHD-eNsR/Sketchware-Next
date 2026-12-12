@@ -498,7 +498,7 @@ public class ResourcesEditorActivity extends BaseAppCompatActivity {
         });
 
         if (!(selectedChoice.get() >= 0 && selectedChoice.get() < variants.size() && variants.get(selectedChoice.get()).equals("values" + variant))) {
-            binding.input.setText("values" + variant);
+            binding.input.setText(getString(R.string.ui_values) + variant);
         }
         binding.input.setText(variantFullNameStarts);
 
@@ -548,7 +548,7 @@ public class ResourcesEditorActivity extends BaseAppCompatActivity {
             if (newVariant.startsWith(variantFullNameStarts)) {
                 initializeBackgroundTask(newVariant.replace("values", ""));
             } else {
-                SketchwareUtil.toastError("Invalid variant input");
+                SketchwareUtil.toastError(getString(R.string.ui_invalid_variant_input));
             }
         } else {
             initializeBackgroundTask(variants.get(selectedChoice.get()).replace("values", ""));

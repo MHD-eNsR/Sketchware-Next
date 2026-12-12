@@ -630,7 +630,7 @@ public class ComponentsHandler {
                 data = new Gson().fromJson(FileUtil.readFile(getPath()), Helper.TYPE_MAP_LIST);
             } catch (Exception e) {
                 data = new ArrayList<>();
-                SketchwareUtil.toastError("Couldn't read Custom Components file: " + e.getMessage());
+                SketchwareUtil.toastError(Helper.getResString(R.string.ui_couldn_t_read_custom_components_file) + e.getMessage());
             }
             if (data == null) {
                 SketchwareUtil.toastError(Helper.getResString(R.string.ui_found_invalid_custom_components_file));

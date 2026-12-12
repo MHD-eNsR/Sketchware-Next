@@ -201,7 +201,7 @@ public class ItemDetailActivity extends AppCompatActivity {
         // Contents
         int count = item.getContentNames() != null ? item.getContentNames().size() : 0;
         String typeLabel = StoreItem.TYPE_COMPONENT.equalsIgnoreCase(item.getType()) ? "Components" : "Blocks";
-        tvContentsHeader.setText("Included " + typeLabel + " (" + count + ")");
+        tvContentsHeader.setText(getString(R.string.ui_included) + typeLabel + " (" + count + ")");
 
         if (item.getContentNames() != null) {
             contentsAdapter.setNames(item.getContentNames());

@@ -827,24 +827,24 @@ public class SrcCodeEditor extends BaseAppCompatActivity implements SkAssistantD
             SharedPreferences local_pref = getSharedPreferences("hsce", Activity.MODE_PRIVATE);
             Menu toolbarMenu = binding.toolbar.getMenu();
             toolbarMenu.clear();
-            toolbarMenu.add(Menu.NONE, Menu.NONE, Menu.NONE, "Undo").setIcon(AppCompatResources.getDrawable(this, R.drawable.ic_mtrl_undo)).setShowAsAction(MenuItem.SHOW_AS_ACTION_ALWAYS);
-            toolbarMenu.add(Menu.NONE, Menu.NONE, Menu.NONE, "Redo").setIcon(AppCompatResources.getDrawable(this, R.drawable.ic_mtrl_redo)).setShowAsAction(MenuItem.SHOW_AS_ACTION_ALWAYS);
-            toolbarMenu.add(Menu.NONE, Menu.NONE, Menu.NONE, "Save").setIcon(AppCompatResources.getDrawable(this, R.drawable.ic_mtrl_save)).setShowAsAction(MenuItem.SHOW_AS_ACTION_ALWAYS);
+            toolbarMenu.add(Menu.NONE, Menu.NONE, Menu.NONE, getString(R.string.ui_undo)).setIcon(AppCompatResources.getDrawable(this, R.drawable.ic_mtrl_undo)).setShowAsAction(MenuItem.SHOW_AS_ACTION_ALWAYS);
+            toolbarMenu.add(Menu.NONE, Menu.NONE, Menu.NONE, getString(R.string.ui_redo)).setIcon(AppCompatResources.getDrawable(this, R.drawable.ic_mtrl_redo)).setShowAsAction(MenuItem.SHOW_AS_ACTION_ALWAYS);
+            toolbarMenu.add(Menu.NONE, Menu.NONE, Menu.NONE, getString(R.string.common_word_save)).setIcon(AppCompatResources.getDrawable(this, R.drawable.ic_mtrl_save)).setShowAsAction(MenuItem.SHOW_AS_ACTION_ALWAYS);
             if (isFileInLayoutFolder() && getIntent().hasExtra("sc_id")) {
-                toolbarMenu.add(Menu.NONE, Menu.NONE, Menu.NONE, "Layout Preview");
+                toolbarMenu.add(Menu.NONE, Menu.NONE, Menu.NONE, getString(R.string.ui_layout_preview));
             }
-            toolbarMenu.add(Menu.NONE, Menu.NONE, Menu.NONE, "Find & Replace");
-            toolbarMenu.add(Menu.NONE, Menu.NONE, Menu.NONE, "Word wrap").setCheckable(true).setChecked(local_pref.getBoolean("act_ww", false));
-            toolbarMenu.add(Menu.NONE, Menu.NONE, Menu.NONE, "Pretty print");
-            toolbarMenu.add(Menu.NONE, Menu.NONE, Menu.NONE, "Select language");
-            toolbarMenu.add(Menu.NONE, Menu.NONE, Menu.NONE, "Select theme");
-            toolbarMenu.add(Menu.NONE, Menu.NONE, Menu.NONE, "Auto complete").setCheckable(true).setChecked(local_pref.getBoolean("act_ac", true));
-            toolbarMenu.add(Menu.NONE, Menu.NONE, Menu.NONE, "Auto complete symbol pair").setCheckable(true).setChecked(local_pref.getBoolean("act_acsp", true));
+            toolbarMenu.add(Menu.NONE, Menu.NONE, Menu.NONE, getString(R.string.ui_find_replace));
+            toolbarMenu.add(Menu.NONE, Menu.NONE, Menu.NONE, getString(R.string.ui_word_wrap)).setCheckable(true).setChecked(local_pref.getBoolean("act_ww", false));
+            toolbarMenu.add(Menu.NONE, Menu.NONE, Menu.NONE, getString(R.string.ui_pretty_print));
+            toolbarMenu.add(Menu.NONE, Menu.NONE, Menu.NONE, getString(R.string.ui_select_language_2));
+            toolbarMenu.add(Menu.NONE, Menu.NONE, Menu.NONE, getString(R.string.ui_select_theme_2));
+            toolbarMenu.add(Menu.NONE, Menu.NONE, Menu.NONE, getString(R.string.ui_auto_complete)).setCheckable(true).setChecked(local_pref.getBoolean("act_ac", true));
+            toolbarMenu.add(Menu.NONE, Menu.NONE, Menu.NONE, getString(R.string.ui_auto_complete_symbol_pair)).setCheckable(true).setChecked(local_pref.getBoolean("act_acsp", true));
             if (scId != null && !scId.isEmpty()) {
-                toolbarMenu.add(Menu.NONE, Menu.NONE, Menu.NONE, "SK Assistant");
+                toolbarMenu.add(Menu.NONE, Menu.NONE, Menu.NONE, getString(R.string.ui_sk_assistant));
             }
             if (directJavaClass && scId != null) {
-                toolbarMenu.add(Menu.NONE, Menu.NONE, Menu.NONE, "Reset custom code");
+                toolbarMenu.add(Menu.NONE, Menu.NONE, Menu.NONE, getString(R.string.ui_reset_custom_code));
             }
 
             binding.toolbar.setOnMenuItemClickListener(item -> {
@@ -856,10 +856,10 @@ public class SrcCodeEditor extends BaseAppCompatActivity implements SkAssistantD
                             new MaterialAlertDialogBuilder(this)
                                     .setIcon(R.drawable.ic_warning_96dp)
                                     .setTitle(getString(R.string.ui_reset_custom_code_2))
-                                    .setMessage("Delete custom edits for " + className + " and restore auto-generated class?")
+                                    .setMessage(getString(R.string.ui_delete_custom_edits_for) + className + " and restore auto-generated class?")
                                     .setPositiveButton(getString(R.string.common_word_reset),  (d, w) -> {
                                         DirectJavaClassManager.clearCustomClass(scId, className);
-                                        SketchwareUtil.toast("Restored auto-generated " + className);
+                                        SketchwareUtil.toast(getString(R.string.ui_restored_auto_generated) + className);
                                         d.dismiss();
                                         finish();
                                     })

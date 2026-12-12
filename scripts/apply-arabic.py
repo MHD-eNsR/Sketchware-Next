@@ -149,6 +149,8 @@ def main():
                              '%s(getString(R.string.%s), ' % (helper, key)))
             patterns.append((re.compile(r'\b%s\(\s*"%s"\s*\+' % (helper, quoted)),
                              '%s(getString(R.string.%s) +' % (helper, key)))
+        patterns.append((re.compile(r'(\.add\(\s*Menu\.NONE\s*,\s*[^,]+,\s*Menu\.NONE\s*,\s*)"%s"(\s*\))' % quoted),
+                         lambda m, k=key: m.group(1) + 'getString(R.string.' + k + ')' + m.group(2)))
         java_patterns.append((text, patterns))
 
         hp = []
@@ -168,9 +170,11 @@ def main():
                        '%s(Helper.getResString(R.string.%s), ' % (helper, key)))
             hp.append((re.compile(r'\b%s\(\s*"%s"\s*\+' % (helper, quoted)),
                        '%s(Helper.getResString(R.string.%s) +' % (helper, key)))
+        hp.append((re.compile(r'(\.add\(\s*Menu\.NONE\s*,\s*[^,]+,\s*Menu\.NONE\s*,\s*)"%s"(\s*\))' % quoted),
+                   lambda m, k=key: m.group(1) + 'Helper.getResString(R.string.' + k + ')' + m.group(2)))
         helper_patterns.append((text, hp))
 
-    literal_re = re.compile(r'"([^"\\]{2,})"')
+    literal_re = re.compile(r'"([^"\\\n]{2,})"')
     for path in sorted(list(JAVA.rglob('*.java')) + list(JAVA.rglob('*.kt'))):
         source = path.read_text(encoding='utf-8', errors='ignore')
         original = source

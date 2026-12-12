@@ -198,7 +198,7 @@ public class SnapshotsDialog {
                 progressLoading.setVisibility(View.GONE);
                 new MaterialAlertDialogBuilder(context)
                         .setTitle(Helper.getResString(R.string.ui_restore_failed))
-                        .setMessage("Failed to restore project: " + message)
+                        .setMessage(Helper.getResString(R.string.ui_failed_to_restore_project) + message)
                         .setPositiveButton(Helper.getResString(R.string.common_word_ok),  null)
                         .show();
             }

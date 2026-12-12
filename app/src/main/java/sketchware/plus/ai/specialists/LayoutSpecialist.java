@@ -443,7 +443,7 @@ public class LayoutSpecialist extends BaseSpecialist {
 
             new MaterialAlertDialogBuilder(getContext())
                     .setTitle(Helper.getResString(R.string.ui_add_view))
-                    .setMessage("Add " + type + " '" + newId + "' to " + actualParentId + "?")
+                    .setMessage(Helper.getResString(R.string.ui_add) + type + " '" + newId + "' to " + actualParentId + "?")
                     .setPositiveButton(Helper.getResString(R.string.ui_add),  (dialog, which) -> {
                         fragment.undoSnapshot = new ProjectSnapshot(getScId(), getProjectFile().getXmlName());
                         dataManager.a(getProjectFile().getXmlName(), bean);
@@ -654,7 +654,7 @@ public class LayoutSpecialist extends BaseSpecialist {
                         fragment.setUndoVisible(true);
                         fragment.refreshDesigner();
                     } catch (Exception e) {
-                        SketchwareUtil.toastError("Failed to create Custom View: " + e.getMessage());
+                        SketchwareUtil.toastError(Helper.getResString(R.string.ui_failed_to_create_custom_view) + e.getMessage());
                     }
                 })
                 .setNegativeButton(Helper.getResString(R.string.common_word_cancel),  null)

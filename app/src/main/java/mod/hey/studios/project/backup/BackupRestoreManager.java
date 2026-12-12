@@ -268,9 +268,9 @@ public class BackupRestoreManager {
             }
 
             if (bm.getOutFile() != null) {
-                SketchwareUtil.toast("Successfully created backup to: " + bm.getOutFile().getAbsolutePath());
+                SketchwareUtil.toast(Helper.getResString(R.string.ui_successfully_created_backup_to) + bm.getOutFile().getAbsolutePath());
             } else {
-                SketchwareUtil.toastError("Error: " + bm.error, Toast.LENGTH_LONG);
+                SketchwareUtil.toastError(Helper.getResString(R.string.ui_error) + bm.error, Toast.LENGTH_LONG);
             }
         }
     }

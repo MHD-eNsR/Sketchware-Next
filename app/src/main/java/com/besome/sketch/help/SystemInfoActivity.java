@@ -183,23 +183,23 @@ public class SystemInfoActivity extends BaseAppCompatActivity {
         long otherUsed = Math.max(0, totalDeviceUsed - sketchwareSize);
 
         if (deviceSummaryStats != null) {
-            deviceSummaryStats.setText("Device Storage: " + formatSize(totalDeviceUsed) + " used of " + formatSize(deviceTotal) + " (" + formatPercent(totalDeviceUsed, deviceTotal) + ")");
+            deviceSummaryStats.setText(getString(R.string.ui_device_storage) + formatSize(totalDeviceUsed) + " used of " + formatSize(deviceTotal) + " (" + formatPercent(totalDeviceUsed, deviceTotal) + ")");
         }
 
         if (sketchwareStats != null) {
             if (isScanning && scanningPath != null) {
-                sketchwareStats.setText(".sketchware Folder: Scanning " + scanningPath + "... (" + formatSize(sketchwareSize) + ")");
+                sketchwareStats.setText(getString(R.string.ui_sketchware_folder_scanning) + scanningPath + "... (" + formatSize(sketchwareSize) + ")");
             } else {
-                sketchwareStats.setText(".sketchware Folder: " + formatSize(sketchwareSize) + " (" + formatPercent(sketchwareSize, deviceTotal) + ")");
+                sketchwareStats.setText(getString(R.string.ui_sketchware_folder) + formatSize(sketchwareSize) + " (" + formatPercent(sketchwareSize, deviceTotal) + ")");
             }
         }
 
         if (otherDeviceStats != null) {
-            otherDeviceStats.setText("Other System & Apps: " + formatSize(otherUsed) + " (" + formatPercent(otherUsed, deviceTotal) + ")");
+            otherDeviceStats.setText(getString(R.string.ui_other_system_apps) + formatSize(otherUsed) + " (" + formatPercent(otherUsed, deviceTotal) + ")");
         }
 
         if (freeStats != null) {
-            freeStats.setText("Free Storage: " + formatSize(deviceFree) + " (" + formatPercent(deviceFree, deviceTotal) + ")");
+            freeStats.setText(getString(R.string.ui_free_storage) + formatSize(deviceFree) + " (" + formatPercent(deviceFree, deviceTotal) + ")");
         }
 
         if (storageProgressBar != null) {
@@ -208,10 +208,10 @@ public class SystemInfoActivity extends BaseAppCompatActivity {
     }
 
     private void loadStorageInfo() {
-        if (deviceSummaryStats != null) deviceSummaryStats.setText("Device Storage: Measuring storage capacity...");
+        if (deviceSummaryStats != null) deviceSummaryStats.setText(getString(R.string.ui_device_storage_measuring_storage_capacity));
         if (sketchwareStats != null) sketchwareStats.setText(getString(R.string.ui_sketchware_folder_initializing_scan));
-        if (otherDeviceStats != null) otherDeviceStats.setText("Other System & Apps: Measuring...");
-        if (freeStats != null) freeStats.setText("Free Storage: Measuring...");
+        if (otherDeviceStats != null) otherDeviceStats.setText(getString(R.string.ui_other_system_apps_measuring));
+        if (freeStats != null) freeStats.setText(getString(R.string.ui_free_storage_measuring));
         if (storageProgressBar != null) {
             storageProgressBar.setIndeterminate(true);
         }
@@ -250,7 +250,7 @@ public class SystemInfoActivity extends BaseAppCompatActivity {
 
     private void showClearCacheConfirmationDialog() {
         new MaterialAlertDialogBuilder(this)
-                .setTitle("Clear Sketchware Cache")
+                .setTitle(getString(R.string.ui_clear_sketchware_cache))
                 .setMessage("This will clean temporary files, build bins, and download APK caches inside the .sketchware folder.\n\nYour projects, source code, blocks, and user files will NOT be affected.")
                 .setPositiveButton(getString(R.string.ui_clear),  (dialog, which) -> clearSketchwareCache())
                 .setNegativeButton(getString(R.string.common_word_cancel),  null)

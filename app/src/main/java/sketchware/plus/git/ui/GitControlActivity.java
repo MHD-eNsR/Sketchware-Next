@@ -512,7 +512,7 @@ public class GitControlActivity extends AppCompatActivity {
                     fileAdapter.notifyDataSetChanged();
                     updateSelectionSummary();
 
-                    tvRepoStatus.setText("Remote: " + (remoteUrl.isEmpty() ? "Not connected" : remoteUrl));
+                    tvRepoStatus.setText(getString(R.string.ui_remote) + (remoteUrl.isEmpty() ? "Not connected" : remoteUrl));
                     tvCurrentBranch.setText( currentBranch + " (" + (statusList != null ? statusList.size() : 0) + " modified files)");
 
                     if (unpushed != null && !unpushed.isEmpty()) {
