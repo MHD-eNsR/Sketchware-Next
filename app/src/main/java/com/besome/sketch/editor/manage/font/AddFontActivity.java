@@ -134,7 +134,7 @@ public class AddFontActivity extends BaseDialogActivity implements View.OnClickL
                 try {
                     Typeface typeface = Typeface.createFromFile(tempFontFile);
                     if (typeface.equals(Typeface.DEFAULT)) {
-                        SketchwareUtil.toastError("Warning: Font doesn't seem to be valid");
+                        SketchwareUtil.toastError(getString(R.string.ui_warning_font_doesn_t_seem_to_be_valid));
                         return;
                     }
                     validFontPicked = true;
@@ -149,11 +149,11 @@ public class AddFontActivity extends BaseDialogActivity implements View.OnClickL
                     e.printStackTrace();
                     validFontPicked = false;
                     binding.fontPreviewView.setVisibility(View.GONE);
-                    SketchwareUtil.toast("Couldn't load font: " + e.getMessage());
+                    SketchwareUtil.toast(getString(R.string.ui_couldn_t_load_font_2) + e.getMessage());
                     LogUtil.e("AddFontActivity", "Failed to load font", e);
                 }
             }, e -> {
-                SketchwareUtil.toastError("Error while loading font: " + e.getMessage());
+                SketchwareUtil.toastError(getString(R.string.ui_error_while_loading_font) + e.getMessage());
                 e.printStackTrace();
                 LogUtil.e("AddFontActivity", "Failed to load font", e);
             });

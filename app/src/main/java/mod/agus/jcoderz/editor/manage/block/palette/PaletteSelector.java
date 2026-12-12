@@ -1,5 +1,7 @@
 package mod.agus.jcoderz.editor.manage.block.palette;
 
+import mod.hey.studios.util.Helper;
+import sketchware.next.R;
 import android.graphics.Color;
 
 import org.json.JSONArray;
@@ -30,7 +32,7 @@ public class PaletteSelector {
                     try {
                         color = Color.parseColor(item.get("color").toString());
                     } catch (IllegalArgumentException e) {
-                        SketchwareUtil.toastError("Couldn't parse color of Custom Block Palette #" + (i + 1));
+                        SketchwareUtil.toastError(Helper.getResString(R.string.ui_couldn_t_parse_color_of_custom_block_palette) + (i + 1));
                         color = 0xff8a55d7;
                     }
 
@@ -38,7 +40,7 @@ public class PaletteSelector {
                     start++;
                 }
             } catch (JSONException e) {
-                SketchwareUtil.toastError("Error occurred while loading Custom Block Palette: " + e);
+                SketchwareUtil.toastError(Helper.getResString(R.string.ui_error_occurred_while_loading_custom_block_palett) + e);
             }
         }
 

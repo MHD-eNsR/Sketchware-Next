@@ -77,7 +77,7 @@ public class CompileLogFragment extends Fragment {
                 .setPositiveButton(getString(R.string.common_word_close),  null);
 
         if (AiClient.isAiEnabled(requireContext())) {
-            builder.setNeutralButton("Explain with AI", (dialog, which) -> {
+            builder.setNeutralButton(getString(R.string.ui_explain_with_ai),  (dialog, which) -> {
                 if (requireActivity() instanceof CompileLogActivity activity) {
                     activity.explainErrorsWithSk(item.rawBlock);
                 }

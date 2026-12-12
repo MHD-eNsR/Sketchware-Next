@@ -1945,4 +1945,26 @@ Sketchware-Next يقدر يعمله %1$s</string>
     <string name="ui_select_built_in_libraries_to_include">اختار مكتبات مدمجة تضيفها</string>
     <string name="ui_keystore_not_found">الـkeystore مش موجود</string>
     <string name="ui_alias_can_t_be_empty">اسم المفتاح ما ينفعش يكون فاضي</string>
+    <string name="ui_content_is_null">المحتوى فاضي</string>
+    <string name="ui_password_can_t_be_empty">كلمة السر ما ينفعش تكون فاضية</string>
+    <string name="ui_algorithm_can_t_be_empty">الخوارزمية ما ينفعش تكون فاضية</string>
+    <string name="ui_reset_permissions">رجّع الصلاحيات</string>
+    <string name="ui_couldn_t_parse_color_of_custom_block_palette">قراءة لون مجموعة البلوكات المخصصة فشلت #</string>
+    <string name="ui_error_occurred_while_loading_custom_block_palett">حصل خطأ وإحنا بنحمّل مجموعة البلوكات المخصصة:</string>
+    <string name="ui_error_copied_to_clipboard">الخطأ اتنسخ</string>
+    <string name="ui_explain_with_ai">اشرحه بالذكاء الاصطناعي</string>
+    <string name="ui_invalid_format">صيغة غلط</string>
+    <string name="ui_can_t_open_corrupt_block">ما ينفعش نفتح البلوك التالف ده</string>
+    <string name="ui_save_image">احفظ الصورة</string>
+    <string name="ui_saved_image_to_internal_storage_sketchware_saved">الصورة اتحفظت في /Internal storage/sketchware/saved_block/</string>
+    <string name="ui_couldn_t_save_image">حفظ الصورة فشل</string>
+    <string name="ui_can_t_open_corrupt_more_block">ما ينفعش نفتح البلوك المخصص التالف ده</string>
+    <string name="ui_googlemap_settings">إعدادات GoogleMap</string>
+    <string name="ui_next">التالي</string>
+    <string name="ui_modern_material_design_with_adaptive_dynamic_the">تصميم Material حديث مع ثيمات متغيرة</string>
+    <string name="ui_appcompat_is_disabled">AppCompat مقفول!</string>
+    <string name="ui_please_enable_appcompat_first_to_use_this_featur">شغّل AppCompat الأول عشان تستخدم الخاصية دي</string>
+    <string name="ui_warning_font_doesn_t_seem_to_be_valid">تحذير: الخط ده شكله مش صالح</string>
+    <string name="ui_couldn_t_load_font_2">تحميل الخط فشل:</string>
+    <string name="ui_error_while_loading_font">حصل خطأ وإحنا بنحمّل الخط:</string>
 </resources>

@@ -3586,4 +3586,26 @@ Update the URL in Gemini, Claude, Cursor or Windsurf</string>
     <string name="ui_select_built_in_libraries_to_include">Select built-in libraries to include</string>
     <string name="ui_keystore_not_found">Keystore not found</string>
     <string name="ui_alias_can_t_be_empty">Alias can\'t be empty</string>
+    <string name="ui_content_is_null">content is null</string>
+    <string name="ui_password_can_t_be_empty">Password can\'t be empty</string>
+    <string name="ui_algorithm_can_t_be_empty">Algorithm can\'t be empty</string>
+    <string name="ui_reset_permissions">Reset permissions</string>
+    <string name="ui_couldn_t_parse_color_of_custom_block_palette">Couldn\'t parse color of Custom Block Palette #</string>
+    <string name="ui_error_occurred_while_loading_custom_block_palett">Error occurred while loading Custom Block Palette:</string>
+    <string name="ui_error_copied_to_clipboard">Error copied to clipboard</string>
+    <string name="ui_explain_with_ai">Explain with AI</string>
+    <string name="ui_invalid_format">Invalid format</string>
+    <string name="ui_can_t_open_corrupt_block">Can\'t open corrupt Block</string>
+    <string name="ui_save_image">Save image</string>
+    <string name="ui_saved_image_to_internal_storage_sketchware_saved">Saved image to /Internal storage/sketchware/saved_block/</string>
+    <string name="ui_couldn_t_save_image">Couldn\'t save image</string>
+    <string name="ui_can_t_open_corrupt_more_block">Can\'t open corrupt More Block</string>
+    <string name="ui_googlemap_settings">GoogleMap Settings</string>
+    <string name="ui_next">Next</string>
+    <string name="ui_modern_material_design_with_adaptive_dynamic_the">Modern Material design with adaptive dynamic theming</string>
+    <string name="ui_appcompat_is_disabled">AppCompat is disabled!</string>
+    <string name="ui_please_enable_appcompat_first_to_use_this_featur">Please enable AppCompat first to use this feature</string>
+    <string name="ui_warning_font_doesn_t_seem_to_be_valid">Warning: Font doesn\'t seem to be valid</string>
+    <string name="ui_couldn_t_load_font_2">Couldn\'t load font:</string>
+    <string name="ui_error_while_loading_font">Error while loading font:</string>
 </resources>

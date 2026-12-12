@@ -106,14 +106,14 @@ public class GetKeyStoreCredentialsDialog {
         }
 
         if (TextUtils.isEmpty(binding.etPassword.getText())) {
-            binding.tilPassword.setError("Password can't be empty");
+            binding.tilPassword.setError(Helper.getResString(R.string.ui_password_can_t_be_empty));
             isValid = false;
         } else {
             binding.tilPassword.setError(null);
         }
 
         if (TextUtils.isEmpty(binding.etSigningAlgorithm.getText())) {
-            binding.tilSigningAlgorithm.setError("Algorithm can't be empty");
+            binding.tilSigningAlgorithm.setError(Helper.getResString(R.string.ui_algorithm_can_t_be_empty));
             isValid = false;
         } else {
             binding.tilSigningAlgorithm.setError(null);

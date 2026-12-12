@@ -110,7 +110,7 @@ public class ManagePermissionActivity extends BaseAppCompatActivity {
         binding.toolbar.setOnMenuItemClickListener(item -> {
             if (item.getItemId() == R.id.action_reset) {
                 new MaterialAlertDialogBuilder(this)
-                        .setTitle("Reset permissions")
+                        .setTitle(getString(R.string.ui_reset_permissions))
                         .setMessage(getString(R.string.ui_are_you_sure_you_want_to_reset_all_permissions_t))
                         .setPositiveButton(getString(R.string.common_word_reset),  (dialog, which) -> {
                             FileUtil.writeFile(new FilePathUtil().getPathPermission(numProj), "[]");
