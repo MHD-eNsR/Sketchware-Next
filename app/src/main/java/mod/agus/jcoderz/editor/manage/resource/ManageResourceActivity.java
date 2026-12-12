@@ -122,11 +122,11 @@ public class ManageResourceActivity extends BaseAppCompatActivity {
 
     private void handleFab() {
         var optionsButton = binding.showOptionsButton;
-        optionsButton.setText("Create or import");
+        optionsButton.setText(getString(R.string.ui_create_or_import));
     }
 
     private void initToolbar() {
-        binding.topAppBar.setTitle("Resource Manager");
+        binding.topAppBar.setTitle(getString(R.string.ui_resource_manager));
         binding.topAppBar.setNavigationOnClickListener(v -> onBackPressed());
         binding.showOptionsButton.setOnClickListener(view -> hideShowOptionsButton(false));
         binding.closeButton.setOnClickListener(view -> hideShowOptionsButton(true));
@@ -196,7 +196,7 @@ public class ManageResourceActivity extends BaseAppCompatActivity {
             Button positiveButton = ((androidx.appcompat.app.AlertDialog) dialogInterface).getButton(DialogInterface.BUTTON_POSITIVE);
             positiveButton.setOnClickListener(view -> {
                 if (Helper.getText(inputText).isEmpty()) {
-                    SketchwareUtil.toastError("Invalid name");
+                    SketchwareUtil.toastError(getString(R.string.ui_invalid_name));
                     return;
                 }
 
@@ -209,7 +209,7 @@ public class ManageResourceActivity extends BaseAppCompatActivity {
                 }
 
                 if (FileUtil.isExistFile(path)) {
-                    SketchwareUtil.toastError("File exists already");
+                    SketchwareUtil.toastError(getString(R.string.ui_file_exists_already));
                     return;
                 }
                 if (isFolder) {
@@ -218,7 +218,7 @@ public class ManageResourceActivity extends BaseAppCompatActivity {
                     FileUtil.writeFile(path, "<?xml version=\"1.0\" encoding=\"utf-8\"?>");
                 }
                 handleAdapter(temp);
-                SketchwareUtil.toast("Created file successfully");
+                SketchwareUtil.toast(getString(R.string.ui_created_file_successfully));
                 dialog.dismiss();
             });
 
@@ -240,20 +240,20 @@ public class ManageResourceActivity extends BaseAppCompatActivity {
         FilePickerOptions options = new FilePickerOptions();
         options.setSelectionMode(SelectionMode.BOTH);
         options.setMultipleSelection(true);
-        options.setTitle("Select resource files");
+        options.setTitle(getString(R.string.ui_select_resource_files));
 
         FilePickerCallback callback = new FilePickerCallback() {
             @Override
             public void onFilesSelected(@NotNull List<? extends File> files) {
                 if (files.isEmpty()) {
-                    SketchwareUtil.toastError("No files selected");
+                    SketchwareUtil.toastError(getString(R.string.ui_no_files_selected));
                     return;
                 }
                 for (File file : files) {
                     try {
                         FileUtil.copyDirectory(file, new File(temp + File.separator + file.getName()));
                     } catch (IOException e) {
-                        SketchwareUtil.toastError("Couldn't import resource! [" + e.getMessage() + "]");
+                        SketchwareUtil.toastError(getString(R.string.ui_couldn_t_import_resource) + e.getMessage() + "]");
                     }
                 }
                 handleAdapter(temp);
@@ -278,7 +278,7 @@ public class ManageResourceActivity extends BaseAppCompatActivity {
                         if (FileUtil.renameFile(path, path.substring(0, path.lastIndexOf("/")) + "/" + Helper.getText(inputText))) {
                             SketchwareUtil.toast(getString(R.string.ui_renamed_successfully));
                         } else {
-                            SketchwareUtil.toastError("Renaming failed");
+                            SketchwareUtil.toastError(getString(R.string.ui_renaming_failed));
                         }
                         handleAdapter(temp);
                         handleFab();
@@ -309,7 +309,7 @@ public class ManageResourceActivity extends BaseAppCompatActivity {
                 .setPositiveButton(R.string.common_word_delete, (dialog, which) -> {
                     FileUtil.deleteFile(frc.listFileResource.get(position));
                     handleAdapter(temp);
-                    SketchwareUtil.toast("Deleted");
+                    SketchwareUtil.toast(getString(R.string.ui_deleted_2));
                 })
                 .setNegativeButton(R.string.common_word_cancel, null)
                 .create()

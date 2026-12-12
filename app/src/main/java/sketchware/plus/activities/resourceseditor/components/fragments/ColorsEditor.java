@@ -216,7 +216,7 @@ public class ColorsEditor extends Fragment {
 
             if (value.startsWith("#")) {
                 if (!PropertiesUtil.isHexColor(value)) {
-                    SketchwareUtil.toastError("Please enter a valid HEX color");
+                    SketchwareUtil.toastError(getString(R.string.ui_please_enter_a_valid_hex_color));
                     return;
                 }
             }

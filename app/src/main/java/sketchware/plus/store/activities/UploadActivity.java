@@ -206,7 +206,7 @@ public class UploadActivity extends AppCompatActivity {
         new MaterialAlertDialogBuilder(this)
                 .setTitle(selectedType.equalsIgnoreCase(StoreItem.TYPE_BLOCK) ? "Select Block Palettes" : "Select Components")
                 .setView(rvDialog)
-                .setPositiveButton("Confirm", (dialog, which) -> {
+                .setPositiveButton(getString(R.string.ui_confirm),  (dialog, which) -> {
                     updatePreview(localItemsAdapter.getSelectedItems());
                 })
                 .setNegativeButton(getString(R.string.common_word_cancel),  null)
@@ -308,7 +308,7 @@ public class UploadActivity extends AppCompatActivity {
 
     private void updatePreview(List<LocalItem> selectedItems) {
         if (selectedItems == null || selectedItems.isEmpty()) {
-            tvPreviewSelected.setText("No items selected yet. Select items above to include them in the pack.");
+            tvPreviewSelected.setText(getString(R.string.ui_no_items_selected_yet_select_items_above_to_incl));
         } else {
             StringBuilder sb = new StringBuilder();
             for (int i = 0; i < selectedItems.size(); i++) {
@@ -332,13 +332,13 @@ public class UploadActivity extends AppCompatActivity {
 
         // Validation
         if (TextUtils.isEmpty(name)) {
-            tilName.setError("Pack name is required");
+            tilName.setError(getString(R.string.ui_pack_name_is_required));
             etName.requestFocus();
             return;
         }
 
         if (TextUtils.isEmpty(description) || description.length() < 15) {
-            tilDescription.setError("Description must be at least 15 characters long");
+            tilDescription.setError(getString(R.string.ui_description_must_be_at_least_15_characters_long));
             etDescription.requestFocus();
             return;
         }
@@ -394,7 +394,7 @@ public class UploadActivity extends AppCompatActivity {
 
                 // Pending approval success state
                 new MaterialAlertDialogBuilder(UploadActivity.this)
-                        .setTitle("Pending Approval")
+                        .setTitle(getString(R.string.ui_pending_approval))
                         .setMessage("Your " + selectedType.toLowerCase() + " pack '" + name + "' has been submitted successfully!\n\nIt is now pending administrator review before it will be visible in the public store.")
                         .setPositiveButton(getString(R.string.common_word_ok),  (dialog, which) -> finish())
                         .setCancelable(false)

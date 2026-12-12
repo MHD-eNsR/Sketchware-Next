@@ -262,7 +262,7 @@ public class ManageXMLCommandActivity extends BaseAppCompatActivity {
                         return;
                     }
                     if (TextUtils.isEmpty(reference)) {
-                        SketchwareUtil.toastError("reference is required");
+                        SketchwareUtil.toastError(getString(R.string.ui_reference_is_required));
                         return;
                     }
                     HashMap<String, Object> map = new HashMap<>();
@@ -335,7 +335,7 @@ public class ManageXMLCommandActivity extends BaseAppCompatActivity {
                                     new MaterialAlertDialogBuilder(this)
                                             .setTitle(filename)
                                             .setCancelable(false)
-                                            .setPositiveButton("Dismiss", null);
+                                            .setPositiveButton(getString(R.string.ui_dismiss),  null);
 
                             runOnUiThread(
                                     () -> {

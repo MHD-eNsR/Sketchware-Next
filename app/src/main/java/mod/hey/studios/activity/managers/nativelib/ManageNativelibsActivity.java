@@ -267,7 +267,7 @@ public class ManageNativelibsActivity extends BaseAppCompatActivity implements V
                         if (FileUtil.renameFile(path, path.substring(0, path.lastIndexOf(File.separator)) + File.separator + newName)) {
                             SketchwareUtil.toast(getString(R.string.ui_renamed_successfully));
                         } else {
-                            SketchwareUtil.toastError("Renaming failed");
+                            SketchwareUtil.toastError(getString(R.string.ui_renaming_failed));
                         }
                         handleAdapter(nativeLibrariesPath);
                         handleFab();
@@ -351,7 +351,7 @@ public class ManageNativelibsActivity extends BaseAppCompatActivity implements V
                     menu.setOnMenuItemClickListener(item -> {
                         FileUtil.deleteFile(frc.listFileNativeLibs.get(position));
                         handleAdapter(nativeLibrariesPath);
-                        SketchwareUtil.toast("Deleted");
+                        SketchwareUtil.toast(getString(R.string.ui_deleted_2));
 
                         return true;
                     });

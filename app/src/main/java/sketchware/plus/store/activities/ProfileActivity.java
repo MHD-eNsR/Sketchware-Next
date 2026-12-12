@@ -159,9 +159,9 @@ public class ProfileActivity extends AppCompatActivity {
 
     private void showLogoutConfirmationDialog() {
         new MaterialAlertDialogBuilder(this)
-                .setTitle("Log Out")
-                .setMessage("Are you sure you want to log out of your account?")
-                .setPositiveButton("Log Out", (dialog, which) -> {
+                .setTitle(getString(R.string.ui_log_out))
+                .setMessage(getString(R.string.ui_are_you_sure_you_want_to_log_out_of_your_account))
+                .setPositiveButton(getString(R.string.ui_log_out),  (dialog, which) -> {
                     AuthApi.signOut(this, new ApiCallback<Void>() {
                         @Override
                         public void onSuccess(Void result) {
@@ -197,7 +197,7 @@ public class ProfileActivity extends AppCompatActivity {
         input.setText(user.getUsername());
 
         new MaterialAlertDialogBuilder(this)
-                .setTitle("Change Username")
+                .setTitle(getString(R.string.ui_change_username))
                 .setView(input)
                 .setPositiveButton(getString(R.string.common_word_save),  (dialog, which) -> {
                     String newUsername = input.getText() != null ? input.getText().toString().trim() : "";
@@ -257,7 +257,7 @@ public class ProfileActivity extends AppCompatActivity {
         input.setText(item.getDescription());
 
         new MaterialAlertDialogBuilder(this)
-                .setTitle("Edit Pack Description")
+                .setTitle(getString(R.string.ui_edit_pack_description))
                 .setView(input)
                 .setPositiveButton(getString(R.string.common_word_save),  (dialog, which) -> {
                     String newDesc = input.getText() != null ? input.getText().toString().trim() : "";
@@ -283,8 +283,8 @@ public class ProfileActivity extends AppCompatActivity {
 
     private void confirmDelete(StoreItem item, int position) {
         new MaterialAlertDialogBuilder(this)
-                .setTitle("Delete Pack?")
-                .setMessage("Are you sure you want to delete '" + item.getName() + "'? This action cannot be undone.")
+                .setTitle(getString(R.string.ui_delete_pack))
+                .setMessage(getString(R.string.ui_are_you_sure_you_want_to_delete_2) + item.getName() + "'? This action cannot be undone.")
                 .setPositiveButton(getString(R.string.common_word_delete),  (dialog, which) -> {
                     repository.deleteItem(item.getId(), new RepositoryCallback<Boolean>() {
                         @Override

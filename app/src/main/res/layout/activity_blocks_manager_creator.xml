@@ -14,7 +14,7 @@
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             app:navigationIcon="?attr/homeAsUpIndicator"
-            app:title="Edit block" />
+            app:title="@string/ui_edit_block" />
     </com.google.android.material.appbar.AppBarLayout>
 
     <LinearLayout

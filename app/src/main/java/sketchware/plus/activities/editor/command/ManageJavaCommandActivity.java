@@ -94,7 +94,7 @@ public class ManageJavaCommandActivity extends BaseAppCompatActivity {
         ManageJavaCommandBinding binding = ManageJavaCommandBinding.inflate(getLayoutInflater());
         setContentView(binding.getRoot());
         setSupportActionBar(binding.toolbar);
-        getSupportActionBar().setTitle("Java Command Manager");
+        getSupportActionBar().setTitle(getString(R.string.ui_java_command_manager));
         getSupportActionBar().setDisplayHomeAsUpEnabled(true);
         getSupportActionBar().setDisplayShowTitleEnabled(true);
         UI.addSystemWindowInsetToPadding(binding.list, false, false, false, true);
@@ -188,7 +188,7 @@ public class ManageJavaCommandActivity extends BaseAppCompatActivity {
         switch (item.getItemId()) {
             case 0 -> {
                 new MaterialAlertDialogBuilder(this)
-                        .setTitle("Select a Java file")
+                        .setTitle(getString(R.string.ui_select_a_java_file))
                         .setAdapter(
                                 new ArrayAdapter<>(
                                         this, android.R.layout.simple_list_item_1, javaFiles),
@@ -262,11 +262,11 @@ public class ManageJavaCommandActivity extends BaseAppCompatActivity {
                     var reference = Helper.getText(binding.reference);
                     var command = Helper.getText(binding.command);
                     if (TextUtils.isEmpty(javaName)) {
-                        SketchwareUtil.toastError("Java name is required");
+                        SketchwareUtil.toastError(getString(R.string.ui_java_name_is_required));
                         return;
                     }
                     if (TextUtils.isEmpty(reference)) {
-                        SketchwareUtil.toastError("reference is required");
+                        SketchwareUtil.toastError(getString(R.string.ui_reference_is_required));
                         return;
                     }
                     HashMap<String, Object> map = new HashMap<>();
@@ -316,7 +316,7 @@ public class ManageJavaCommandActivity extends BaseAppCompatActivity {
                                     new MaterialAlertDialogBuilder(this)
                                             .setTitle(filename)
                                             .setCancelable(false)
-                                            .setPositiveButton("Dismiss", null);
+                                            .setPositiveButton(getString(R.string.ui_dismiss),  null);
 
                             runOnUiThread(
                                     () -> {
