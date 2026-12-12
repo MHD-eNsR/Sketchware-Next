@@ -58,7 +58,7 @@
         android:layout_margin="16dp"
         android:text="@string/about_joindiscord"
         android:textColor="#FFF"
-        app:backgroundTint="#5865F2"
+        app:backgroundTint="#229ED9"
         app:icon="@drawable/ic_telegram"
         app:iconTint="#FFF" />
 
