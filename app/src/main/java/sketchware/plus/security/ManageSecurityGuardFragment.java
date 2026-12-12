@@ -1,5 +1,6 @@
 package sketchware.plus.security;
 
+import sketchware.next.R;
 import android.os.Bundle;
 import android.view.LayoutInflater;
 import android.view.View;
@@ -86,11 +87,11 @@ public class ManageSecurityGuardFragment extends BottomSheetDialogFragment {
         String locked = handler.getFeatureString("expected_signature");
         
         if (autoSync) {
-            binding.tvCurrentSignature.setText("Signature: Auto-Syncing on build");
+            binding.tvCurrentSignature.setText(getString(R.string.ui_signature_auto_syncing_on_build));
             binding.tvCurrentSignature.setAlpha(0.6f);
         } else {
             if (locked.isEmpty()) {
-                binding.tvCurrentSignature.setText("Signature: Not locked");
+                binding.tvCurrentSignature.setText(getString(R.string.ui_signature_not_locked));
             } else {
                 binding.tvCurrentSignature.setText("Locked: " + (locked.length() > 8 ? locked.substring(0, 8) : locked) + "...");
             }

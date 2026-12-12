@@ -129,7 +129,7 @@ public class BlockSelectorDetailsFragment extends qA {
         }
 
         MaterialAlertDialogBuilder dialog = new MaterialAlertDialogBuilder(requireActivity());
-        dialog.setTitle("New Selector Item");
+        dialog.setTitle(Helper.getResString(R.string.ui_new_selector_item));
         dialog.setPositiveButton(Helper.getResString(R.string.common_word_create),  (v, which) -> {
             String newItem = Helper.getText(dialogBinding.activityNameInput);
             if (newItem != null && !newItem.isEmpty()) {
@@ -191,7 +191,7 @@ public class BlockSelectorDetailsFragment extends qA {
 
     private void saveAll() {
         FileUtil.writeFile(BlockSelectorConsts.BLOCK_SELECTORS_FILE.getAbsolutePath(), getGson().toJson(selectors));
-        SketchwareUtil.toast("Saved!");
+        SketchwareUtil.toast(Helper.getResString(R.string.ui_saved_2));
     }
 
     @Override

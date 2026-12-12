@@ -278,7 +278,7 @@ public class WidgetsCreatorManager {
                 FilePickerOptions options = new FilePickerOptions();
                 options.setMultipleSelection(true);
                 options.setExtensions(new String[]{"json"});
-                options.setTitle("Select .json widgets files");
+                options.setTitle(Helper.getResString(R.string.ui_select_json_widgets_files));
 
                 FilePickerCallback callback = new FilePickerCallback() {
                     @Override
@@ -333,7 +333,7 @@ public class WidgetsCreatorManager {
         if (!widgetConfigurationsList.isEmpty()) {
             FileUtil.writeFile(widgetsJsonFilePath, getGson().toJson(widgetConfigurationsList));
             viewEditorFragment.e();
-            SketchwareUtil.toast("Imported!");
+            SketchwareUtil.toast(Helper.getResString(R.string.ui_imported));
         }
     }
 

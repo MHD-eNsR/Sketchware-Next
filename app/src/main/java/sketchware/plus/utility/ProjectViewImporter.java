@@ -1,5 +1,6 @@
 package sketchware.plus.utility;
 
+import mod.hey.studios.util.Helper;
 import android.app.Activity;
 import android.net.Uri;
 import android.util.Pair;
@@ -67,7 +68,7 @@ public class ProjectViewImporter {
         }
 
         MaterialAlertDialogBuilder dialogBuilder = new MaterialAlertDialogBuilder(activity);
-        dialogBuilder.setTitle("Select Project");
+        dialogBuilder.setTitle(Helper.getResString(R.string.ui_select_project));
 
         RecyclerView recyclerView = new RecyclerView(activity);
         recyclerView.setLayoutManager(new LinearLayoutManager(activity));

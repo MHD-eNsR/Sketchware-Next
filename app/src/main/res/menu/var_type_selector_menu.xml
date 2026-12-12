@@ -3,12 +3,12 @@
     <item
         android:id="@+id/variables"
         android:icon="@drawable/ic_mtrl_category"
-        android:title="Variables" />
+        android:title="@string/ui_variables" />
 
     <item
         android:id="@+id/views"
         android:icon="@drawable/ic_mtrl_view_vertical"
-        android:title="Views" />
+        android:title="@string/ui_views" />
 
     <item
         android:id="@+id/components"

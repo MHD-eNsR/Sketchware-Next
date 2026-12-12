@@ -28,7 +28,7 @@ public class ConflictDialog {
                 .setNegativeButton(Helper.getResString(R.string.ui_rename),  (dialog, which) -> {
                     if (listener != null) listener.onResolved(ConflictAction.RENAME);
                 })
-                .setNeutralButton("Skip", (dialog, which) -> {
+                .setNeutralButton(Helper.getResString(R.string.ui_skip),  (dialog, which) -> {
                     if (listener != null) listener.onResolved(ConflictAction.SKIP);
                 })
                 .setCancelable(false)
