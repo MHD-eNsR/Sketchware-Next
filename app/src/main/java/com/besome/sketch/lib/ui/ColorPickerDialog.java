@@ -256,7 +256,7 @@ public class ColorPickerDialog extends PopupWindow {
                     return;
                 }
                 if (sc_id != null && finalJ == 2 && !material3LibraryManager.isMaterial3Enabled()) {
-                    SketchwareUtil.toastError("Please enable Material3 in the Library Manager first");
+                    SketchwareUtil.toastError(Helper.getResString(R.string.ui_please_enable_material3_in_the_library_manager_f));
                     return;
                 }
                 if (sc_id != null && finalJ == 1) {

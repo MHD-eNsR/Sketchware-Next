@@ -400,12 +400,12 @@ public class ManageLocalLibraryActivity extends BaseAppCompatActivity {
     private void buildDexFromJar(LocalLibrary library) {
         File jarFile = new File(library.getLibraryDir(), "classes.jar");
         if (!jarFile.exists()) {
-            SketchwareUtil.toastError("No classes.jar found to build classes.dex");
+            SketchwareUtil.toastError(getString(R.string.ui_no_classes_jar_found_to_build_classes_dex));
             return;
         }
 
         android.app.ProgressDialog progressDialog = new android.app.ProgressDialog(this);
-        progressDialog.setMessage("Building classes.dex for " + library.getName() + "...");
+        progressDialog.setMessage(getString(R.string.ui_building_classes_dex_for) + library.getName() + "...");
         progressDialog.setCancelable(false);
         progressDialog.show();
 
@@ -428,10 +428,10 @@ public class ManageLocalLibraryActivity extends BaseAppCompatActivity {
             runOnUiThread(() -> {
                 progressDialog.dismiss();
                 if (finalSuccess) {
-                    SketchwareUtil.toast("Successfully generated classes.dex!");
+                    SketchwareUtil.toast(getString(R.string.ui_successfully_generated_classes_dex));
                     loadLibraries();
                 } else {
-                    SketchwareUtil.toastError("Failed to generate DEX: " + finalError);
+                    SketchwareUtil.toastError(getString(R.string.ui_failed_to_generate_dex) + finalError);
                 }
             });
         });

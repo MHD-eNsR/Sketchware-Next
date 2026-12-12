@@ -37,9 +37,9 @@ public class ItemBottomNavigationView extends BottomNavigationView implements It
         setFocusable(false);
         setClickable(false);
         var menu = getMenu();
-        menu.add(Menu.NONE, 1, Menu.NONE, "Home")
+        menu.add(Menu.NONE, 1, Menu.NONE, Helper.getResString(R.string.ui_home))
                 .setIcon(R.drawable.ic_mtrl_home);
-        menu.add(Menu.NONE, 2, Menu.NONE, "Chat")
+        menu.add(Menu.NONE, 2, Menu.NONE, Helper.getResString(R.string.ui_chat))
                 .setIcon(R.drawable.ic_mtrl_chat);
         menu.add(Menu.NONE, 3, Menu.NONE, Helper.getResString(R.string.ui_profile))
                 .setIcon(R.drawable.ic_mtrl_profile);

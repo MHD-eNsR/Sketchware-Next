@@ -1967,4 +1967,25 @@ Sketchware-Next يقدر يعمله %1$s</string>
     <string name="ui_warning_font_doesn_t_seem_to_be_valid">تحذير: الخط ده شكله مش صالح</string>
     <string name="ui_couldn_t_load_font_2">تحميل الخط فشل:</string>
     <string name="ui_error_while_loading_font">حصل خطأ وإحنا بنحمّل الخط:</string>
+    <string name="ui_confirm_delete">تأكيد الحذف</string>
+    <string name="ui_click_on_confirm_to_delete_the_selected_event">اضغط تأكيد عشان تمسح الحدث المختار</string>
+    <string name="ui_tab_1">تبويب ١</string>
+    <string name="ui_tab_2">تبويب ٢</string>
+    <string name="ui_tab_3">تبويب ٣</string>
+    <string name="ui_home">الرئيسية</string>
+    <string name="ui_chat">الشات</string>
+    <string name="ui_please_enable_material3_in_the_library_manager_f">شغّل Material3 من مدير المكتبات الأول</string>
+    <string name="ui_sketchware_folder_cleaning_cache">مجلد .sketchware: بنمسح الكاش…</string>
+    <string name="ui_sketchware_folder_cleaning_temporary_files_temp">مجلد .sketchware: بنمسح الملفات المؤقتة…</string>
+    <string name="ui_could_not_generate_source">توليد الكود فشل</string>
+    <string name="ui_no_classes_jar_found_to_build_classes_dex">مفيش classes.jar نعمل منه classes.dex</string>
+    <string name="ui_building_classes_dex_for">بنعمل classes.dex لـ </string>
+    <string name="ui_successfully_generated_classes_dex">classes.dex اتعمل</string>
+    <string name="ui_failed_to_generate_dex">عمل DEX فشل:</string>
+    <string name="ui_found_invalid_data_of_custom_variable">بيانات غلط في المتغير المخصص #</string>
+    <string name="ui_enter_imports_one_per_line_e_g_java_util_list">اكتب الاستيرادات سطر سطر (مثال: java.util.List)</string>
+    <string name="ui_custom_activity_imports">استيرادات الشاشات المخصصة</string>
+    <string name="ui_invalid_dex_file_path_of_enabled_local_library">مسار DEX غلط في المكتبة المحلية #</string>
+    <string name="ui_invalid_name_of_enabled_local_library">اسم غلط في المكتبة المحلية #</string>
+    <string name="ui_left">شمال:</string>
 </resources>

@@ -1,5 +1,7 @@
 package com.besome.sketch.editor.view.item;
 
+import mod.hey.studios.util.Helper;
+import sketchware.next.R;
 import android.content.Context;
 import android.graphics.Canvas;
 import android.graphics.Paint;
@@ -34,9 +36,9 @@ public class ItemTabLayout extends TabLayout implements ItemView {
         setClickable(false);
         setFocusable(false);
         setBackgroundColor(android.graphics.Color.TRANSPARENT);
-        addTab(newTab().setText("Tab 1"), true);
-        addTab(newTab().setText("Tab 2"));
-        addTab(newTab().setText("Tab 3"));
+        addTab(newTab().setText(Helper.getResString(R.string.ui_tab_1)), true);
+        addTab(newTab().setText(Helper.getResString(R.string.ui_tab_2)));
+        addTab(newTab().setText(Helper.getResString(R.string.ui_tab_3)));
         setSelectedTabIndicatorGravity(INDICATOR_GRAVITY_BOTTOM);
         setTabMode(MODE_FIXED);
         setTabGravity(GRAVITY_FILL);

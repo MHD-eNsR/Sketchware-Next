@@ -1,5 +1,7 @@
 package a.a.a;
 
+import mod.hey.studios.util.Helper;
+import sketchware.next.R;
 import static android.system.OsConstants.S_IRUSR;
 import static android.system.OsConstants.S_IWUSR;
 import static android.system.OsConstants.S_IXUSR;
@@ -1118,10 +1120,10 @@ public class ProjectBuilder {
                         }
                     }
                 } else {
-                    SketchwareUtil.toastError("Invalid DEX file path of enabled Local library #" + i1, Toast.LENGTH_LONG);
+                    SketchwareUtil.toastError(Helper.getResString(R.string.ui_invalid_dex_file_path_of_enabled_local_library) + i1, Toast.LENGTH_LONG);
                 }
             } else {
-                SketchwareUtil.toastError("Invalid name of enabled Local library #" + i1, Toast.LENGTH_LONG);
+                SketchwareUtil.toastError(Helper.getResString(R.string.ui_invalid_name_of_enabled_local_library) + i1, Toast.LENGTH_LONG);
             }
         }
 

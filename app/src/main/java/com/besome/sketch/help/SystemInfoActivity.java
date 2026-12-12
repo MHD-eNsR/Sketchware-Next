@@ -258,7 +258,7 @@ public class SystemInfoActivity extends BaseAppCompatActivity {
     }
 
     private void clearSketchwareCache() {
-        if (sketchwareStats != null) sketchwareStats.setText(".sketchware Folder: Cleaning cache...");
+        if (sketchwareStats != null) sketchwareStats.setText(getString(R.string.ui_sketchware_folder_cleaning_cache));
         new Thread(() -> {
             try {
                 File sketchwareDir = new File(FileUtil.getExternalStorageDir(), ".sketchware");
