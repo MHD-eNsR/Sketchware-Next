@@ -1,0 +1,123 @@
+name: Build APK
+
+# Builds the app on GitHub's runners and publishes the APK as a GitHub Release asset.
+# Runs on every push to master, and on demand from the Actions tab ("Run workflow").
+on:
+  push:
+    branches:
+      - master
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: apk-release-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build:
+    name: Build and publish APK
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up JDK 17
+        uses: actions/setup-java@v4
+        with:
+          java-version: '17'
+          distribution: temurin
+
+      - name: Accept Android SDK licenses and install packages
+        run: |
+          set -u
+          SDKMANAGER="$(command -v sdkmanager || echo "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager")"
+          echo "Using sdkmanager: $SDKMANAGER"
+          yes | "$SDKMANAGER" --licenses > /dev/null 2>&1 || true
+          for pkg in "platforms;android-37" "build-tools;37.0.0" "ndk;27.3.13750724" "cmake;3.22.1"; do
+            echo "Installing $pkg"
+            "$SDKMANAGER" --install "$pkg" > /dev/null || echo "::warning::could not install $pkg (Gradle may fetch it itself)"
+          done
+          echo "SDK packages installed:"
+          ls "$ANDROID_HOME/platforms" "$ANDROID_HOME/ndk" 2>/dev/null || true
+
+      - name: Set up Gradle
+        uses: gradle/actions/setup-gradle@v4
+
+      - name: Make gradlew executable
+        run: chmod +x ./gradlew
+
+      - name: Build release APK
+        env:
+          SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
+          SUPABASE_ANON_KEY: ${{ secrets.SUPABASE_ANON_KEY }}
+        run: ./gradlew assembleRelease --stacktrace
+
+      - name: Collect APK
+        id: apk
+        run: |
+          set -euo pipefail
+          APK_PATH="$(find app/build/outputs/apk/release -name '*.apk' -type f | head -n 1)"
+          if [ -z "$APK_PATH" ]; then
+            echo "No APK found in app/build/outputs/apk/release" >&2
+            exit 1
+          fi
+          cp "$APK_PATH" app-release.apk
+          VERSION="$(grep -oP 'versionName\s*=\s*"\K[^"]+' app/build.gradle | head -n 1)"
+          SHORT_SHA="${GITHUB_SHA::7}"
+          echo "apk=app-release.apk" >> "$GITHUB_OUTPUT"
+          echo "version=$VERSION" >> "$GITHUB_OUTPUT"
+          echo "short_sha=$SHORT_SHA" >> "$GITHUB_OUTPUT"
+          echo "size=$(stat -c %s app-release.apk)" >> "$GITHUB_OUTPUT"
+          ls -lh app-release.apk
+
+      - name: Upload workflow artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: app-release-${{ steps.apk.outputs.short_sha }}
+          path: app-release.apk
+
+      - name: Publish GitHub Release
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          set -euo pipefail
+          TAG="apk-latest"
+          TITLE="Sketchware Next ${{ steps.apk.outputs.version }} (build ${{ steps.apk.outputs.short_sha }})"
+          NOTES="APK built automatically from master at commit ${{ github.sha }} on $(date -u +'%Y-%m-%d %H:%M UTC').
+
+          - Variant: release
+          - Signed with the repo's built-in test key (testkey.keystore)
+          - minSdk 26 (Android 8.0), targetSdk 28
+
+          Direct download: https://github.com/${{ github.repository }}/releases/latest/download/app-release.apk"
+
+          if gh release view "$TAG" > /dev/null 2>&1; then
+            gh release upload "$TAG" app-release.apk --clobber
+            gh release edit "$TAG" --title "$TITLE" --notes "$NOTES" --latest
+          else
+            gh release create "$TAG" app-release.apk --title "$TITLE" --notes "$NOTES" --target "$GITHUB_SHA" --latest
+          fi
+          echo "Release: https://github.com/${{ github.repository }}/releases/tag/$TAG"
+
+      - name: Post APK to Telegram channel
+        env:
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ vars.TELEGRAM_CHAT_ID || '@SketchwareNext' }}
+        run: |
+          set -euo pipefail
+          if [ -z "${TELEGRAM_BOT_TOKEN:-}" ]; then
+            echo "TELEGRAM_BOT_TOKEN secret is not set - skipping Telegram upload"
+            exit 0
+          fi
+          CAPTION="Sketchware Next ${{ steps.apk.outputs.version }} (build ${{ steps.apk.outputs.short_sha }})
+          https://github.com/${{ github.repository }}/releases/latest/download/app-release.apk"
+          CAPTION="$(echo "$CAPTION" | tr -s '\n' ' ')"
+          RESPONSE="$(curl -sS --max-time 300 \
+            -F "chat_id=${TELEGRAM_CHAT_ID}" \
+            -F "caption=${CAPTION}" \
+            -F "document=@app-release.apk" \
+            "https://api.telegram.org/bot${TELEGRAM_BOT_TOKEN}/sendDocument")"
+          echo "$RESPONSE" | grep -q '"ok":true' || { echo "Telegram upload failed: $RESPONSE"; exit 1; }
+          echo "APK posted to ${TELEGRAM_CHAT_ID}"
