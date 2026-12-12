@@ -96,20 +96,18 @@ def main():
 
     changed = []
 
-    xml_patterns = []
-    for text, key in key_for.items():
-        quoted = re.escape(text)
-        for attr in TEXT_ATTRS:
-            for prefix in ('android', 'app'):
-                xml_patterns.append((re.compile(r'(%s:%s=")(%s)(")' % (prefix, attr, quoted)),
-                                     '@string/' + key))
-
+    attr_re = re.compile(r'((?:android|app):(?:%s)=")([^"@?][^"]*)(")' % '|'.join(TEXT_ATTRS))
     for folder in ('layout', 'menu'):
         for path in sorted((RES / folder).glob('*.xml')):
             source = path.read_text(encoding='utf-8')
             original = source
-            for pattern, replacement in xml_patterns:
-                source = pattern.sub(lambda m, r=replacement: m.group(1) + r + m.group(3), source)
+
+            def swap(match):
+                value = match.group(2)
+                key = key_for.get(value)
+                return match.group(1) + ('@string/' + key if key else value) + match.group(3)
+
+            source = attr_re.sub(swap, source)
             if source != original:
                 changed.append(str(path.relative_to(ROOT)))
                 if not dry:
@@ -157,13 +155,17 @@ def main():
                        '%s(Helper.getResString(R.string.%s) +' % (helper, key)))
         helper_patterns.append((text, hp))
 
+    literal_re = re.compile(r'"([^"\\]{2,})"')
     for path in sorted(list(JAVA.rglob('*.java')) + list(JAVA.rglob('*.kt'))):
         source = path.read_text(encoding='utf-8', errors='ignore')
         original = source
+        present = {lit for lit in literal_re.findall(source) if lit in key_for}
+        if not present:
+            continue
         is_ui = any(base in source for base in UI_BASES)
         active = java_patterns if is_ui else helper_patterns
         for text, patterns in active:
-            if text not in source:
+            if text not in present:
                 continue
             for pattern, replacement in patterns:
                 source = pattern.sub(replacement, source)

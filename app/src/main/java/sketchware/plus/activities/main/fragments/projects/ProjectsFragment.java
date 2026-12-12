@@ -359,7 +359,7 @@ public class ProjectsFragment extends DA {
         if (activity == null || !isAdded()) return;
 
         MaterialAlertDialogBuilder dialog = new MaterialAlertDialogBuilder(activity);
-        dialog.setTitle("Sort options");
+        dialog.setTitle(Helper.getResString(R.string.ui_sort_options));
 
         SortProjectDialogBinding dialogBinding = SortProjectDialogBinding.inflate(LayoutInflater.from(activity));
         RadioButton sortByName = dialogBinding.sortByName;

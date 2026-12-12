@@ -540,7 +540,7 @@ public class IconCreatorActivity extends BaseAppCompatActivity {
         options.setSelectionMode(SelectionMode.FILE_ONLY);
         options.setMultipleSelection(false);
         options.setExtensions(new String[]{"png", "jpg", "jpeg", "webp"});
-        options.setTitle("Select App Icon Image");
+        options.setTitle(getString(R.string.ui_select_app_icon_image));
 
         FilePickerCallback callback = new FilePickerCallback() {
             @Override
@@ -552,7 +552,7 @@ public class IconCreatorActivity extends BaseAppCompatActivity {
                     binding.appIcoImg.setBackground(new android.graphics.drawable.BitmapDrawable(getResources(), loadedBitmap));
                     appIconBitmap = loadedBitmap;
                 } else {
-                    SketchwareUtil.toastError("Invalid or unsupported image file");
+                    SketchwareUtil.toastError(getString(R.string.ui_invalid_or_unsupported_image_file));
                 }
             }
         };

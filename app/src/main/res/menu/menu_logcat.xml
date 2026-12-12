@@ -5,30 +5,30 @@
     <item
         android:id="@+id/action_auto_scroll"
         android:checkable="true"
-        android:title="Auto scroll"
+        android:title="@string/ui_auto_scroll"
         app:showAsAction="never" />
 
     <item
         android:id="@+id/action_filter"
         android:icon="@drawable/ic_mtrl_filter"
-        android:title="Filter by package name"
+        android:title="@string/ui_filter_by_package_name"
         app:showAsAction="never" />
 
     <item
         android:id="@+id/action_filter_level"
-        android:title="Filter by log level"
+        android:title="@string/ui_filter_by_log_level"
         app:showAsAction="never" />
 
     <item
         android:id="@+id/action_export"
         android:icon="@drawable/ic_mtrl_export"
-        android:title="Export Logcat"
+        android:title="@string/ui_export_logcat"
         app:showAsAction="always" />
 
     <item
         android:id="@+id/action_clear"
         android:icon="@drawable/ic_mtrl_clear_all"
-        android:title="Clear all logs"
+        android:title="@string/ui_clear_all_logs"
         app:showAsAction="always" />
 
 

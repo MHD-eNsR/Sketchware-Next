@@ -74,7 +74,7 @@ public class MyUploadsAdapter extends RecyclerView.Adapter<MyUploadsAdapter.View
             holder.tvStatusBadge.setText(Helper.getResString(R.string.ui_approved));
             holder.tvStatusBadge.setTextColor(context.getColor(R.color.monokia_pro_green));
         } else {
-            holder.tvStatusBadge.setText("PENDING");
+            holder.tvStatusBadge.setText(Helper.getResString(R.string.ui_pending));
             holder.tvStatusBadge.setTextColor(Color.parseColor("#FF9800"));
         }
 

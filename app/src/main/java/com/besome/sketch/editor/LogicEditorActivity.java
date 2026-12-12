@@ -1495,7 +1495,7 @@ public class LogicEditorActivity extends BaseAppCompatActivity implements View.O
                     crashlytics.recordException(e);
                 }
                 typeface = Typeface.DEFAULT;
-                preview.setText("Couldn't load font");
+                preview.setText(getString(R.string.ui_couldn_t_load_font));
             }
         }
 
@@ -2126,7 +2126,7 @@ public class LogicEditorActivity extends BaseAppCompatActivity implements View.O
             if (directJavaEnabled) {
                 openDirectJavaEditor();
             } else {
-                SketchwareUtil.toast("Direct Java code editing is disabled in Settings");
+                SketchwareUtil.toast(getString(R.string.ui_direct_java_code_editing_is_disabled_in_settings));
             }
         }
 
@@ -2768,7 +2768,7 @@ public class LogicEditorActivity extends BaseAppCompatActivity implements View.O
         o.getRoot().k();
         o.b();
         E();
-        SketchwareUtil.toast("Applied direct Java edits to blocks");
+        SketchwareUtil.toast(getString(R.string.ui_applied_direct_java_edits_to_blocks));
     }
 
     public void openDirectClassEditor() {

@@ -204,7 +204,7 @@ public class ResourcesEditorActivity extends BaseAppCompatActivity {
         builder = new MaterialAlertDialogBuilder(this);
         builder.setTitle(Helper.getResString(R.string.resources_manager_xml_load_failed_title))
                 .setMessage(String.format(Helper.getResString(R.string.resources_manager_xml_load_failed_message), title))
-                .setPositiveButton("Open code editor", (dialog, which) -> goToCodeEditor(title, contentPath))
+                .setPositiveButton(getString(R.string.ui_open_code_editor),  (dialog, which) -> goToCodeEditor(title, contentPath))
                 .setNegativeButton(Helper.getResString(R.string.common_word_exit), (dialogInterface, i) -> finish())
                 .setCancelable(false)
                 .create()
@@ -399,7 +399,7 @@ public class ResourcesEditorActivity extends BaseAppCompatActivity {
         themesEditor.saveThemesFile();
         arraysEditor.saveArraysFile();
         updateProjectMetadata();
-        SketchwareUtil.toast("Save completed");
+        SketchwareUtil.toast(getString(R.string.ui_save_completed));
     }
 
     private void updateProjectMetadata() {
@@ -430,19 +430,19 @@ public class ResourcesEditorActivity extends BaseAppCompatActivity {
         new TabLayoutMediator(binding.tabLayout, binding.viewPager, (tab, position) -> {
             switch (position) {
                 case 0:
-                    tab.setText("strings" + variant + ".xml");
+                    tab.setText(getString(R.string.ui_strings) + variant + ".xml");
                     break;
                 case 1:
-                    tab.setText("colors" + variant + ".xml");
+                    tab.setText(getString(R.string.ui_colors) + variant + ".xml");
                     break;
                 case 2:
-                    tab.setText("styles" + variant + ".xml");
+                    tab.setText(getString(R.string.ui_styles) + variant + ".xml");
                     break;
                 case 3:
-                    tab.setText("themes" + variant + ".xml");
+                    tab.setText(getString(R.string.ui_themes) + variant + ".xml");
                     break;
                 case 4:
-                    tab.setText("arrays" + variant + ".xml");
+                    tab.setText(getString(R.string.ui_arrays) + variant + ".xml");
             }
         }).attach();
         UI.animateLayoutChanges(binding.viewPager);
