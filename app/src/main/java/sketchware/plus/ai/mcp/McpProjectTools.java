@@ -44,12 +44,13 @@ public final class McpProjectTools {
         out.addAll(McpMediaTools.definitions());
         out.addAll(McpMiscTools.definitions());
         out.addAll(McpManifestTools.definitions());
+        out.addAll(McpResourceEditorTools.definitions());
         return out;
     }
 
     public static boolean handles(String toolName) {
         return McpLibraryTools.handles(toolName) || McpFileTools.handles(toolName)
-                || McpMediaTools.handles(toolName) || McpMiscTools.handles(toolName) || McpManifestTools.handles(toolName);
+                || McpMediaTools.handles(toolName) || McpMiscTools.handles(toolName) || McpManifestTools.handles(toolName) || McpResourceEditorTools.handles(toolName);
     }
 
     public static Result execute(String scId, String toolName, JsonObject args) {
@@ -67,6 +68,9 @@ public final class McpProjectTools {
         }
         if (McpManifestTools.handles(toolName)) {
             return McpManifestTools.execute(scId, toolName, args);
+        }
+        if (McpResourceEditorTools.handles(toolName)) {
+            return McpResourceEditorTools.execute(scId, toolName, args);
         }
         return fail("Unknown tool: " + toolName);
     }
