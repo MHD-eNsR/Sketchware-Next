@@ -248,4 +248,169 @@
     <string name="developer_tools_component_imports">الاستيرادات</string>
     <string name="developer_tools_component_add_var">متغيرات إضافية</string>
     <string name="developer_tools_component_description_guide_add_component">لو ضفت مكوّن هنا تقدر تستخدمه في محرر المنطق</string>
+    <string name="property_enter_value">ادخل قيمة %s</string>
+    <string name="resource_manager_no_list_title">مفيش %s هنا</string>
+    <string name="resource_manager_no_list_body">معندكش %s هنا لسه
+جرّب تعمل واحد</string>
+    <string name="common_message_permission_title_storage">محتاجين صلاحية</string>
+    <string name="common_error_unknown">حصل خطأ مش معروف
+كلّم المسؤول</string>
+    <string name="common_word_view">عرض</string>
+    <string name="common_word_go_to_documentation">افتح الدليل</string>
+    <string name="common_word_import_count">استيراد %s عنصر</string>
+    <string name="common_word_add_activtiy">إضافة شاشة</string>
+    <string name="common_word_custom_view">عرض مخصص</string>
+    <string name="common_word_activity">شاشة</string>
+    <string name="common_word_review">مراجعة</string>
+    <string name="common_word_create_variant">إنشاء نسخة جديدة</string>
+    <string name="common_word_see_more">شوف المزيد</string>
+    <string name="common_word_select_variant">اختار نسخة</string>
+    <string name="common_word_import_variant">استيراد من النسخة الافتراضية</string>
+    <string name="common_word_dismiss">إغلاق</string>
+    <string name="design_library_admob_setting_step1_title">إضافة معرّف التطبيق</string>
+    <string name="design_library_admob_setting_step1_desc">المعرّف الفريد لتطبيقك
+هتحتاج تضيفه هنا</string>
+    <string name="design_library_google_maps_description_operate_normally">خريطة Google بتشتغل
+لازم تدخل مفتاح API عشان تشتغل عادي</string>
+    <string name="design_manager_sound_title_apply_same_naming">طبّق نفس نمط التسمية على باقي الأصوات</string>
+    <string name="common_message_insufficient_storage_space">مفيش مساحة كفاية في التخزين
+فرّغ شوية وجرّب تاني</string>
+    <string name="design_library_firebase_dialog_description_confirm_uncheck_firebase">لو لغيت تفعيل Firebase DB هيتم حذف مكوّنات Firebase الحالية
+تحب تكمّل</string>
+    <string name="common_message_permission_storage">عشان نوصل للصور والملفات ادي Sketchware الصلاحية في الخطوة الجاية</string>
+    <string name="common_message_permission_storage1">الصلاحية مرفوضة
+اضغط الإعدادات واسمح بصلاحية التخزين
+من غيرها فيه مزايا مش هتشتغل</string>
+    <string name="settings_events_manager_activity_events">أحداث الشاشة</string>
+    <string name="settings_events_manager_details">تفاصيل مدير الأحداث</string>
+    <string name="system_settings_title_ai_markdown">عرض Markdown في المساعد</string>
+    <string name="system_settings_description_ai_markdown">تفعيل تنسيق Markdown وبلوكات الكود في ردود المساعد</string>
+    <string name="system_settings_description_ai_fetch_models">جلب الموديلات المتاحة من المزوّد أوتوماتيك</string>
+    <string name="system_settings_title_ai_error_explanation_temp">درجة حرارة شرح الأخطاء</string>
+    <string name="system_settings_title_ai_code_generation_temp">درجة حرارة توليد الكود</string>
+    <string name="system_settings_title_ai_assistant_mode_temp">درجة حرارة وضع المساعد</string>
+    <string name="myprojects_sign_apk_new_certificate_title_certificate_creds">بيانات الشهادة</string>
+    <string name="myprojects_sign_apk_new_certificate_hint_certificate_name">ادخل اسم الشهادة</string>
+    <string name="myprojects_sign_apk_hint_enter_new_password">ادخل كلمة مرور جديدة</string>
+    <string name="myprojects_sign_apk_new_certificate_hint_confirm_password">أكد كلمة المرور</string>
+    <string name="myprojects_sign_apk_new_certificate_title_validity">الصلاحية (سنين)</string>
+    <string name="myprojects_sign_apk_new_certificate_hint_first_and_last_name">الاسم الأول والعائلة</string>
+    <string name="myprojects_sign_apk_new_certificate_hint_organizational_unit">الوحدة التنظيمية</string>
+    <string name="myprojects_sign_apk_new_certificate_hint_organization">المؤسسة</string>
+    <string name="myprojects_sign_apk_new_certificate_hint_city">المدينة</string>
+    <string name="myprojects_sign_apk_new_certificate_hint_state">المحافظة</string>
+    <string name="myprojects_sign_apk_new_certificate_hint_country_code">كود الدولة (XX)</string>
+    <string name="myprojects_sign_apk_new_certificate_button_create">إنشاء</string>
+    <string name="developer_tools_component_var_type_name">اسم نوع المتغير</string>
+    <string name="developer_tools_component_type_name">اسم النوع</string>
+    <string name="developer_tools_component_build_class">فئة البناء</string>
+    <string name="developer_tools_component_type_class">فئة النوع</string>
+    <string name="developer_tools_component_define_add_var">تعريف متغيرات إضافية</string>
+    <string name="design_library_material_3_description">تفعيل Material 3 بيضيف أحدث مبادئ Material You لتطبيقك بشكل أحدث وأحلى</string>
+    <string name="design_library_material_3_theme_mode_description">وضع الثيم بيخصّص شكل التطبيق
+اختار DayNight عشان يتكيّف مع وضع النظام</string>
+    <string name="design_library_dynamic_colors_description">الألوان الديناميكية بتخلي ألوان التطبيق تتكيّف مع تفضيلات النظام بشكل شخصي ومتناسق</string>
+    <string name="design_library_material_3_enable_warning">تفعيل المكتبة دي ممكن يأثر على تصميم التطبيق خصوصًا لو المشروع قديم</string>
+    <string name="code_shrinker_configure_shrinker">اظبط R8/ProGuard بتعديل ملف القواعد
+الخطوة دي مهمة لأن الإعداد الغلط ممكن يعطّل المشروع</string>
+    <string name="code_shrinker_full_mode_def">بكده تحدد مكتبات محلية معينة تتضمّن في R8/ProGuard
+ملاحظة: التفعيل هيتجاهل ملفات DEX للمكتبات دي</string>
+    <string name="design_manager_view_message_slow_down">تضمين Drawer أو FAB ممكن يبطّأ البناء على بعض الأجهزة</string>
+    <string name="myprojects_settings_description_create_icon">اضغط تعمل أيقونة جديدة</string>
+    <string name="invalid_value_rule_5">الرموز دي مش مسموحة (&, <, >, \\", ')</string>
+    <string name="myprojects_settings_message_contain_dot">اسم الحزمة لازم يحتوي على نقطة (.) على الأقل</string>
+    <string name="message_device_not_support">جهازك مش بيدعم الهاردوير ده
+المكوّن ده ممكن ميعملش صح</string>
+    <string name="design_library_firebase_guide_path_example">المسار من الجذر
+مثال: users/username</string>
+    <string name="component_description_file_picker_guide_mime_type_example">نوع MIME بيحدد نوع البيانات
+مثال: */* أو image/* أو audio/* أو text/*</string>
+    <string name="component_add_message_docs_updated_soon">صفحة التوثيق هتتحدّث قريب</string>
+    <string name="component_message_component_block_added">اتضافت بلوكات جديدة في محرر المنطق</string>
+    <string name="component_file_picker_title_select_mime_type_all_files">كل الملفات</string>
+    <string name="component_file_picker_title_select_mime_type_image_files">ملفات الصور</string>
+    <string name="component_file_picker_title_select_mime_type_audio_files">ملفات الصوت</string>
+    <string name="component_file_picker_title_select_mime_type_text_files">ملفات النصوص</string>
+    <string name="component_file_picker_title_select_mime_type">اختار نوع MIME</string>
+    <string name="design_library_firebase_guide_setup_first">عشان تستخدم المكوّن ده ظبّط مفتاح API من إعدادات Firebase الأول</string>
+    <string name="design_library_admob_component_setup_first">عشان تستخدم المكوّن ده ظبّط إعداداته من مدير المكتبات الأول</string>
+    <string name="logic_editor_title_select_variable_number">اختار متغير رقم</string>
+    <string name="logic_editor_title_select_variable_boolean">اختار متغير منطقي</string>
+    <string name="logic_editor_title_select_variable_string">اختار متغير نص</string>
+    <string name="logic_editor_title_select_variable_map">اختار متغير خريطة</string>
+    <string name="logic_editor_title_select_list_number">اختار قائمة أرقام</string>
+    <string name="logic_editor_title_select_list_string">اختار قائمة نصوص</string>
+    <string name="logic_editor_title_select_list_map">اختار قائمة خرائط</string>
+    <string name="logic_editor_title_select_list">اختار قائمة</string>
+    <string name="logic_editor_title_select_component_intent">اختار مكوّن Intent</string>
+    <string name="logic_editor_title_select_component_file">اختار مكوّن ملف</string>
+    <string name="logic_editor_title_select_component_intent_action">اختار إجراء Intent</string>
+    <string name="logic_editor_title_select_component_intent_flags">اختار فلاج Intent</string>
+    <string name="logic_editor_title_select_component_calendar">اختار مكوّن التقويم</string>
+    <string name="logic_editor_title_select_component_calendar_field">اختار حقل التقويم</string>
+    <string name="logic_editor_title_select_component_vibrator">اختار مكوّن الاهتزاز</string>
+    <string name="logic_editor_title_select_component_timer">اختار مكوّن المؤقت</string>
+    <string name="logic_editor_title_select_component_firebase">اختار مكوّن Firebase DB</string>
+    <string name="logic_editor_component_firebaseauth_title_select_firebase_auth">اختار مكوّن Firebase Auth</string>
+    <string name="logic_editor_title_select_component_firebasestorage">اختار مكوّن Firebase Storage</string>
+    <string name="logic_editor_title_select_component_dialog">اختار مكوّن الرسائل</string>
+    <string name="logic_editor_title_select_component_mediaplayer">اختار مكوّن MediaPlayer</string>
+    <string name="logic_editor_title_select_component_soundpool">اختار مكوّن SoundPool</string>
+    <string name="logic_editor_title_select_component_objectanimator">اختار مكوّن ObjectAnimator</string>
+    <string name="logic_editor_title_select_animator_repeat_mode">اختار وضع التكرار</string>
+    <string name="logic_editor_title_select_animator_interpolator">اختار الانتربوليتور</string>
+    <string name="logic_editor_title_select_visibility">اختار الظهور</string>
+    <string name="logic_editor_title_select_cache_mode">اختار وضع الكاش</string>
+    <string name="logic_editor_title_select_animator_target_property">اختار الخاصية المستهدفة</string>
+    <string name="logic_editor_title_select_component_gyroscope">اختار مكوّن الجيروسكوب</string>
+    <string name="logic_editor_title_select_component_interstitialad">اختار مكوّن الإعلان البيني</string>
+    <string name="logic_editor_title_select_component_camera">اختار مكوّن الكاميرا</string>
+    <string name="logic_editor_title_select_component_filepicker">اختار مكوّن اختيار الملفات</string>
+    <string name="logic_editor_title_select_directory_type">اختار نوع المجلد</string>
+    <string name="logic_editor_title_select_component_request_network">اختار مكوّن طلب الشبكة</string>
+    <string name="logic_editor_title_request_network_method">اختار الطريقة</string>
+    <string name="logic_editor_title_request_network_request_type">اختار نوع الطلب</string>
+    <string name="logic_editor_title_select_component_text_to_speech">اختار مكوّن تحويل النص لصوت</string>
+    <string name="logic_editor_title_select_component_speech_to_text">اختار مكوّن تحويل الصوت لنص</string>
+    <string name="logic_editor_title_select_component_bluetooth_connect">اختار مكوّن البلوتوث</string>
+    <string name="logic_editor_title_select_component_location_manager">اختار مكوّن الموقع</string>
+    <string name="logic_editor_title_location_manager_provider_type">اختار نوع مزوّد الموقع</string>
+    <string name="logic_editor_title_mapview_map_type">اختار نوع الخريطة</string>
+    <string name="logic_editor_title_mapview_marker_color">اختار لون العلامة</string>
+    <string name="logic_editor_title_select_activity">اختار شاشة</string>
+    <string name="developer_tools_component_message_export">متأكد إنك عايز تصدّر %s</string>
+    <string name="developer_tools_component_success_message_export">تم التصدير بنجاح إلى
+%s</string>
+    <string name="event_title_edit_component">تعديل مكوّن</string>
+    <string name="event_title_add_new_component">إضافة مكوّن جديد</string>
+    <string name="invalid_icon_id">معرّف أيقونة غلط</string>
+    <string name="invalid_required_fields">فيه حقول مطلوبة فاضية</string>
+    <string name="design_manager_icon_actionbar_title">استيراد أيقونة</string>
+    <string name="myprojects_settings_context_menu_title_choose_gallery_with_crop">اختار من المعرض (مع قص)</string>
+    <string name="resources_manager_xml_load_failed_title">تحميل البيانات فشل</string>
+    <string name="resources_manager_xml_load_failed_message">تحميل البيانات فشل في \"%s\"
+افتح محرر الكود وصلّح المشكلة يدوي</string>
+    <string name="resources_editor_unsaved_changes_message">فيه تغييرات مش متحفظة في \"%s\"
+تحب تحفظ قبل ما تخرج</string>
+    <string name="resources_editor_unsaved_changes_message_variant_change">فيه تغييرات مش متحفظة في \"%s\"
+تحب تحفظ قبل ما تغيّر النسخة</string>
+    <string name="logic_editor_title_remove_xml_string_error">النص المحدد مستخدم في المشروع
+جرّب بعد ما تشيل كل استخداماته</string>
+    <string name="common_message_permission_need_load_project">محتاجين صلاحية التخزين عشان نحفظ ونحمّل المشاريع</string>
+    <string name="common_message_insufficient_storage_space_title">المساحة مش كفاية</string>
+    <string name="common_message_permission_denied">الصلاحية مرفوضة</string>
+    <string name="mcp_manager_stop">اقفل جسر الذكاء الاصطناعي</string>
+    <string name="common_message_selected_file_empty">الملف المحدد فاضي</string>
+    <string name="publish_message_dialog_invalid_json">ملف JSON مش صالح
+اتأكد من الملف</string>
+    <string name="overlay_permission_title">صلاحية العرض فوق التطبيقات</string>
+    <string name="overlay_permission_message">عشان نظهر مؤشر البناء العائم وSketchware-Next في الخلفية ادي الصلاحية دي</string>
+    <string name="overlay_permission_grant">اسمح بالصلاحية</string>
+    <string name="settings_appearance">المظهر</string>
+    <string name="settings_appearance_description">غيّر شكل Sketchware</string>
+    <string name="change_launcher_activity_dialog_title">شاشة البداية</string>
+    <string name="delete_custom_activity_dialog_title">حذف الشاشة</string>
+    <string name="delete_custom_activity_dialog_message">كل حاجة متعلقة بـ %1$s هتتشال
+متأكد</string>
+    <string name="used_custom_blocks">البلوكات المخصصة المستخدمة</string>
 </resources>
