@@ -2,12 +2,20 @@ name: Build APK
 
 # Builds the app on GitHub's runners, publishes the APK as a GitHub Release asset,
 # and posts the APK to the Telegram channel with a changelog caption.
-# Runs on every push to master, and on demand from the Actions tab ("Run workflow").
+# - Every push to master builds and publishes.
+# - "Run workflow" builds and publishes on demand.
+# - "Run workflow" with post_only=true skips the build and re-posts the APK that is
+#   already attached to the release, useful when only the Telegram post failed.
 on:
   push:
     branches:
       - master
   workflow_dispatch:
+    inputs:
+      post_only:
+        description: 'Skip the build and only post the existing release APK to Telegram'
+        type: boolean
+        default: false
 
 permissions:
   contents: write
@@ -19,6 +27,7 @@ concurrency:
 env:
   RELEASE_TAG: apk-latest
   ASSET_NAME: app-release.apk
+  POST_ONLY: ${{ inputs.post_only || 'false' }}
 
 jobs:
   build:
@@ -31,12 +40,14 @@ jobs:
           fetch-depth: 0
 
       - name: Set up JDK 17
+        if: ${{ env.POST_ONLY != 'true' }}
         uses: actions/setup-java@v4
         with:
           java-version: '17'
           distribution: temurin
 
       - name: Accept Android SDK licenses and install packages
+        if: ${{ env.POST_ONLY != 'true' }}
         run: |
           set -u
           SDKMANAGER="$(command -v sdkmanager || echo "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager")"
@@ -48,30 +59,45 @@ jobs:
           done
 
       - name: Set up Gradle
+        if: ${{ env.POST_ONLY != 'true' }}
         uses: gradle/actions/setup-gradle@v4
 
       - name: Make gradlew executable
+        if: ${{ env.POST_ONLY != 'true' }}
         run: chmod +x ./gradlew
 
       - name: Build release APK
+        if: ${{ env.POST_ONLY != 'true' }}
         env:
           SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
           SUPABASE_ANON_KEY: ${{ secrets.SUPABASE_ANON_KEY }}
         run: ./gradlew assembleRelease --stacktrace
 
-      - name: Collect APK
+      - name: Prepare APK
         id: apk
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
           set -euo pipefail
-          APK_PATH="$(find app/build/outputs/apk/release -name '*.apk' -type f | head -n 1)"
-          if [ -z "$APK_PATH" ]; then
-            echo "No APK found in app/build/outputs/apk/release" >&2
-            exit 1
+          if [ "${POST_ONLY}" = "true" ]; then
+            echo "post_only: reusing the APK already attached to $RELEASE_TAG"
+            gh release download "$RELEASE_TAG" --pattern "$ASSET_NAME" --dir . --clobber
+            BUILT_SHA="$(gh release view "$RELEASE_TAG" --json body -q .body | sed -n 's/.*build-marker:\([0-9a-f]\{7,40\}\).*/\1/p' | head -n 1)"
+            SHORT_SHA="${BUILT_SHA:0:7}"
+            if [ -z "$SHORT_SHA" ]; then SHORT_SHA="${GITHUB_SHA::7}"; fi
+          else
+            APK_PATH="$(find app/build/outputs/apk/release -name '*.apk' -type f | head -n 1)"
+            if [ -z "$APK_PATH" ]; then
+              echo "No APK found in app/build/outputs/apk/release" >&2
+              exit 1
+            fi
+            cp "$APK_PATH" "$ASSET_NAME"
+            SHORT_SHA="${GITHUB_SHA::7}"
           fi
-          cp "$APK_PATH" "$ASSET_NAME"
+          test -f "$ASSET_NAME"
           VERSION="$(grep -oP 'versionName\s*=\s*"\K[^"]+' app/build.gradle | head -n 1)"
           echo "version=${VERSION:-unknown}" >> "$GITHUB_OUTPUT"
-          echo "short_sha=${GITHUB_SHA::7}" >> "$GITHUB_OUTPUT"
+          echo "short_sha=$SHORT_SHA" >> "$GITHUB_OUTPUT"
           echo "size=$(stat -c %s "$ASSET_NAME")" >> "$GITHUB_OUTPUT"
           ls -lh "$ASSET_NAME"
 
@@ -83,10 +109,14 @@ jobs:
           SHORT_SHA: ${{ steps.apk.outputs.short_sha }}
         run: |
           set -euo pipefail
-          # The previous build's commit is recorded in a hidden marker inside the last release notes.
-          PREV_SHA="$(gh release view "$RELEASE_TAG" --json body -q .body 2>/dev/null \
-            | sed -n 's/.*build-marker:\([0-9a-f]\{7,40\}\).*/\1/p' | head -n 1 || true)"
-          echo "Previous build commit: ${PREV_SHA:-none}"
+          # Hidden markers in the last release notes: the last build (build-marker) and the last
+          # build that was actually posted to Telegram (posted-marker). "What's new" is measured
+          # from the last post, so changes that were never announced still get announced.
+          BODY="$(gh release view "$RELEASE_TAG" --json body -q .body 2>/dev/null || true)"
+          POSTED_SHA="$(printf '%s' "$BODY" | sed -n 's/.*posted-marker:\([0-9a-f]\{7,40\}\).*/\1/p' | head -n 1)"
+          PREV_SHA="$(printf '%s' "$BODY" | sed -n 's/.*build-marker:\([0-9a-f]\{7,40\}\).*/\1/p' | head -n 1)"
+          if [ -n "$POSTED_SHA" ]; then PREV_SHA="$POSTED_SHA"; fi
+          echo "Previous announced commit: ${PREV_SHA:-none}"
           if [ -n "$PREV_SHA" ] && git cat-file -e "${PREV_SHA}^{commit}" 2>/dev/null; then
             git log "${PREV_SHA}..HEAD" --no-merges --pretty=format:'%s' -- ':!.github' > /tmp/subjects.txt || true
           else
@@ -135,12 +165,14 @@ jobs:
           PY
 
       - name: Upload workflow artifact
+        if: ${{ env.POST_ONLY != 'true' }}
         uses: actions/upload-artifact@v4
         with:
           name: app-release-${{ steps.apk.outputs.short_sha }}
           path: app-release.apk
 
       - name: Publish GitHub Release
+        if: ${{ env.POST_ONLY != 'true' }}
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           TITLE: Sketchware Next ${{ steps.apk.outputs.version }} (build ${{ steps.apk.outputs.short_sha }})
@@ -168,14 +200,14 @@ jobs:
             echo "TELEGRAM_BOT_TOKEN secret is not set - skipping the Telegram post"
             exit 0
           fi
-          if [ "${HAS_CHANGES}" != "true" ]; then
-            echo "Nothing new since the previous build - skipping the Telegram post"
+          if [ "${HAS_CHANGES}" != "true" ] && [ "${POST_ONLY}" != "true" ]; then
+            echo "Nothing new since the last announced build - skipping the Telegram post"
             exit 0
           fi
           SIZE="${APK_SIZE:-0}"
           BOT_API_MAX=49000000
           if [ "$SIZE" -le "$BOT_API_MAX" ]; then
-            # Small enough for a plain Bot API upload (api.telegram.org caps at 50 MB).
+            # Small enough for a plain Bot API upload (api.telegram.org caps uploads at 50 MB).
             echo "APK is $SIZE bytes - uploading through the Bot API"
             RESPONSE="$(curl -sS --max-time 600 \
               -F "chat_id=${TELEGRAM_CHAT_ID}" \
@@ -184,20 +216,33 @@ jobs:
               "https://api.telegram.org/bot${TELEGRAM_BOT_TOKEN}/sendDocument")"
             echo "$RESPONSE" | grep -q '"ok":true' || { echo "Telegram upload failed: $RESPONSE"; exit 1; }
             echo "APK posted to ${TELEGRAM_CHAT_ID}"
+            touch posted.flag
           elif [ -n "${TELEGRAM_API_ID:-}" ] && [ -n "${TELEGRAM_API_HASH:-}" ]; then
             # Over the Bot API cap: upload over MTProto, which allows files this large.
             echo "APK is $SIZE bytes - uploading over MTProto"
             pip install --quiet telethon
             APK_ASSET="${ASSET_NAME}" python3 .github/workflows/send_apk_telethon.py
+            touch posted.flag
           else
             # No MTProto credentials yet: post the changelog with the direct download link.
             echo "APK is $SIZE bytes, over the Bot API limit, and TELEGRAM_API_ID/TELEGRAM_API_HASH are not set."
             echo "::warning::Posting the changelog with a download link instead of the APK file. Add TELEGRAM_API_ID and TELEGRAM_API_HASH to upload the APK itself."
             RESPONSE="$(curl -sS --max-time 120 \
               -F "chat_id=${TELEGRAM_CHAT_ID}" \
-              -F "disable_web_page_preview=false" \
               -F "text=<$(cat /tmp/caption.txt)" \
               "https://api.telegram.org/bot${TELEGRAM_BOT_TOKEN}/sendMessage")"
             echo "$RESPONSE" | grep -q '"ok":true' || { echo "Telegram post failed: $RESPONSE"; exit 1; }
             echo "Changelog with download link posted to ${TELEGRAM_CHAT_ID}"
           fi
+
+      - name: Record the build that was posted
+        if: ${{ hashFiles('posted.flag') != '' }}
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          set -euo pipefail
+          BODY="$(gh release view "$RELEASE_TAG" --json body -q .body)"
+          CLEAN="$(printf '%s' "$BODY" | grep -v 'posted-marker:' || true)"
+          printf '%s\n\n<!-- posted-marker:%s -->\n' "$CLEAN" "$GITHUB_SHA" > /tmp/notes.md
+          gh release edit "$RELEASE_TAG" --notes-file /tmp/notes.md
+          echo "Recorded posted-marker=$GITHUB_SHA"
