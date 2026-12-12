@@ -2431,7 +2431,7 @@ public class SkAssistantFragment extends Fragment {
                     String verb = VERBS[Math.abs(msg.hashCode()) % VERBS.length];
                     logHolder.tvElapsed.setText(verb + " for " + elapsed + "s");
                 } else {
-                    logHolder.tvElapsed.setText(getString(R.string.ui_working_for) + elapsed + "s");
+                    logHolder.tvElapsed.setText(Helper.getResString(R.string.ui_working_for) + elapsed + "s");
                 }
 
                 if (payloads.contains("payload_steps")) {
@@ -2471,7 +2471,7 @@ public class SkAssistantFragment extends Fragment {
                     String verb = VERBS[Math.abs(msg.hashCode()) % VERBS.length];
                     logHolder.tvElapsed.setText(verb + " for " + elapsed + "s");
                 } else {
-                    logHolder.tvElapsed.setText(getString(R.string.ui_working_for) + elapsed + "s");
+                    logHolder.tvElapsed.setText(Helper.getResString(R.string.ui_working_for) + elapsed + "s");
                 }
 
                 OrbState state = getOrbStateForMessage(msg);
@@ -2750,7 +2750,7 @@ public class SkAssistantFragment extends Fragment {
                         hasActions = true;
                         msgHolder.btnApply.setVisibility(View.VISIBLE);
                         Message.Action action = msg.actions.get(0);
-                        msgHolder.btnApply.setText(getString(R.string.ui_run) + action.type);
+                        msgHolder.btnApply.setText(Helper.getResString(R.string.ui_run) + action.type);
                         msgHolder.btnApply.setOnClickListener(v -> {
                             HapticManager.vibrateRun(v);
                             switch(action.type) {
