@@ -2527,4 +2527,44 @@ Update the URL in Gemini, Claude, Cursor or Windsurf</string>
     <string name="library_supabase_enabled">Supabase enabled</string>
     <string name="library_supabase_disabled">Supabase disabled</string>
     <string name="update_language_toggle">English / العربية</string>
+
+    <!-- in-app update screen -->
+    <string name="update_title">App update</string>
+    <string name="update_checking">Checking for updates…</string>
+    <string name="update_status_latest">You are on the latest version</string>
+    <string name="update_status_no_manifest">No updates yet\nYou are on the newest published build</string>
+    <string name="update_status_offline">Could not reach the server\nCheck your internet connection and try again</string>
+    <string name="update_status_server">The update server is not answering right now\nTry again in a little while</string>
+    <string name="update_status_bad_data">We could not read the update information\nTry again later</string>
+    <string name="update_stage_patch">Downloading the small update…</string>
+    <string name="update_stage_full">Downloading the full file…</string>
+    <string name="update_stage_apply">Applying the update…</string>
+    <string name="update_stage_verify">Checking the downloaded file…</string>
+    <string name="update_stage_install">Getting ready to install…</string>
+    <string name="update_stage_working">Working…</string>
+    <string name="update_progress">%1$s %2$d%%</string>
+    <string name="update_new_title">What is new in %1$s</string>
+    <string name="update_bullet">•</string>
+    <string name="update_sizes_patch">Small update: %1$s\nFull file: %2$s</string>
+    <string name="update_sizes_full">Download size: %1$s</string>
+    <string name="update_action_install">Download and install</string>
+    <string name="update_action_close">Close</string>
+    <string name="update_done_ready">The update is ready\nFinish installing from the system prompt</string>
+    <string name="update_failed">The update did not work\nTry again, or download the full APK from the releases page</string>
+    <string name="update_size_unknown">—</string>
+
+    <string name="update_header_new">New version ready</string>
+    <string name="update_current">You are on %1$s</string>
+    <string name="update_stat_patch">Small update</string>
+    <string name="update_stat_full">Full file</string>
+    <string name="update_section_title">What is new in this version</string>
+    <string name="update_hint_install">After the download the system asks you to confirm the install</string>
+    <string name="update_checking_title">Checking for updates…</string>
+    <string name="update_checking_message">This takes a moment</string>
+    <string name="update_state_latest_message">There is nothing newer to install right now</string>
+    <string name="update_state_no_manifest_message">No updates are published yet\nYou are on the newest build</string>
+    <string name="update_state_failed_title">We could not finish the update</string>
+    <string name="update_state_ready_title">The file is ready</string>
+    <string name="update_state_ready_message">Finish installing from the system screen</string>
+    <string name="update_action_retry">Try again</string>
 </resources>

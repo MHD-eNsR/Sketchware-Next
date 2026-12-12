@@ -882,4 +882,44 @@ Sketchware-Next يقدر يعمله %1$s</string>
     <string name="library_supabase_enabled">Supabase اتفعّلت</string>
     <string name="library_supabase_disabled">Supabase اتقفلت</string>
     <string name="update_language_toggle">English / العربية</string>
+
+    <!-- شاشة التحديث -->
+    <string name="update_title">تحديث التطبيق</string>
+    <string name="update_checking">بنحقق من التحديثات…</string>
+    <string name="update_status_latest">إنت على آخر نسخة</string>
+    <string name="update_status_no_manifest">مفيش تحديثات لسه\nإنت على آخر نسخة منشورة</string>
+    <string name="update_status_offline">مش قادرين نوصل للسيرفر\nاتأكد من النت وجرّب تاني</string>
+    <string name="update_status_server">سيرفر التحديثات مش بيرد دلوقتي\nجرّب تاني بعد شوية</string>
+    <string name="update_status_bad_data">مش قادرين نقرا بيانات التحديث\nجرّب تاني بعدين</string>
+    <string name="update_stage_patch">بنزّل التحديث الصغير…</string>
+    <string name="update_stage_full">بنزّل الملف الكامل…</string>
+    <string name="update_stage_apply">بنطبّق التحديث…</string>
+    <string name="update_stage_verify">بنتأكد من الملف اللي نزّلناه…</string>
+    <string name="update_stage_install">بنجهّز التثبيت…</string>
+    <string name="update_stage_working">بنشتغل…</string>
+    <string name="update_progress">%1$s %2$d%%</string>
+    <string name="update_new_title">اللي جديد في النسخة %1$s</string>
+    <string name="update_bullet">•</string>
+    <string name="update_sizes_patch">التحديث الصغير: %1$s\nالملف الكامل: %2$s</string>
+    <string name="update_sizes_full">حجم التنزيل: %1$s</string>
+    <string name="update_action_install">نزّل وثبّت</string>
+    <string name="update_action_close">إغلاق</string>
+    <string name="update_done_ready">جهزنا الملف\nكمّل التثبيت من شاشة النظام</string>
+    <string name="update_failed">التحديث مشي صح\nجرّب تاني أو نزّل الملف الكامل من صفحة الإصدارات</string>
+    <string name="update_size_unknown">—</string>
+
+    <string name="update_header_new">نسخة جديدة جاهزة</string>
+    <string name="update_current">إنت على %1$s</string>
+    <string name="update_stat_patch">التحديث الصغير</string>
+    <string name="update_stat_full">الملف الكامل</string>
+    <string name="update_section_title">اللي جديد في النسخة دي</string>
+    <string name="update_hint_install">بعد التنزيل النظام هيسألك تأكد التثبيت</string>
+    <string name="update_checking_title">بنحقق من التحديثات…</string>
+    <string name="update_checking_message">استنى شوية</string>
+    <string name="update_state_latest_message">مفيش حاجة أحدث تنزّلها دلوقتي</string>
+    <string name="update_state_no_manifest_message">مفيش تحديثات منشورة لسه\nإنت على آخر نسخة</string>
+    <string name="update_state_failed_title">مش قادرين نكمّل التحديث</string>
+    <string name="update_state_ready_title">جهزنا الملف</string>
+    <string name="update_state_ready_message">كمّل التثبيت من شاشة النظام</string>
+    <string name="update_action_retry">جرّب تاني</string>
 </resources>
