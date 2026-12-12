@@ -72,6 +72,7 @@ jobs:
           VERSION="$(grep -oP 'versionName\s*=\s*"\K[^"]+' app/build.gradle | head -n 1)"
           echo "version=${VERSION:-unknown}" >> "$GITHUB_OUTPUT"
           echo "short_sha=${GITHUB_SHA::7}" >> "$GITHUB_OUTPUT"
+          echo "size=$(stat -c %s "$ASSET_NAME")" >> "$GITHUB_OUTPUT"
           ls -lh "$ASSET_NAME"
 
       - name: Build changelog
@@ -156,22 +157,47 @@ jobs:
       - name: Post APK and changelog to Telegram channel
         env:
           TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_API_ID: ${{ secrets.TELEGRAM_API_ID }}
+          TELEGRAM_API_HASH: ${{ secrets.TELEGRAM_API_HASH }}
           TELEGRAM_CHAT_ID: ${{ vars.TELEGRAM_CHAT_ID || '@SketchwareNext' }}
           HAS_CHANGES: ${{ steps.changelog.outputs.has_changes }}
+          APK_SIZE: ${{ steps.apk.outputs.size }}
         run: |
           set -euo pipefail
           if [ -z "${TELEGRAM_BOT_TOKEN:-}" ]; then
-            echo "TELEGRAM_BOT_TOKEN secret is not set - skipping Telegram upload"
+            echo "TELEGRAM_BOT_TOKEN secret is not set - skipping the Telegram post"
             exit 0
           fi
           if [ "${HAS_CHANGES}" != "true" ]; then
             echo "Nothing new since the previous build - skipping the Telegram post"
             exit 0
           fi
-          RESPONSE="$(curl -sS --max-time 300 \
-            -F "chat_id=${TELEGRAM_CHAT_ID}" \
-            -F "caption=<$(cat /tmp/caption.txt)" \
-            -F "document=@${ASSET_NAME}" \
-            "https://api.telegram.org/bot${TELEGRAM_BOT_TOKEN}/sendDocument")"
-          echo "$RESPONSE" | grep -q '"ok":true' || { echo "Telegram upload failed: $RESPONSE"; exit 1; }
-          echo "APK posted to ${TELEGRAM_CHAT_ID}"
+          SIZE="${APK_SIZE:-0}"
+          BOT_API_MAX=49000000
+          if [ "$SIZE" -le "$BOT_API_MAX" ]; then
+            # Small enough for a plain Bot API upload (api.telegram.org caps at 50 MB).
+            echo "APK is $SIZE bytes - uploading through the Bot API"
+            RESPONSE="$(curl -sS --max-time 600 \
+              -F "chat_id=${TELEGRAM_CHAT_ID}" \
+              -F "caption=<$(cat /tmp/caption.txt)" \
+              -F "document=@${ASSET_NAME}" \
+              "https://api.telegram.org/bot${TELEGRAM_BOT_TOKEN}/sendDocument")"
+            echo "$RESPONSE" | grep -q '"ok":true' || { echo "Telegram upload failed: $RESPONSE"; exit 1; }
+            echo "APK posted to ${TELEGRAM_CHAT_ID}"
+          elif [ -n "${TELEGRAM_API_ID:-}" ] && [ -n "${TELEGRAM_API_HASH:-}" ]; then
+            # Over the Bot API cap: upload over MTProto, which allows files this large.
+            echo "APK is $SIZE bytes - uploading over MTProto"
+            pip install --quiet telethon
+            APK_ASSET="${ASSET_NAME}" python3 .github/workflows/send_apk_telethon.py
+          else
+            # No MTProto credentials yet: post the changelog with the direct download link.
+            echo "APK is $SIZE bytes, over the Bot API limit, and TELEGRAM_API_ID/TELEGRAM_API_HASH are not set."
+            echo "::warning::Posting the changelog with a download link instead of the APK file. Add TELEGRAM_API_ID and TELEGRAM_API_HASH to upload the APK itself."
+            RESPONSE="$(curl -sS --max-time 120 \
+              -F "chat_id=${TELEGRAM_CHAT_ID}" \
+              -F "disable_web_page_preview=false" \
+              -F "text=<$(cat /tmp/caption.txt)" \
+              "https://api.telegram.org/bot${TELEGRAM_BOT_TOKEN}/sendMessage")"
+            echo "$RESPONSE" | grep -q '"ok":true' || { echo "Telegram post failed: $RESPONSE"; exit 1; }
+            echo "Changelog with download link posted to ${TELEGRAM_CHAT_ID}"
+          fi
