@@ -535,7 +535,7 @@ public class SkAssistantFragment extends Fragment {
         HapticManager.vibrateRun(btnEffortSetting);
         SharedPreferences aiPref = getContext().getSharedPreferences("P12", Context.MODE_PRIVATE);
         String currentVal = aiPref.getString("P12I9", "20");
-        String[] entries = new String[]{"Max Focus", "Medium Focus", "Low Focus"};
+        String[] entries = new String[]{getString(R.string.ui_max_focus), getString(R.string.ui_medium_focus), getString(R.string.ui_low_focus)};
         String[] values = new String[]{"0", "20", "50"};
 
         int selectedIndex = 1;
@@ -1906,7 +1906,7 @@ public class SkAssistantFragment extends Fragment {
             }
             refreshDesigner();
         } catch (Exception e) {
-            SketchwareUtil.toastError("Action dispatch failed: " + e.getMessage());
+            SketchwareUtil.toastError(getString(R.string.ui_action_dispatch_failed) + e.getMessage());
             if (getView() != null) {
                 Snackbar.make(getView(), "Action dispatch failed: " + e.getMessage(), Snackbar.LENGTH_LONG).show();
             }
@@ -2431,7 +2431,7 @@ public class SkAssistantFragment extends Fragment {
                     String verb = VERBS[Math.abs(msg.hashCode()) % VERBS.length];
                     logHolder.tvElapsed.setText(verb + " for " + elapsed + "s");
                 } else {
-                    logHolder.tvElapsed.setText("Working for " + elapsed + "s");
+                    logHolder.tvElapsed.setText(getString(R.string.ui_working_for) + elapsed + "s");
                 }
 
                 if (payloads.contains("payload_steps")) {
@@ -2471,7 +2471,7 @@ public class SkAssistantFragment extends Fragment {
                     String verb = VERBS[Math.abs(msg.hashCode()) % VERBS.length];
                     logHolder.tvElapsed.setText(verb + " for " + elapsed + "s");
                 } else {
-                    logHolder.tvElapsed.setText("Working for " + elapsed + "s");
+                    logHolder.tvElapsed.setText(getString(R.string.ui_working_for) + elapsed + "s");
                 }
 
                 OrbState state = getOrbStateForMessage(msg);
@@ -2750,7 +2750,7 @@ public class SkAssistantFragment extends Fragment {
                         hasActions = true;
                         msgHolder.btnApply.setVisibility(View.VISIBLE);
                         Message.Action action = msg.actions.get(0);
-                        msgHolder.btnApply.setText("Run: " + action.type);
+                        msgHolder.btnApply.setText(getString(R.string.ui_run) + action.type);
                         msgHolder.btnApply.setOnClickListener(v -> {
                             HapticManager.vibrateRun(v);
                             switch(action.type) {

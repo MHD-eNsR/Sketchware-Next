@@ -138,6 +138,8 @@ def main():
                              '%s(getString(R.string.%s) +' % (method, key)))
         patterns.append((re.compile(r'(Toast\.makeText\([^,]+,\s*)"%s"' % quoted),
                          lambda m, k=key: m.group(1) + 'getString(R.string.' + k + ')'))
+        patterns.append((re.compile(r'(\.add\(\s*Menu\.NONE\s*,\s*Menu\.NONE\s*,\s*Menu\.NONE\s*,\s*)"%s"(\s*\))' % quoted),
+                         lambda m, k=key: m.group(1) + 'getString(R.string.' + k + ')' + m.group(2)))
         for helper in ('toast', 'toastError'):
             patterns.append((re.compile(r'\b%s\(\s*"%s"\s*\)' % (helper, quoted)),
                              '%s(getString(R.string.%s))' % (helper, key)))

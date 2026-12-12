@@ -95,7 +95,7 @@ public class CustomBlocksDialog {
                         }
 
                         if (selectedBeans.isEmpty()) {
-                            SketchwareUtil.toastError("Please select at least one block to import.");
+                            SketchwareUtil.toastError(Helper.getResString(R.string.ui_please_select_at_least_one_block_to_import));
                             return;
                         }
 
@@ -106,7 +106,7 @@ public class CustomBlocksDialog {
 
             } else {
                 context.runOnUiThread(() -> {
-                    dialogBinding.subtitle.setText("You haven't used any custom blocks in this project");
+                    dialogBinding.subtitle.setText(Helper.getResString(R.string.ui_you_haven_t_used_any_custom_blocks_in_this_proje));
                     dialogBinding.progressIndicator.setVisibility(View.GONE);
                 });
             }
@@ -137,9 +137,9 @@ public class CustomBlocksDialog {
         AtomicInteger selectedPalette = new AtomicInteger(paletteList.size() - 1);
 
         new MaterialAlertDialogBuilder(context)
-                .setTitle("Import Custom blocks to")
+                .setTitle(Helper.getResString(R.string.ui_import_custom_blocks_to))
                 .setSingleChoiceItems(paletteNames.toArray(new String[0]), selectedPalette.get(), (dialog, which) -> selectedPalette.set(which))
-                .setNegativeButton("Create new palette", (dialog, which) -> {
+                .setNegativeButton(Helper.getResString(R.string.ui_create_new_palette),  (dialog, which) -> {
                     showCreatePaletteDialog(context, paletteList, paletteDir, customBlocksManager, list, blocksList, allBlocksList, blocksDir);
                     dialog.dismiss();
                 })
@@ -148,7 +148,7 @@ public class CustomBlocksDialog {
                     allBlocksList.addAll(blocksList);
                     FileUtil.writeFile(blocksDir, new Gson().toJson(allBlocksList));
                     BlockLoader.refresh();
-                    SketchwareUtil.toast("Blocks imported!");
+                    SketchwareUtil.toast(Helper.getResString(R.string.ui_blocks_imported));
                 })
                 .show();
     }
@@ -183,7 +183,7 @@ public class CustomBlocksDialog {
 
         MaterialAlertDialogBuilder dialog = new MaterialAlertDialogBuilder(context);
         dialog.setIcon(R.drawable.icon_style_white_96);
-        dialog.setTitle("Create a new palette");
+        dialog.setTitle(Helper.getResString(R.string.ui_create_a_new_palette));
 
         DialogPaletteBinding binding = DialogPaletteBinding.inflate(((Activity) context).getLayoutInflater());
 
@@ -219,7 +219,7 @@ public class CustomBlocksDialog {
             allBlocksList.addAll(blocksList);
             FileUtil.writeFile(blocksDir, new Gson().toJson(allBlocksList));
             BlockLoader.refresh();
-            SketchwareUtil.toast("Blocks imported!");
+            SketchwareUtil.toast(Helper.getResString(R.string.ui_blocks_imported));
             dialogInterface.dismiss();
         });
         dialog.setNegativeButton(Helper.getResString(R.string.common_word_cancel), null);
@@ -238,7 +238,7 @@ public class CustomBlocksDialog {
             return false;
         }
         if (color.isEmpty()) {
-            binding.color.setError("Color cannot be empty");
+            binding.color.setError(Helper.getResString(R.string.ui_color_cannot_be_empty));
             binding.color.requestFocus();
             return false;
         }

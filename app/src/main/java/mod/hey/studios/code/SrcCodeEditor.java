@@ -592,7 +592,7 @@ public class SrcCodeEditor extends BaseAppCompatActivity implements SkAssistantD
             badge.setPadding((int) (6 * getResources().getDisplayMetrics().density), (int) (2 * getResources().getDisplayMetrics().density), (int) (6 * getResources().getDisplayMetrics().density), (int) (2 * getResources().getDisplayMetrics().density));
 
             android.widget.TextView locationText = new android.widget.TextView(this);
-            locationText.setText("  Line " + issue.line + ", Col " + issue.column);
+            locationText.setText(getString(R.string.ui_line) + issue.line + ", Col " + issue.column);
             locationText.setTextSize(13);
             locationText.setTypeface(sketchware.plus.utility.Typefaces.bold(this));
             locationText.setTextColor(ThemeUtils.getColor(this, R.attr.colorOnSurface));
@@ -607,7 +607,7 @@ public class SrcCodeEditor extends BaseAppCompatActivity implements SkAssistantD
             messageText.setPadding(0, (int) (6 * getResources().getDisplayMetrics().density), 0, 0);
 
             android.widget.TextView hintText = new android.widget.TextView(this);
-            hintText.setText("Tap to jump to line " + issue.line);
+            hintText.setText(getString(R.string.ui_tap_to_jump_to_line) + issue.line);
             hintText.setTextSize(11);
             hintText.setTextColor(ThemeUtils.getColor(this, R.attr.colorPrimary));
             hintText.setPadding(0, (int) (4 * getResources().getDisplayMetrics().density), 0, 0);
@@ -625,7 +625,7 @@ public class SrcCodeEditor extends BaseAppCompatActivity implements SkAssistantD
                     binding.editor.setSelection(targetLine, targetCol, true);
                 } catch (Exception ignored) {
                 }
-                SketchwareUtil.toast("Jumped to Line " + issue.line);
+                SketchwareUtil.toast(getString(R.string.ui_jumped_to_line) + issue.line);
             });
 
             android.widget.LinearLayout.LayoutParams lp = new android.widget.LinearLayout.LayoutParams(

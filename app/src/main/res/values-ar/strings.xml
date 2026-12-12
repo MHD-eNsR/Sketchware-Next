@@ -1806,4 +1806,27 @@ Sketchware-Next يقدر يعمله %1$s</string>
     <string name="ui_type_can_t_be_empty">النوع ما ينفعش يكون فاضي</string>
     <string name="ui_name_can_t_be_empty">الاسم ما ينفعش يكون فاضي</string>
     <string name="ui_add_a_new_custom_list">ضيف قائمة مخصصة جديدة</string>
+    <string name="ui_new_folder">مجلد جديد</string>
+    <string name="ui_import_library">استورد مكتبة</string>
+    <string name="ui_native_library_manager">مدير مكتبات النيتف</string>
+    <string name="ui_create_a_new_folder">اعمل مجلد جديد</string>
+    <string name="ui_enter_the_name_of_the_new_folder">اكتب اسم المجلد</string>
+    <string name="ui_folder_name">اسم المجلد</string>
+    <string name="ui_invalid_folder_name">اسم المجلد غلط</string>
+    <string name="ui_folder_already_exists">المجلد موجود بالفعل</string>
+    <string name="ui_please_select_at_least_one_block_to_import">اختار بلوك واحد على الأقل</string>
+    <string name="ui_you_haven_t_used_any_custom_blocks_in_this_proje">ما استخدمتش بلوكات مخصصة في المشروع ده</string>
+    <string name="ui_import_custom_blocks_to">استورد بلوكات مخصصة لـ</string>
+    <string name="ui_create_new_palette">اعمل مجموعة جديدة</string>
+    <string name="ui_blocks_imported">البلوكات اتستوردت</string>
+    <string name="ui_create_a_new_palette">اعمل مجموعة جديدة</string>
+    <string name="ui_color_cannot_be_empty">اللون ما ينفعش يكون فاضي</string>
+    <string name="ui_library_issue">مشكلة في المكتبة: </string>
+    <string name="ui_fix_config">صلّح الإعداد</string>
+    <string name="ui_build_dex">اعمل DEX</string>
+    <string name="ui_package_name_e_g_com_example_lib">اسم الحزمة (مثال: com.example.lib)</string>
+    <string name="ui_fix_config_2">صلّح الإعداد: </string>
+    <string name="ui_saved_config_for">الإعداد اتحفظ لـ </string>
+    <string name="ui_package_name_cannot_be_empty">اسم الحزمة ما ينفعش يكون فاضي</string>
+    <string name="ui_line">  سطر </string>
 </resources>

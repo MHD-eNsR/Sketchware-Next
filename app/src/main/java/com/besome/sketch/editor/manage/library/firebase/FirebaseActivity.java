@@ -244,7 +244,7 @@ public class FirebaseActivity extends BaseAppCompatActivity implements View.OnCl
     public boolean onCreateOptionsMenu(Menu menu) {
         menu.clear();
         if (stepNumber == STEP_3) {
-            menu.add(Menu.NONE, Menu.NONE, Menu.NONE, "Save").setIcon(AppCompatResources.getDrawable(this, R.drawable.ic_mtrl_save)).setShowAsAction(MenuItem.SHOW_AS_ACTION_ALWAYS);
+            menu.add(Menu.NONE, Menu.NONE, Menu.NONE, getString(R.string.common_word_save)).setIcon(AppCompatResources.getDrawable(this, R.drawable.ic_mtrl_save)).setShowAsAction(MenuItem.SHOW_AS_ACTION_ALWAYS);
         } else {
             menu.add(Menu.NONE, Menu.NONE, Menu.NONE, "Next").setIcon(AppCompatResources.getDrawable(this, R.drawable.ic_mtrl_next)).setShowAsAction(MenuItem.SHOW_AS_ACTION_ALWAYS);
         }

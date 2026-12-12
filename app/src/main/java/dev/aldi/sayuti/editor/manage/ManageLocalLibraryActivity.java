@@ -342,17 +342,17 @@ public class ManageLocalLibraryActivity extends BaseAppCompatActivity {
 
     private void showLibraryIssueDialog(LocalLibrary library) {
         MaterialAlertDialogBuilder builder = new MaterialAlertDialogBuilder(this)
-                .setTitle("Library Issue: " + library.getName())
+                .setTitle(getString(R.string.ui_library_issue) + library.getName())
                 .setMessage(library.getIssuesDescription())
                 .setNegativeButton(Helper.getResString(R.string.common_word_ok), (dialog, which) -> dialog.dismiss());
 
         if (!library.hasConfig()) {
-            builder.setPositiveButton("Fix Config", (dialog, which) -> showFixConfigDialog(library));
+            builder.setPositiveButton(getString(R.string.ui_fix_config),  (dialog, which) -> showFixConfigDialog(library));
             if (!library.hasDex() && library.hasJar()) {
-                builder.setNeutralButton("Build DEX", (dialog, which) -> buildDexFromJar(library));
+                builder.setNeutralButton(getString(R.string.ui_build_dex),  (dialog, which) -> buildDexFromJar(library));
             }
         } else if (!library.hasDex() && library.hasJar()) {
-            builder.setPositiveButton("Build DEX", (dialog, which) -> buildDexFromJar(library));
+            builder.setPositiveButton(getString(R.string.ui_build_dex),  (dialog, which) -> buildDexFromJar(library));
         }
 
         builder.show();
@@ -363,7 +363,7 @@ public class ManageLocalLibraryActivity extends BaseAppCompatActivity {
         inputLayout.setPadding(40, 20, 40, 0);
 
         com.google.android.material.textfield.TextInputEditText editText = new com.google.android.material.textfield.TextInputEditText(this);
-        editText.setHint("Package Name (e.g. com.example.lib)");
+        editText.setHint(getString(R.string.ui_package_name_e_g_com_example_lib));
 
         LocalLibrary.DetectionResult result = library.getDetectedPackageInfo();
         if (!result.packageName.isEmpty()) {
@@ -379,7 +379,7 @@ public class ManageLocalLibraryActivity extends BaseAppCompatActivity {
         }
 
         new MaterialAlertDialogBuilder(this)
-                .setTitle("Fix Config: " + library.getName())
+                .setTitle(getString(R.string.ui_fix_config_2) + library.getName())
                 .setMessage(dialogMessage)
                 .setView(inputLayout)
                 .setPositiveButton(Helper.getResString(R.string.common_word_save), (dialog, which) -> {
