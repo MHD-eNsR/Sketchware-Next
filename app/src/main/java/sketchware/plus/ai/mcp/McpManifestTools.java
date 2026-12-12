@@ -6,13 +6,11 @@ import com.google.gson.JsonObject;
 import org.json.JSONObject;
 
 import java.util.ArrayList;
-import java.util.HashMap;
 import java.util.List;
 
-import dev.aldi.sayuti.editor.manage.LocalLibrariesUtil;
 import sketchware.plus.SketchApplication;
 import sketchware.plus.ai.SketchwareManifestAiHelper;
-import sketchware.plus.utility.GsonUtils;
+import sketchware.plus.util.library.SupabaseLibraryHandler;
 
 /**
  * AndroidManifest editing over MCP and Supabase client libraries.
@@ -23,9 +21,7 @@ import sketchware.plus.utility.GsonUtils;
  */
 final class McpManifestTools {
 
-    private static final String SUPABASE_GROUP = "io.github.jan-tennert.supabase";
-
-    private McpManifestTools() {
+        private McpManifestTools() {
     }
 
     static List<JsonObject> definitions() {
@@ -49,13 +45,11 @@ final class McpManifestTools {
         out.add(edit);
 
         JsonObject supabase = McpProjectTools.def("supabase_manager",
-                "Supabase libraries: list the Supabase client libraries enabled in this project, add one by downloading "
-                        + "its Maven artifact through the same dependency path the Library Manager uses, or remove one. "
-                        + "Supabase is not a built-in library in this app, so it is added as downloaded local libraries.");
-        McpProjectTools.prop(supabase, "action", "string", "list | enable | disable");
-        McpProjectTools.prop(supabase, "artifact", "string", "postgrest-kt | gotrue-kt | storage-kt | realtime-kt | functions-kt, or a full group:artifact:version");
-        McpProjectTools.prop(supabase, "version", "string", "client library version, e.g. 3.0.3");
-        McpProjectTools.prop(supabase, "name", "string", "enabled library name to remove, for disable");
+                "Supabase built-in library: read its state, turn it on or off, and choose which Supabase modules are "
+                        + "added. The Library Manager shows the same switch right under Firebase, and the enabled modules "
+                        + "are written into the generated build.gradle.");
+        McpProjectTools.prop(supabase, "action", "string", "status | enable | disable | set_modules");
+        McpProjectTools.prop(supabase, "modules", "array", "postgrest | auth | storage | realtime | functions");
         McpProjectTools.require(supabase, "action");
         out.add(supabase);
 
@@ -123,60 +117,69 @@ final class McpManifestTools {
 
     // ------------------------------------------------------------------ supabase
 
+    /** Drives the project's Supabase built-in library slot, the same state the Library Manager row edits. */
     private static McpProjectTools.Result supabase(String scId, JsonObject args) {
-        String action = McpProjectTools.str(args, "action", "list");
-        McpProjectTools.ensureProject(scId);
-        ArrayList<HashMap<String, Object>> libs = LocalLibrariesUtil.getLocalLibraries(scId);
+        String action = McpProjectTools.str(args, "action", "status");
+        SupabaseLibraryHandler handler = new SupabaseLibraryHandler(scId);
 
-        if ("list".equals(action)) {
-            JsonArray arr = new JsonArray();
-            for (HashMap<String, Object> lib : libs) {
-                Object n = lib.get("name");
-                if (n == null) continue;
-                String name = String.valueOf(n);
-                if (name.toLowerCase().contains("supabase")) arr.add(name);
-            }
-            JsonObject out = new JsonObject();
-            out.add("enabled", arr);
-            out.addProperty("note", "Supabase client libraries enabled as downloaded local libraries");
-            return McpProjectTools.ok(out.toString(), "Listed Supabase libraries");
+        List<McpLog.FileSnapshot> snaps = new ArrayList<>();
+        snaps.add(McpLog.captureSnapshot(new java.io.File(
+                sketchware.plus.utility.FileUtil.getExternalStorageDir() + "/.sketchware/data/" + scId + "/supabase")));
+
+        if ("status".equals(action) || "list".equals(action)) {
+            return McpProjectTools.ok(statusJson(handler).toString(), "Read Supabase library state");
         }
 
-        if ("enable".equals(action)) {
-            String artifact = McpProjectTools.str(args, "artifact", "");
-            if (artifact.isEmpty()) return McpProjectTools.fail("Missing 'artifact' (e.g. postgrest-kt)");
-            String coordinate = artifact.contains(":") ? artifact
-                    : SUPABASE_GROUP + ":" + artifact + ":" + McpProjectTools.str(args, "version", "");
-            if (coordinate.endsWith(":")) {
-                return McpProjectTools.fail("Missing 'version' for " + artifact
-                        + ". Pass the client library version to download, e.g. 3.0.3.");
-            }
-            String[] parts = coordinate.split(":");
-            if (parts.length != 3) {
-                return McpProjectTools.fail("Invalid coordinate '" + coordinate + "'. Expected group:artifact:version");
-            }
-            return McpDependencyDownloader.download(scId, coordinate, parts[0], parts[1], parts[2], false);
-        }
-
-        if ("disable".equals(action)) {
-            String name = McpProjectTools.str(args, "name", "");
-            if (name.isEmpty()) return McpProjectTools.fail("Missing 'name'");
-            List<McpLog.FileSnapshot> snaps = new ArrayList<>();
-            snaps.add(McpLog.captureSnapshot(LocalLibrariesUtil.getLocalLibFile(scId)));
-            boolean removed = false;
-            for (int i = libs.size() - 1; i >= 0; i--) {
-                Object n = libs.get(i).get("name");
-                if (n != null && name.equals(String.valueOf(n))) {
-                    libs.remove(i);
-                    removed = true;
-                    break;
+        if ("enable".equals(action) || "disable".equals(action)) {
+            boolean enable = "enable".equals(action);
+            handler.setEnabled(enable);
+            if (enable && args != null && args.has("modules")) {
+                JsonArray modules = args.getAsJsonArray("modules");
+                ArrayList<String> wanted = new ArrayList<>();
+                for (int i = 0; i < modules.size(); i++) {
+                    String module = modules.get(i).getAsString().trim().toLowerCase();
+                    if (SupabaseLibraryHandler.artifactOf(module) == null) {
+                        return McpProjectTools.fail("Unknown Supabase module '" + module
+                                + "'. Use postgrest, auth, storage, realtime or functions.");
+                    }
+                    wanted.add(module);
                 }
+                if (!wanted.isEmpty()) handler.setModules(wanted);
             }
-            if (!removed) return McpProjectTools.fail("No enabled library named '" + name + "'");
-            LocalLibrariesUtil.rewriteLocalLibFile(scId, GsonUtils.getGson().toJson(libs));
-            return McpProjectTools.ok("{\"removed\":\"" + name + "\"}", "Removed library " + name, snaps);
+            return McpProjectTools.ok(statusJson(handler).toString(),
+                    (enable ? "Enabled" : "Disabled") + " the Supabase library", snaps);
         }
 
-        return McpProjectTools.fail("Unknown action '" + action + "'");
+        if ("set_modules".equals(action)) {
+            JsonArray modules = args != null && args.has("modules") ? args.getAsJsonArray("modules") : new JsonArray();
+            ArrayList<String> wanted = new ArrayList<>();
+            for (int i = 0; i < modules.size(); i++) {
+                String module = modules.get(i).getAsString().trim().toLowerCase();
+                if (SupabaseLibraryHandler.artifactOf(module) == null) {
+                    return McpProjectTools.fail("Unknown Supabase module '" + module
+                            + "'. Use postgrest, auth, storage, realtime or functions.");
+                }
+                wanted.add(module);
+            }
+            if (wanted.isEmpty()) return McpProjectTools.fail("Pass at least one module");
+            handler.setModules(wanted);
+            return McpProjectTools.ok(statusJson(handler).toString(), "Updated Supabase modules", snaps);
+        }
+
+        return McpProjectTools.fail("Unknown action '" + action + "'. Use status, enable, disable or set_modules.");
+    }
+
+    private static JsonObject statusJson(SupabaseLibraryHandler handler) {
+        JsonObject out = new JsonObject();
+        out.addProperty("enabled", handler.isEnabled());
+        out.addProperty("client", handler.getClient());
+        out.addProperty("version", SupabaseLibraryHandler.CLIENT_VERSION);
+        JsonArray modules = new JsonArray();
+        for (String module : handler.getModules()) modules.add(module);
+        out.add("modules", modules);
+        JsonArray dependencies = new JsonArray();
+        for (String dependency : handler.getDependencies()) dependencies.add(dependency);
+        out.add("dependencies", dependencies);
+        return out;
     }
 }

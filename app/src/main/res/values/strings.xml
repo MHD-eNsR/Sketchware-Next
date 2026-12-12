@@ -1205,6 +1205,8 @@ ex)\"users/username\""</string>
     <string name="design_library_firebase_title_api_key">API Key</string>
     <string name="design_library_firebase_title_app_id">App ID</string>
     <string name="design_library_firebase_title_data_location">Data location</string>
+    <string name="design_library_supabase_title">Supabase</string>
+    <string name="design_library_description_supabase">Adds the official Supabase client libraries to the generated build</string>
     <string name="design_library_firebase_title_firebase">Firebase</string>
     <string name="design_library_firebase_title_firebase_manager">Firebase Manager</string>
     <string name="design_library_firebase_title_firebase_settings">Firebase Settings</string>

@@ -1,5 +1,6 @@
 package a.a.a;
 
+import sketchware.plus.util.library.SupabaseLibraryHandler;
 import android.text.TextUtils;
 
 import com.besome.sketch.beans.ComponentBean;
@@ -161,6 +162,11 @@ public class Lx {
 
         if (isLibraryNotExcluded(BuiltInLibraries.FIREBASE_MESSAGING, excludedLibraries) && extraMetadata.isFCMUsed) {
             content.append("implementation 'com.google.firebase:firebase-messaging'\r\n");
+        }
+
+        String supabaseDependencies = SupabaseLibraryHandler.buildGradleBlock(metadata.sc_id);
+        if (!supabaseDependencies.isEmpty()) {
+            content.append(supabaseDependencies);
         }
 
         String sc_id = metadata.sc_id;

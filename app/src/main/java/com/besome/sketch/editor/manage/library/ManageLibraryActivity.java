@@ -39,7 +39,9 @@ import mod.jbk.editor.manage.library.ExcludeBuiltInLibrariesActivity;
 import mod.jbk.editor.manage.library.ExcludeBuiltInLibrariesLibraryItemView;
 import mod.jbk.editor.manage.library.IncludeBuiltInLibrariesActivity;
 import mod.jbk.editor.manage.library.IncludeBuiltInLibrariesLibraryItemView;
+import sketchware.plus.util.library.SupabaseLibraryHandler;
 import sketchware.plus.R;
+import sketchware.plus.utility.SketchwareUtil;
 import sketchware.plus.utility.UI;
 
 public class ManageLibraryActivity extends BaseAppCompatActivity implements View.OnClickListener {
@@ -122,6 +124,18 @@ public class ManageLibraryActivity extends BaseAppCompatActivity implements View
         intent.putExtra("compat", compatLibraryBean);
         intent.putExtra("firebase", firebaseLibraryBean);
         startActivityForResult(intent, REQUEST_CODE_APPCOMPAT_ACTIVITY);
+    }
+
+    private void toggleSupabase(View row) {
+        SupabaseLibraryHandler handler = new SupabaseLibraryHandler(sc_id);
+        boolean enable = !handler.isEnabled();
+        handler.setEnabled(enable);
+        if (row instanceof LibraryItemView) {
+            ProjectLibraryBean bean = new ProjectLibraryBean(ProjectLibraryBean.PROJECT_LIB_TYPE_SUPABASE);
+            bean.useYn = enable ? ProjectLibraryBean.LIB_USE_Y : ProjectLibraryBean.LIB_USE_N;
+            ((LibraryItemView) row).setData(bean);
+        }
+        SketchwareUtil.toast("Supabase " + (enable ? "enabled" : "disabled"));
     }
 
     private void initializeLibrary(@Nullable ProjectLibraryBean libraryBean) {
@@ -280,6 +294,10 @@ public class ManageLibraryActivity extends BaseAppCompatActivity implements View
                         toCompatActivity(compatLibraryBean, firebaseLibraryBean);
                         break;
 
+                    case ProjectLibraryBean.PROJECT_LIB_TYPE_SUPABASE:
+                        toggleSupabase(v);
+                        break;
+
                     case ProjectLibraryBean.PROJECT_LIB_TYPE_ADMOB:
                         toAdmobActivity(admobLibraryBean);
                         break;
@@ -403,6 +421,10 @@ public class ManageLibraryActivity extends BaseAppCompatActivity implements View
         addLibraryItem(compatLibraryBean, basicCategory);
         addCustomLibraryItem(ProjectLibraryBean.PROJECT_LIB_TYPE_MATERIAL3, basicCategory);
         addLibraryItem(firebaseLibraryBean, basicCategory);
+        ProjectLibraryBean supabaseLibraryBean = new ProjectLibraryBean(ProjectLibraryBean.PROJECT_LIB_TYPE_SUPABASE);
+        supabaseLibraryBean.useYn = new SupabaseLibraryHandler(sc_id).isEnabled()
+                ? ProjectLibraryBean.LIB_USE_Y : ProjectLibraryBean.LIB_USE_N;
+        addLibraryItem(supabaseLibraryBean, basicCategory);
         addLibraryItem(admobLibraryBean, basicCategory);
         addLibraryItem(googleMapLibraryBean, basicCategory, false);
 
