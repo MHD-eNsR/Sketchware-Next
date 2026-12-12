@@ -126,11 +126,11 @@ public class ManageJavaCommandActivity extends BaseAppCompatActivity {
                     int position = item.second;
                     PopupMenu popupMenu = new PopupMenu(this, item.first);
                     var menu = popupMenu.getMenu();
-                    menu.add(Menu.NONE, 0, Menu.NONE, "Edit");
-                    menu.add(Menu.NONE, 1, Menu.NONE, "Delete");
-                    if (position != 0) menu.add(Menu.NONE, 2, Menu.NONE, "Move up");
+                    menu.add(Menu.NONE, 0, Menu.NONE, getString(R.string.ui_edit));
+                    menu.add(Menu.NONE, 1, Menu.NONE, getString(R.string.common_word_delete));
+                    if (position != 0) menu.add(Menu.NONE, 2, Menu.NONE, getString(R.string.ui_move_up));
                     if (position != adapter.getItemCount() - 1)
-                        menu.add(Menu.NONE, 3, Menu.NONE, "Move down");
+                        menu.add(Menu.NONE, 3, Menu.NONE, getString(R.string.ui_move_down));
 
                     popupMenu.setOnMenuItemClickListener(
                             itemMenu -> {

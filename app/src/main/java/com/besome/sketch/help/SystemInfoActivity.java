@@ -148,7 +148,7 @@ public class SystemInfoActivity extends BaseAppCompatActivity {
                 LinearLayout.LayoutParams.WRAP_CONTENT
         );
         cleanButton.setLayoutParams(btnParams);
-        cleanButton.setText("Clean Cache");
+        cleanButton.setText(getString(R.string.ui_clean_cache));
         cleanButton.setOnClickListener(v -> showClearCacheConfirmationDialog());
         layout.addView(cleanButton);
 
