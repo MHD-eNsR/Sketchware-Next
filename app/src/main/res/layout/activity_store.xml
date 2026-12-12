@@ -17,7 +17,7 @@
             android:layout_width="match_parent"
             android:layout_height="?attr/actionBarSize"
             app:navigationIcon="@drawable/abc_ic_ab_back_material"
-            app:title="Blocks &amp; Components Store"
+            app:title="@string/ui_blocks_components_store"
             app:titleTextAppearance="?attr/textAppearanceTitleLarge" />
 
         <!-- Header Controls: Tab Container -->

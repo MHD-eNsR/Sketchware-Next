@@ -262,7 +262,7 @@
                             <TextView
                                 android:layout_width="wrap_content"
                                 android:layout_height="wrap_content"
-                                android:text="Used on OAuth consent screen &amp; CLI"
+                                android:text="@string/ui_used_on_oauth_consent_screen_cli"
                                 android:textAppearance="?attr/textAppearanceLabelSmall"
                                 android:textColor="?attr/colorOnSurfaceVariant" />
                         </LinearLayout>
@@ -327,7 +327,7 @@
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
                             android:layout_marginStart="8dp"
-                            android:text="Gemini Web &amp; Mobile App Setup"
+                            android:text="@string/ui_gemini_web_mobile_app_setup"
                             android:textAppearance="?attr/textAppearanceTitleSmall"
                             android:textColor="?attr/colorOnSecondaryContainer" />
                     </LinearLayout>
@@ -337,7 +337,7 @@
                         android:layout_height="wrap_content"
                         android:layout_marginTop="8dp"
                         android:lineSpacingExtra="3dp"
-                        android:text="1. Open gemini.google.com → Settings → Connected Apps → Custom apps → Add a custom app (or gemini.google.com/devmode → Create new).\n2. Paste the MCP Server URL and click Next. OAuth 2.1 registers automatically — or expand Advanced features and paste the Client ID &amp; Access Token.\n3. On the Sketchware-Next consent screen, paste your Access Token and tap Allow &amp; Connect.\n4. In any Gemini chat (web or mobile), type @ and select Sketchware-Next."
+                        android:text="@string/ui_1_open_gemini_google_com_settings_connected_apps"
                         android:textAppearance="?attr/textAppearanceBodySmall"
                         android:textColor="?attr/colorOnSecondaryContainer"
                         android:textIsSelectable="true" />

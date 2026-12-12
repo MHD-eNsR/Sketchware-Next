@@ -69,7 +69,7 @@
                     android:id="@+id/explore_toolbar"
                     android:layout_width="match_parent"
                     android:layout_height="?attr/actionBarSize"
-                    app:title="Blocks &amp; Components Store"
+                    app:title="@string/ui_blocks_components_store"
                     app:titleTextAppearance="?attr/textAppearanceTitleLarge" />
 
                 <LinearLayout

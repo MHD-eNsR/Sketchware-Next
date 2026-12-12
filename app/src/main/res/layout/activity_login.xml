@@ -59,7 +59,7 @@
                 android:layout_height="wrap_content"
                 android:layout_marginTop="8dp"
                 android:gravity="center"
-                android:text="Sign in with your Google account to upload, manage, and share custom blocks &amp; components."
+                android:text="@string/ui_sign_in_with_your_google_account_to_upload_manag"
                 android:textAppearance="?attr/textAppearanceBodyMedium"
                 android:textColor="?attr/colorOnSurfaceVariant" />
 

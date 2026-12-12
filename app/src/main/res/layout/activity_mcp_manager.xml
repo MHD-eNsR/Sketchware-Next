@@ -71,7 +71,7 @@
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
                         android:layout_marginTop="8dp"
-                        android:text="The Model Context Protocol (MCP) connects external AI assistants (Gemini, Claude, Cursor, Windsurf, AI agents) directly to your active Sketchware project over secure HTTPS with built-in OAuth 2.1 &amp; token auth. Your AI assistant can inspect source code, modify UI layouts, run builds, and manage project files in real time."
+                        android:text="@string/ui_the_model_context_protocol_mcp_connects_external"
                         android:textAppearance="?attr/textAppearanceBodySmall"
                         android:textColor="?attr/colorOnSecondaryContainer" />
 
@@ -204,7 +204,7 @@
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
                         android:layout_marginTop="2dp"
-                        android:text="One-tap setup for Gemini App, Gemini CLI, Claude, Cursor, &amp; Windsurf"
+                        android:text="@string/ui_one_tap_setup_for_gemini_app_gemini_cli_claude_c"
                         android:textAppearance="?attr/textAppearanceBodySmall"
                         android:textColor="?attr/colorOnSurfaceVariant" />
 
@@ -291,7 +291,7 @@
                             android:layout_height="wrap_content"
                             android:layout_marginStart="12dp"
                             android:layout_weight="1"
-                            android:text="AI Action History &amp; Undo"
+                            android:text="@string/ui_ai_action_history_undo"
                             android:textAppearance="?attr/textAppearanceTitleMedium" />
 
                         <com.google.android.material.button.MaterialButton

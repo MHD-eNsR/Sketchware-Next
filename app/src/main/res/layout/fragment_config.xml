@@ -18,7 +18,7 @@
             android:layout_marginHorizontal="24dp"
             android:layout_marginTop="16dp"
             android:layout_marginBottom="8dp"
-            android:text="Logic &amp; Block Editor"
+            android:text="@string/ui_logic_block_editor"
             android:textAppearance="?attr/textAppearanceTitleMedium"
             android:textColor="?attr/colorPrimary" />
 
@@ -237,7 +237,7 @@
             android:layout_marginHorizontal="24dp"
             android:layout_marginTop="24dp"
             android:layout_marginBottom="8dp"
-            android:text="Building &amp; Installation"
+            android:text="@string/ui_building_installation"
             android:textAppearance="?attr/textAppearanceTitleMedium"
             android:textColor="?attr/colorPrimary" />
 
@@ -456,7 +456,7 @@
             android:layout_marginHorizontal="24dp"
             android:layout_marginTop="24dp"
             android:layout_marginBottom="8dp"
-            android:text="Backup &amp; Storage"
+            android:text="@string/ui_backup_storage"
             android:textAppearance="?attr/textAppearanceTitleMedium"
             android:textColor="?attr/colorPrimary" />
 

@@ -15,7 +15,7 @@
             android:id="@+id/type"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:hint="Type, e.g. ArrayList&lt;Data&gt;"
+            android:hint="@string/ui_type_e_g_arraylist_data"
             android:singleLine="true" />
     </com.google.android.material.textfield.TextInputLayout>
 

@@ -109,7 +109,9 @@ def main():
 
             def swap(match):
                 value = match.group(2)
-                key = key_for.get(value)
+                plain = (value.replace('&amp;', '&').replace('&lt;', '<').replace('&gt;', '>')
+                              .replace('&quot;', '"').replace('\\u0027', "'"))
+                key = key_for.get(value) or key_for.get(plain)
                 return match.group(1) + ('@string/' + key if key else value) + match.group(3)
 
             source = attr_re.sub(swap, source)

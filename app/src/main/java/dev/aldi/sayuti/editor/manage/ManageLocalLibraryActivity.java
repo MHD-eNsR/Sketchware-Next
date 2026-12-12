@@ -387,10 +387,10 @@ public class ManageLocalLibraryActivity extends BaseAppCompatActivity {
                     if (!pkg.isEmpty()) {
                         File configFile = new File(library.getLibraryDir(), "config");
                         sketchware.plus.utility.FileUtil.writeFile(configFile.getAbsolutePath(), pkg);
-                        SketchwareUtil.toast("Saved config for " + library.getName());
+                        SketchwareUtil.toast(getString(R.string.ui_saved_config_for) + library.getName());
                         loadLibraries();
                     } else {
-                        SketchwareUtil.toastError("Package name cannot be empty");
+                        SketchwareUtil.toastError(getString(R.string.ui_package_name_cannot_be_empty));
                     }
                 })
                 .setNegativeButton(Helper.getResString(R.string.common_word_cancel), null)

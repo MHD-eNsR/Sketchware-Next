@@ -167,14 +167,14 @@ public class ManageNativelibsActivity extends BaseAppCompatActivity implements V
 
         var dialog = new MaterialAlertDialogBuilder(this)
                 .setView(dialogBinding.getRoot())
-                .setTitle("Create a new folder")
-                .setMessage("Enter the name of the new folder")
+                .setTitle(getString(R.string.ui_create_a_new_folder))
+                .setMessage(getString(R.string.ui_enter_the_name_of_the_new_folder))
                 .setNegativeButton(getString(R.string.common_word_cancel),  (dialogInterface, i) -> dialogInterface.dismiss())
                 .setPositiveButton(getString(R.string.common_word_create),  null)
                 .create();
 
         dialogBinding.chipGroupTypes.setVisibility(View.GONE);
-        textInputLayout.setHint("Folder name");
+        textInputLayout.setHint(getString(R.string.ui_folder_name));
 
         inputText.addTextChangedListener(new TextWatcher() {
             @Override
@@ -198,7 +198,7 @@ public class ManageNativelibsActivity extends BaseAppCompatActivity implements V
                 String name = Helper.getText(inputText);
 
                 if (name.isEmpty()) {
-                    textInputLayout.setError("Invalid folder name");
+                    textInputLayout.setError(getString(R.string.ui_invalid_folder_name));
                     return;
                 }
                 textInputLayout.setError(null);
@@ -206,7 +206,7 @@ public class ManageNativelibsActivity extends BaseAppCompatActivity implements V
                 String path = fpu.getPathNativelibs(numProj) + "/" + name;
 
                 if (FileUtil.isExistFile(path)) {
-                    textInputLayout.setError("Folder already exists");
+                    textInputLayout.setError(getString(R.string.ui_folder_already_exists));
                     return;
                 }
                 textInputLayout.setError(null);
