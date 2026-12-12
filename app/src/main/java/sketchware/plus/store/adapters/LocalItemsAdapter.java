@@ -1,5 +1,6 @@
 package sketchware.plus.store.adapters;
 
+import mod.hey.studios.util.Helper;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
@@ -61,7 +62,7 @@ public class LocalItemsAdapter extends RecyclerView.Adapter<LocalItemsAdapter.Vi
     public void onBindViewHolder(@NonNull ViewHolder holder, int position) {
         LocalItem item = items.get(position);
         holder.tvLocalName.setText(item.getName());
-        holder.tvLocalType.setText("Local " + (item.getType() != null ? item.getType().toLowerCase() : "item"));
+        holder.tvLocalType.setText(Helper.getResString(R.string.ui_local) + (item.getType() != null ? item.getType().toLowerCase() : "item"));
         holder.cbSelect.setChecked(item.isSelected());
 
         View.OnClickListener clickListener = v -> {

@@ -245,7 +245,7 @@ public class CustomBlocksDialog {
         try {
             Color.parseColor(color);
         } catch (IllegalArgumentException e) {
-            binding.color.setError("Invalid hexadecimal color");
+            binding.color.setError(Helper.getResString(R.string.ui_invalid_hexadecimal_color));
             binding.color.requestFocus();
             return false;
         }
@@ -372,9 +372,9 @@ public class CustomBlocksDialog {
                         binding.checkBox.setChecked(reversedState);
                         block.isSelected = reversedState;
                     } else if (blockInfo.equals("Missing")) {
-                        SketchwareUtil.toastError("This block is Missing");
+                        SketchwareUtil.toastError(Helper.getResString(R.string.ui_this_block_is_missing));
                     } else {
-                        SketchwareUtil.toastError("This block already exists in your collection");
+                        SketchwareUtil.toastError(Helper.getResString(R.string.ui_this_block_already_exists_in_your_collection));
                     }
                 });
             }

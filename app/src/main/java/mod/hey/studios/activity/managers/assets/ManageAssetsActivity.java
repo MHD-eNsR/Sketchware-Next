@@ -120,7 +120,7 @@ public class ManageAssetsActivity extends BaseAppCompatActivity {
         var dialog = new MaterialAlertDialogBuilder(this)
                 .setView(dialogBinding.getRoot())
                 .setTitle(R.string.ui_create_new)
-                .setMessage("If you're creating a file, make sure to add an extension.")
+                .setMessage(getString(R.string.ui_if_you_re_creating_a_file_make_sure_to_add_an_ex))
                 .setNegativeButton(getString(R.string.common_word_cancel),  (dialogInterface, i) -> dialogInterface.dismiss())
                 .setPositiveButton(getString(R.string.common_word_create),  null)
                 .create();
@@ -165,7 +165,7 @@ public class ManageAssetsActivity extends BaseAppCompatActivity {
         FilePickerOptions options = new FilePickerOptions();
         options.setSelectionMode(SelectionMode.BOTH);
         options.setMultipleSelection(true);
-        options.setTitle("Select an asset file");
+        options.setTitle(getString(R.string.ui_select_an_asset_file));
 
         FilePickerCallback callback = new FilePickerCallback() {
             @Override
@@ -175,7 +175,7 @@ public class ManageAssetsActivity extends BaseAppCompatActivity {
                         FileUtil.copyDirectory(file, new File(current_path, file.getName()));
                         refresh();
                     } catch (IOException e) {
-                        SketchwareUtil.toastError("Couldn't import file! [" + e.getMessage() + "]");
+                        SketchwareUtil.toastError(getString(R.string.ui_couldn_t_import_file) + e.getMessage() + "]");
                     }
                 }
             }

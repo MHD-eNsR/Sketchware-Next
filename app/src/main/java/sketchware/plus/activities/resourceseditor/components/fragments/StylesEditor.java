@@ -129,14 +129,14 @@ public class StylesEditor extends Fragment {
     public void showAddStyleDialog() {
         MaterialAlertDialogBuilder dialog = new MaterialAlertDialogBuilder(requireActivity());
         StyleEditorAddBinding binding = StyleEditorAddBinding.inflate(getLayoutInflater());
-        dialog.setTitle("Create new style");
+        dialog.setTitle(getString(R.string.ui_create_new_style));
         dialog.setPositiveButton(getString(R.string.common_word_create),  (d, which) -> {
             String styleName = Objects.requireNonNull(binding.styleName.getText()).toString();
             String parent = Objects.requireNonNull(binding.styleParent.getText()).toString();
             String header = Objects.requireNonNull(binding.styleHeaderInput.getText()).toString();
 
             if (styleName.isEmpty()) {
-                SketchwareUtil.toastError("Style name Input is Empty");
+                SketchwareUtil.toastError(getString(R.string.ui_style_name_input_is_empty));
                 return;
             }
 
@@ -171,14 +171,14 @@ public class StylesEditor extends Fragment {
             binding.styleHeaderInput.setText(notesMap.get(position));
         }
 
-        dialog.setTitle("Edit style");
+        dialog.setTitle(getString(R.string.ui_edit_style));
         dialog.setPositiveButton(getString(R.string.ui_edit),  (d, which) -> {
             String styleName = Objects.requireNonNull(binding.styleName.getText()).toString();
             String parent = Objects.requireNonNull(binding.styleParent.getText()).toString();
             String header = Objects.requireNonNull(binding.styleHeaderInput.getText()).toString();
 
             if (styleName.isEmpty()) {
-                SketchwareUtil.toastError("Style name Input is Empty");
+                SketchwareUtil.toastError(getString(R.string.ui_style_name_input_is_empty));
                 return;
             }
 

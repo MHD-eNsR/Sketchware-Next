@@ -54,7 +54,7 @@ public class IconSelectorDialog {
         }
 
         builder = new MaterialAlertDialogBuilder(activity)
-                .setTitle("Select an icon")
+                .setTitle(Helper.getResString(R.string.ui_select_an_icon))
                 .setView(dialogBinding.getRoot())
                 .setNegativeButton(Helper.getResString(R.string.common_word_cancel),  (dialog, which) -> dialog.dismiss())
                 .create();

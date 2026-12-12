@@ -303,7 +303,7 @@ public class ImportIconActivity extends BaseAppCompatActivity implements IconAda
 
         var dialog = new MaterialAlertDialogBuilder(this)
                 .setView(dialogBinding.getRoot())
-                .setTitle("Filter icons")
+                .setTitle(getString(R.string.ui_filter_icons))
                 .setNegativeButton(getString(R.string.common_word_cancel),  (dialogInterface, i) -> dialogInterface.dismiss())
                 .setPositiveButton(getString(R.string.ui_apply),  null)
                 .create();

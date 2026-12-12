@@ -115,7 +115,7 @@ public class ComponentSpecialist extends BaseSpecialist {
                     : "Add " + actualCount + " " + typeStr + " components with base ID '" + id + "'?";
 
             new MaterialAlertDialogBuilder(getContext())
-                    .setTitle("Add Component(s)")
+                    .setTitle(Helper.getResString(R.string.ui_add_component_s))
                     .setMessage(message)
                     .setPositiveButton(Helper.getResString(R.string.ui_add),  (dialog, which) -> {
                         log("[ComponentSpecialist.applyAddComponent] User confirmed adding component(s)");

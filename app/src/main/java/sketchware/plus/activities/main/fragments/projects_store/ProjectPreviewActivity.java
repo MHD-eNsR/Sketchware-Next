@@ -1,5 +1,6 @@
 package sketchware.plus.activities.main.fragments.projects_store;
 
+import sketchware.next.R;
 import android.content.Intent;
 import android.net.Uri;
 import android.os.Bundle;
@@ -69,11 +70,11 @@ public class ProjectPreviewActivity extends BaseAppCompatActivity {
 
         addChip(project.getCategory());
 
-        binding.downloads.setText("Downloads: " + project.getDownloads());
-        binding.filesize.setText("Size: " + project.getProjectSize());
-        binding.timestamp.setText("Released: " + DateFormat.getDateInstance().format(new Date(Long.parseLong(project.getPublishedTimestamp()))));
+        binding.downloads.setText(getString(R.string.ui_downloads) + project.getDownloads());
+        binding.filesize.setText(getString(R.string.ui_size_2) + project.getProjectSize());
+        binding.timestamp.setText(getString(R.string.ui_released) + DateFormat.getDateInstance().format(new Date(Long.parseLong(project.getPublishedTimestamp()))));
         binding.btnComments.setOnClickListener(v -> openCommentsSheet());
-        binding.btnDownload.setOnClickListener(v -> SketchwareUtil.toastError("Downloading projects is unavailable right now!"));
+        binding.btnDownload.setOnClickListener(v -> SketchwareUtil.toastError(getString(R.string.ui_downloading_projects_is_unavailable_right_now)));
         binding.btnOpenIn.setOnClickListener(v -> openProject());
         binding.btnBack.setOnClickListener(v -> finish());
 

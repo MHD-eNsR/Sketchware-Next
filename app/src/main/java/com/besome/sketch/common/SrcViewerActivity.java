@@ -196,7 +196,7 @@ public class SrcViewerActivity extends BaseAppCompatActivity {
                 Gravity.CENTER));
 
         new MaterialAlertDialogBuilder(this)
-                .setTitle("Select font size")
+                .setTitle(getString(R.string.ui_select_font_size))
                 .setIcon(R.drawable.ic_mtrl_formattext)
                 .setView(layout)
                 .setPositiveButton(getString(R.string.ui_apply),  (dialog, which) -> {

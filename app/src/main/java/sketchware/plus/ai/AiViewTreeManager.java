@@ -1,5 +1,7 @@
 package sketchware.plus.ai;
 
+import mod.hey.studios.util.Helper;
+import sketchware.next.R;
 import com.besome.sketch.beans.LayoutBean;
 import com.besome.sketch.beans.ViewBean;
 import org.json.JSONArray;
@@ -119,7 +121,7 @@ public class AiViewTreeManager {
         } catch (Exception e) {
             log("Error processing AI action: " + e.getMessage());
             android.util.Log.e("SketchwarePlusAI", "Error processing AI action: " + e.getMessage(), e);
-            SketchwareUtil.toastError("Action processing failed: " + e.getMessage());
+            SketchwareUtil.toastError(Helper.getResString(R.string.ui_action_processing_failed) + e.getMessage());
         }
     }
 
@@ -159,7 +161,7 @@ public class AiViewTreeManager {
                     applyAttributesWithWhitelist(target, actionObj.optJSONObject("attributes"));
                 } else {
                     log("UPDATE ERROR: View " + id + " not found");
-                    SketchwareUtil.toastError("Bridge: View " + id + " not found!");
+                    SketchwareUtil.toastError(Helper.getResString(R.string.ui_bridge_view) + id + " not found!");
                 }
                 break;
 

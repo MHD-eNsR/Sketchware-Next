@@ -172,24 +172,24 @@ public class IncludeBuiltInLibrariesActivity extends BaseAppCompatActivity {
         setSupportActionBar(binding.toolbar);
         Objects.requireNonNull(getSupportActionBar()).setDisplayShowTitleEnabled(true);
         getSupportActionBar().setDisplayHomeAsUpEnabled(true);
-        getSupportActionBar().setTitle("Include built-in libraries");
+        getSupportActionBar().setTitle(getString(R.string.ui_include_built_in_libraries));
         binding.toolbar.setNavigationOnClickListener(view -> onBackPressed());
 
         binding.tvEnable.setText(Helper.getResString(R.string.design_library_settings_title_enabled));
 
-        binding.excludeLibrary.setText("Include library");
+        binding.excludeLibrary.setText(getString(R.string.ui_include_library));
 
         ViewGroup noContentLayout = binding.noContent;
         if (noContentLayout.getChildCount() >= 2) {
             if (noContentLayout.getChildAt(0) instanceof TextView tv1) {
-                tv1.setText("No included built-in libraries found");
+                tv1.setText(getString(R.string.ui_no_included_built_in_libraries_found));
             }
             if (noContentLayout.getChildAt(1) instanceof TextView tv2) {
                 tv2.setText(getString(R.string.ui_enable_this_feature_if_disabled_and_tap_the_floa));
             }
         }
 
-        binding.tvTitle.setText("Included built-in libraries");
+        binding.tvTitle.setText(getString(R.string.ui_included_built_in_libraries));
 
         ViewGroup actualContentLayout = binding.actualContent;
         View lastChild = actualContentLayout.getChildAt(actualContentLayout.getChildCount() - 1);
@@ -317,7 +317,7 @@ public class IncludeBuiltInLibrariesActivity extends BaseAppCompatActivity {
         DialogSelectLibrariesBinding binding = DialogSelectLibrariesBinding.inflate(getLayoutInflater());
 
         MaterialAlertDialogBuilder dialog = new MaterialAlertDialogBuilder(this);
-        dialog.setTitle("Select built-in libraries to include");
+        dialog.setTitle(getString(R.string.ui_select_built_in_libraries_to_include));
 
         TypedArray typedArray = obtainStyledAttributes(null, new int[0]);
         try {

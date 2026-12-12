@@ -84,7 +84,7 @@ public class GetKeyStoreCredentialsDialog {
                     ));
                 }
             } else {
-                SketchwareUtil.toastError("Keystore not found");
+                SketchwareUtil.toastError(Helper.getResString(R.string.ui_keystore_not_found));
             }
         } else if (mode == SigningMode.TESTKEY) {
             dialogInterface.dismiss();
@@ -99,7 +99,7 @@ public class GetKeyStoreCredentialsDialog {
         boolean isValid = true;
 
         if (TextUtils.isEmpty(binding.etAlias.getText())) {
-            binding.tilAlias.setError("Alias can't be empty");
+            binding.tilAlias.setError(Helper.getResString(R.string.ui_alias_can_t_be_empty));
             isValid = false;
         } else {
             binding.tilAlias.setError(null);

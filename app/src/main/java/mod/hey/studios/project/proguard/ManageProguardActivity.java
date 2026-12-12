@@ -59,7 +59,7 @@ public class ManageProguardActivity extends BaseAppCompatActivity
         }
 
         MaterialAlertDialogBuilder bld = new MaterialAlertDialogBuilder(this);
-        bld.setTitle("Select Local libraries");
+        bld.setTitle(getString(R.string.ui_select_local_libraries));
         bld.setMultiChoiceItems(
                 libraries,
                 enabledLibraries,
@@ -143,7 +143,7 @@ public class ManageProguardActivity extends BaseAppCompatActivity
         setSupportActionBar(binding.toolbar);
         getSupportActionBar().setDisplayShowTitleEnabled(true);
         getSupportActionBar().setDisplayHomeAsUpEnabled(true);
-        getSupportActionBar().setTitle("Code Shrinking Manager");
+        getSupportActionBar().setTitle(getString(R.string.ui_code_shrinking_manager));
         binding.toolbar.setNavigationOnClickListener(view -> onBackPressed());
     }
 }

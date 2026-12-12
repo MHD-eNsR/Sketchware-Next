@@ -1,5 +1,6 @@
 package sketchware.plus.activities.editor.command.adapters;
 
+import mod.hey.studios.util.Helper;
 import android.util.Pair;
 import android.view.LayoutInflater;
 import android.view.View;
@@ -73,7 +74,7 @@ public class JavaCommandAdapter
                     CommandBlock.getInputName(
                             item.get("input") != null ? item.get("input").toString() : ""));
             binding.tvName.setSingleLine(true);
-            binding.tvValue.setText("Reference: " + item.get("reference").toString());
+            binding.tvValue.setText(Helper.getResString(R.string.ui_reference_2) + item.get("reference").toString());
             binding.tvValue.setSingleLine(true);
             binding.imgLeftIcon.setImageResource(R.drawable.ic_mtrl_java);
             binding.getRoot()
