@@ -83,7 +83,7 @@
     <string name="design_library_admob_title_banner">إعلان بانر</string>
     <string name="design_library_admob_title_interstitial">إعلان بين الشاشات</string>
     <string name="design_library_admob_button_goto_setting">افتح إعدادات AdMob</string>
-    <string name="design_library_admob_button_manual_add_to_adunit">إضافة يدوي</string>
+    <string name="design_library_admob_button_manual_add_to_adunit">ضيفها يدوي</string>
     <string name="design_library_admob_button_set_test_device">إضافة أجهزة اختبار</string>
     <string name="design_library_admob_button_goto_console">افتح AdMob Console</string>
     <string name="design_library_admob_dialog_set_test_device_title">أجهزة الاختبار</string>
@@ -146,7 +146,7 @@
     <string name="local_library_manager_dependency_info">هتلاقي الاعتمادية في GitHub غالبًا في ملف Readme</string>
     <string name="local_library_manager_skip_downloading_dependencies">تخطي تنزيل الاعتماديات الفرعية</string>
     <string name="lib_downloader_title">تنزيل مكتبة</string>
-    <string name="lib_downloader_hint">ادخل الاعتمادية</string>
+    <string name="lib_downloader_hint">اكتب اسم المكتبة أو الاعتمادية</string>
     <string name="lib_downloader_searching">بيدوّر في المستودعات…</string>
     <string name="lib_downloader_retry">جرّب تاني</string>
     <string name="lib_downloader_close">إغلاق</string>
@@ -172,7 +172,7 @@
     <string name="system_settings_title_ai_fetch_models">جلب الموديلات المتاحة</string>
     <string name="settings_appearance_theme_light">المظهر الفاتح</string>
     <string name="settings_appearance_theme_dark">المظهر الغامق</string>
-    <string name="settings_appearance_theme">ثيم Sketchware</string>
+    <string name="settings_appearance_theme">ثيم Sketchware-Next</string>
     <string name="settings_events_manager">مدير الأحداث</string>
     <string name="settings_block_selector">مدير اختيار البلوكات</string>
     <string name="settings_events_manager_listeners">المستمعين</string>
@@ -359,7 +359,7 @@
     <string name="logic_editor_title_select_component_objectanimator">اختار مكوّن ObjectAnimator</string>
     <string name="logic_editor_title_select_animator_repeat_mode">اختار وضع التكرار</string>
     <string name="logic_editor_title_select_animator_interpolator">اختار الانتربوليتور</string>
-    <string name="logic_editor_title_select_visibility">اختار الظهور</string>
+    <string name="logic_editor_title_select_visibility">اختار حالة الظهور</string>
     <string name="logic_editor_title_select_cache_mode">اختار وضع الكاش</string>
     <string name="logic_editor_title_select_animator_target_property">اختار الخاصية المستهدفة</string>
     <string name="logic_editor_title_select_component_gyroscope">اختار مكوّن الجيروسكوب</string>
@@ -379,7 +379,7 @@
     <string name="logic_editor_title_mapview_marker_color">اختار لون العلامة</string>
     <string name="logic_editor_title_select_activity">اختار شاشة</string>
     <string name="developer_tools_component_message_export">متأكد إنك عايز تصدّر %s</string>
-    <string name="developer_tools_component_success_message_export">تم التصدير بنجاح إلى
+    <string name="developer_tools_component_success_message_export">اتصدّر بنجاح إلى
 %s</string>
     <string name="event_title_edit_component">تعديل مكوّن</string>
     <string name="event_title_add_new_component">إضافة مكوّن جديد</string>
@@ -407,7 +407,7 @@
     <string name="overlay_permission_message">عشان نظهر مؤشر البناء العائم وSketchware-Next في الخلفية ادي الصلاحية دي</string>
     <string name="overlay_permission_grant">اسمح بالصلاحية</string>
     <string name="settings_appearance">المظهر</string>
-    <string name="settings_appearance_description">غيّر شكل Sketchware</string>
+    <string name="settings_appearance_description">غيّر شكل Sketchware-Next</string>
     <string name="change_launcher_activity_dialog_title">شاشة البداية</string>
     <string name="delete_custom_activity_dialog_title">حذف الشاشة</string>
     <string name="delete_custom_activity_dialog_message">كل حاجة متعلقة بـ %1$s هتتشال
@@ -535,7 +535,7 @@ Firebase ممكن ميعملش صح لو غيّرت اسم الحزمة</string>
     <string name="view_widget_delete_description">متأكد إنك عايز تحذف العرض والعناصر اللي جواه
 تقدر ترجع في الخطوة دي</string>
     <string name="property_group_basic">أساسي</string>
-    <string name="property_group_recent">الأخيرة</string>
+    <string name="property_group_recent">المستخدمة قريب</string>
     <string name="property_group_event">الحدث</string>
     <string name="common_word_see_all">شوف الكل</string>
     <string name="common_signin_button_text_long">تسجيل الدخول بـ Google</string>
@@ -580,7 +580,7 @@ Firebase ممكن ميعملش صح لو غيّرت اسم الحزمة</string>
 مش هتقدر ترجع في الخطوة دي</string>
     <string name="picker_color_already_exist">اللون ده موجود بالفعل</string>
     <string name="myprojects_export_project_actionbar_title">تصدير المشروع</string>
-    <string name="sign_apk_title_export_apk_file">تم إنشاء ملف APK</string>
+    <string name="sign_apk_title_export_apk_file">ملف APK اتعمل</string>
     <string name="myprojects_export_src_title_email_subject">%s الكود المصدري لـ Android Studio</string>
     <string name="myprojects_export_src_title_email_body">الملف المرفق: %s</string>
     <string name="myprojects_export_src_chooser_title_email">اختار تطبيق الإيميل</string>
@@ -641,7 +641,7 @@ Firebase ممكن ميعملش صح لو غيّرت اسم الحزمة</string>
     <string name="design_library_description_admob">استخدم Google AdMob</string>
     <string name="design_library_description_google_map">استخدم Google Map</string>
     <string name="text_subtitle_menu_local_library">إضافة مكتبات محلية</string>
-    <string name="design_drawer_menu_nativelibs_subtitle">إضافة مكتبات نيتف (so)</string>
+    <string name="design_drawer_menu_nativelibs_subtitle">إضافة مكتبات نيتف so</string>
     <string name="design_library_description_supabase">بيضيف مكتبات Supabase الرسمية للبناء اللي بيتولّد</string>
     <string name="design_library_firebase_title_firebase">Firebase</string>
     <string name="design_library_admob_title_admob">AdMob</string>
@@ -672,7 +672,7 @@ Firebase ممكن ميعملش صح لو غيّرت اسم الحزمة</string>
     <string name="component_description_bluetooth_connect">البلوتوث بيستخدم للاتصال بجهاز تاني</string>
     <string name="component_description_location_manager">مدير الموقع بيجيب بيانات موقعك الحالي</string>
     <string name="component_description_video_ad">إعلان الفيديو بيضيف إعلانات فيديو</string>
-    <string name="component_description_progress_dialog">نافذة تقدم بشكل منبثق</string>
+    <string name="component_description_progress_dialog">نافذة تقدم منبثقة</string>
     <string name="component_description_date_picker_dialog">نافذة لاختيار التاريخ</string>
     <string name="component_description_time_picker_dialog">نافذة لاختيار الوقت</string>
     <string name="component_description_notification">إنشاء إشعار</string>
@@ -693,7 +693,7 @@ Firebase ممكن ميعملش صح لو غيّرت اسم الحزمة</string>
     <string name="system_information_system_resolution">دقة النظام</string>
     <string name="lib_downloader_cancelled">التنزيل اتلغى</string>
     <string name="lib_downloader_dexing_indeterminate">بيتحوّل %1$s…</string>
-    <string name="lib_downloader_err_please_enter">ادخل الاعتمادية</string>
+    <string name="lib_downloader_err_please_enter">اكتب اسم المكتبة أو الاعتمادية</string>
     <string name="lib_downloader_err_invalid_format">صيغة الاعتمادية غلط</string>
     <string name="lib_downloader_downloading_file">بينزّل %1$s</string>
     <string name="lib_downloader_size_formatted">%1$s من %2$s</string>
