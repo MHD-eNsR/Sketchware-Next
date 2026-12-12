@@ -547,7 +547,7 @@ public class SkAssistantFragment extends Fragment {
         }
 
         new MaterialAlertDialogBuilder(getContext())
-                .setTitle("Model Effort")
+                .setTitle(getString(R.string.ui_model_effort))
                 .setSingleChoiceItems(entries, selectedIndex, (dialog, which) -> {
                     HapticManager.vibrateSwitch(btnEffortSetting, true);
                     aiPref.edit().putString("P12I9", values[which]).apply();

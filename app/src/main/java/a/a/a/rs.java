@@ -184,7 +184,7 @@ public class rs extends qA implements View.OnClickListener, MoreblockImporterDia
         Context context = requireContext();
 
         ProgressDialog progressDialog = new ProgressDialog(context);
-        progressDialog.setMessage("Preparing source code...");
+        progressDialog.setMessage(Helper.getResString(R.string.ui_preparing_source_code));
         progressDialog.setCancelable(false);
         progressDialog.show();
 

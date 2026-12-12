@@ -1,5 +1,6 @@
 package mod.hey.studios.editor.manage.block.v2;
 
+import mod.hey.studios.util.Helper;
 import static com.google.android.material.color.MaterialColors.harmonizeWithPrimary;
 
 import android.content.Context;
@@ -174,7 +175,7 @@ public class BlockLoader {
                                             try {
                                                 info.setPaletteColor((Integer) paletteColor);
                                             } catch (IllegalArgumentException e) {
-                                                SketchwareUtil.toastError("Invalid color in Custom Block palette #" + (j + 1));
+                                                SketchwareUtil.toastError(Helper.getResString(R.string.ui_invalid_color_in_custom_block_palette) + (j + 1));
                                             }
                                         } else {
                                             SketchwareUtil.toastError("Invalid color value type in Custom Block palette #" + (j + 1));

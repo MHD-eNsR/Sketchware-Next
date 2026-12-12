@@ -116,6 +116,7 @@ def main():
                     path.write_text(source, encoding='utf-8')
 
     java_patterns = []
+    helper_patterns = []
     for text, key in key_for.items():
         quoted = re.escape(text)
         patterns = []
@@ -137,17 +138,43 @@ def main():
                              '%s(getString(R.string.%s) +' % (helper, key)))
         java_patterns.append((text, patterns))
 
+        hp = []
+        for method in ID_METHODS:
+            hp.append((re.compile(r'\b%s\s*\(\s*"%s"\s*\)' % (method, quoted)),
+                       '%s(Helper.getResString(R.string.%s))' % (method, key)))
+            hp.append((re.compile(r'\b%s\s*\(\s*"%s"\s*,' % (method, quoted)),
+                       '%s(Helper.getResString(R.string.%s), ' % (method, key)))
+            hp.append((re.compile(r'\b%s\s*\(\s*"%s"\s*\+' % (method, quoted)),
+                       '%s(Helper.getResString(R.string.%s) +' % (method, key)))
+        hp.append((re.compile(r'(Toast\.makeText\([^,]+,\s*)"%s"' % quoted),
+                   lambda m, k=key: m.group(1) + 'Helper.getResString(R.string.' + k + ')'))
+        for helper in ('toast', 'toastError'):
+            hp.append((re.compile(r'\b%s\(\s*"%s"\s*\)' % (helper, quoted)),
+                       '%s(Helper.getResString(R.string.%s))' % (helper, key)))
+            hp.append((re.compile(r'\b%s\(\s*"%s"\s*,' % (helper, quoted)),
+                       '%s(Helper.getResString(R.string.%s), ' % (helper, key)))
+            hp.append((re.compile(r'\b%s\(\s*"%s"\s*\+' % (helper, quoted)),
+                       '%s(Helper.getResString(R.string.%s) +' % (helper, key)))
+        helper_patterns.append((text, hp))
+
     for path in sorted(list(JAVA.rglob('*.java')) + list(JAVA.rglob('*.kt'))):
         source = path.read_text(encoding='utf-8', errors='ignore')
         original = source
         is_ui = any(base in source for base in UI_BASES)
-        if not is_ui:
-            continue
-        for text, (patterns) in java_patterns:
+        active = java_patterns if is_ui else helper_patterns
+        for text, patterns in active:
             if text not in source:
                 continue
             for pattern, replacement in patterns:
                 source = pattern.sub(replacement, source)
+        if not is_ui and source != original and 'Helper.getResString' in source \
+                and 'import mod.hey.studios.util.Helper;' not in source:
+            lines = source.split('\n')
+            for i, line in enumerate(lines):
+                if line.startswith('import '):
+                    lines.insert(i, 'import mod.hey.studios.util.Helper;')
+                    break
+            source = '\n'.join(lines)
         if source != original:
             changed.append(str(path.relative_to(ROOT)))
             if not dry:

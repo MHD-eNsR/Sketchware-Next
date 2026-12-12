@@ -209,8 +209,8 @@ public class EventsManagerDetailsFragment extends qA {
                 new MaterialAlertDialogBuilder(requireContext())
                         .setTitle((String) dataArray.get(position).get("name"))
                         .setMessage("Delete this event?")
-                        .setPositiveButton("Delete", (dialog, i) -> deleteItem(position))
-                        .setNeutralButton("Edit", (dialog, i) -> {
+                        .setPositiveButton(Helper.getResString(R.string.common_word_delete),  (dialog, i) -> deleteItem(position))
+                        .setNeutralButton(Helper.getResString(R.string.ui_edit),  (dialog, i) -> {
                             Bundle args = new Bundle();
                             args.putString("lis_name", listName);
                             args.putString("event", (String) dataArray.get(position).get("name"));
@@ -227,7 +227,7 @@ public class EventsManagerDetailsFragment extends qA {
                             fragment.setArguments(args);
                             openFragment(fragment);
                         })
-                        .setNegativeButton("Cancel", (di, i) -> di.dismiss())
+                        .setNegativeButton(Helper.getResString(R.string.common_word_cancel),  (di, i) -> di.dismiss())
                         .show();
                 return true;
             });

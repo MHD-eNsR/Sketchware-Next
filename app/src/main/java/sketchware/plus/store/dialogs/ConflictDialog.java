@@ -1,5 +1,6 @@
 package sketchware.plus.store.dialogs;
 
+import mod.hey.studios.util.Helper;
 import android.content.Context;
 
 import com.google.android.material.dialog.MaterialAlertDialogBuilder;
@@ -23,7 +24,7 @@ public class ConflictDialog {
                 .setPositiveButton("Replace", (dialog, which) -> {
                     if (listener != null) listener.onResolved(ConflictAction.REPLACE);
                 })
-                .setNegativeButton("Rename", (dialog, which) -> {
+                .setNegativeButton(Helper.getResString(R.string.ui_rename),  (dialog, which) -> {
                     if (listener != null) listener.onResolved(ConflictAction.RENAME);
                 })
                 .setNeutralButton("Skip", (dialog, which) -> {

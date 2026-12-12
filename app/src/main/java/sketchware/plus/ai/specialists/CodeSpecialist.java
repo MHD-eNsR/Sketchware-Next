@@ -1,5 +1,6 @@
 package sketchware.plus.ai.specialists;
 
+import mod.hey.studios.util.Helper;
 import android.app.Activity;
 import android.content.Context;
 import android.graphics.Typeface;
@@ -636,7 +637,7 @@ public class CodeSpecialist extends BaseSpecialist {
             new MaterialAlertDialogBuilder(context)
                     .setTitle("AI Logic Change Confirmation")
                     .setView(scrollView)
-                    .setPositiveButton("Apply Logic", (dialog, which) -> {
+                    .setPositiveButton(Helper.getResString(R.string.ui_apply_logic),  (dialog, which) -> {
                         log("[CodeSpecialist.applyLogicIrWithGuardrails] Step 4: User APPROVED logic change dialog.");
                         fragment.undoSnapshot = new ProjectSnapshot(getScId(), getProjectFile() != null ? getProjectFile().getXmlName() : "main.xml");
                         fragment.setUndoVisible(true);
@@ -663,7 +664,7 @@ public class CodeSpecialist extends BaseSpecialist {
                             }
                         }
                     })
-                    .setNegativeButton("Reject", (dialog, which) -> {
+                    .setNegativeButton(Helper.getResString(R.string.ui_reject),  (dialog, which) -> {
                         log("[CodeSpecialist.applyLogicIrWithGuardrails] User REJECTED logic change dialog.");
                         fragment.addSystemMessage(" Logic modification rejected by user.");
                     })

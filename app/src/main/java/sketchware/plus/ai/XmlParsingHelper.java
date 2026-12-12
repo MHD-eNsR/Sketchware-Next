@@ -1,5 +1,6 @@
 package sketchware.plus.ai;
 
+import mod.hey.studios.util.Helper;
 import android.content.Context;
 
 import com.google.android.material.dialog.MaterialAlertDialogBuilder;
@@ -54,10 +55,10 @@ public class XmlParsingHelper {
             Context context = fragment.getContext();
             if (context == null) return;
             new MaterialAlertDialogBuilder(context)
-                    .setTitle("Parse Error")
+                    .setTitle(Helper.getResString(R.string.ui_parse_error))
                     .setMessage(errorMessage)
-                    .setPositiveButton("Fix", (d, w) -> layoutSpecialist.applyXml(editedXml, targetXmlName))
-                    .setNegativeButton("Close", null)
+                    .setPositiveButton(Helper.getResString(R.string.ui_fix),  (d, w) -> layoutSpecialist.applyXml(editedXml, targetXmlName))
+                    .setNegativeButton(Helper.getResString(R.string.common_word_close),  null)
                     .show();
         }
     }

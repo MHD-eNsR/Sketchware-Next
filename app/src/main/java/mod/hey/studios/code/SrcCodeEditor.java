@@ -117,7 +117,7 @@ public class SrcCodeEditor extends BaseAppCompatActivity implements SkAssistantD
                 FileUtil.writeFile(contentPath, newCodeText);
             }
         }
-        SketchwareUtil.toast("Applied changes to code editor");
+        SketchwareUtil.toast(getString(R.string.ui_applied_changes_to_code_editor));
     }
 
     @Override
@@ -358,7 +358,7 @@ public class SrcCodeEditor extends BaseAppCompatActivity implements SkAssistantD
                 .map(pair -> pair.first)
                 .toArray(String[]::new);
         new MaterialAlertDialogBuilder(activity)
-                .setTitle("Select Theme")
+                .setTitle(getString(R.string.ui_select_theme))
                 .setSingleChoiceItems(themeItems, selectedThemeIndex, listener)
                 .setNegativeButton(R.string.common_word_cancel, null)
                 .show();
@@ -372,7 +372,7 @@ public class SrcCodeEditor extends BaseAppCompatActivity implements SkAssistantD
         };
 
         new MaterialAlertDialogBuilder(activity)
-                .setTitle("Select Language")
+                .setTitle(getString(R.string.ui_select_language))
                 .setSingleChoiceItems(languagesList, languageId, listener)
                 .setNegativeButton(R.string.common_word_cancel, null)
                 .show();
@@ -493,7 +493,7 @@ public class SrcCodeEditor extends BaseAppCompatActivity implements SkAssistantD
                     runOnUiThread(() -> {
                         if (isFinishing() || isDestroyed()) return;
                         displayManifest(snapshot, saved.baseline, generated, saved.edited);
-                        new MaterialAlertDialogBuilder(this).setTitle("Review saved manifest edits")
+                        new MaterialAlertDialogBuilder(this).setTitle(getString(R.string.ui_review_saved_manifest_edits))
                                 .setMessage(conflict.getMessage() + "\n\nYou are viewing the last saved XML. Undo the conflicting edit and save to merge again.")
                                 .setPositiveButton(android.R.string.ok, null).show();
                     });
@@ -506,7 +506,7 @@ public class SrcCodeEditor extends BaseAppCompatActivity implements SkAssistantD
                 runOnUiThread(() -> {
                     if (isFinishing() || isDestroyed()) return;
                     h();
-                    new MaterialAlertDialogBuilder(this).setTitle("Could not open manifest")
+                    new MaterialAlertDialogBuilder(this).setTitle(getString(R.string.ui_could_not_open_manifest))
                             .setMessage(error.getMessage()).setPositiveButton(android.R.string.ok, null)
                             .setOnDismissListener(d -> finish()).show();
                 });
@@ -548,7 +548,7 @@ public class SrcCodeEditor extends BaseAppCompatActivity implements SkAssistantD
 
     private void showDiagnosticsDialog() {
         if (currentIssues == null || currentIssues.isEmpty()) {
-            SketchwareUtil.toast("No syntax errors found");
+            SketchwareUtil.toast(getString(R.string.ui_no_syntax_errors_found));
             return;
         }
 
@@ -561,7 +561,7 @@ public class SrcCodeEditor extends BaseAppCompatActivity implements SkAssistantD
         scrollView.addView(listContainer);
 
         final androidx.appcompat.app.AlertDialog dialog = new MaterialAlertDialogBuilder(this)
-                .setTitle("Syntax Diagnostics (" + currentIssues.size() + ")")
+                .setTitle(getString(R.string.ui_syntax_diagnostics) + currentIssues.size() + ")")
                 .setView(scrollView)
                 .setPositiveButton(android.R.string.ok, null)
                 .create();
@@ -682,7 +682,7 @@ public class SrcCodeEditor extends BaseAppCompatActivity implements SkAssistantD
                 saveProjectManifestText(edited);
                 SketchwareUtil.toast(getString(R.string.ui_saved));
             } catch (Exception error) {
-                new MaterialAlertDialogBuilder(this).setTitle("Manifest edits could not be saved")
+                new MaterialAlertDialogBuilder(this).setTitle(getString(R.string.ui_manifest_edits_could_not_be_saved))
                         .setMessage(error.getMessage()).setPositiveButton(android.R.string.ok, null).show();
             }
             return;
@@ -855,7 +855,7 @@ public class SrcCodeEditor extends BaseAppCompatActivity implements SkAssistantD
                             String className = getIntent().getStringExtra("title");
                             new MaterialAlertDialogBuilder(this)
                                     .setIcon(R.drawable.ic_warning_96dp)
-                                    .setTitle("Reset Custom Code")
+                                    .setTitle(getString(R.string.ui_reset_custom_code_2))
                                     .setMessage("Delete custom edits for " + className + " and restore auto-generated class?")
                                     .setPositiveButton(getString(R.string.common_word_reset),  (d, w) -> {
                                         DirectJavaClassManager.clearCustomClass(scId, className);
@@ -909,10 +909,10 @@ public class SrcCodeEditor extends BaseAppCompatActivity implements SkAssistantD
                             if (format != null) {
                                 binding.editor.setText(format);
                             } else {
-                                SketchwareUtil.toastError("Failed to format XML file", Toast.LENGTH_LONG);
+                                SketchwareUtil.toastError(getString(R.string.ui_failed_to_format_xml_file),  Toast.LENGTH_LONG);
                             }
                         } else {
-                            SketchwareUtil.toast("Only Java and XML files can be formatted");
+                            SketchwareUtil.toast(getString(R.string.ui_only_java_and_xml_files_can_be_formatted));
                         }
                         break;
 
@@ -1022,7 +1022,7 @@ public class SrcCodeEditor extends BaseAppCompatActivity implements SkAssistantD
 
     private void showSkAssistantDialog() {
         if (scId == null || scId.isEmpty()) {
-            SketchwareUtil.toast("Project ID not available for AI Assistant");
+            SketchwareUtil.toast(getString(R.string.ui_project_id_not_available_for_ai_assistant));
             return;
         }
         String title = getIntent().getStringExtra("title");

@@ -705,7 +705,7 @@ public class ExtraMenuBean {
             v.dismiss();
         });
         dialog.setNegativeButton(Helper.getResString(R.string.common_word_cancel), null);
-        dialog.setNeutralButton("Code Editor", (v, which) -> {
+        dialog.setNeutralButton(Helper.getResString(R.string.ui_code_editor),  (v, which) -> {
             logicEditor.startAsdCodeEditor(menu, menu.getArgValue().toString());
             v.dismiss();
         });
@@ -749,7 +749,7 @@ public class ExtraMenuBean {
             v.dismiss();
         });
         dialog.setNegativeButton(Helper.getResString(R.string.common_word_cancel), null);
-        dialog.setNeutralButton("Code Editor", (v, which) -> {
+        dialog.setNeutralButton(Helper.getResString(R.string.ui_code_editor),  (v, which) -> {
             logicEditor.startAsdCodeEditor(ss, Helper.getText(edittext));
             v.dismiss();
         });

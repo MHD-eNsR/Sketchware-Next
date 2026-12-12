@@ -104,10 +104,10 @@ public class AndroidManifestInjector {
                         }
                     }
                 } else {
-                    SketchwareUtil.toastError("Invalid AndroidManifest attribute injection value in attribute #" + (i + 1));
+                    SketchwareUtil.toastError(Helper.getResString(R.string.ui_invalid_androidmanifest_attribute_injection_valu) + (i + 1));
                 }
             } else {
-                SketchwareUtil.toastError("Invalid AndroidManifest attribute injection name in attribute #" + (i + 1));
+                SketchwareUtil.toastError(Helper.getResString(R.string.ui_invalid_androidmanifest_attribute_injection_name) + (i + 1));
             }
         }
     }
@@ -130,7 +130,7 @@ public class AndroidManifestInjector {
                     return true;
                 }
             } else {
-                SketchwareUtil.toastError("Invalid AndroidManifest attribute injection name in attribute #" + (i + 1));
+                SketchwareUtil.toastError(Helper.getResString(R.string.ui_invalid_androidmanifest_attribute_injection_name) + (i + 1));
             }
         }
 
@@ -170,11 +170,11 @@ public class AndroidManifestInjector {
                             return true;
                         }
                     } else {
-                        SketchwareUtil.toastError("Invalid AndroidManifest attribute injection value in attribute #" + (i + 1));
+                        SketchwareUtil.toastError(Helper.getResString(R.string.ui_invalid_androidmanifest_attribute_injection_valu) + (i + 1));
                     }
                 }
             } else {
-                SketchwareUtil.toastError("Invalid AndroidManifest attribute injection name in attribute #" + (i + 1));
+                SketchwareUtil.toastError(Helper.getResString(R.string.ui_invalid_androidmanifest_attribute_injection_name) + (i + 1));
             }
         }
 
@@ -524,11 +524,11 @@ public class AndroidManifestInjector {
                             themeInjected = true;
                         }
                     } else {
-                        SketchwareUtil.toastError("Invalid AndroidManifest attribute injection value in attribute #" + (i + 1));
+                        SketchwareUtil.toastError(Helper.getResString(R.string.ui_invalid_androidmanifest_attribute_injection_valu) + (i + 1));
                     }
                 }
             } else {
-                SketchwareUtil.toastError("Invalid AndroidManifest attribute injection name in attribute #" + (i + 1));
+                SketchwareUtil.toastError(Helper.getResString(R.string.ui_invalid_androidmanifest_attribute_injection_name) + (i + 1));
             }
         }
 
@@ -552,11 +552,11 @@ public class AndroidManifestInjector {
                     if (value instanceof String) {
                         nx.addAttributeValue((String) value);
                     } else {
-                        SketchwareUtil.toastError("Invalid AndroidManifest attribute injection value in attribute #" + (i + 1));
+                        SketchwareUtil.toastError(Helper.getResString(R.string.ui_invalid_androidmanifest_attribute_injection_valu) + (i + 1));
                     }
                 }
             } else {
-                SketchwareUtil.toastError("Invalid AndroidManifest attribute injection name in attribute #" + (i + 1));
+                SketchwareUtil.toastError(Helper.getResString(R.string.ui_invalid_androidmanifest_attribute_injection_name) + (i + 1));
             }
         }
     }

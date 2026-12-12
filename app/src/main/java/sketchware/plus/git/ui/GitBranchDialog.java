@@ -1,5 +1,6 @@
 package sketchware.plus.git.ui;
 
+import mod.hey.studios.util.Helper;
 import android.content.Context;
 import android.graphics.Typeface;
 import android.os.Handler;
@@ -57,11 +58,11 @@ public class GitBranchDialog {
         innerCurrent.setPadding(24, 20, 24, 20);
 
         TextView tvCurrentHeader = new TextView(context);
-        tvCurrentHeader.setText("Current Active Branch:");
+        tvCurrentHeader.setText(Helper.getResString(R.string.ui_current_active_branch));
         tvCurrentHeader.setTextSize(12);
 
         TextView tvCurrentValue = new TextView(context);
-        tvCurrentValue.setText("Loading...");
+        tvCurrentValue.setText(Helper.getResString(R.string.ui_loading));
         tvCurrentValue.setTextSize(16);
         tvCurrentValue.setTypeface(null, Typeface.BOLD);
         tvCurrentValue.setPadding(0, 4, 0, 0);
@@ -86,7 +87,7 @@ public class GitBranchDialog {
         innerList.setPadding(24, 20, 24, 20);
 
         TextView tvBranchListHeader = new TextView(context);
-        tvBranchListHeader.setText("Available Branches (Tap to checkout):");
+        tvBranchListHeader.setText(Helper.getResString(R.string.ui_available_branches_tap_to_checkout));
         tvBranchListHeader.setTextSize(13);
         tvBranchListHeader.setPadding(0, 0, 0, 12);
         innerList.addView(tvBranchListHeader);
@@ -111,14 +112,14 @@ public class GitBranchDialog {
         innerCreate.setPadding(24, 20, 24, 20);
 
         TextInputLayout tilNewBranch = new TextInputLayout(context, null, com.google.android.material.R.attr.textInputStyle);
-        tilNewBranch.setHint("New Branch Name");
+        tilNewBranch.setHint(Helper.getResString(R.string.ui_new_branch_name));
         tilNewBranch.setBoxBackgroundMode(TextInputLayout.BOX_BACKGROUND_OUTLINE);
         EditText etNewBranch = new EditText(context);
         tilNewBranch.addView(etNewBranch);
         innerCreate.addView(tilNewBranch);
 
         MaterialButton btnCreateBranch = new MaterialButton(context);
-        btnCreateBranch.setText("Create & Checkout Branch");
+        btnCreateBranch.setText(Helper.getResString(R.string.ui_create_checkout_branch));
         LinearLayout.LayoutParams btnParams = new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT);
         btnParams.setMargins(0, 16, 0, 0);
         btnCreateBranch.setLayoutParams(btnParams);
@@ -128,9 +129,9 @@ public class GitBranchDialog {
         layout.addView(cardCreate);
 
         MaterialAlertDialogBuilder dialogBuilder = new MaterialAlertDialogBuilder(context)
-                .setTitle("Branch Manager")
+                .setTitle(Helper.getResString(R.string.ui_branch_manager))
                 .setView(layout)
-                .setPositiveButton("Close", null);
+                .setPositiveButton(Helper.getResString(R.string.common_word_close),  null);
 
         dialogBuilder.show();
 
@@ -268,12 +269,12 @@ public class GitBranchDialog {
                 if (item.isCurrent) {
                     tvName.setText( item.name);
                     tvName.setTypeface(null, Typeface.BOLD);
-                    tvStatus.setText("● CURRENT");
+                    tvStatus.setText(Helper.getResString(R.string.ui_current));
                     tvStatus.setTextColor(0xFF2E7D32); // Dark Green
                 } else {
                     tvName.setText("   " + item.name);
                     tvName.setTypeface(null, Typeface.NORMAL);
-                    tvStatus.setText("Tap to Switch");
+                    tvStatus.setText(Helper.getResString(R.string.ui_tap_to_switch));
                     tvStatus.setTextColor(0xFF757575); // Grey
                 }
             }

@@ -1,5 +1,6 @@
 package sketchware.plus.git.ui;
 
+import mod.hey.studios.util.Helper;
 import android.content.Context;
 import android.graphics.Typeface;
 import android.widget.LinearLayout;
@@ -52,9 +53,9 @@ public class GitDiffViewerDialog {
         scrollView.addView(layout);
 
         new MaterialAlertDialogBuilder(context)
-                .setTitle("Inspect File Content")
+                .setTitle(Helper.getResString(R.string.ui_inspect_file_content))
                 .setView(scrollView)
-                .setPositiveButton("Close", null)
+                .setPositiveButton(Helper.getResString(R.string.common_word_close),  null)
                 .show();
     }
 }

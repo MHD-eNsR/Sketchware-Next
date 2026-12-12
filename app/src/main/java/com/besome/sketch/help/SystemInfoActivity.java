@@ -78,14 +78,14 @@ public class SystemInfoActivity extends BaseAppCompatActivity {
         layout.setPadding(32, 32, 32, 32);
 
         TextView title = new TextView(this);
-        title.setText("Storage Usage");
+        title.setText(getString(R.string.ui_storage_usage));
         title.setTextSize(18f);
         title.setTypeface(null, android.graphics.Typeface.BOLD);
         title.setTextColor(MaterialColors.getColor(title, com.google.android.material.R.attr.colorOnSurface, 0xFF000000));
         layout.addView(title);
 
         deviceSummaryStats = new TextView(this);
-        deviceSummaryStats.setText("Device Storage: Calculating...");
+        deviceSummaryStats.setText(getString(R.string.ui_device_storage_calculating));
         deviceSummaryStats.setTextSize(13f);
         deviceSummaryStats.setSingleLine(true);
         deviceSummaryStats.setEllipsize(android.text.TextUtils.TruncateAt.END);
@@ -108,7 +108,7 @@ public class SystemInfoActivity extends BaseAppCompatActivity {
         storageProgressBar.setColors(trackColor, otherUsedColor, sketchwareColor);
 
         sketchwareStats = new TextView(this);
-        sketchwareStats.setText(".sketchware Folder: Initializing scan...");
+        sketchwareStats.setText(getString(R.string.ui_sketchware_folder_initializing_scan));
         sketchwareStats.setTextSize(13f);
         sketchwareStats.setSingleLine(true);
         sketchwareStats.setEllipsize(android.text.TextUtils.TruncateAt.END);
@@ -120,7 +120,7 @@ public class SystemInfoActivity extends BaseAppCompatActivity {
         layout.addView(sketchwareStats);
 
         otherDeviceStats = new TextView(this);
-        otherDeviceStats.setText("Other System & Apps: Calculating...");
+        otherDeviceStats.setText(getString(R.string.ui_other_system_apps_calculating));
         otherDeviceStats.setTextSize(13f);
         otherDeviceStats.setSingleLine(true);
         otherDeviceStats.setEllipsize(android.text.TextUtils.TruncateAt.END);
@@ -131,7 +131,7 @@ public class SystemInfoActivity extends BaseAppCompatActivity {
         layout.addView(otherDeviceStats);
 
         freeStats = new TextView(this);
-        freeStats.setText("Free Storage: Calculating...");
+        freeStats.setText(getString(R.string.ui_free_storage_calculating));
         freeStats.setTextSize(13f);
         freeStats.setSingleLine(true);
         freeStats.setEllipsize(android.text.TextUtils.TruncateAt.END);
@@ -209,7 +209,7 @@ public class SystemInfoActivity extends BaseAppCompatActivity {
 
     private void loadStorageInfo() {
         if (deviceSummaryStats != null) deviceSummaryStats.setText("Device Storage: Measuring storage capacity...");
-        if (sketchwareStats != null) sketchwareStats.setText(".sketchware Folder: Initializing scan...");
+        if (sketchwareStats != null) sketchwareStats.setText(getString(R.string.ui_sketchware_folder_initializing_scan));
         if (otherDeviceStats != null) otherDeviceStats.setText("Other System & Apps: Measuring...");
         if (freeStats != null) freeStats.setText("Free Storage: Measuring...");
         if (storageProgressBar != null) {

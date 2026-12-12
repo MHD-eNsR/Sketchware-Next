@@ -189,7 +189,7 @@ public class EventsManagerCreatorFragment extends qA {
             arrayList.add(hashMap);
         }
         FileUtil.writeFile(concat, getGson().toJson(arrayList));
-        SketchwareUtil.toast("Saved");
+        SketchwareUtil.toast(Helper.getResString(R.string.ui_saved));
         getParentFragmentManager().popBackStack();
     }
 
@@ -215,7 +215,7 @@ public class EventsManagerCreatorFragment extends qA {
         } else if (isActivityEvent) {
             binding.toolbar.setTitle("New Activity Event");
         } else {
-            binding.toolbar.setTitle("New Event");
+            binding.toolbar.setTitle(Helper.getResString(R.string.ui_new_event));
             binding.toolbar.setSubtitle(lisName);
         }
     }

@@ -1,5 +1,6 @@
 package sketchware.plus.git.ui;
 
+import mod.hey.studios.util.Helper;
 import android.content.Context;
 import android.os.Handler;
 import android.os.Looper;
@@ -43,9 +44,9 @@ public class GitLogDialog {
         layout.addView(listView);
 
         MaterialAlertDialogBuilder dialogBuilder = new MaterialAlertDialogBuilder(context)
-                .setTitle("Git Commit Log")
+                .setTitle(Helper.getResString(R.string.ui_git_commit_log))
                 .setView(layout)
-                .setPositiveButton("Close", null);
+                .setPositiveButton(Helper.getResString(R.string.common_word_close),  null);
 
         dialogBuilder.show();
 

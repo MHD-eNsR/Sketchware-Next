@@ -1,5 +1,6 @@
 package sketchware.plus.ai;
 
+import mod.hey.studios.util.Helper;
 import sketchware.plus.dialogs.ProgressDialog;
 import android.content.Context;
 import android.content.SharedPreferences;
@@ -80,7 +81,7 @@ public class ModelFetchManager {
                         showCustomModelInputDialog();
                     }
                 })
-                .setNegativeButton("Cancel", null)
+                .setNegativeButton(Helper.getResString(R.string.common_word_cancel),  null)
                 .show();
     }
 
@@ -92,20 +93,20 @@ public class ModelFetchManager {
 
         var binding = DialogCreateNewFileLayoutBinding.inflate(fragment.getLayoutInflater());
         binding.chipGroupTypes.setVisibility(View.GONE);
-        binding.textInputLayout.setHint("AI Model Name");
+        binding.textInputLayout.setHint(Helper.getResString(R.string.ui_ai_model_name));
         binding.inputText.setText(currentModel);
 
         new MaterialAlertDialogBuilder(fragment.requireContext())
-                .setTitle("Enter AI Model Name")
+                .setTitle(Helper.getResString(R.string.ui_enter_ai_model_name))
                 .setView(binding.getRoot())
-                .setPositiveButton("Save", (dialog, which) -> {
+                .setPositiveButton(Helper.getResString(R.string.common_word_save),  (dialog, which) -> {
                     if (binding.inputText.getText() != null) {
                         String newModel = binding.inputText.getText().toString().trim();
                         aiPref.edit().putString("P12I5", newModel).apply();
                         fragment.updateCurrentModelBadge();
                     }
                 })
-                .setNegativeButton("Cancel", null)
+                .setNegativeButton(Helper.getResString(R.string.common_word_cancel),  null)
                 .show();
     }
 
@@ -113,7 +114,7 @@ public class ModelFetchManager {
         if (fragment.getContext() == null) return;
         HapticManager.startTicking(100);
         ProgressDialog progressDialog = new ProgressDialog(fragment.requireContext());
-        progressDialog.setMessage("Fetching available Gemini models...");
+        progressDialog.setMessage(Helper.getResString(R.string.ui_fetching_available_gemini_models));
         progressDialog.setCancelable(false);
         progressDialog.setOnDismissListener(dialog -> HapticManager.stopTicking());
         progressDialog.show();
@@ -291,7 +292,7 @@ public class ModelFetchManager {
 
         HapticManager.startTicking(100);
         ProgressDialog progressDialog = new ProgressDialog(fragment.requireContext());
-        progressDialog.setMessage("Fetching available models...");
+        progressDialog.setMessage(Helper.getResString(R.string.ui_fetching_available_models));
         progressDialog.setCancelable(false);
         progressDialog.setOnDismissListener(dialog -> HapticManager.stopTicking());
         progressDialog.show();

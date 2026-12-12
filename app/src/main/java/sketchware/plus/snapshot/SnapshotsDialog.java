@@ -1,5 +1,6 @@
 package sketchware.plus.snapshot;
 
+import mod.hey.studios.util.Helper;
 import android.app.Activity;
 import android.content.Context;
 import android.os.Handler;
@@ -77,7 +78,7 @@ public class SnapshotsDialog {
 
         dialog = new MaterialAlertDialogBuilder(context)
                 .setView(view)
-                .setPositiveButton("Close", null)
+                .setPositiveButton(Helper.getResString(R.string.common_word_close),  null)
                 .create();
 
         dialog.show();
@@ -143,9 +144,9 @@ public class SnapshotsDialog {
 
     private void confirmClearAll() {
         new MaterialAlertDialogBuilder(context)
-                .setTitle("Clear All Snapshots")
+                .setTitle(Helper.getResString(R.string.ui_clear_all_snapshots))
                 .setMessage("Are you sure you want to delete all snapshots for this project? This cannot be undone.")
-                .setPositiveButton("Clear All", (d, which) -> {
+                .setPositiveButton(Helper.getResString(R.string.ui_clear_all),  (d, which) -> {
                     progressLoading.setVisibility(View.VISIBLE);
                     manager.clearSnapshots(scId, new SnapshotManager.SnapshotCallback() {
                         @Override
@@ -162,16 +163,16 @@ public class SnapshotsDialog {
                         }
                     });
                 })
-                .setNegativeButton("Cancel", null)
+                .setNegativeButton(Helper.getResString(R.string.common_word_cancel),  null)
                 .show();
     }
 
     private void confirmRestore(SnapshotEntry entry) {
         new MaterialAlertDialogBuilder(context)
-                .setTitle("Restore Snapshot")
-                .setMessage("Restore project to '" + entry.getName() + "'?\n\nA safety snapshot of your current project state will be created automatically before restoring.")
-                .setPositiveButton("Restore", (d, which) -> performRestore(entry))
-                .setNegativeButton("Cancel", null)
+                .setTitle(Helper.getResString(R.string.ui_restore_snapshot))
+                .setMessage(Helper.getResString(R.string.ui_restore_project_to) + entry.getName() + "'?\n\nA safety snapshot of your current project state will be created automatically before restoring.")
+                .setPositiveButton(Helper.getResString(R.string.common_word_restore),  (d, which) -> performRestore(entry))
+                .setNegativeButton(Helper.getResString(R.string.common_word_cancel),  null)
                 .show();
     }
 
@@ -196,9 +197,9 @@ public class SnapshotsDialog {
             public void onError(String message) {
                 progressLoading.setVisibility(View.GONE);
                 new MaterialAlertDialogBuilder(context)
-                        .setTitle("Restore Failed")
+                        .setTitle(Helper.getResString(R.string.ui_restore_failed))
                         .setMessage("Failed to restore project: " + message)
-                        .setPositiveButton("OK", null)
+                        .setPositiveButton(Helper.getResString(R.string.common_word_ok),  null)
                         .show();
             }
         });

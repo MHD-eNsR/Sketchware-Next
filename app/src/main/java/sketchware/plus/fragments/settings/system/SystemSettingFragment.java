@@ -1,5 +1,6 @@
 package sketchware.plus.fragments.settings.system;
 
+import mod.hey.studios.util.Helper;
 import sketchware.plus.dialogs.ProgressDialog;
 import android.content.Context;
 import android.content.SharedPreferences;
@@ -204,7 +205,7 @@ public class SystemSettingFragment extends qA {
         }
 
         new MaterialAlertDialogBuilder(requireContext())
-                .setTitle("Select AI Provider")
+                .setTitle(Helper.getResString(R.string.ui_select_ai_provider))
                 .setSingleChoiceItems(items, checkedItem, (dialog, which) -> {
                     String selectedProvider = values[which];
                     SharedPreferences sp = getPrefs();
@@ -226,18 +227,18 @@ public class SystemSettingFragment extends qA {
 
                     dialog.dismiss();
                 })
-                .setNegativeButton("Cancel", null)
+                .setNegativeButton(Helper.getResString(R.string.common_word_cancel),  null)
                 .show();
     }
 
     private void updateAiProviderSummary() {
         String provider = getPrefs().getString("P12_PROVIDER", "custom");
         if ("groq".equalsIgnoreCase(provider) || "grog".equalsIgnoreCase(provider)) {
-            binding.tvAiProviderSummary.setText("Groq (Recommended)");
+            binding.tvAiProviderSummary.setText(Helper.getResString(R.string.ui_groq_recommended));
         } else if ("google".equalsIgnoreCase(provider)) {
-            binding.tvAiProviderSummary.setText("Google AI (Gemini)");
+            binding.tvAiProviderSummary.setText(Helper.getResString(R.string.ui_google_ai_gemini));
         } else {
-            binding.tvAiProviderSummary.setText("Custom (OpenAI Compatible)");
+            binding.tvAiProviderSummary.setText(Helper.getResString(R.string.ui_custom_openai_compatible));
         }
     }
 
@@ -246,7 +247,7 @@ public class SystemSettingFragment extends qA {
         String apiKey = getPrefs().getString("P12I3", "");
         if ("google".equalsIgnoreCase(provider) || apiKey.startsWith("AIzaSy")) {
             new MaterialAlertDialogBuilder(requireContext())
-                    .setTitle("AI Model Selection")
+                    .setTitle(Helper.getResString(R.string.ui_ai_model_selection))
                     .setItems(new String[]{"Fetch Available Models from Google AI", "Type Custom Model Name"}, (dialog, which) -> {
                         if (which == 0) {
                             fetchAiModels();
@@ -254,7 +255,7 @@ public class SystemSettingFragment extends qA {
                             showEditTextDialog("P12I5", "AI Model Name", binding.tvAiModelNameSummary);
                         }
                     })
-                    .setNegativeButton("Cancel", null)
+                    .setNegativeButton(Helper.getResString(R.string.common_word_cancel),  null)
                     .show();
         } else {
             showEditTextDialog("P12I5", "AI Model Name", binding.tvAiModelNameSummary);
@@ -264,7 +265,7 @@ public class SystemSettingFragment extends qA {
     private void updateEditTextSummary(String key, TextView summaryView) {
         String value = getPrefs().getString(key, "");
         if (value.isEmpty()) {
-            summaryView.setText("Not set");
+            summaryView.setText(Helper.getResString(R.string.ui_not_set));
         } else {
             if ("P12I3".equals(key) || "P12_GROQ_API_KEY".equals(key) || "P12_GEMINI_API_KEY".equals(key)) {
                 if (value.length() > 8) {
@@ -293,7 +294,7 @@ public class SystemSettingFragment extends qA {
         new MaterialAlertDialogBuilder(requireContext())
                 .setTitle(title)
                 .setView(dialogBinding.getRoot())
-                .setPositiveButton("Save", (dialog, which) -> {
+                .setPositiveButton(Helper.getResString(R.string.common_word_save),  (dialog, which) -> {
                     if (dialogBinding.inputText.getText() != null) {
                         String newValue = dialogBinding.inputText.getText().toString().trim();
                         getPrefs().edit().putString(key, newValue).apply();
@@ -311,16 +312,16 @@ public class SystemSettingFragment extends qA {
                             String provider = getPrefs().getString("P12_PROVIDER", "custom");
                             if ("google".equalsIgnoreCase(provider) || newValue.startsWith("AIzaSy")) {
                                 new MaterialAlertDialogBuilder(requireContext())
-                                        .setTitle("Fetch Google AI Models")
-                                        .setMessage("API Key saved! Would you like to fetch available Gemini models now?")
-                                        .setPositiveButton("Fetch Models", (d, w) -> fetchGoogleAiModels(newValue))
-                                        .setNegativeButton("Later", null)
+                                        .setTitle(Helper.getResString(R.string.ui_fetch_google_ai_models))
+                                        .setMessage(Helper.getResString(R.string.ui_api_key_saved_would_you_like_to_fetch_available_))
+                                        .setPositiveButton(Helper.getResString(R.string.ui_fetch_models),  (d, w) -> fetchGoogleAiModels(newValue))
+                                        .setNegativeButton(Helper.getResString(R.string.ui_later),  null)
                                         .show();
                             }
                         }
                     }
                 })
-                .setNegativeButton("Cancel", null)
+                .setNegativeButton(Helper.getResString(R.string.common_word_cancel),  null)
                 .show();
     }
 
@@ -335,7 +336,7 @@ public class SystemSettingFragment extends qA {
                 return;
             }
         }
-        summaryView.setText("Default");
+        summaryView.setText(Helper.getResString(R.string.ui_default));
     }
 
     private void showAiFocusDialog(String key, String title, TextView summaryView) {
@@ -385,7 +386,7 @@ public class SystemSettingFragment extends qA {
     private void fetchGoogleAiModels(String apiKey) {
         HapticManager.startTicking(100);
         ProgressDialog progressDialog = new ProgressDialog(requireContext());
-        progressDialog.setMessage("Fetching available Gemini models...");
+        progressDialog.setMessage(Helper.getResString(R.string.ui_fetching_available_gemini_models));
         progressDialog.setCancelable(false);
         progressDialog.setOnDismissListener(dialog -> HapticManager.stopTicking());
         progressDialog.show();
@@ -564,7 +565,7 @@ public class SystemSettingFragment extends qA {
 
         HapticManager.startTicking(100);
         ProgressDialog progressDialog = new ProgressDialog(requireContext());
-        progressDialog.setMessage("Fetching available models...");
+        progressDialog.setMessage(Helper.getResString(R.string.ui_fetching_available_models));
         progressDialog.setCancelable(false);
         progressDialog.setOnDismissListener(dialog -> HapticManager.stopTicking());
         progressDialog.show();
@@ -671,7 +672,7 @@ public class SystemSettingFragment extends qA {
         }
 
         new MaterialAlertDialogBuilder(requireContext())
-                .setTitle("Select AI Model")
+                .setTitle(Helper.getResString(R.string.ui_select_ai_model))
                 .setSingleChoiceItems(items, checkedItem, (dialog, which) -> {
                     String selectedModel = items[which];
                     getPrefs().edit().putString("P12I5", selectedModel).apply();

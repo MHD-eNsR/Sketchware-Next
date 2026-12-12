@@ -142,7 +142,7 @@
                     android:drawableTint="#FFFFC107"
                     android:gravity="center_vertical"
                     android:paddingHorizontal="16dp"
-                    android:text="SK Assistant is in development. Industry quality not guaranteed."
+                    android:text="@string/ui_sk_assistant_is_in_development_industry_quality_"
                     android:textColor="?attr/colorOnSurfaceVariant"
                     android:textSize="10sp" />
             </LinearLayout>
@@ -183,7 +183,7 @@
                 android:layout_gravity="bottom|end"
                 android:layout_marginEnd="16dp"
                 android:layout_marginBottom="12dp"
-                android:contentDescription="Scroll to bottom"
+                android:contentDescription="@string/ui_scroll_to_bottom"
                 android:visibility="gone"
                 app:backgroundTint="?attr/colorSecondaryContainer"
                 app:elevation="4dp"

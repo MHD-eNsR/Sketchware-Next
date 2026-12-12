@@ -1,5 +1,6 @@
 package sketchware.plus.git.ui;
 
+import mod.hey.studios.util.Helper;
 import android.content.ClipData;
 import android.content.ClipboardManager;
 import android.content.Context;
@@ -47,7 +48,7 @@ public class GitPullRequestDialog {
         innerInfo.setPadding(24, 20, 24, 20);
 
         TextView tvTitleInfo = new TextView(context);
-        tvTitleInfo.setText("ℹ️ What is a Pull Request?");
+        tvTitleInfo.setText(Helper.getResString(R.string.ui_what_is_a_pull_request));
         tvTitleInfo.setTextSize(14);
         tvTitleInfo.setTypeface(null, android.graphics.Typeface.BOLD);
         innerInfo.addView(tvTitleInfo);
@@ -68,9 +69,9 @@ public class GitPullRequestDialog {
             layout.addView(tvError);
 
             new MaterialAlertDialogBuilder(context)
-                    .setTitle("Pull Request Information")
+                    .setTitle(Helper.getResString(R.string.ui_pull_request_information))
                     .setView(layout)
-                    .setPositiveButton("Close", null)
+                    .setPositiveButton(Helper.getResString(R.string.common_word_close),  null)
                     .show();
             return;
         }
@@ -94,9 +95,9 @@ public class GitPullRequestDialog {
         layout.addView(listView);
 
         MaterialAlertDialogBuilder mainDialog = new MaterialAlertDialogBuilder(context)
-                .setTitle("Pull Requests (" + owner + "/" + repo + ")")
+                .setTitle(Helper.getResString(R.string.ui_pull_requests_2) + owner + "/" + repo + ")")
                 .setView(layout)
-                .setPositiveButton("Close", null);
+                .setPositiveButton(Helper.getResString(R.string.common_word_close),  null);
 
         mainDialog.show();
 
@@ -149,7 +150,7 @@ public class GitPullRequestDialog {
         layout.addView(tvTitle);
 
         TextView tvMeta = new TextView(context);
-        tvMeta.setText("Author: @" + pr.author + "\nStatus: " + pr.state.toUpperCase() + "\nBranches: " + pr.headBranch + " ➔ " + pr.baseBranch + "\nCreated: " + pr.createdAt);
+        tvMeta.setText(Helper.getResString(R.string.ui_author) + pr.author + "\nStatus: " + pr.state.toUpperCase() + "\nBranches: " + pr.headBranch + " ➔ " + pr.baseBranch + "\nCreated: " + pr.createdAt);
         tvMeta.setPadding(0, 12, 0, 16);
         tvMeta.setTextSize(13);
         layout.addView(tvMeta);
@@ -169,14 +170,14 @@ public class GitPullRequestDialog {
         rowButtons.setPadding(0, 24, 0, 0);
 
         MaterialButton btnOpenBrowser = new MaterialButton(context);
-        btnOpenBrowser.setText("Open in GitHub");
+        btnOpenBrowser.setText(Helper.getResString(R.string.ui_open_in_github));
         LinearLayout.LayoutParams p1 = new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f);
         p1.setMarginEnd(8);
         btnOpenBrowser.setLayoutParams(p1);
         rowButtons.addView(btnOpenBrowser);
 
         MaterialButton btnCopyLink = new MaterialButton(context, null, com.google.android.material.R.attr.materialButtonOutlinedStyle);
-        btnCopyLink.setText("Copy Link");
+        btnCopyLink.setText(Helper.getResString(R.string.ui_copy_link));
         LinearLayout.LayoutParams p2 = new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f);
         btnCopyLink.setLayoutParams(p2);
         rowButtons.addView(btnCopyLink);
@@ -185,9 +186,9 @@ public class GitPullRequestDialog {
         scrollView.addView(layout);
 
         MaterialAlertDialogBuilder dialog = new MaterialAlertDialogBuilder(context)
-                .setTitle("Pull Request Details")
+                .setTitle(Helper.getResString(R.string.ui_pull_request_details))
                 .setView(scrollView)
-                .setPositiveButton("Close", null);
+                .setPositiveButton(Helper.getResString(R.string.common_word_close),  null);
 
         dialog.show();
 

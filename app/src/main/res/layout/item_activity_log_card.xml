@@ -43,7 +43,7 @@
                 android:layout_height="wrap_content"
                 android:layout_marginEnd="6dp"
                 android:singleLine="true"
-                android:text="Worked for 0s"
+                android:text="@string/ui_worked_for_0s"
                 android:textColor="?attr/colorOnSurfaceVariant"
                 android:textSize="11sp" />
 

@@ -1,5 +1,6 @@
 package a.a.a;
 
+import mod.hey.studios.util.Helper;
 import android.content.Context;
 import android.content.Intent;
 import android.graphics.ColorMatrix;
@@ -199,7 +200,7 @@ public class br extends qA implements View.OnClickListener {
             new MaterialAlertDialogBuilder(requireContext())
                     .setTitle("Custom Activity Imports")
                     .setView(layout)
-                    .setPositiveButton("Save", (dialog, which) -> {
+                    .setPositiveButton(Helper.getResString(R.string.common_word_save),  (dialog, which) -> {
                         currentBlocks.removeIf(b -> "customImport".equals(b.opCode) || "customImport2".equals(b.opCode) || "createImport".equals(b.opCode));
 
                         String text = editText.getText().toString();
@@ -237,7 +238,7 @@ public class br extends qA implements View.OnClickListener {
                         }
                         bB.a(requireContext(), "Custom imports saved successfully!", 0).show();
                     })
-                    .setNegativeButton("Cancel", null)
+                    .setNegativeButton(Helper.getResString(R.string.common_word_cancel),  null)
                     .show();
         }
     }

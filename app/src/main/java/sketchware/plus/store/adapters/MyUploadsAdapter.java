@@ -1,5 +1,6 @@
 package sketchware.plus.store.adapters;
 
+import mod.hey.studios.util.Helper;
 import android.content.Context;
 import android.graphics.Color;
 import android.view.LayoutInflater;
@@ -70,7 +71,7 @@ public class MyUploadsAdapter extends RecyclerView.Adapter<MyUploadsAdapter.View
         holder.tvItemDesc.setText(item.getDescription());
 
         if (item.isApproved()) {
-            holder.tvStatusBadge.setText("APPROVED");
+            holder.tvStatusBadge.setText(Helper.getResString(R.string.ui_approved));
             holder.tvStatusBadge.setTextColor(context.getColor(R.color.monokia_pro_green));
         } else {
             holder.tvStatusBadge.setText("PENDING");
