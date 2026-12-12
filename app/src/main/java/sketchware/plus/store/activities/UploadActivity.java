@@ -209,7 +209,7 @@ public class UploadActivity extends AppCompatActivity {
                 .setPositiveButton("Confirm", (dialog, which) -> {
                     updatePreview(localItemsAdapter.getSelectedItems());
                 })
-                .setNegativeButton("Cancel", null)
+                .setNegativeButton(getString(R.string.common_word_cancel),  null)
                 .show();
     }
 
@@ -390,13 +390,13 @@ public class UploadActivity extends AppCompatActivity {
             public void onSuccess(Boolean result) {
                 pbSubmit.setVisibility(View.GONE);
                 btnSubmit.setEnabled(true);
-                btnSubmit.setText("Submit Pack for Approval");
+                btnSubmit.setText(R.string.ui_submit_pack_for_approval);
 
                 // Pending approval success state
                 new MaterialAlertDialogBuilder(UploadActivity.this)
                         .setTitle("Pending Approval")
                         .setMessage("Your " + selectedType.toLowerCase() + " pack '" + name + "' has been submitted successfully!\n\nIt is now pending administrator review before it will be visible in the public store.")
-                        .setPositiveButton("OK", (dialog, which) -> finish())
+                        .setPositiveButton(getString(R.string.common_word_ok),  (dialog, which) -> finish())
                         .setCancelable(false)
                         .show();
             }
@@ -405,7 +405,7 @@ public class UploadActivity extends AppCompatActivity {
             public void onError(String error) {
                 pbSubmit.setVisibility(View.GONE);
                 btnSubmit.setEnabled(true);
-                btnSubmit.setText("Submit Pack for Approval");
+                btnSubmit.setText(R.string.ui_submit_pack_for_approval);
                 Toast.makeText(UploadActivity.this, "Failed to upload: " + error, Toast.LENGTH_SHORT).show();
             }
         });

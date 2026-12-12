@@ -564,10 +564,10 @@ public class GitControlActivity extends AppCompatActivity {
     private void doCommitAndPush() {
         if (!GitHubApiClient.isLoggedIn(GitControlActivity.this)) {
             new MaterialAlertDialogBuilder(GitControlActivity.this)
-                    .setTitle("GitHub Sign-In Required")
+                    .setTitle(R.string.ui_github_sign_in_required)
                     .setMessage("You must be logged in to GitHub to push your commits.")
-                    .setPositiveButton("Sign In Now", (d, w) -> startActivity(new Intent(GitControlActivity.this, GitHubAuthActivity.class)))
-                    .setNegativeButton("Cancel", null)
+                    .setPositiveButton(getString(R.string.ui_sign_in_now),  (d, w) -> startActivity(new Intent(GitControlActivity.this, GitHubAuthActivity.class)))
+                    .setNegativeButton(getString(R.string.common_word_cancel),  null)
                     .show();
             return;
         }
@@ -621,7 +621,7 @@ public class GitControlActivity extends AppCompatActivity {
                                 .setTitle("Push Failed")
                                 .setMessage("Committed locally (" + (commitHash != null && commitHash.length() >= 7 ? commitHash.substring(0, 7) : commitHash) + "), but pushing to GitHub failed:\n" + pushEx.getMessage() + "\n\nYou can push your pending commit anytime using the unpushed commit notification.")
                                 .setPositiveButton("Check Account", (d, w) -> startActivity(new Intent(GitControlActivity.this, GitHubAuthActivity.class)))
-                                .setNegativeButton("OK", null)
+                                .setNegativeButton(getString(R.string.common_word_ok),  null)
                                 .show();
                         loadGitRepoState();
                     });
@@ -638,10 +638,10 @@ public class GitControlActivity extends AppCompatActivity {
     private void pushUnpushedCommits() {
         if (!GitHubApiClient.isLoggedIn(GitControlActivity.this)) {
             new MaterialAlertDialogBuilder(GitControlActivity.this)
-                    .setTitle("GitHub Sign-In Required")
+                    .setTitle(R.string.ui_github_sign_in_required)
                     .setMessage("You must be logged in to GitHub to push your commits.")
-                    .setPositiveButton("Sign In Now", (d, w) -> startActivity(new Intent(GitControlActivity.this, GitHubAuthActivity.class)))
-                    .setNegativeButton("Cancel", null)
+                    .setPositiveButton(getString(R.string.ui_sign_in_now),  (d, w) -> startActivity(new Intent(GitControlActivity.this, GitHubAuthActivity.class)))
+                    .setNegativeButton(getString(R.string.common_word_cancel),  null)
                     .show();
             return;
         }
@@ -676,10 +676,10 @@ public class GitControlActivity extends AppCompatActivity {
     private void doUpdateProject() {
         if (!GitHubApiClient.isLoggedIn(GitControlActivity.this)) {
             new MaterialAlertDialogBuilder(GitControlActivity.this)
-                    .setTitle("GitHub Sign-In Required")
+                    .setTitle(R.string.ui_github_sign_in_required)
                     .setMessage("You must be logged in to GitHub to update project from remote repository.")
-                    .setPositiveButton("Sign In Now", (d, w) -> startActivity(new Intent(GitControlActivity.this, GitHubAuthActivity.class)))
-                    .setNegativeButton("Cancel", null)
+                    .setPositiveButton(getString(R.string.ui_sign_in_now),  (d, w) -> startActivity(new Intent(GitControlActivity.this, GitHubAuthActivity.class)))
+                    .setNegativeButton(getString(R.string.common_word_cancel),  null)
                     .show();
             return;
         }
@@ -717,10 +717,10 @@ public class GitControlActivity extends AppCompatActivity {
     private void doPull() {
         if (!GitHubApiClient.isLoggedIn(GitControlActivity.this)) {
             new MaterialAlertDialogBuilder(GitControlActivity.this)
-                    .setTitle("GitHub Sign-In Required")
+                    .setTitle(R.string.ui_github_sign_in_required)
                     .setMessage("You must be logged in to GitHub to pull from the remote repository.")
-                    .setPositiveButton("Sign In Now", (d, w) -> startActivity(new Intent(GitControlActivity.this, GitHubAuthActivity.class)))
-                    .setNegativeButton("Cancel", null)
+                    .setPositiveButton(getString(R.string.ui_sign_in_now),  (d, w) -> startActivity(new Intent(GitControlActivity.this, GitHubAuthActivity.class)))
+                    .setNegativeButton(getString(R.string.common_word_cancel),  null)
                     .show();
             return;
         }
@@ -787,7 +787,7 @@ public class GitControlActivity extends AppCompatActivity {
             new MaterialAlertDialogBuilder(GitControlActivity.this)
                     .setTitle(title)
                     .setMessage(message != null ? message : "An unknown error occurred.")
-                    .setPositiveButton("OK", null)
+                    .setPositiveButton(getString(R.string.common_word_ok),  null)
                     .show();
         });
     }
@@ -857,7 +857,7 @@ public class GitControlActivity extends AppCompatActivity {
                         }
                     });
                 })
-                .setNegativeButton("Cancel", null)
+                .setNegativeButton(getString(R.string.common_word_cancel),  null)
                 .show();
     }
 
@@ -914,7 +914,7 @@ public class GitControlActivity extends AppCompatActivity {
                         }
                     });
                 })
-                .setNegativeButton("Cancel", null)
+                .setNegativeButton(getString(R.string.common_word_cancel),  null)
                 .show();
     }
 

@@ -49,6 +49,6 @@
             style="?attr/materialButtonOutlinedStyle"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:text="Undo" />
+            android:text="@string/ui_undo" />
     </LinearLayout>
 </com.google.android.material.card.MaterialCardView>

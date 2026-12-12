@@ -313,7 +313,7 @@ public class ItemDetailActivity extends AppCompatActivity {
                         installPack("renamed & installed", originalJson);
                     }
                 })
-                .setNegativeButton("Cancel", null)
+                .setNegativeButton(getString(R.string.common_word_cancel),  null)
                 .show();
     }
 

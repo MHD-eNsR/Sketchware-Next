@@ -52,7 +52,7 @@
             style="?attr/materialIconButtonStyle"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:contentDescription="Close"
+            android:contentDescription="@string/common_word_close"
             app:icon="@drawable/ic_mtrl_close" />
     </LinearLayout>
 
@@ -140,7 +140,7 @@
                             android:insetBottom="0dp"
                             android:minWidth="0dp"
                             android:paddingHorizontal="12dp"
-                            android:text="Copy"
+                            android:text="@string/common_word_copy"
                             android:textSize="12sp"
                             app:icon="@drawable/ic_mtrl_copy"
                             app:iconSize="16dp" />
@@ -276,7 +276,7 @@
                             android:insetBottom="0dp"
                             android:minWidth="0dp"
                             android:paddingHorizontal="12dp"
-                            android:text="Copy"
+                            android:text="@string/common_word_copy"
                             android:textSize="12sp"
                             app:icon="@drawable/ic_mtrl_copy"
                             app:iconSize="16dp" />
@@ -389,7 +389,7 @@
                             android:insetBottom="0dp"
                             android:minWidth="0dp"
                             android:paddingHorizontal="12dp"
-                            android:text="Copy"
+                            android:text="@string/common_word_copy"
                             android:textSize="12sp"
                             app:icon="@drawable/ic_mtrl_copy"
                             app:iconSize="16dp" />

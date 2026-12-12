@@ -31,7 +31,7 @@
                 android:background="@drawable/bg_store_badge"
                 android:paddingHorizontal="8dp"
                 android:paddingVertical="4dp"
-                android:text="BLOCK"
+                android:text="@string/ui_block"
                 android:textAppearance="?attr/textAppearanceLabelSmall"
                 android:textColor="@color/color_primary"
                 android:textStyle="bold" />

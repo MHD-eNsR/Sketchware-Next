@@ -73,7 +73,7 @@ public class CompileLogFragment extends Fragment {
         MaterialAlertDialogBuilder builder = new MaterialAlertDialogBuilder(requireContext())
                 .setTitle(item.filePath + (item.lineNumber > 0 ? " (Line " + item.lineNumber + ")" : ""))
                 .setMessage(item.rawBlock)
-                .setPositiveButton("Close", null);
+                .setPositiveButton(getString(R.string.common_word_close),  null);
 
         if (AiClient.isAiEnabled(requireContext())) {
             builder.setNeutralButton("Explain with AI", (dialog, which) -> {

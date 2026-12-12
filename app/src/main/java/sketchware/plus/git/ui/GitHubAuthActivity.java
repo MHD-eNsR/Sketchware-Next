@@ -209,7 +209,7 @@ public class GitHubAuthActivity extends AppCompatActivity {
                     Intent intent = new Intent(Intent.ACTION_VIEW, Uri.parse(url));
                     startActivity(intent);
                 })
-                .setNegativeButton("Cancel", null)
+                .setNegativeButton(getString(R.string.common_word_cancel),  null)
                 .show();
     }
 

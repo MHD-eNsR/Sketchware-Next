@@ -147,7 +147,7 @@ public class ManageXMLCommandActivity extends BaseAppCompatActivity {
                                     MaterialAlertDialogBuilder dialog =
                                             new MaterialAlertDialogBuilder(this);
                                     dialog.setTitle(R.string.common_word_delete);
-                                    dialog.setMessage("Are you sure you want to delete this item?");
+                                    dialog.setMessage(R.string.ui_are_you_sure_you_want_to_delete_this_item);
                                     dialog.setPositiveButton(
                                             R.string.common_word_yes,
                                             (d, w) -> {

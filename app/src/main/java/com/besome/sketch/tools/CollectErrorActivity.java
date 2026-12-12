@@ -41,9 +41,9 @@ public class CollectErrorActivity extends BaseAppCompatActivity {
         var dialogBuilder = new MaterialAlertDialogBuilder(this)
                 .setTitle(R.string.common_error_an_error_occurred)
                 .setMessage("An error occurred while running Sketchware-Next. Would you like to send this crash report?\n\n" + error)
-                .setPositiveButton("Send", (dialogInterface, which) -> sendCrashReport(error))
-                .setNeutralButton("Copy", null)
-                .setNegativeButton("Cancel", (dialogInterface, which) -> finish())
+                .setPositiveButton(getString(R.string.ui_send),  (dialogInterface, which) -> sendCrashReport(error))
+                .setNeutralButton(getString(R.string.common_word_copy),  null)
+                .setNegativeButton(getString(R.string.common_word_cancel),  (dialogInterface, which) -> finish())
                 .setOnDismissListener(dialogInterface -> {
                     if (!isFinishing()) {
                         finish();

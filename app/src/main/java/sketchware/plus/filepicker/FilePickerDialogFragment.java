@@ -340,7 +340,7 @@ public class FilePickerDialogFragment extends BottomSheetDialogFragment {
                             showToast("Failed to open permission settings");
                         }
                     })
-                    .setNegativeButton("Cancel", null)
+                    .setNegativeButton(getString(R.string.common_word_cancel),  null)
                     .show();
         } else {
             View view = getView();

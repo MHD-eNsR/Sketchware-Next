@@ -3,7 +3,7 @@
     <item
         android:id="@+id/item_projects"
         android:icon="@drawable/ic_mtrl_list"
-        android:title="Projects" />
+        android:title="@string/ui_projects" />
 
     <item
         android:id="@+id/item_explore"

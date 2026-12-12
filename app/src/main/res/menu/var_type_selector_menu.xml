@@ -13,6 +13,6 @@
     <item
         android:id="@+id/components"
         android:icon="@drawable/ic_mtrl_component"
-        android:title="Components" />
+        android:title="@string/ui_components" />
 
 </menu>

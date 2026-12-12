@@ -653,7 +653,7 @@ public class SrcCodeEditor extends BaseAppCompatActivity implements SkAssistantD
             Intent resultIntent = new Intent();
             resultIntent.putExtra(EXTRA_RESULT_CODE, beforeContent);
             setResult(Activity.RESULT_OK, resultIntent);
-            SketchwareUtil.toast("Saved");
+            SketchwareUtil.toast(getString(R.string.ui_saved));
             finish();
             return;
         }
@@ -672,7 +672,7 @@ public class SrcCodeEditor extends BaseAppCompatActivity implements SkAssistantD
                 DirectJavaClassManager.setCustomClass(scId, className, beforeContent, autoBase);
                 DirectJavaClassManager.syncInitializeLogicBlocks(this, scId, className, beforeContent);
             }
-            SketchwareUtil.toast("Saved");
+            SketchwareUtil.toast(getString(R.string.ui_saved));
             return;
         }
         if (editProjectManifest) {
@@ -680,7 +680,7 @@ public class SrcCodeEditor extends BaseAppCompatActivity implements SkAssistantD
             try {
                 String edited = getCodeText();
                 saveProjectManifestText(edited);
-                SketchwareUtil.toast("Saved");
+                SketchwareUtil.toast(getString(R.string.ui_saved));
             } catch (Exception error) {
                 new MaterialAlertDialogBuilder(this).setTitle("Manifest edits could not be saved")
                         .setMessage(error.getMessage()).setPositiveButton(android.R.string.ok, null).show();
@@ -698,7 +698,7 @@ public class SrcCodeEditor extends BaseAppCompatActivity implements SkAssistantD
                     if (activitiesComponents.get(i).get("name").equals(activityName)) {
                         activitiesComponents.get(i).put("value", beforeContent);
                         FileUtil.writeFile(filePath, getGson().toJson(activitiesComponents));
-                        SketchwareUtil.toast("Saved");
+                        SketchwareUtil.toast(getString(R.string.ui_saved));
                         return;
                     }
                 }
@@ -717,7 +717,7 @@ public class SrcCodeEditor extends BaseAppCompatActivity implements SkAssistantD
             }
         } else FileUtil.writeFile(getIntent().getStringExtra("content"), beforeContent);
 
-        SketchwareUtil.toast("Saved");
+        SketchwareUtil.toast(getString(R.string.ui_saved));
     }
 
     public static String normalizeEventKey(String javaName, String eventKey) {
@@ -857,13 +857,13 @@ public class SrcCodeEditor extends BaseAppCompatActivity implements SkAssistantD
                                     .setIcon(R.drawable.ic_warning_96dp)
                                     .setTitle("Reset Custom Code")
                                     .setMessage("Delete custom edits for " + className + " and restore auto-generated class?")
-                                    .setPositiveButton("Reset", (d, w) -> {
+                                    .setPositiveButton(getString(R.string.common_word_reset),  (d, w) -> {
                                         DirectJavaClassManager.clearCustomClass(scId, className);
                                         SketchwareUtil.toast("Restored auto-generated " + className);
                                         d.dismiss();
                                         finish();
                                     })
-                                    .setNegativeButton("Cancel", null)
+                                    .setNegativeButton(getString(R.string.common_word_cancel),  null)
                                     .show();
                         }
                         break;
@@ -898,7 +898,7 @@ public class SrcCodeEditor extends BaseAppCompatActivity implements SkAssistantD
                                 ss = Lx.j(ss, true);
                             } catch (Exception e) {
                                 err = true;
-                                SketchwareUtil.toastError("Your code contains incorrectly nested parentheses");
+                                SketchwareUtil.toastError(getString(R.string.ui_your_code_contains_incorrectly_nested_parenthese));
                             }
 
                             if (!err) binding.editor.setText(ss);

@@ -112,13 +112,13 @@ public class ManagePermissionActivity extends BaseAppCompatActivity {
                 new MaterialAlertDialogBuilder(this)
                         .setTitle("Reset permissions")
                         .setMessage("Are you sure you want to reset all permissions? This cannot be undone!")
-                        .setPositiveButton("Reset", (dialog, which) -> {
+                        .setPositiveButton(getString(R.string.common_word_reset),  (dialog, which) -> {
                             FileUtil.writeFile(new FilePathUtil().getPathPermission(numProj), "[]");
                             //As FileResConfig only refreshes permissions during <init>()V, this is required.
                             frc = new FileResConfig(numProj);
                             setItems();
                         })
-                        .setNegativeButton("Cancel", (dialog, which) -> dialog.dismiss())
+                        .setNegativeButton(getString(R.string.common_word_cancel),  (dialog, which) -> dialog.dismiss())
                         .show();
             }
             return true;

@@ -85,7 +85,7 @@
                 android:layout_width="0dp"
                 android:layout_height="wrap_content"
                 android:layout_weight="1"
-                android:text="Select"
+                android:text="@string/common_word_select"
                 app:cornerRadius="10dp"
                 app:icon="@drawable/ic_mtrl_add"
                 app:iconGravity="textStart"
@@ -101,7 +101,7 @@
                 android:layout_height="wrap_content"
                 android:layout_marginStart="8dp"
                 android:layout_weight="1"
-                android:text="Clear"
+                android:text="@string/ui_clear"
                 android:visibility="gone"
                 app:cornerRadius="10dp"
                 app:icon="@drawable/ic_mtrl_reset"
@@ -122,6 +122,6 @@
         android:layout_marginTop="4dp"
         android:minWidth="0dp"
         android:minHeight="0dp"
-        android:text="Add to my collection"
+        android:text="@string/ui_add_to_my_collection"
         android:translationX="-5dp" />
 </LinearLayout>

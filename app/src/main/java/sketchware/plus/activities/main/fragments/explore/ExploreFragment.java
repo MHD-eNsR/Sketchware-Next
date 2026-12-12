@@ -196,14 +196,14 @@ public class ExploreFragment extends Fragment {
         new TabLayoutMediator(tabLayout, viewPager, (tab, position) -> {
             switch (position) {
                 case 1:
-                    tab.setText("Blocks");
+                    tab.setText(R.string.ui_blocks);
                     break;
                 case 2:
-                    tab.setText("Components");
+                    tab.setText(R.string.ui_components);
                     break;
                 case 0:
                 default:
-                    tab.setText("All");
+                    tab.setText(R.string.ui_all);
                     break;
             }
         }).attach();

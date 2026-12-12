@@ -252,8 +252,8 @@ public class SystemInfoActivity extends BaseAppCompatActivity {
         new MaterialAlertDialogBuilder(this)
                 .setTitle("Clear Sketchware Cache")
                 .setMessage("This will clean temporary files, build bins, and download APK caches inside the .sketchware folder.\n\nYour projects, source code, blocks, and user files will NOT be affected.")
-                .setPositiveButton("Clear", (dialog, which) -> clearSketchwareCache())
-                .setNegativeButton("Cancel", null)
+                .setPositiveButton(getString(R.string.ui_clear),  (dialog, which) -> clearSketchwareCache())
+                .setNegativeButton(getString(R.string.common_word_cancel),  null)
                 .show();
     }
 

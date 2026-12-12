@@ -96,20 +96,46 @@ def main():
 
     changed = []
 
+    xml_patterns = []
+    for text, key in key_for.items():
+        quoted = re.escape(text)
+        for attr in TEXT_ATTRS:
+            for prefix in ('android', 'app'):
+                xml_patterns.append((re.compile(r'(%s:%s=")(%s)(")' % (prefix, attr, quoted)),
+                                     '@string/' + key))
+
     for folder in ('layout', 'menu'):
         for path in sorted((RES / folder).glob('*.xml')):
             source = path.read_text(encoding='utf-8')
             original = source
-            for text, key in key_for.items():
-                quoted = re.escape(text)
-                for attr in TEXT_ATTRS:
-                    for prefix in ('android', 'app'):
-                        pattern = re.compile(r'(%s:%s=")(%s)(")' % (prefix, attr, quoted))
-                        source = pattern.sub(lambda m: m.group(1) + '@string/' + key + m.group(3), source)
+            for pattern, replacement in xml_patterns:
+                source = pattern.sub(lambda m, r=replacement: m.group(1) + r + m.group(3), source)
             if source != original:
                 changed.append(str(path.relative_to(ROOT)))
                 if not dry:
                     path.write_text(source, encoding='utf-8')
+
+    java_patterns = []
+    for text, key in key_for.items():
+        quoted = re.escape(text)
+        patterns = []
+        for method in ID_METHODS:
+            patterns.append((re.compile(r'\b%s\s*\(\s*"%s"\s*\)' % (method, quoted)),
+                             '%s(R.string.%s)' % (method, key)))
+            patterns.append((re.compile(r'\b%s\s*\(\s*"%s"\s*,' % (method, quoted)),
+                             '%s(getString(R.string.%s), ' % (method, key)))
+            patterns.append((re.compile(r'\b%s\s*\(\s*"%s"\s*\+' % (method, quoted)),
+                             '%s(getString(R.string.%s) +' % (method, key)))
+        patterns.append((re.compile(r'(Toast\.makeText\([^,]+,\s*)"%s"' % quoted),
+                         lambda m, k=key: m.group(1) + 'R.string.' + k))
+        for helper in ('toast', 'toastError'):
+            patterns.append((re.compile(r'\b%s\(\s*"%s"\s*\)' % (helper, quoted)),
+                             '%s(getString(R.string.%s))' % (helper, key)))
+            patterns.append((re.compile(r'\b%s\(\s*"%s"\s*,' % (helper, quoted)),
+                             '%s(getString(R.string.%s), ' % (helper, key)))
+            patterns.append((re.compile(r'\b%s\(\s*"%s"\s*\+' % (helper, quoted)),
+                             '%s(getString(R.string.%s) +' % (helper, key)))
+        java_patterns.append((text, patterns))
 
     for path in sorted(list(JAVA.rglob('*.java')) + list(JAVA.rglob('*.kt'))):
         source = path.read_text(encoding='utf-8', errors='ignore')
@@ -117,28 +143,11 @@ def main():
         is_ui = any(base in source for base in UI_BASES)
         if not is_ui:
             continue
-        for text, key in key_for.items():
-            quoted = re.escape(text)
-            for method in ID_METHODS:
-                # setX("text")            -> setX(R.string.key)
-                source = re.sub(r'\b%s\s*\(\s*"%s"\s*\)' % (method, quoted),
-                                '%s(R.string.%s)' % (method, key), source)
-                # setX("text", ...)       -> setX(getString(R.string.key), ...)
-                source = re.sub(r'\b%s\s*\(\s*"%s"\s*,' % (method, quoted),
-                                '%s(getString(R.string.%s), ' % (method, key), source)
-                # setX("text" + ...)      -> setX(getString(R.string.key) + ...)
-                source = re.sub(r'\b%s\s*\(\s*"%s"\s*\+' % (method, quoted),
-                                '%s(getString(R.string.%s) +' % (method, key), source)
-            # Toast.makeText(context, "text", ...) -> Toast.makeText(context, R.string.key, ...)
-            source = re.sub(r'(Toast\.makeText\([^,]+,\s*)"%s"' % quoted,
-                            lambda m: m.group(1) + 'R.string.' + key, source)
-            # SketchwareUtil.toast("text"...) / toastError("text"...)
-            source = re.sub(r'\b(toast|toastError)\(\s*"%s"\s*\)' % quoted,
-                            lambda m: m.group(1) + '(getString(R.string.%s))' % key, source)
-            source = re.sub(r'\b(toast|toastError)\(\s*"%s"\s*,' % quoted,
-                            lambda m: m.group(1) + '(getString(R.string.%s), ' % key, source)
-            source = re.sub(r'\b(toast|toastError)\(\s*"%s"\s*\+' % quoted,
-                            lambda m: m.group(1) + '(getString(R.string.%s) +' % key, source)
+        for text, (patterns) in java_patterns:
+            if text not in source:
+                continue
+            for pattern, replacement in patterns:
+                source = pattern.sub(replacement, source)
         if source != original:
             changed.append(str(path.relative_to(ROOT)))
             if not dry:

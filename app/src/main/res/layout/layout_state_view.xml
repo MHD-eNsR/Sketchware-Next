@@ -43,7 +43,7 @@
         <ImageView
             android:layout_width="72dp"
             android:layout_height="72dp"
-            android:contentDescription="Empty"
+            android:contentDescription="@string/ui_empty"
             android:src="@drawable/ic_info_outline_black_24dp"
             app:tint="?attr/colorOnSurfaceVariant" />
 

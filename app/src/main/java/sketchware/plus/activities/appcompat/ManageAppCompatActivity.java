@@ -287,7 +287,7 @@ public class ManageAppCompatActivity extends BaseAppCompatActivity {
                                 activityInjections.remove(position);
                                 activityInjections.add(position, map);
                             }
-                            SketchwareUtil.toast("Saved");
+                            SketchwareUtil.toast(getString(R.string.ui_saved));
                         }
                         dialog1.dismiss();
                         FileUtil.writeFile(path, new Gson().toJson(activityInjections));

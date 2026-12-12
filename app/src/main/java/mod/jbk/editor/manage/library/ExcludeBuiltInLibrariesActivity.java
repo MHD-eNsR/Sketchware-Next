@@ -169,7 +169,7 @@ public class ExcludeBuiltInLibrariesActivity extends BaseAppCompatActivity {
         setSupportActionBar(binding.toolbar);
         getSupportActionBar().setDisplayShowTitleEnabled(true);
         getSupportActionBar().setDisplayHomeAsUpEnabled(true);
-        getSupportActionBar().setTitle("Exclude built-in libraries");
+        getSupportActionBar().setTitle(R.string.ui_exclude_built_in_libraries);
         binding.toolbar.setNavigationOnClickListener(view -> onBackPressed());
 
         binding.tvEnable.setText(Helper.getResString(R.string.design_library_settings_title_enabled));

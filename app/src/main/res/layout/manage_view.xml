@@ -75,7 +75,7 @@
             android:id="@+id/createNewButton"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:text="Create view"
+            android:text="@string/ui_create_view"
             app:icon="@drawable/ic_mtrl_add" />
 
     </LinearLayout>

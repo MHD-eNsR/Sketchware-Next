@@ -1481,7 +1481,7 @@ public class LogicEditorActivity extends BaseAppCompatActivity implements View.O
         linearLayout.addView(name);
         TextView preview = new TextView(this);
         preview.setLayoutParams(layoutParams);
-        preview.setText("Preview");
+        preview.setText(R.string.ui_preview);
 
         Typeface typeface;
         if (fontName.equalsIgnoreCase("default_font")) {
@@ -1688,7 +1688,7 @@ public class LogicEditorActivity extends BaseAppCompatActivity implements View.O
         }
 
         dialog.setView(customView);
-        dialog.setNeutralButton("Code Editor", (v, which) -> {
+        dialog.setNeutralButton(getString(R.string.ui_code_editor),  (v, which) -> {
             startAsdCodeEditor(ss, ss.getArgValue().toString());
             v.dismiss();
         });
@@ -2776,7 +2776,7 @@ public class LogicEditorActivity extends BaseAppCompatActivity implements View.O
         String javaName = M.getJavaName();
 
         ProgressDialog progressDialog = new ProgressDialog(this);
-        progressDialog.setMessage("Preparing source code...");
+        progressDialog.setMessage(R.string.ui_preparing_source_code);
         progressDialog.setCancelable(false);
         progressDialog.show();
 

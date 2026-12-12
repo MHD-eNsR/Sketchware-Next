@@ -82,7 +82,7 @@ public class SupabaseSetupActivity extends BaseAppCompatActivity {
         root.addView(enableSwitch);
 
         MaterialButton save = new MaterialButton(this);
-        save.setText("Save");
+        save.setText(R.string.common_word_save);
         save.setOnClickListener(v -> save());
         LinearLayout.LayoutParams saveParams = new LinearLayout.LayoutParams(
                 ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT);
@@ -113,7 +113,7 @@ public class SupabaseSetupActivity extends BaseAppCompatActivity {
 
         handler.setCredentials(url, key);
         handler.setEnabled(enableSwitch.isChecked());
-        SketchwareUtil.toast("Saved");
+        SketchwareUtil.toast(getString(R.string.ui_saved));
         setResult(RESULT_OK);
         finish();
     }

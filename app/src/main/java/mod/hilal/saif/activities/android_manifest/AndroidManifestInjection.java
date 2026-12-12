@@ -189,7 +189,7 @@ public class AndroidManifestInjection extends BaseAppCompatActivity {
         dialog.setPositiveButton(Helper.getResString(R.string.common_word_save), (v, which) -> {
             if (!Helper.getText(activity_name_input).trim().isEmpty()) {
                 AndroidManifestInjector.setLauncherActivity(sc_id, Helper.getText(activity_name_input));
-                SketchwareUtil.toast("Saved");
+                SketchwareUtil.toast(getString(R.string.ui_saved));
                 v.dismiss();
             } else {
                 activity_name_input.setError("Enter activity name");
@@ -354,7 +354,7 @@ public class AndroidManifestInjection extends BaseAppCompatActivity {
                     .setTitle("Restore generated manifest?")
                     .setMessage("Remove all direct XML edits for this project? Sketchware will generate the manifest from your current project settings and injections.")
                     .setNegativeButton(R.string.common_word_cancel, null)
-                    .setPositiveButton("Restore", (d, which) -> {
+                    .setPositiveButton(getString(R.string.common_word_restore),  (d, which) -> {
                         try {
                             ManifestEdits.reset(sc_id);
                             SketchwareUtil.toast("Restored generated manifest");

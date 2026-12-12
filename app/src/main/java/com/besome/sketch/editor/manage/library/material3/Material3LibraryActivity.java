@@ -41,7 +41,7 @@ public class Material3LibraryActivity extends BaseAppCompatActivity {
                     .setIcon(R.drawable.ic_mtrl_warning)
                     .setTitle("AppCompat is disabled!")
                     .setMessage("Please enable AppCompat first to use this feature")
-                    .setPositiveButton("OK", (dialog, which) -> finish())
+                    .setPositiveButton(getString(R.string.common_word_ok),  (dialog, which) -> finish())
                     .setCancelable(false)
                     .show();
         }

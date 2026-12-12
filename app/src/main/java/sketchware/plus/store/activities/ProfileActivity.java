@@ -177,7 +177,7 @@ public class ProfileActivity extends AppCompatActivity {
                         }
                     });
                 })
-                .setNegativeButton("Cancel", null)
+                .setNegativeButton(getString(R.string.common_word_cancel),  null)
                 .show();
     }
 
@@ -199,7 +199,7 @@ public class ProfileActivity extends AppCompatActivity {
         new MaterialAlertDialogBuilder(this)
                 .setTitle("Change Username")
                 .setView(input)
-                .setPositiveButton("Save", (dialog, which) -> {
+                .setPositiveButton(getString(R.string.common_word_save),  (dialog, which) -> {
                     String newUsername = input.getText() != null ? input.getText().toString().trim() : "";
                     if (!newUsername.isEmpty()) {
                         repository.updateUsername(newUsername, new RepositoryCallback<Boolean>() {
@@ -216,7 +216,7 @@ public class ProfileActivity extends AppCompatActivity {
                         });
                     }
                 })
-                .setNegativeButton("Cancel", null)
+                .setNegativeButton(getString(R.string.common_word_cancel),  null)
                 .show();
     }
 
@@ -259,7 +259,7 @@ public class ProfileActivity extends AppCompatActivity {
         new MaterialAlertDialogBuilder(this)
                 .setTitle("Edit Pack Description")
                 .setView(input)
-                .setPositiveButton("Save", (dialog, which) -> {
+                .setPositiveButton(getString(R.string.common_word_save),  (dialog, which) -> {
                     String newDesc = input.getText() != null ? input.getText().toString().trim() : "";
                     if (!newDesc.isEmpty()) {
                         item.setDescription(newDesc);
@@ -277,7 +277,7 @@ public class ProfileActivity extends AppCompatActivity {
                         });
                     }
                 })
-                .setNegativeButton("Cancel", null)
+                .setNegativeButton(getString(R.string.common_word_cancel),  null)
                 .show();
     }
 
@@ -285,7 +285,7 @@ public class ProfileActivity extends AppCompatActivity {
         new MaterialAlertDialogBuilder(this)
                 .setTitle("Delete Pack?")
                 .setMessage("Are you sure you want to delete '" + item.getName() + "'? This action cannot be undone.")
-                .setPositiveButton("Delete", (dialog, which) -> {
+                .setPositiveButton(getString(R.string.common_word_delete),  (dialog, which) -> {
                     repository.deleteItem(item.getId(), new RepositoryCallback<Boolean>() {
                         @Override
                         public void onSuccess(Boolean result) {
@@ -299,7 +299,7 @@ public class ProfileActivity extends AppCompatActivity {
                         }
                     });
                 })
-                .setNegativeButton("Cancel", null)
+                .setNegativeButton(getString(R.string.common_word_cancel),  null)
                 .show();
     }
 }

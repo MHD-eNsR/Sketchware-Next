@@ -69,7 +69,7 @@ public class AsdCodeEditorActivity extends BaseAppCompatActivity {
         resultIntent.putExtra("content", newContent);
         setResult(RESULT_OK, resultIntent);
 
-        SketchwareUtil.toast("Saved");
+        SketchwareUtil.toast(getString(R.string.ui_saved));
         finish();
     }
 
@@ -156,7 +156,7 @@ public class AsdCodeEditorActivity extends BaseAppCompatActivity {
                         code = Lx.j(code, true);
                     } catch (Exception e) {
                         err = true;
-                        SketchwareUtil.toastError("Your code contains incorrectly nested parentheses");
+                        SketchwareUtil.toastError(getString(R.string.ui_your_code_contains_incorrectly_nested_parenthese));
                     }
                     if (!err) binding.editor.setText(code);
                     break;

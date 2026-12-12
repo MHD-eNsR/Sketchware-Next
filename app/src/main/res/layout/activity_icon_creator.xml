@@ -165,7 +165,7 @@
                             style="@style/Widget.Material3Expressive.Button.OutlinedButton"
                             android:layout_width="0dp"
                             android:layout_height="wrap_content"
-                            android:text="Color"
+                            android:text="@string/ui_color"
                             android:layout_weight="1"/>
 
                         <com.google.android.material.button.MaterialButton
@@ -428,7 +428,7 @@
                             android:layout_height="wrap_content"
                             android:layout_marginTop="10dp"
                             android:padding="4dp"
-                            android:text="Color"
+                            android:text="@string/ui_color"
                             android:textAppearance="?attr/textAppearanceBodyLarge"
                             android:textSize="12sp" />
 
@@ -647,7 +647,7 @@
                         android:layout_height="wrap_content"
                         android:layout_marginTop="10dp"
                         android:padding="4dp"
-                        android:text="Color"
+                        android:text="@string/ui_color"
                         android:textAppearance="?attr/textAppearanceBodyLarge"
                         android:textSize="12sp" />
 

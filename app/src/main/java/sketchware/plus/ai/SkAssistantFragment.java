@@ -554,7 +554,7 @@ public class SkAssistantFragment extends Fragment {
                     updateEffortButtonText();
                     dialog.dismiss();
                 })
-                .setNegativeButton("Cancel", null)
+                .setNegativeButton(getString(R.string.common_word_cancel),  null)
                 .show();
     }
 
@@ -1118,7 +1118,7 @@ public class SkAssistantFragment extends Fragment {
         new MaterialAlertDialogBuilder(getContext())
                 .setTitle("Token Usage Details")
                 .setView(dialogView)
-                .setPositiveButton("Close", null)
+                .setPositiveButton(getString(R.string.common_word_close),  null)
                 .show();
     }
 
@@ -1844,7 +1844,7 @@ public class SkAssistantFragment extends Fragment {
         new MaterialAlertDialogBuilder(getContext())
                 .setTitle("Clear Chat")
                 .setMessage("Are you sure you want to clear the chat history?")
-                .setPositiveButton("Clear", (dialog, which) -> {
+                .setPositiveButton(getString(R.string.ui_clear),  (dialog, which) -> {
                     messages.clear();
                     fullHistoryList.clear();
                     historyStartIndex = 0;
@@ -1854,7 +1854,7 @@ public class SkAssistantFragment extends Fragment {
                     undoSnapshot = null;
                     if (btnUndo != null) btnUndo.setVisibility(View.GONE);
                 })
-                .setNegativeButton("Cancel", null)
+                .setNegativeButton(getString(R.string.common_word_cancel),  null)
                 .show();
     }
 
@@ -2607,11 +2607,11 @@ public class SkAssistantFragment extends Fragment {
                     if (msg.isMessageExpanded) {
                         msgHolder.tvContentRight.setMaxLines(Integer.MAX_VALUE);
                         msgHolder.tvContentRight.setEllipsize(null);
-                        msgHolder.btnToggleRight.setText("Show less ▴");
+                        msgHolder.btnToggleRight.setText(R.string.ui_show_less);
                     } else {
                         msgHolder.tvContentRight.setMaxLines(5);
                         msgHolder.tvContentRight.setEllipsize(TextUtils.TruncateAt.END);
-                        msgHolder.btnToggleRight.setText("Show more ▾");
+                        msgHolder.btnToggleRight.setText(R.string.ui_show_more);
                     }
                     msgHolder.btnToggleRight.setOnClickListener(v -> {
                         HapticManager.vibrateRun(v);
@@ -2680,11 +2680,11 @@ public class SkAssistantFragment extends Fragment {
                     if (msg.isMessageExpanded) {
                         msgHolder.tvContentLeft.setMaxLines(Integer.MAX_VALUE);
                         msgHolder.tvContentLeft.setEllipsize(null);
-                        msgHolder.btnToggleLeft.setText("Show less ▴");
+                        msgHolder.btnToggleLeft.setText(R.string.ui_show_less);
                     } else {
                         msgHolder.tvContentLeft.setMaxLines(7);
                         msgHolder.tvContentLeft.setEllipsize(TextUtils.TruncateAt.END);
-                        msgHolder.btnToggleLeft.setText("Show more ▾");
+                        msgHolder.btnToggleLeft.setText(R.string.ui_show_more);
                     }
                     msgHolder.btnToggleLeft.setOnClickListener(v -> {
                         HapticManager.vibrateRun(v);
