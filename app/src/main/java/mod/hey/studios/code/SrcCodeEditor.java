@@ -586,7 +586,7 @@ public class SrcCodeEditor extends BaseAppCompatActivity implements SkAssistantD
             android.widget.TextView badge = new android.widget.TextView(this);
             badge.setText(issue.isError ? "ERROR" : "WARNING");
             badge.setTextSize(11);
-            badge.setTypeface(sketchware.plus.utility.Typefaces.bold(getContext()));
+            badge.setTypeface(sketchware.plus.utility.Typefaces.bold(this));
             badge.setTextColor(ThemeUtils.getColor(this, issue.isError ? R.attr.colorOnError : R.attr.colorOnTertiaryContainer));
             badge.setBackgroundColor(ThemeUtils.getColor(this, issue.isError ? R.attr.colorError : R.attr.colorTertiaryContainer));
             badge.setPadding((int) (6 * getResources().getDisplayMetrics().density), (int) (2 * getResources().getDisplayMetrics().density), (int) (6 * getResources().getDisplayMetrics().density), (int) (2 * getResources().getDisplayMetrics().density));
@@ -594,7 +594,7 @@ public class SrcCodeEditor extends BaseAppCompatActivity implements SkAssistantD
             android.widget.TextView locationText = new android.widget.TextView(this);
             locationText.setText("  Line " + issue.line + ", Col " + issue.column);
             locationText.setTextSize(13);
-            locationText.setTypeface(sketchware.plus.utility.Typefaces.bold(getContext()));
+            locationText.setTypeface(sketchware.plus.utility.Typefaces.bold(this));
             locationText.setTextColor(ThemeUtils.getColor(this, R.attr.colorOnSurface));
 
             headerLayout.addView(badge);

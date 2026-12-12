@@ -121,13 +121,13 @@ def main():
         patterns = []
         for method in ID_METHODS:
             patterns.append((re.compile(r'\b%s\s*\(\s*"%s"\s*\)' % (method, quoted)),
-                             '%s(R.string.%s)' % (method, key)))
+                             '%s(getString(R.string.%s))' % (method, key)))
             patterns.append((re.compile(r'\b%s\s*\(\s*"%s"\s*,' % (method, quoted)),
                              '%s(getString(R.string.%s), ' % (method, key)))
             patterns.append((re.compile(r'\b%s\s*\(\s*"%s"\s*\+' % (method, quoted)),
                              '%s(getString(R.string.%s) +' % (method, key)))
         patterns.append((re.compile(r'(Toast\.makeText\([^,]+,\s*)"%s"' % quoted),
-                         lambda m, k=key: m.group(1) + 'R.string.' + k))
+                         lambda m, k=key: m.group(1) + 'getString(R.string.' + k + ')'))
         for helper in ('toast', 'toastError'):
             patterns.append((re.compile(r'\b%s\(\s*"%s"\s*\)' % (helper, quoted)),
                              '%s(getString(R.string.%s))' % (helper, key)))

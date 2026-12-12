@@ -85,7 +85,7 @@ public class AsdDialog extends Dialog implements DialogInterface.OnDismissListen
                     code = Lx.j(code, true);
                 } catch (Exception e) {
                     failed = true;
-                    SketchwareUtil.toastError(getString(R.string.ui_your_code_contains_incorrectly_nested_parenthese));
+                    SketchwareUtil.toastError(getContext().getString(R.string.ui_your_code_contains_incorrectly_nested_parenthese));
                 }
                 if (!failed) {
                     binding.editor.setText(code);

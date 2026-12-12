@@ -1,5 +1,6 @@
 package sketchware.plus.activities.library.supabase;
 
+import sketchware.next.R;
 import android.os.Bundle;
 import android.text.InputType;
 import android.view.Gravity;

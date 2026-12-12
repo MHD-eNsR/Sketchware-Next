@@ -1,5 +1,6 @@
 package com.besome.sketch.tools;
 
+import sketchware.next.R;
 import android.os.Bundle;
 import android.view.LayoutInflater;
 import android.view.View;

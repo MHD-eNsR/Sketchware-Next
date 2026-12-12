@@ -1,5 +1,6 @@
 package sketchware.plus.activities.preview;
 
+import sketchware.next.R;
 import android.os.Bundle;
 
 import com.besome.sketch.beans.ViewBean;

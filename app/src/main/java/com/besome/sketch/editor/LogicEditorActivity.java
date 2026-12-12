@@ -2776,7 +2776,7 @@ public class LogicEditorActivity extends BaseAppCompatActivity implements View.O
         String javaName = M.getJavaName();
 
         ProgressDialog progressDialog = new ProgressDialog(this);
-        progressDialog.setMessage(R.string.ui_preparing_source_code);
+        progressDialog.setMessage(getString(R.string.ui_preparing_source_code));
         progressDialog.setCancelable(false);
         progressDialog.show();
 
