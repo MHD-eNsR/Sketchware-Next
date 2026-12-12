@@ -14,11 +14,14 @@ on:
       - 'settings.gradle'
     branches-ignore:
       - 'wip/**'
+      # mcp-full-control is compile-checked by compile-check.yml instead: no release, no Telegram.
+      - 'mcp-full-control'
   workflow_dispatch:
 
 jobs:
   notifyTelegram:
     name: Notify Telegram
+    if: ${{ vars.AUTO_RELEASE == 'true' || github.event_name == 'workflow_dispatch' }}
     runs-on: ${{ vars.IS_USING_HOSTED_RUNNERS == 'true' && 'self-hosted' || 'ubuntu-latest' }}
     steps:
       - name: Wait a bit
@@ -58,6 +61,7 @@ jobs:
 
   build:
     name: Build APKs
+    if: ${{ vars.AUTO_RELEASE == 'true' || github.event_name == 'workflow_dispatch' }}
     runs-on: ${{ vars.IS_USING_HOSTED_RUNNERS == 'true' && 'self-hosted' || 'ubuntu-latest' }}
     outputs:
       short_sha: ${{ steps.set_sha.outputs.short_sha }}
@@ -107,6 +111,7 @@ jobs:
 
   aggregateAndSend:
     name: Send APKs to Telegram
+    if: ${{ vars.AUTO_RELEASE == 'true' || github.event_name == 'workflow_dispatch' }}
     runs-on: ${{ vars.IS_USING_HOSTED_RUNNERS == 'true' && 'self-hosted' || 'ubuntu-latest' }}
     needs: build
     steps:
@@ -169,7 +174,7 @@ jobs:
   updateAppData:
     name: Update App Data
     runs-on: ubuntu-latest
-    if: github.ref_name == 'master'
+    if: ${{ github.ref_name == 'main' && (vars.AUTO_RELEASE == 'true' || github.event_name == 'workflow_dispatch') }}
     steps:
       - uses: actions/checkout@v4
         with:

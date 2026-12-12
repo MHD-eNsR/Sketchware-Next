@@ -21,7 +21,7 @@ def main():
     bot_token = os.environ['BOT_TOKEN']
     chat_id = os.environ['CHAT_ID']
     topic_id = os.environ.get('TOPIC_ID')
-    branch = os.environ.get('BRANCH_NAME', 'master')
+    branch = os.environ.get('BRANCH_NAME', 'main')
 
     commit_author, commit_message, commit_hash, commit_hash_short = get_git_commit_info()
 

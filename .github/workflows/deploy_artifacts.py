@@ -20,7 +20,7 @@ group_id = int(os.getenv("CHAT_ID"))
 
 # File paths to send
 apk_path = os.getenv("APK_PATH")
-branch_name = os.getenv("BRANCH_NAME", "master")
+branch_name = os.getenv("BRANCH_NAME", "main")
 escaped_branch = escape_markdown_v1(branch_name)
 
 topic_id = os.getenv("TOPIC_ID")

@@ -2,14 +2,16 @@ name: Build APK
 
 # Builds the app on GitHub's runners, publishes the APK as a GitHub Release asset,
 # and posts the APK to the Telegram channel with a changelog caption.
-# - Every push to master builds and publishes.
-# - "Run workflow" builds and publishes on demand.
+# - Every push to main builds and publishes, but only while the repository variable
+#   AUTO_RELEASE is "true". With it unset or "false", a push to main only starts a run
+#   whose build job is skipped, so nothing is built, released or posted.
+# - "Run workflow" always builds and publishes on demand, whatever AUTO_RELEASE says.
 # - "Run workflow" with post_only=true skips the build and re-posts the APK that is
 #   already attached to the release, useful when only the Telegram post failed.
 on:
   push:
     branches:
-      - master
+      - main
   workflow_dispatch:
     inputs:
       post_only:
@@ -32,6 +34,9 @@ env:
 jobs:
   build:
     name: Build and publish APK
+    # Automatic publishing on push stays off until AUTO_RELEASE=true is set in the
+    # repository variables; a manual "Run workflow" ignores the gate.
+    if: ${{ vars.AUTO_RELEASE == 'true' || github.event_name == 'workflow_dispatch' }}
     runs-on: ubuntu-latest
     steps:
       - name: Checkout

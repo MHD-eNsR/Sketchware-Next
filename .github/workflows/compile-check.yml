@@ -1,0 +1,69 @@
+name: Compile check
+
+# Compile-only CI for feature branches. It proves the Java/Kotlin sources still build
+# without producing a release, publishing anything or posting to Telegram:
+#   - no Release job, no release signing, no GitHub Release, no Telegram
+#   - permissions are read-only, so the job cannot write to the repository
+# Runs on every push to mcp-full-control, and can be started by hand.
+
+on:
+  push:
+    branches:
+      - mcp-full-control
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: compile-check-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  compile:
+    name: Compile (no release)
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up JDK 17
+        uses: actions/setup-java@v4
+        with:
+          java-version: '17'
+          distribution: temurin
+
+      - name: Accept Android SDK licenses and install packages
+        run: |
+          set -u
+          SDKMANAGER="$(command -v sdkmanager || echo "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager")"
+          echo "Using sdkmanager: $SDKMANAGER"
+          yes | "$SDKMANAGER" --licenses > /dev/null 2>&1 || true
+          for pkg in "platforms;android-37" "build-tools;37.0.0" "ndk;27.3.13750724" "cmake;3.22.1"; do
+            echo "Installing $pkg"
+            "$SDKMANAGER" --install "$pkg" > /dev/null || echo "::warning::could not install $pkg (Gradle may fetch it itself)"
+          done
+
+      - name: Set up Gradle
+        uses: gradle/actions/setup-gradle@v4
+
+      - name: Make gradlew executable
+        run: chmod +x ./gradlew
+
+      # javac over the release variant: catches Java/Kotlin compile errors fast.
+      - name: Compile release Java
+        env:
+          SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
+          SUPABASE_ANON_KEY: ${{ secrets.SUPABASE_ANON_KEY }}
+        run: ./gradlew :app:compileReleaseJavaWithJavac --stacktrace
+
+      # Full debug build: also merges resources, manifests and Kotlin, without touching
+      # the release variant or any publishing step.
+      - name: Assemble debug (resource + manifest check)
+        env:
+          SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
+          SUPABASE_ANON_KEY: ${{ secrets.SUPABASE_ANON_KEY }}
+        run: ./gradlew :app:assembleDebug --stacktrace
+
+      - name: Report
+        run: echo "Compile check finished for ${{ github.ref_name }} at ${{ github.sha }}"
