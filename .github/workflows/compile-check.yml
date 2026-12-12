@@ -11,6 +11,7 @@ on:
     branches:
       - mcp-full-control
       - next-branding
+      - visibility-and-branding
   workflow_dispatch:
 
 permissions:
