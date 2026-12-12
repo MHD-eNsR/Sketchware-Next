@@ -1,5 +1,6 @@
 package sketchware.plus.store.dialogs;
 
+import sketchware.next.R;
 import mod.hey.studios.util.Helper;
 import android.content.Context;
 

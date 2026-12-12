@@ -1,5 +1,6 @@
 package sketchware.plus.ai;
 
+import sketchware.next.R;
 import mod.hey.studios.util.Helper;
 import sketchware.plus.dialogs.ProgressDialog;
 import android.content.Context;

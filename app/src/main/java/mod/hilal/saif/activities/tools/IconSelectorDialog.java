@@ -1,5 +1,6 @@
 package mod.hilal.saif.activities.tools;
 
+import sketchware.next.R;
 import android.app.Activity;
 import android.content.res.Resources;
 import android.view.LayoutInflater;

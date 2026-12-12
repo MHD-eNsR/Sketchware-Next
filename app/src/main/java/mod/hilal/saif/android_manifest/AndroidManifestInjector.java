@@ -1,5 +1,6 @@
 package mod.hilal.saif.android_manifest;
 
+import sketchware.next.R;
 import static sketchware.plus.utility.GsonUtils.getGson;
 
 import android.os.Environment;

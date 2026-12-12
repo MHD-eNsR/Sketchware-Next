@@ -1,5 +1,6 @@
 package sketchware.plus.fragments.settings.block.selector.details;
 
+import sketchware.next.R;
 import static sketchware.plus.utility.GsonUtils.getGson;
 
 import android.content.DialogInterface;

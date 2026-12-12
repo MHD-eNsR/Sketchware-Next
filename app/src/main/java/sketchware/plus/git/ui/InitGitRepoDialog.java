@@ -1,5 +1,6 @@
 package sketchware.plus.git.ui;
 
+import sketchware.next.R;
 import mod.hey.studios.util.Helper;
 import android.content.Context;
 import android.content.Intent;

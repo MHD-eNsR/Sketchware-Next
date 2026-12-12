@@ -358,7 +358,7 @@ public class SrcCodeEditor extends BaseAppCompatActivity implements SkAssistantD
                 .map(pair -> pair.first)
                 .toArray(String[]::new);
         new MaterialAlertDialogBuilder(activity)
-                .setTitle(getString(R.string.ui_select_theme))
+                .setTitle(Helper.getResString(R.string.ui_select_theme))
                 .setSingleChoiceItems(themeItems, selectedThemeIndex, listener)
                 .setNegativeButton(R.string.common_word_cancel, null)
                 .show();
@@ -372,7 +372,7 @@ public class SrcCodeEditor extends BaseAppCompatActivity implements SkAssistantD
         };
 
         new MaterialAlertDialogBuilder(activity)
-                .setTitle(getString(R.string.ui_select_language))
+                .setTitle(Helper.getResString(R.string.ui_select_language))
                 .setSingleChoiceItems(languagesList, languageId, listener)
                 .setNegativeButton(R.string.common_word_cancel, null)
                 .show();

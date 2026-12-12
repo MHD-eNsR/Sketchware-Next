@@ -1,5 +1,6 @@
 package sketchware.plus.ai.specialists;
 
+import sketchware.next.R;
 import mod.hey.studios.util.Helper;
 import android.app.Activity;
 import android.content.Context;
