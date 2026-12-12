@@ -179,13 +179,13 @@ public class GitControlActivity extends AppCompatActivity {
         innerUnpushed.setPadding(32, 24, 32, 24);
 
         tvUnpushedText = new TextView(this);
-        tvUnpushedText.setText(" You have local commits that have not been pushed to remote.");
+        tvUnpushedText.setText(R.string.ui_you_have_local_commits_that_have_not_been_pushed);
         tvUnpushedText.setTextSize(14);
         tvUnpushedText.setTypeface(null, Typeface.BOLD);
         innerUnpushed.addView(tvUnpushedText);
 
         btnPushUnpushed = new MaterialButton(this);
-        btnPushUnpushed.setText("Push Pending Commits Now");
+        btnPushUnpushed.setText(R.string.ui_push_pending_commits_now);
         LinearLayout.LayoutParams pushBtnParams = new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT);
         pushBtnParams.setMargins(0, 16, 0, 0);
         btnPushUnpushed.setLayoutParams(pushBtnParams);
@@ -195,7 +195,7 @@ public class GitControlActivity extends AppCompatActivity {
         content.addView(cardUnpushedBanner);
 
         btnInitGit = new MaterialButton(this);
-        btnInitGit.setText("Enable / Initialize Git");
+        btnInitGit.setText(R.string.ui_enable_initialize_git);
         btnInitGit.setIconResource(R.drawable.ic_github);
         content.addView(btnInitGit);
 
@@ -213,7 +213,7 @@ public class GitControlActivity extends AppCompatActivity {
         innerCollab.setPadding(32, 24, 32, 24);
 
         TextView tvCollabHeader = new TextView(this);
-        tvCollabHeader.setText("Remote Collaboration:");
+        tvCollabHeader.setText(R.string.ui_remote_collaboration);
         tvCollabHeader.setPadding(0, 0, 0, 12);
         innerCollab.addView(tvCollabHeader);
 
@@ -221,14 +221,14 @@ public class GitControlActivity extends AppCompatActivity {
         rowCollab1.setOrientation(LinearLayout.HORIZONTAL);
 
         btnCommitPush = new MaterialButton(this);
-        btnCommitPush.setText("Commit & Push");
+        btnCommitPush.setText(R.string.ui_commit_push);
         LinearLayout.LayoutParams p1 = new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f);
         p1.setMarginEnd(8);
         btnCommitPush.setLayoutParams(p1);
         rowCollab1.addView(btnCommitPush);
 
         btnUpdateProject = new MaterialButton(this);
-        btnUpdateProject.setText("Update Project");
+        btnUpdateProject.setText(R.string.ui_update_project);
         LinearLayout.LayoutParams pUp = new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f);
         btnUpdateProject.setLayoutParams(pUp);
         rowCollab1.addView(btnUpdateProject);
@@ -240,21 +240,21 @@ public class GitControlActivity extends AppCompatActivity {
         rowCollab2.setPadding(0, 12, 0, 0);
 
         btnPull = new MaterialButton(this, null, com.google.android.material.R.attr.materialButtonOutlinedStyle);
-        btnPull.setText("Pull");
+        btnPull.setText(R.string.ui_pull);
         LinearLayout.LayoutParams p2 = new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f);
         p2.setMarginEnd(8);
         btnPull.setLayoutParams(p2);
         rowCollab2.addView(btnPull);
 
         btnFetch = new MaterialButton(this, null, com.google.android.material.R.attr.materialButtonOutlinedStyle);
-        btnFetch.setText("Fetch");
+        btnFetch.setText(R.string.ui_fetch);
         LinearLayout.LayoutParams p3 = new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f);
         p3.setMarginEnd(8);
         btnFetch.setLayoutParams(p3);
         rowCollab2.addView(btnFetch);
 
         btnPullRequests = new MaterialButton(this, null, com.google.android.material.R.attr.materialButtonOutlinedStyle);
-        btnPullRequests.setText("Pull Requests");
+        btnPullRequests.setText(R.string.ui_pull_requests);
         LinearLayout.LayoutParams pPr = new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f);
         btnPullRequests.setLayoutParams(pPr);
         rowCollab2.addView(btnPullRequests);
@@ -274,7 +274,7 @@ public class GitControlActivity extends AppCompatActivity {
         innerCommit.setPadding(32, 24, 32, 24);
 
         TextInputLayout tilCommit = new TextInputLayout(this, null, com.google.android.material.R.attr.textInputStyle);
-        tilCommit.setHint("Commit Message (e.g. Added login screen)");
+        tilCommit.setHint(R.string.ui_commit_message_e_g_added_login_screen);
         tilCommit.setBoxBackgroundMode(TextInputLayout.BOX_BACKGROUND_OUTLINE);
         etCommitMessage = new EditText(this);
         tilCommit.addView(etCommitMessage);
@@ -294,7 +294,7 @@ public class GitControlActivity extends AppCompatActivity {
         innerChanges.setPadding(32, 24, 32, 24);
 
         tvFilesHeader = new TextView(this);
-        tvFilesHeader.setText("Modified Files (Select files to commit):");
+        tvFilesHeader.setText(R.string.ui_modified_files_select_files_to_commit);
         tvFilesHeader.setPadding(0, 0, 0, 8);
         innerChanges.addView(tvFilesHeader);
 
@@ -304,7 +304,7 @@ public class GitControlActivity extends AppCompatActivity {
         rowSelect.setPadding(0, 0, 0, 8);
 
         btnSelectAll = new MaterialButton(this, null, com.google.android.material.R.attr.materialButtonOutlinedStyle);
-        btnSelectAll.setText("Select All");
+        btnSelectAll.setText(R.string.ui_select_all);
         btnSelectAll.setTextSize(11);
         LinearLayout.LayoutParams ps1 = new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f);
         ps1.setMarginEnd(8);
@@ -312,7 +312,7 @@ public class GitControlActivity extends AppCompatActivity {
         rowSelect.addView(btnSelectAll);
 
         btnDeselectAll = new MaterialButton(this, null, com.google.android.material.R.attr.materialButtonOutlinedStyle);
-        btnDeselectAll.setText("Deselect All");
+        btnDeselectAll.setText(R.string.ui_deselect_all);
         btnDeselectAll.setTextSize(11);
         LinearLayout.LayoutParams ps2 = new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f);
         btnDeselectAll.setLayoutParams(ps2);
@@ -330,21 +330,21 @@ public class GitControlActivity extends AppCompatActivity {
         rowRollback.setPadding(0, 12, 0, 0);
 
         btnRollbackSelected = new MaterialButton(this, null, com.google.android.material.R.attr.materialButtonOutlinedStyle);
-        btnRollbackSelected.setText("Rollback Selected");
+        btnRollbackSelected.setText(R.string.ui_rollback_selected);
         LinearLayout.LayoutParams pr1 = new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f);
         pr1.setMarginEnd(8);
         btnRollbackSelected.setLayoutParams(pr1);
         rowRollback.addView(btnRollbackSelected);
 
         btnReset = new MaterialButton(this, null, com.google.android.material.R.attr.materialButtonOutlinedStyle);
-        btnReset.setText("Discard All (Reset)");
+        btnReset.setText(R.string.ui_discard_all_reset);
         LinearLayout.LayoutParams pr2 = new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f);
         pr2.setMarginEnd(8);
         btnReset.setLayoutParams(pr2);
         rowRollback.addView(btnReset);
 
         btnRefresh = new MaterialButton(this, null, com.google.android.material.R.attr.materialButtonOutlinedStyle);
-        btnRefresh.setText("Refresh");
+        btnRefresh.setText(R.string.ui_refresh);
         btnRefresh.setIconResource(R.drawable.ic_mtrl_refresh);
         LinearLayout.LayoutParams pr3 = new LinearLayout.LayoutParams(ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT);
         btnRefresh.setLayoutParams(pr3);
@@ -365,14 +365,14 @@ public class GitControlActivity extends AppCompatActivity {
         innerTools.setPadding(32, 24, 32, 24);
 
         btnBranches = new MaterialButton(this, null, com.google.android.material.R.attr.materialButtonOutlinedStyle);
-        btnBranches.setText("Branch Manager");
+        btnBranches.setText(R.string.ui_branch_manager);
         LinearLayout.LayoutParams pb1 = new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f);
         pb1.setMarginEnd(8);
         btnBranches.setLayoutParams(pb1);
         innerTools.addView(btnBranches);
 
         btnLog = new MaterialButton(this, null, com.google.android.material.R.attr.materialButtonOutlinedStyle);
-        btnLog.setText("Commit History");
+        btnLog.setText(R.string.ui_commit_history);
         LinearLayout.LayoutParams pb2 = new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f);
         btnLog.setLayoutParams(pb2);
         innerTools.addView(btnLog);
@@ -383,7 +383,7 @@ public class GitControlActivity extends AppCompatActivity {
         content.addView(layoutWorkspace);
 
         btnAccount = new MaterialButton(this, null, com.google.android.material.R.attr.materialButtonOutlinedStyle);
-        btnAccount.setText("GitHub Account Settings");
+        btnAccount.setText(R.string.ui_github_account_settings);
         btnAccount.setIconResource(R.drawable.ic_github);
         content.addView(btnAccount);
 
@@ -484,7 +484,7 @@ public class GitControlActivity extends AppCompatActivity {
     private void loadGitRepoState() {
         boolean initialized = JGitEngine.isGitRepository(repoDir);
         if (!initialized) {
-            tvRepoStatus.setText("Git is not initialized for this project.");
+            tvRepoStatus.setText(R.string.ui_git_is_not_initialized_for_this_project);
             tvCurrentBranch.setText("");
             btnInitGit.setVisibility(View.VISIBLE);
             layoutWorkspace.setVisibility(View.GONE);
@@ -534,7 +534,7 @@ public class GitControlActivity extends AppCompatActivity {
         for (JGitEngine.GitFileStatus s : changedFiles) {
             if (s.selected) selectedCount++;
         }
-        tvFilesHeader.setText("Modified Files (" + selectedCount + " of " + changedFiles.size() + " selected - Tap file to inspect diff):");
+        tvFilesHeader.setText(getString(R.string.ui_modified_files) + selectedCount + " of " + changedFiles.size() + " selected - Tap file to inspect diff):");
     }
 
     private void selectAllFiles(boolean select) {
@@ -565,7 +565,7 @@ public class GitControlActivity extends AppCompatActivity {
         if (!GitHubApiClient.isLoggedIn(GitControlActivity.this)) {
             new MaterialAlertDialogBuilder(GitControlActivity.this)
                     .setTitle(R.string.ui_github_sign_in_required)
-                    .setMessage("You must be logged in to GitHub to push your commits.")
+                    .setMessage(R.string.ui_you_must_be_logged_in_to_github_to_push_your_com)
                     .setPositiveButton(getString(R.string.ui_sign_in_now),  (d, w) -> startActivity(new Intent(GitControlActivity.this, GitHubAuthActivity.class)))
                     .setNegativeButton(getString(R.string.common_word_cancel),  null)
                     .show();
@@ -618,9 +618,9 @@ public class GitControlActivity extends AppCompatActivity {
                     mainHandler.post(() -> {
                         setLoading(false, null);
                         new MaterialAlertDialogBuilder(GitControlActivity.this)
-                                .setTitle("Push Failed")
-                                .setMessage("Committed locally (" + (commitHash != null && commitHash.length() >= 7 ? commitHash.substring(0, 7) : commitHash) + "), but pushing to GitHub failed:\n" + pushEx.getMessage() + "\n\nYou can push your pending commit anytime using the unpushed commit notification.")
-                                .setPositiveButton("Check Account", (d, w) -> startActivity(new Intent(GitControlActivity.this, GitHubAuthActivity.class)))
+                                .setTitle(R.string.ui_push_failed)
+                                .setMessage(getString(R.string.ui_committed_locally) + (commitHash != null && commitHash.length() >= 7 ? commitHash.substring(0, 7) : commitHash) + "), but pushing to GitHub failed:\n" + pushEx.getMessage() + "\n\nYou can push your pending commit anytime using the unpushed commit notification.")
+                                .setPositiveButton(getString(R.string.ui_check_account),  (d, w) -> startActivity(new Intent(GitControlActivity.this, GitHubAuthActivity.class)))
                                 .setNegativeButton(getString(R.string.common_word_ok),  null)
                                 .show();
                         loadGitRepoState();
@@ -639,7 +639,7 @@ public class GitControlActivity extends AppCompatActivity {
         if (!GitHubApiClient.isLoggedIn(GitControlActivity.this)) {
             new MaterialAlertDialogBuilder(GitControlActivity.this)
                     .setTitle(R.string.ui_github_sign_in_required)
-                    .setMessage("You must be logged in to GitHub to push your commits.")
+                    .setMessage(R.string.ui_you_must_be_logged_in_to_github_to_push_your_com)
                     .setPositiveButton(getString(R.string.ui_sign_in_now),  (d, w) -> startActivity(new Intent(GitControlActivity.this, GitHubAuthActivity.class)))
                     .setNegativeButton(getString(R.string.common_word_cancel),  null)
                     .show();
@@ -677,7 +677,7 @@ public class GitControlActivity extends AppCompatActivity {
         if (!GitHubApiClient.isLoggedIn(GitControlActivity.this)) {
             new MaterialAlertDialogBuilder(GitControlActivity.this)
                     .setTitle(R.string.ui_github_sign_in_required)
-                    .setMessage("You must be logged in to GitHub to update project from remote repository.")
+                    .setMessage(R.string.ui_you_must_be_logged_in_to_github_to_update_projec)
                     .setPositiveButton(getString(R.string.ui_sign_in_now),  (d, w) -> startActivity(new Intent(GitControlActivity.this, GitHubAuthActivity.class)))
                     .setNegativeButton(getString(R.string.common_word_cancel),  null)
                     .show();
@@ -718,7 +718,7 @@ public class GitControlActivity extends AppCompatActivity {
         if (!GitHubApiClient.isLoggedIn(GitControlActivity.this)) {
             new MaterialAlertDialogBuilder(GitControlActivity.this)
                     .setTitle(R.string.ui_github_sign_in_required)
-                    .setMessage("You must be logged in to GitHub to pull from the remote repository.")
+                    .setMessage(R.string.ui_you_must_be_logged_in_to_github_to_pull_from_the)
                     .setPositiveButton(getString(R.string.ui_sign_in_now),  (d, w) -> startActivity(new Intent(GitControlActivity.this, GitHubAuthActivity.class)))
                     .setNegativeButton(getString(R.string.common_word_cancel),  null)
                     .show();
@@ -806,15 +806,15 @@ public class GitControlActivity extends AppCompatActivity {
         }
 
         new MaterialAlertDialogBuilder(GitControlActivity.this)
-                .setTitle("Rollback Selected Files?")
-                .setMessage("This will discard all uncommitted modifications for the " + selectedPaths.size() + " selected file(s) and restore them from the last commit. Are you sure?")
-                .setPositiveButton("Rollback Selected", (d, w) -> {
+                .setTitle(R.string.ui_rollback_selected_files)
+                .setMessage(getString(R.string.ui_this_will_discard_all_uncommitted_modifications_) + selectedPaths.size() + " selected file(s) and restore them from the last commit. Are you sure?")
+                .setPositiveButton(getString(R.string.ui_rollback_selected),  (d, w) -> {
                     LinearLayout layout = new LinearLayout(GitControlActivity.this);
                     layout.setOrientation(LinearLayout.VERTICAL);
                     layout.setPadding(48, 36, 48, 36);
 
                     TextView tvStatus = new TextView(GitControlActivity.this);
-                    tvStatus.setText("Stage 1/3: Checking out clean files from Git commit history...");
+                    tvStatus.setText(R.string.ui_stage_1_3_checking_out_clean_files_from_git_comm);
                     tvStatus.setTextSize(14);
                     tvStatus.setPadding(0, 0, 0, 24);
                     layout.addView(tvStatus);
@@ -824,7 +824,7 @@ public class GitControlActivity extends AppCompatActivity {
                     layout.addView(pb);
 
                     androidx.appcompat.app.AlertDialog progressDialog = new MaterialAlertDialogBuilder(GitControlActivity.this)
-                            .setTitle("Rolling Back Commit Changes")
+                            .setTitle(R.string.ui_rolling_back_commit_changes)
                             .setView(layout)
                             .setCancelable(false)
                             .create();
@@ -837,11 +837,11 @@ public class GitControlActivity extends AppCompatActivity {
                             JGitEngine.rollbackFiles(repoDir, selectedPaths);
 
                             // Stage 2: Re-encrypt and sync back to Sketchware project data
-                            mainHandler.post(() -> tvStatus.setText("Stage 2/3: Re-encrypting metadata & restoring project files..."));
+                            mainHandler.post(() -> tvStatus.setText(R.string.ui_stage_2_3_re_encrypting_metadata_restoring_proje));
                             SketchwareGitSync.syncGitWorkingDirToProject(GitControlActivity.this, scId);
 
                             // Stage 3: Reload canvas and UI state
-                            mainHandler.post(() -> tvStatus.setText("Stage 3/3: Refreshing project data & canvas..."));
+                            mainHandler.post(() -> tvStatus.setText(R.string.ui_stage_3_3_refreshing_project_data_canvas));
                             Thread.sleep(300);
 
                             mainHandler.post(() -> {
@@ -863,15 +863,15 @@ public class GitControlActivity extends AppCompatActivity {
 
     private void doResetHard() {
         new MaterialAlertDialogBuilder(GitControlActivity.this)
-                .setTitle("Discard All Uncommitted Changes?")
+                .setTitle(R.string.ui_discard_all_uncommitted_changes)
                 .setMessage("This will reset all modified project files back to the last commit. All uncommitted work will be permanently discarded.")
-                .setPositiveButton("Discard Changes", (d, w) -> {
+                .setPositiveButton(getString(R.string.ui_discard_changes),  (d, w) -> {
                     LinearLayout layout = new LinearLayout(GitControlActivity.this);
                     layout.setOrientation(LinearLayout.VERTICAL);
                     layout.setPadding(48, 36, 48, 36);
 
                     TextView tvStatus = new TextView(GitControlActivity.this);
-                    tvStatus.setText("Stage 1/3: Resetting Git working tree to HEAD...");
+                    tvStatus.setText(R.string.ui_stage_1_3_resetting_git_working_tree_to_head);
                     tvStatus.setTextSize(14);
                     tvStatus.setPadding(0, 0, 0, 24);
                     layout.addView(tvStatus);
@@ -881,7 +881,7 @@ public class GitControlActivity extends AppCompatActivity {
                     layout.addView(pb);
 
                     androidx.appcompat.app.AlertDialog progressDialog = new MaterialAlertDialogBuilder(GitControlActivity.this)
-                            .setTitle("Resetting Working Directory")
+                            .setTitle(R.string.ui_resetting_working_directory)
                             .setView(layout)
                             .setCancelable(false)
                             .create();
@@ -894,11 +894,11 @@ public class GitControlActivity extends AppCompatActivity {
                             JGitEngine.resetHard(repoDir);
 
                             // Stage 2: Re-encrypt and sync back to Sketchware project data
-                            mainHandler.post(() -> tvStatus.setText("Stage 2/3: Re-encrypting metadata & restoring project files..."));
+                            mainHandler.post(() -> tvStatus.setText(R.string.ui_stage_2_3_re_encrypting_metadata_restoring_proje));
                             SketchwareGitSync.syncGitWorkingDirToProject(GitControlActivity.this, scId);
 
                             // Stage 3: Reload canvas and UI state
-                            mainHandler.post(() -> tvStatus.setText("Stage 3/3: Refreshing project data & canvas..."));
+                            mainHandler.post(() -> tvStatus.setText(R.string.ui_stage_3_3_refreshing_project_data_canvas));
                             Thread.sleep(300);
 
                             mainHandler.post(() -> {
@@ -999,20 +999,20 @@ public class GitControlActivity extends AppCompatActivity {
 
                 switch (item.statusType) {
                     case "ADDED":
-                        tvStatusBadge.setText("[ADDED]");
+                        tvStatusBadge.setText(R.string.ui_added);
                         tvStatusBadge.setTextColor(0xFF2E7D32); // Green
                         break;
                     case "DELETED":
-                        tvStatusBadge.setText("[DELETED]");
+                        tvStatusBadge.setText(R.string.ui_deleted);
                         tvStatusBadge.setTextColor(0xFFC62828); // Red
                         break;
                     case "UNTRACKED":
-                        tvStatusBadge.setText("[UNTRACKED]");
+                        tvStatusBadge.setText(R.string.ui_untracked);
                         tvStatusBadge.setTextColor(0xFF757575); // Grey
                         break;
                     case "MODIFIED":
                     default:
-                        tvStatusBadge.setText("[MODIFIED]");
+                        tvStatusBadge.setText(R.string.ui_modified);
                         tvStatusBadge.setTextColor(0xFF1565C0); // Blue
                         break;
                 }

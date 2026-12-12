@@ -88,7 +88,7 @@
                             android:focusable="true"
                             android:gravity="center"
                             android:paddingHorizontal="8dp"
-                            android:text="Model"
+                            android:text="@string/ui_model"
                             android:textColor="?attr/colorSecondary"
                             android:textSize="10sp"
                             android:textStyle="bold" />
@@ -219,7 +219,7 @@
                     android:layout_height="wrap_content"
                     android:layout_weight="1"
                     android:background="@android:color/transparent"
-                    android:hint="Ask something..."
+                    android:hint="@string/ui_ask_something"
                     android:inputType="textMultiLine"
                     android:maxLines="6"
                     android:minHeight="48dp"

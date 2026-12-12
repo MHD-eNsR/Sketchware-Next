@@ -413,7 +413,7 @@
                 android:id="@+id/btn_gemini_done"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:text="Done" />
+                android:text="@string/ui_done" />
         </LinearLayout>
     </androidx.core.widget.NestedScrollView>
 </LinearLayout>

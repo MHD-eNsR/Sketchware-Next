@@ -1116,7 +1116,7 @@ public class SkAssistantFragment extends Fragment {
         }
 
         new MaterialAlertDialogBuilder(getContext())
-                .setTitle("Token Usage Details")
+                .setTitle(R.string.ui_token_usage_details)
                 .setView(dialogView)
                 .setPositiveButton(getString(R.string.common_word_close),  null)
                 .show();
@@ -1842,8 +1842,8 @@ public class SkAssistantFragment extends Fragment {
 
     private void clearChat() {
         new MaterialAlertDialogBuilder(getContext())
-                .setTitle("Clear Chat")
-                .setMessage("Are you sure you want to clear the chat history?")
+                .setTitle(R.string.ui_clear_chat)
+                .setMessage(R.string.ui_are_you_sure_you_want_to_clear_the_chat_history)
                 .setPositiveButton(getString(R.string.ui_clear),  (dialog, which) -> {
                     messages.clear();
                     fullHistoryList.clear();
@@ -1994,7 +1994,7 @@ public class SkAssistantFragment extends Fragment {
         }
 
         new MaterialAlertDialogBuilder(getContext())
-                .setTitle("Select XML Block")
+                .setTitle(R.string.ui_select_xml_block)
                 .setItems(items, (d, which) -> layoutSpecialist.applyXml(blocks.get(which), targetXmlName))
                 .show();
     }

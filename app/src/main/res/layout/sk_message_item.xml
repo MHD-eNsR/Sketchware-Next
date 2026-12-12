@@ -122,14 +122,14 @@
             style="@style/Widget.Material3.Button.TonalButton"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:text="Apply Changes"/>
+            android:text="@string/ui_apply_changes"/>
 
         <Button
             android:id="@+id/btn_revert"
             style="@style/Widget.Material3.Button.TextButton"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:text="Revert"
+            android:text="@string/ui_revert"
             android:layout_marginTop="4dp"
             app:icon="@drawable/ic_undo_grey_48dp"/>
     </LinearLayout>
