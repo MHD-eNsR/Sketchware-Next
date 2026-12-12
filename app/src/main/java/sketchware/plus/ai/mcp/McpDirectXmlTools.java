@@ -104,11 +104,11 @@ final class McpDirectXmlTools {
         if (projectFile == null) return McpProjectTools.fail("No layout named '" + xmlName + "' in this project");
         String fileName = projectFile.getXmlName();
 
-        ViewBeanParser parser = new ViewBeanParser(content);
-        parser.setSkipRoot(true);
         ArrayList<ViewBean> parsedLayout;
         android.util.Pair<String, java.util.Map<String, String>> root;
         try {
+            ViewBeanParser parser = new ViewBeanParser(content);
+            parser.setSkipRoot(true);
             parsedLayout = parser.parse();
             root = parser.getRootAttributes();
         } catch (Exception e) {
