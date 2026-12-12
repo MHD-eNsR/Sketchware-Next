@@ -1,5 +1,6 @@
 import os
 import sys
+import re
 import zipfile
 import shutil
 import subprocess
@@ -8,6 +9,9 @@ from pathlib import Path
 
 LIBS_ZIP = Path('app/src/main/assets/libs/libs.zip')
 DEXS_ZIP = Path('app/src/main/assets/libs/dexs.zip')
+
+# Everything the app already ships. Never re-add one of these: the other bundled libraries were
+# compiled against these exact versions.
 SKIP_PREFIXES = (
     'androidx.', 'com.google.android.material', 'com.google.firebase', 'com.google.android.gms',
     'org.jetbrains.kotlin:kotlin-stdlib', 'org.jetbrains.kotlin:kotlin-reflect',
@@ -19,11 +23,16 @@ SKIP_ARTIFACT_SUFFIX = (
     '-macosx64', '-mingwx64', '-tvosarm64', '-tvossimulatorarm64', '-tvosx64', '-watchosarm64',
     '-watchossimulatorarm64', '-watchosx64', '-android-debug',
 )
+HASH_SUFFIX = re.compile(r'-([0-9a-f]{40})$')
 
 
-def run(cmd, **kwargs):
+def run(cmd):
     print('+', ' '.join(str(c) for c in cmd))
-    subprocess.run(cmd, check=True, **kwargs)
+    subprocess.run(cmd, check=True)
+
+
+def normalize(name):
+    return HASH_SUFFIX.sub('', name)
 
 
 def library_name(path):
@@ -32,8 +41,7 @@ def library_name(path):
     for ext in ('.aar', '.jar'):
         if stem.endswith(ext):
             stem = stem[: -len(ext)]
-    version = path.parent.name
-    return f'{stem}-{version}'
+    return normalize(f'{stem}-{path.parent.name}')
 
 
 def unpack_aar(aar, target):
@@ -46,12 +54,8 @@ def unpack_aar(aar, target):
                 dest = target / member
                 dest.parent.mkdir(parents=True, exist_ok=True)
                 dest.write_bytes(z.read(member))
-            elif member == 'AndroidManifest.xml':
-                (target / 'AndroidManifest.xml').write_bytes(z.read(member))
-            elif member == 'R.txt':
-                (target / 'R.txt').write_bytes(z.read(member))
-            elif member == 'proguard.txt':
-                (target / 'proguard.txt').write_bytes(z.read(member))
+            elif member in ('AndroidManifest.xml', 'R.txt', 'proguard.txt'):
+                (target / member).write_bytes(z.read(member))
 
 
 def unpack_jar(jar, target):
@@ -74,22 +78,28 @@ def main():
     d8 = sys.argv[2]
     files = [Path(line.strip()) for line in resolved_list.read_text().splitlines() if line.strip()]
 
+    with zipfile.ZipFile(LIBS_ZIP) as z:
+        already = {n.split('/', 1)[0] for n in z.namelist()}
+
     work = Path('build/supabase-bundle')
     if work.exists():
         shutil.rmtree(work)
     (work / 'libs').mkdir(parents=True)
     (work / 'dexs').mkdir(parents=True)
 
-    added = []
+    added, skipped = [], []
     for path in files:
         name = library_name(path)
         group = path.parent.parent.name
         coord = f'{group}:{name}'
+        if name in already:
+            skipped.append(f'{coord} (already bundled)')
+            continue
         if any(coord.startswith(p) for p in SKIP_PREFIXES):
-            print('skip (already bundled or provided):', coord)
+            skipped.append(f'{coord} (provided by the app)')
             continue
         if any(name.endswith(s) for s in SKIP_ARTIFACT_SUFFIX):
-            print('skip (other platform variant):', coord)
+            skipped.append(f'{coord} (other platform variant)')
             continue
         target = work / 'libs' / name
         if path.suffix == '.aar':
@@ -99,12 +109,13 @@ def main():
         classes = target / 'classes.jar'
         if classes.exists():
             dex(classes, work / 'dexs' / f'{name}.dex', d8)
+        already.add(name)
         added.append(name)
 
-    print(f'prepared {len(added)} libraries')
+    print(f'prepared {len(added)} libraries, skipped {len(skipped)}')
     (work / 'added.txt').write_text('\n'.join(sorted(added)))
+    (work / 'skipped.txt').write_text('\n'.join(sorted(skipped)))
 
-    # merge into the committed archives
     for archive, folder in ((LIBS_ZIP, work / 'libs'), (DEXS_ZIP, work / 'dexs')):
         with zipfile.ZipFile(archive, 'a', zipfile.ZIP_DEFLATED) as z:
             existing = set(z.namelist())

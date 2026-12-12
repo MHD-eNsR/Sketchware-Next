@@ -80,3 +80,4 @@ jobs:
             app/src/main/assets/libs/libs.zip
             app/src/main/assets/libs/dexs.zip
             build/supabase-bundle/added.txt
+            build/supabase-bundle/skipped.txt
