@@ -771,4 +771,33 @@ Firebase ممكن ميعملش صح لو غيّرت اسم الحزمة</string>
     <string name="appsettings_language_system">لغة النظام</string>
     <string name="appsettings_language_arabic">العربية</string>
     <string name="appsettings_language_english">English</string>
+    <string name="logcat_filter_level_title">فلترة حسب مستوى السجل</string>
+    <string name="logcat_filter_package_title">فلترة حسب اسم الحزمة</string>
+    <string name="logcat_filter_package_message">لو أكتر من حزمة افصل بينهم بفاصلة</string>
+    <string name="logcat_apply">تطبيق</string>
+    <string name="logcat_reset">رجّع الافتراضي</string>
+    <string name="logcat_nothing_to_export">مفيش حاجة تتصدّر</string>
+    <string name="logcat_exported">السجل اتصدّر في %1$s</string>
+    <string name="logcat_export_failed">حصلت مشكلة</string>
+    <string name="logcat_copied">اتنسخ</string>
+    <string name="compilelog_title_last">آخر سجل بناء</string>
+    <string name="compilelog_title">سجل البناء</string>
+    <string name="compilelog_cleared">سجل البناء اتمسح</string>
+    <string name="compilelog_none">مفيش سجل بناء محفوظ</string>
+    <string name="compilelog_tab_all">الكل</string>
+    <string name="compilelog_tab_java">Java وKotlin</string>
+    <string name="compilelog_tab_xml">XML والتصميم</string>
+    <string name="compilelog_tab_dex">Dex وR8</string>
+    <string name="compilelog_nothing_to_explain">مفيش أخطاء تشرحها</string>
+    <string name="compilelog_nothing_in_tab">مفيش أخطاء في التبويب ده</string>
+    <string name="compilelog_font_size_title">اختار حجم الخط</string>
+    <string name="compilelog_save">حفظ</string>
+    <string name="compilelog_explaining">بنطلب من SK يشرح الأخطاء…</string>
+    <string name="compilelog_too_large_title">السجل كبير</string>
+    <string name="compilelog_too_large_message">سجل البناء كبير على الموديل مرة واحدة
+اختار تبويب أو امسح السجل</string>
+    <string name="compilelog_got_it">تمام</string>
+    <string name="compilelog_rate_limit">وصلنا حد الاستخدام هنجرب تاني بعد </string>
+    <string name="compilelog_explain_title">شرح أخطاء SK</string>
+    <string name="compilelog_dismiss">إغلاق</string>
 </resources>

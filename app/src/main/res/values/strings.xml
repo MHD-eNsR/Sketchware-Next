@@ -2419,4 +2419,33 @@ Please try again later"</string>
     <string name="appsettings_language_system">System language</string>
     <string name="appsettings_language_arabic">العربية</string>
     <string name="appsettings_language_english">English</string>
+    <string name="logcat_filter_level_title">Filter by log level</string>
+    <string name="logcat_filter_package_title">Filter by package name</string>
+    <string name="logcat_filter_package_message">For more than one package name, separate them with a comma</string>
+    <string name="logcat_apply">Apply</string>
+    <string name="logcat_reset">Reset</string>
+    <string name="logcat_nothing_to_export">Nothing to export</string>
+    <string name="logcat_exported">Logcat exported to %1$s</string>
+    <string name="logcat_export_failed">Something went wrong</string>
+    <string name="logcat_copied">Copied to clipboard</string>
+    <string name="compilelog_title_last">Last compile log</string>
+    <string name="compilelog_title">Compile log</string>
+    <string name="compilelog_cleared">Compile logs have been cleared</string>
+    <string name="compilelog_none">No compile logs found</string>
+    <string name="compilelog_tab_all">All</string>
+    <string name="compilelog_tab_java">Java and Kotlin</string>
+    <string name="compilelog_tab_xml">XML and layout</string>
+    <string name="compilelog_tab_dex">Dex and R8</string>
+    <string name="compilelog_nothing_to_explain">No errors to explain</string>
+    <string name="compilelog_nothing_in_tab">No errors found in this tab</string>
+    <string name="compilelog_font_size_title">Select font size</string>
+    <string name="compilelog_save">Save</string>
+    <string name="compilelog_explaining">Asking SK to explain the errors…</string>
+    <string name="compilelog_too_large_title">Log too large</string>
+    <string name="compilelog_too_large_message">The compile log is too big for the AI model at once
+Switch to one of the tabs or clear the log</string>
+    <string name="compilelog_got_it">Got it</string>
+    <string name="compilelog_rate_limit">Rate limit hit, retrying in </string>
+    <string name="compilelog_explain_title">SK error explanation</string>
+    <string name="compilelog_dismiss">Dismiss</string>
 </resources>

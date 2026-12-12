@@ -149,13 +149,13 @@ public class LogReaderActivity extends BaseAppCompatActivity implements LogcatCo
 
     void showLogLevelFilterDialog() {
         new MaterialAlertDialogBuilder(this)
-                .setTitle("Filter by log level")
+                .setTitle(Helper.getResString(R.string.logcat_filter_level_title))
                 .setIcon(R.drawable.ic_mtrl_filter)
                 .setMultiChoiceItems(logLevels, selectedLogLevels, (dialog, which, isChecked) -> {
                     selectedLogLevels[which] = isChecked;
                 })
-                .setPositiveButton("Apply", (dialog, which) -> applyFilters())
-                .setNegativeButton("Cancel", null)
+                .setPositiveButton(Helper.getResString(R.string.logcat_apply), (dialog, which) -> applyFilters())
+                .setNegativeButton(R.string.common_word_cancel, null)
                 .show();
     }
 
@@ -166,22 +166,22 @@ public class LogReaderActivity extends BaseAppCompatActivity implements LogcatCo
         dialogBinding.imgDelete.setVisibility(View.GONE);
 
         var builder = new MaterialAlertDialogBuilder(this)
-                .setTitle("Filter by package name")
-                .setMessage("For multiple package names, separate them with a comma (,).")
+                .setTitle(Helper.getResString(R.string.logcat_filter_package_title))
+                .setMessage(Helper.getResString(R.string.logcat_filter_package_message))
                 .setIcon(R.drawable.ic_mtrl_filter)
                 .setView(view)
-                .setPositiveButton("Apply", (dialog, which) -> {
+                .setPositiveButton(Helper.getResString(R.string.logcat_apply), (dialog, which) -> {
                     pkgFilter = Helper.getText(dialogBinding.easyEdInput);
                     pkgFilterList = new ArrayList<>(Arrays.asList(pkgFilter.split(",")));
                     applyFilters();
                 })
-                .setNeutralButton("Reset", (dialog, which) -> {
+                .setNeutralButton(Helper.getResString(R.string.logcat_reset), (dialog, which) -> {
                     pkgFilter = "";
                     pkgFilterList.clear();
                     dialogBinding.easyEdInput.setText("");
                     applyFilters();
                 })
-                .setNegativeButton("Cancel", null)
+                .setNegativeButton(R.string.common_word_cancel, null)
                 .create();
 
         builder.show();
@@ -194,7 +194,7 @@ public class LogReaderActivity extends BaseAppCompatActivity implements LogcatCo
 
     private void exportLogcat(ArrayList<HashMap<String, Object>> logs) {
         if (logs.isEmpty()) {
-            SketchwareUtil.toastError("Nothing to Export");
+            SketchwareUtil.toastError(Helper.getResString(R.string.logcat_nothing_to_export));
             return;
         }
         try {
@@ -230,9 +230,9 @@ public class LogReaderActivity extends BaseAppCompatActivity implements LogcatCo
 
             }
             FileUtil.writeFile(filePath, contentBuilder.toString());
-            SketchwareUtil.toast("Logcat exported successfully: " + filePath);
+            SketchwareUtil.toast(getString(R.string.logcat_exported, filePath));
         } catch (Exception ex) {
-            SketchwareUtil.toastError("Something went wrong!");
+            SketchwareUtil.toastError(Helper.getResString(R.string.logcat_export_failed));
         }
     }
 
@@ -375,7 +375,7 @@ public class LogReaderActivity extends BaseAppCompatActivity implements LogcatCo
                 binding.dateHeader.setVisibility(View.GONE);
             }
             binding.getRoot().setOnLongClickListener(v -> {
-                SketchwareUtil.toast("Copied to clipboard");
+                SketchwareUtil.toast(Helper.getResString(R.string.logcat_copied));
                 ((ClipboardManager) activity.getSystemService(Context.CLIPBOARD_SERVICE)).setPrimaryClip(ClipData.newPlainText("clipboard", data.get(position).get("logRaw").toString()));
                 return true;
             });

@@ -68,9 +68,9 @@ public class CompileLogActivity extends BaseAppCompatActivity {
         binding.topAppBar.setNavigationOnClickListener(Helper.getBackPressedClickListener(this));
 
         if (getIntent().getBooleanExtra("showingLastError", false)) {
-            binding.topAppBar.setTitle("Last compile log");
+            binding.topAppBar.setTitle(Helper.getResString(R.string.compilelog_title_last));
         } else {
-            binding.topAppBar.setTitle("Compile log");
+            binding.topAppBar.setTitle(Helper.getResString(R.string.compilelog_title));
         }
 
         String sc_id = getIntent().getStringExtra("sc_id");
@@ -88,9 +88,9 @@ public class CompileLogActivity extends BaseAppCompatActivity {
                     compileErrorSaver.deleteSavedLogs();
                     getIntent().removeExtra("error");
                     fullErrorLogs = null;
-                    SketchwareUtil.toast("Compile logs have been cleared.");
+                    SketchwareUtil.toast(Helper.getResString(R.string.compilelog_cleared));
                 } else {
-                    SketchwareUtil.toast("No compile logs found.");
+                    SketchwareUtil.toast(Helper.getResString(R.string.compilelog_none));
                 }
 
                 setErrorText();
@@ -140,10 +140,10 @@ public class CompileLogActivity extends BaseAppCompatActivity {
             options.show();
         });
 
-        binding.tabLayout.addTab(binding.tabLayout.newTab().setText("All"));
-        binding.tabLayout.addTab(binding.tabLayout.newTab().setText("Java / Kotlin"));
-        binding.tabLayout.addTab(binding.tabLayout.newTab().setText("XML / Layout"));
-        binding.tabLayout.addTab(binding.tabLayout.newTab().setText("Dex / R8"));
+        binding.tabLayout.addTab(binding.tabLayout.newTab().setText(Helper.getResString(R.string.compilelog_tab_all)));
+        binding.tabLayout.addTab(binding.tabLayout.newTab().setText(Helper.getResString(R.string.compilelog_tab_java)));
+        binding.tabLayout.addTab(binding.tabLayout.newTab().setText(Helper.getResString(R.string.compilelog_tab_xml)));
+        binding.tabLayout.addTab(binding.tabLayout.newTab().setText(Helper.getResString(R.string.compilelog_tab_dex)));
 
         binding.tabLayout.addOnTabSelectedListener(new TabLayout.OnTabSelectedListener() {
             @Override
@@ -194,13 +194,13 @@ public class CompileLogActivity extends BaseAppCompatActivity {
 
     private void explainCurrentTab() {
         if (fullErrorLogs == null || fullErrorLogs.isEmpty()) {
-            SketchwareUtil.toast("No errors to explain");
+            SketchwareUtil.toast(Helper.getResString(R.string.compilelog_nothing_to_explain));
             return;
         }
         int currentTab = binding.tabLayout.getSelectedTabPosition();
         String currentTabText = CompileLogHelper.filterLogs(fullErrorLogs, Math.max(0, currentTab));
         if (currentTabText == null || currentTabText.isEmpty() || currentTabText.startsWith("No entries found")) {
-            SketchwareUtil.toast("No errors found in this tab");
+            SketchwareUtil.toast(Helper.getResString(R.string.compilelog_nothing_in_tab));
             return;
         }
         explainErrorsWithSk(currentTabText);
@@ -268,9 +268,9 @@ public class CompileLogActivity extends BaseAppCompatActivity {
                 Gravity.CENTER));
 
         new MaterialAlertDialogBuilder(this)
-                .setTitle("Select font size")
+                .setTitle(Helper.getResString(R.string.compilelog_font_size_title))
                 .setView(layout)
-                .setPositiveButton("Save", (dialog, which) -> {
+                .setPositiveButton(Helper.getResString(R.string.compilelog_save), (dialog, which) -> {
                     logViewerPreferences.edit().putInt(PREFERENCE_FONT_SIZE, picker.getValue()).apply();
 
                     binding.tvCompileLog.setTextSize((float) picker.getValue());
@@ -301,7 +301,7 @@ public class CompileLogActivity extends BaseAppCompatActivity {
 
     public void explainErrorsWithSk(String errorLogs) {
         k();
-        SketchwareUtil.toast("Asking SK to explain errors...");
+        SketchwareUtil.toast(Helper.getResString(R.string.compilelog_explaining));
         String systemPrompt = "You are an expert Android developer specializing in Sketchware-Next. The user is using Sketchware-Next, a mobile IDE, which does not use a traditional Gradle/Groovy build system for its project configuration. Explain the following compilation errors clearly and provide specific instructions on how to fix them within the context of Sketchware (e.g., checking blocks, custom code, or local libraries). Avoid suggestions related to editing build.gradle or standard Android Studio IDE settings.";
         String trimmedLogs = trimLogsForAi(errorLogs);
         String userPrompt = "Compilation logs:\n" + trimmedLogs;
@@ -322,9 +322,9 @@ public class CompileLogActivity extends BaseAppCompatActivity {
                     String lower = error != null ? error.toLowerCase() : "";
                     if (lower.contains("413") || lower.contains("context_length_exceeded") || lower.contains("payload too large") || lower.contains("maximum context length")) {
                         new MaterialAlertDialogBuilder(CompileLogActivity.this)
-                                .setTitle("Log Too Large")
-                                .setMessage("The compile log is too large for the AI model to process at once. Please switch to a specific category tab (such as Java / Kotlin or XML / Layout) to narrow down the errors, and try again.")
-                                .setPositiveButton("Got it", null)
+                                .setTitle(Helper.getResString(R.string.compilelog_too_large_title))
+                                .setMessage(Helper.getResString(R.string.compilelog_too_large_message))
+                                .setPositiveButton(Helper.getResString(R.string.compilelog_got_it), null)
                                 .show();
                     } else {
                         SketchwareUtil.toastError(error);
@@ -335,7 +335,7 @@ public class CompileLogActivity extends BaseAppCompatActivity {
             @Override
             public void onRetry(int retryCount, long delayMillis) {
                 runOnUiThread(() -> {
-                    SketchwareUtil.toast("Rate limit hit. Retrying in " + (delayMillis / 1000) + "s...");
+                    SketchwareUtil.toast(Helper.getResString(R.string.compilelog_rate_limit) + (delayMillis / 1000) + "s");
                 });
             }
         });
@@ -380,9 +380,9 @@ public class CompileLogActivity extends BaseAppCompatActivity {
         markwon.setMarkdown(textView, explanation != null ? explanation : "");
 
         new MaterialAlertDialogBuilder(this)
-                .setTitle("SKError Explanation")
+                .setTitle(Helper.getResString(R.string.compilelog_explain_title))
                 .setView(scrollView)
-                .setPositiveButton("Dismiss", null)
+                .setPositiveButton(Helper.getResString(R.string.compilelog_dismiss), null)
                 .show();
     }
 }
