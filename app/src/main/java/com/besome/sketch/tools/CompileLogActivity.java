@@ -36,6 +36,7 @@ import mod.hey.studios.util.CompileLogHelper;
 import mod.hey.studios.util.Helper;
 import mod.jbk.diagnostic.CompileErrorSaver;
 import mod.jbk.util.AddMarginOnApplyWindowInsetsListener;
+import sketchware.next.R;
 import sketchware.plus.ai.AiClient;
 import sketchware.next.databinding.CompileLogBinding;
 import sketchware.plus.utility.HapticManager;
