@@ -22,7 +22,7 @@ import com.google.android.material.floatingactionbutton.ExtendedFloatingActionBu
 import com.google.android.material.tabs.TabLayout;
 import com.google.android.material.tabs.TabLayoutMediator;
 
-import sketchware.plus.R;
+import sketchware.next.R;
 import sketchware.plus.store.activities.LoginActivity;
 import sketchware.plus.store.activities.ProfileActivity;
 import sketchware.plus.store.activities.UploadActivity;

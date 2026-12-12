@@ -6,7 +6,7 @@ import androidx.fragment.app.Fragment;
 
 import com.besome.sketch.lib.base.BaseAppCompatActivity;
 
-import sketchware.plus.databinding.ActivitySettingsBinding;
+import sketchware.next.databinding.ActivitySettingsBinding;
 import sketchware.plus.fragments.settings.appearance.SettingsAppearanceFragment;
 import sketchware.plus.fragments.settings.block.selector.BlockSelectorManagerFragment;
 import sketchware.plus.fragments.settings.events.EventsManagerFragment;

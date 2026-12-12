@@ -6,7 +6,7 @@ import android.widget.RelativeLayout;
 import android.widget.TextView;
 
 import a.a.a.wB;
-import sketchware.plus.R;
+import sketchware.next.R;
 
 public class ColorGroupItem extends RelativeLayout {
 

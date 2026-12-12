@@ -60,7 +60,7 @@ import mod.hey.studios.util.Helper;
 import mod.jbk.util.AudioMetadata;
 import mod.jbk.util.BlockUtil;
 import mod.jbk.util.SoundPlayingAdapter;
-import sketchware.plus.R;
+import sketchware.next.R;
 import sketchware.plus.utility.SegmentedListHelper;
 
 public class ManageCollectionActivity extends BaseAppCompatActivity implements View.OnClickListener {

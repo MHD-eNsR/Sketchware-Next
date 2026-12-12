@@ -32,9 +32,9 @@ import okhttp3.Callback;
 import okhttp3.OkHttpClient;
 import okhttp3.Request;
 import okhttp3.Response;
-import sketchware.plus.R;
-import sketchware.plus.databinding.DialogCreateNewFileLayoutBinding;
-import sketchware.plus.databinding.FragmentSystemSettingsBinding;
+import sketchware.next.R;
+import sketchware.next.databinding.DialogCreateNewFileLayoutBinding;
+import sketchware.next.databinding.FragmentSystemSettingsBinding;
 import sketchware.plus.utility.HapticManager;
 
 public class SystemSettingFragment extends qA {

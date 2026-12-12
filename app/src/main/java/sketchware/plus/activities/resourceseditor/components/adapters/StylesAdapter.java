@@ -15,7 +15,7 @@ import java.util.List;
 import sketchware.plus.activities.resourceseditor.components.fragments.StylesEditor;
 import sketchware.plus.activities.resourceseditor.components.fragments.ThemesEditor;
 import sketchware.plus.activities.resourceseditor.components.models.StyleModel;
-import sketchware.plus.databinding.PalletCustomviewBinding;
+import sketchware.next.databinding.PalletCustomviewBinding;
 
 public class StylesAdapter extends RecyclerView.Adapter<StylesAdapter.StyleViewHolder> {
 

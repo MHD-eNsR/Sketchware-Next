@@ -35,8 +35,8 @@ import a.a.a.mB;
 import a.a.a.wB;
 import a.a.a.wq;
 import a.a.a.yB;
-import sketchware.plus.R;
-import sketchware.plus.databinding.MyprojectsItemBinding;
+import sketchware.next.R;
+import sketchware.next.databinding.MyprojectsItemBinding;
 
 public class ProjectViewImporter {
 

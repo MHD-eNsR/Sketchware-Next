@@ -27,8 +27,8 @@ import a.a.a.rq;
 import a.a.a.uq;
 import a.a.a.wB;
 import mod.hey.studios.util.Helper;
-import sketchware.plus.R;
-import sketchware.plus.databinding.ManageScreenActivityAddTempBinding;
+import sketchware.next.R;
+import sketchware.next.databinding.ManageScreenActivityAddTempBinding;
 
 public class AddViewActivity extends BaseAppCompatActivity {
 

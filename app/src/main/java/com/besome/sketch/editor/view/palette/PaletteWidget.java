@@ -47,7 +47,7 @@ import mod.agus.jcoderz.editor.view.palette.IconSearchView;
 import mod.agus.jcoderz.editor.view.palette.IconTimePicker;
 import mod.agus.jcoderz.editor.view.palette.IconVideoView;
 import mod.hey.studios.util.Helper;
-import sketchware.plus.R;
+import sketchware.next.R;
 import sketchware.plus.widgets.IconCustomWidget;
 
 public class PaletteWidget extends LinearLayout {

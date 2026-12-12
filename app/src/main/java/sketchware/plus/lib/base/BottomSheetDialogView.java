@@ -8,8 +8,8 @@ import android.widget.Button;
 import com.bumptech.glide.Glide;
 import com.google.android.material.bottomsheet.BottomSheetDialog;
 
-import sketchware.plus.R;
-import sketchware.plus.databinding.ViewBottomSheetDialogBinding;
+import sketchware.next.R;
+import sketchware.next.databinding.ViewBottomSheetDialogBinding;
 
 public class BottomSheetDialogView extends BottomSheetDialog {
     private final ViewBottomSheetDialogBinding binding;

@@ -17,8 +17,8 @@ import a.a.a.bB;
 import a.a.a.mB;
 import a.a.a.wB;
 import mod.hey.studios.util.Helper;
-import sketchware.plus.R;
-import sketchware.plus.databinding.ProgramInfoBinding;
+import sketchware.next.R;
+import sketchware.next.databinding.ProgramInfoBinding;
 
 public class ProgramInfoActivity extends BaseAppCompatActivity {
 

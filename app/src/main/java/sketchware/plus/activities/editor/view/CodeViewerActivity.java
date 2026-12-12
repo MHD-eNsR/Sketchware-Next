@@ -9,7 +9,7 @@ import com.besome.sketch.lib.base.BaseAppCompatActivity;
 import a.a.a.Lx;
 import mod.hey.studios.code.SrcCodeEditor;
 import mod.hey.studios.util.Helper;
-import sketchware.plus.databinding.ActivityCodeViewerBinding;
+import sketchware.next.databinding.ActivityCodeViewerBinding;
 import sketchware.plus.utility.EditorUtils;
 import sketchware.plus.utility.UI;
 
@@ -55,7 +55,7 @@ public class CodeViewerActivity extends BaseAppCompatActivity {
                     .getBoolean("PREF_DIRECT_JAVA_EDITING_ENABLED", false);
             if (directJavaEnabled) {
                 binding.toolbar.getMenu().add(android.view.Menu.NONE, 1, android.view.Menu.NONE, "Edit Code")
-                        .setIcon(androidx.appcompat.content.res.AppCompatResources.getDrawable(this, sketchware.plus.R.drawable.ic_mtrl_edit))
+                        .setIcon(androidx.appcompat.content.res.AppCompatResources.getDrawable(this, sketchware.next.R.drawable.ic_mtrl_edit))
                         .setShowAsAction(android.view.MenuItem.SHOW_AS_ACTION_ALWAYS);
                 binding.toolbar.setOnMenuItemClickListener(item -> {
                     if (item.getItemId() == 1) {

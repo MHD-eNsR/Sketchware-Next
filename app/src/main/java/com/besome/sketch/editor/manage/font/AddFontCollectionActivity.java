@@ -18,8 +18,8 @@ import a.a.a.bB;
 import a.a.a.uq;
 import a.a.a.wq;
 import mod.hey.studios.util.Helper;
-import sketchware.plus.R;
-import sketchware.plus.databinding.ManageFontAddBinding;
+import sketchware.next.R;
+import sketchware.next.databinding.ManageFontAddBinding;
 import sketchware.plus.lib.validator.FontNameValidator;
 
 public class AddFontCollectionActivity extends BaseDialogActivity implements View.OnClickListener {

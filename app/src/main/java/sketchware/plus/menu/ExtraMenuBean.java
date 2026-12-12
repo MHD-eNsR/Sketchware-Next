@@ -39,7 +39,7 @@ import sketchware.plus.filepicker.FilePickerOptions;
 import sketchware.plus.filepicker.SelectionMode;
 import mod.hey.studios.util.Helper;
 import mod.hilal.saif.activities.tools.ConfigActivity;
-import sketchware.plus.R;
+import sketchware.next.R;
 import sketchware.plus.activities.resourceseditor.components.utils.StringsEditorManager;
 import sketchware.plus.lib.base.BaseTextWatcher;
 import sketchware.plus.lib.highlighter.SimpleHighlighter;

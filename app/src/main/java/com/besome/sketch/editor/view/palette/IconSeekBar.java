@@ -5,7 +5,7 @@ import android.content.Context;
 import com.besome.sketch.beans.LayoutBean;
 import com.besome.sketch.beans.ViewBean;
 
-import sketchware.plus.R;
+import sketchware.next.R;
 
 public class IconSeekBar extends IconBase {
     public IconSeekBar(Context context) {

@@ -21,12 +21,12 @@ import java.util.HashSet;
 import java.util.Objects;
 
 import mod.hey.studios.util.Helper;
-import sketchware.plus.R;
+import sketchware.next.R;
 import sketchware.plus.activities.resourceseditor.ResourcesEditorActivity;
 import sketchware.plus.activities.resourceseditor.components.adapters.StringsAdapter;
 import sketchware.plus.activities.resourceseditor.components.utils.StringsEditorManager;
-import sketchware.plus.databinding.ResourcesEditorFragmentBinding;
-import sketchware.plus.databinding.ViewStringEditorAddBinding;
+import sketchware.next.databinding.ResourcesEditorFragmentBinding;
+import sketchware.next.databinding.ViewStringEditorAddBinding;
 import sketchware.plus.utility.FileUtil;
 import sketchware.plus.utility.SketchwareUtil;
 import sketchware.plus.utility.XmlUtil;

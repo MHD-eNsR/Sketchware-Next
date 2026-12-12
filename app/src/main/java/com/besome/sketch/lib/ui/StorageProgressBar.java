@@ -13,7 +13,7 @@ import androidx.annotation.Nullable;
 
 import com.google.android.material.color.MaterialColors;
 
-import sketchware.plus.R;
+import sketchware.next.R;
 
 public class StorageProgressBar extends View {
 

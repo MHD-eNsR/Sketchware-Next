@@ -13,8 +13,8 @@ import androidx.core.view.WindowInsetsCompat;
 import com.google.android.material.card.MaterialCardView;
 
 import a.a.a.qA;
-import sketchware.plus.R;
-import sketchware.plus.databinding.FragmentSettingsAppearanceBinding;
+import sketchware.next.R;
+import sketchware.next.databinding.FragmentSettingsAppearanceBinding;
 import sketchware.plus.utility.AppIconManager;
 import sketchware.plus.utility.AssistantPatternManager;
 import sketchware.plus.utility.HapticManager;

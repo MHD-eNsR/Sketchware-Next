@@ -39,7 +39,7 @@ import sketchware.plus.filepicker.FilePickerCallback;
 import sketchware.plus.filepicker.FilePickerDialogFragment;
 import sketchware.plus.filepicker.FilePickerOptions;
 import mod.hey.studios.util.Helper;
-import sketchware.plus.R;
+import sketchware.next.R;
 import sketchware.plus.utility.HapticManager;
 import sketchware.plus.utility.FileUtil;
 import sketchware.plus.utility.SketchwareUtil;

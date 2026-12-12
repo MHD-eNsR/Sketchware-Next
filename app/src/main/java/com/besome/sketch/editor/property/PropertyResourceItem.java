@@ -36,9 +36,9 @@ import a.a.a.mB;
 import a.a.a.wB;
 import mod.bobur.XmlToSvgConverter;
 import mod.hey.studios.util.Helper;
-import sketchware.plus.R;
+import sketchware.next.R;
 import sketchware.plus.adapters.ImagePickerAdapter;
-import sketchware.plus.databinding.SearchWithRecyclerViewBinding;
+import sketchware.next.databinding.SearchWithRecyclerViewBinding;
 import sketchware.plus.utility.FilePathUtil;
 import sketchware.plus.utility.SvgUtils;
 

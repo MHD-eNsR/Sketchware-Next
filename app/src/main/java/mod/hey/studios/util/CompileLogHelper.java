@@ -12,7 +12,7 @@ import com.google.android.material.color.MaterialColors;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 
-import sketchware.plus.R;
+import sketchware.next.R;
 
 public class CompileLogHelper {
     private static final String TAG = "CompileLogHelper";

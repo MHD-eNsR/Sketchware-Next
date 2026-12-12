@@ -19,7 +19,7 @@ import androidx.annotation.NonNull;
 import androidx.core.content.ContextCompat;
 import androidx.vectordrawable.graphics.drawable.VectorDrawableCompat;
 
-import sketchware.plus.R;
+import sketchware.next.R;
 
 public class PatternBackgroundView extends View {
 

@@ -9,7 +9,7 @@ import android.widget.TextView;
 import com.google.android.material.materialswitch.MaterialSwitch;
 
 import a.a.a.wB;
-import sketchware.plus.R;
+import sketchware.next.R;
 
 public class PropertySwitchItem extends RelativeLayout implements View.OnClickListener {
 

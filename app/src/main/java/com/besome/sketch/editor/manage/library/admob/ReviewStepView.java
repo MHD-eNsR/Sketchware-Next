@@ -20,9 +20,9 @@ import com.besome.sketch.beans.ProjectLibraryBean;
 import a.a.a.Uu;
 import a.a.a.gB;
 import mod.hey.studios.util.Helper;
-import sketchware.plus.R;
-import sketchware.plus.databinding.ManageLibraryAdmobPreviewBinding;
-import sketchware.plus.databinding.ManageLibrarySettingAdmobTestDeviceItemBinding;
+import sketchware.next.R;
+import sketchware.next.databinding.ManageLibraryAdmobPreviewBinding;
+import sketchware.next.databinding.ManageLibrarySettingAdmobTestDeviceItemBinding;
 import sketchware.plus.lib.base.BaseViewBindingAdapter;
 
 public class ReviewStepView extends LinearLayout implements Uu {

@@ -22,10 +22,10 @@ import java.util.HashMap;
 import mod.hey.studios.code.SrcCodeEditor;
 import mod.hey.studios.util.Helper;
 import mod.remaker.view.CustomAttributeView;
-import sketchware.plus.R;
-import sketchware.plus.databinding.ActivityManageCustomAttributeBinding;
-import sketchware.plus.databinding.CustomDialogAttributeBinding;
-import sketchware.plus.databinding.DialogCreateNewFileLayoutBinding;
+import sketchware.next.R;
+import sketchware.next.databinding.ActivityManageCustomAttributeBinding;
+import sketchware.next.databinding.CustomDialogAttributeBinding;
+import sketchware.next.databinding.DialogCreateNewFileLayoutBinding;
 import sketchware.plus.utility.FileUtil;
 import sketchware.plus.utility.ThemeUtils;
 

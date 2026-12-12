@@ -28,7 +28,7 @@ import java.util.Date;
 import java.util.List;
 import java.util.Locale;
 
-import sketchware.plus.R;
+import sketchware.next.R;
 
 public class SnapshotsDialog {
 

@@ -10,7 +10,7 @@ import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 
 import a.a.a.wB;
-import sketchware.plus.R;
+import sketchware.next.R;
 
 public class LibraryCategoryView extends FrameLayout {
     private final ViewGroup container;

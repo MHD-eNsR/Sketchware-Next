@@ -42,7 +42,7 @@ import com.google.android.material.bottomsheet.BottomSheetDialogFragment;
 import java.io.File;
 
 import mod.hey.studios.build.BuildSettings;
-import sketchware.plus.databinding.ProjectConfigLayoutBinding;
+import sketchware.next.databinding.ProjectConfigLayoutBinding;
 import sketchware.plus.filepicker.FilePickerCallback;
 import sketchware.plus.filepicker.FilePickerDialogFragment;
 import sketchware.plus.filepicker.FilePickerOptions;

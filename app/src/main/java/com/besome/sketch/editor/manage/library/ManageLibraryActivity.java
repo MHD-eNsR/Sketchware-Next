@@ -40,7 +40,7 @@ import mod.jbk.editor.manage.library.ExcludeBuiltInLibrariesLibraryItemView;
 import mod.jbk.editor.manage.library.IncludeBuiltInLibrariesActivity;
 import mod.jbk.editor.manage.library.IncludeBuiltInLibrariesLibraryItemView;
 import sketchware.plus.util.library.SupabaseLibraryHandler;
-import sketchware.plus.R;
+import sketchware.next.R;
 import sketchware.plus.utility.SketchwareUtil;
 import sketchware.plus.utility.UI;
 

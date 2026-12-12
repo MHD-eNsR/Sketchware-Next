@@ -15,8 +15,8 @@ import a.a.a.mB;
 import a.a.a.sq;
 import a.a.a.wB;
 import mod.hey.studios.util.Helper;
-import sketchware.plus.R;
-import sketchware.plus.databinding.PropertyPopupMeasurementBinding;
+import sketchware.next.R;
+import sketchware.next.databinding.PropertyPopupMeasurementBinding;
 import sketchware.plus.lib.validator.MinMaxInputValidator;
 
 @SuppressLint("ViewConstructor")

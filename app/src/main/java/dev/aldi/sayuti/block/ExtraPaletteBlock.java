@@ -28,7 +28,7 @@ import mod.hey.studios.moreblock.ReturnMoreblockManager;
 import mod.hilal.saif.activities.tools.ConfigActivity;
 import mod.hilal.saif.blocks.BlocksHandler;
 import mod.pranav.viewbinding.ViewBindingBuilder;
-import sketchware.plus.R;
+import sketchware.next.R;
 import sketchware.plus.activities.resourceseditor.components.utils.StringsEditorManager;
 import sketchware.plus.blocks.ExtraBlocks;
 import sketchware.plus.control.logic.LogicClickListener;

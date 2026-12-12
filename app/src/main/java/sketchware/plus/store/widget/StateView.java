@@ -11,7 +11,7 @@ import android.widget.TextView;
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 
-import sketchware.plus.R;
+import sketchware.next.R;
 
 public class StateView extends FrameLayout {
     private View layoutLoading;

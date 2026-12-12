@@ -28,7 +28,7 @@ import com.besome.sketch.editor.view.palette.PaletteWidget;
 import java.util.ArrayList;
 
 import mod.hey.studios.util.Helper;
-import sketchware.plus.R;
+import sketchware.next.R;
 import sketchware.plus.utility.SketchwareUtil;
 import sketchware.plus.widgets.WidgetsCreatorManager;
 

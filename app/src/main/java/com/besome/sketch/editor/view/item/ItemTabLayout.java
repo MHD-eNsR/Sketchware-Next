@@ -41,8 +41,8 @@ public class ItemTabLayout extends TabLayout implements ItemView {
         setTabMode(MODE_FIXED);
         setTabGravity(GRAVITY_FILL);
 
-        int primaryColor = com.google.android.material.color.MaterialColors.getColor(this, sketchware.plus.R.attr.colorPrimary, 0xFF1976D2);
-        int onSurfaceVariant = com.google.android.material.color.MaterialColors.getColor(this, sketchware.plus.R.attr.colorOnSurfaceVariant, 0xFF757575);
+        int primaryColor = com.google.android.material.color.MaterialColors.getColor(this, sketchware.next.R.attr.colorPrimary, 0xFF1976D2);
+        int onSurfaceVariant = com.google.android.material.color.MaterialColors.getColor(this, sketchware.next.R.attr.colorOnSurfaceVariant, 0xFF757575);
         setTabTextColors(onSurfaceVariant, primaryColor);
         setSelectedTabIndicatorColor(primaryColor);
     }

@@ -4,7 +4,7 @@ import android.content.Context;
 
 import com.google.android.material.textfield.TextInputLayout;
 
-import sketchware.plus.R;
+import sketchware.next.R;
 
 public class SB extends MB {
 

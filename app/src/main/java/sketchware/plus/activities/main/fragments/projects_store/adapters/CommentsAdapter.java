@@ -10,7 +10,7 @@ import java.util.ArrayList;
 import java.util.List;
 
 import sketchware.plus.activities.main.fragments.projects_store.api.ProjectModel;
-import sketchware.plus.databinding.ViewStoreProjectPreviewCommentBinding;
+import sketchware.next.databinding.ViewStoreProjectPreviewCommentBinding;
 
 public class CommentsAdapter extends RecyclerView.Adapter<CommentsAdapter.ViewHolder> {
     private final List<ProjectModel.Comment> comments = new ArrayList<>();

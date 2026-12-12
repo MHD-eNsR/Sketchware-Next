@@ -14,7 +14,7 @@ import com.google.android.material.color.MaterialColors;
 import java.util.List;
 
 import mod.hey.studios.util.Helper;
-import sketchware.plus.R;
+import sketchware.next.R;
 
 public class CollapsibleEventLayout extends CollapsibleLayout<CollapsibleButton> {
     private CollapsibleButton delete;

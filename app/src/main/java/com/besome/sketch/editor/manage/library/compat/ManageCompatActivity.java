@@ -10,8 +10,8 @@ import com.besome.sketch.lib.base.BaseAppCompatActivity;
 import com.google.android.material.dialog.MaterialAlertDialogBuilder;
 
 import mod.hey.studios.util.Helper;
-import sketchware.plus.R;
-import sketchware.plus.databinding.ManageLibraryManageCompatBinding;
+import sketchware.next.R;
+import sketchware.next.databinding.ManageLibraryManageCompatBinding;
 
 public class ManageCompatActivity extends BaseAppCompatActivity implements View.OnClickListener {
 

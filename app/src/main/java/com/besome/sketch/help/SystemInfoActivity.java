@@ -30,8 +30,8 @@ import java.text.DecimalFormat;
 import a.a.a.GB;
 import a.a.a.mB;
 import mod.hey.studios.util.Helper;
-import sketchware.plus.R;
-import sketchware.plus.databinding.ActivitySystemInfoBinding;
+import sketchware.next.R;
+import sketchware.next.databinding.ActivitySystemInfoBinding;
 import sketchware.plus.utility.FileUtil;
 
 public class SystemInfoActivity extends BaseAppCompatActivity {

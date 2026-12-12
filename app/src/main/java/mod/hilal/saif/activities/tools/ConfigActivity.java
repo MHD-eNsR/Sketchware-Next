@@ -22,7 +22,7 @@ import java.util.Map;
 
 import mod.hey.studios.util.Helper;
 import mod.jbk.util.LogUtil;
-import sketchware.plus.databinding.PreferenceActivityBinding;
+import sketchware.next.databinding.PreferenceActivityBinding;
 import sketchware.plus.utility.FileUtil;
 
 public class ConfigActivity extends BaseAppCompatActivity {

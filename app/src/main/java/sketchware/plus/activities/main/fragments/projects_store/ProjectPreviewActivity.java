@@ -19,7 +19,7 @@ import java.util.Date;
 
 import sketchware.plus.activities.main.fragments.projects_store.adapters.ProjectScreenshotsAdapter;
 import sketchware.plus.activities.main.fragments.projects_store.api.ProjectModel;
-import sketchware.plus.databinding.FragmentStoreProjectPreviewBinding;
+import sketchware.next.databinding.FragmentStoreProjectPreviewBinding;
 import sketchware.plus.utility.SketchwareUtil;
 import sketchware.plus.utility.UI;
 

@@ -18,7 +18,7 @@ import io.github.rosemoe.sora.widget.schemes.EditorColorScheme;
 import io.github.rosemoe.sora.widget.schemes.SchemeDarcula;
 import mod.jbk.code.CodeEditorColorSchemes;
 import mod.jbk.code.CodeEditorLanguages;
-import sketchware.plus.R;
+import sketchware.next.R;
 
 public class EditorUtils {
     EditorUtils() {

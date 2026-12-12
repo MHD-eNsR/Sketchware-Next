@@ -33,8 +33,8 @@ android {
     if (gitCommitHash.isEmpty()) gitCommitHash = "unknown"
 
     defaultConfig {
-        applicationId = "sketchware.plus"
-        namespace = "sketchware.plus"
+        applicationId = "sketchware.next"
+        namespace = "sketchware.next"
         //noinspection ExpiredTargetSdkVersion since we don't target getting Sketchware Plus on Google Play.
         targetSdk = 28
         minSdk = 26

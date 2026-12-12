@@ -14,7 +14,7 @@ import java.util.ArrayList;
 
 import a.a.a.rq;
 import mod.hey.studios.util.Helper;
-import sketchware.plus.R;
+import sketchware.next.R;
 
 public class PresetSettingActivity extends BaseDialogActivity implements View.OnClickListener {
 

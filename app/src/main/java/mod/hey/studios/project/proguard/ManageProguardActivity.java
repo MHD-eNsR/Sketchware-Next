@@ -15,8 +15,8 @@ import java.util.HashMap;
 
 import mod.agus.jcoderz.editor.manage.library.locallibrary.ManageLocalLibrary;
 import mod.hey.studios.code.SrcCodeEditor;
-import sketchware.plus.R;
-import sketchware.plus.databinding.ManageProguardBinding;
+import sketchware.next.R;
+import sketchware.next.databinding.ManageProguardBinding;
 import sketchware.plus.utility.HapticManager;
 
 public class ManageProguardActivity extends BaseAppCompatActivity

@@ -13,8 +13,8 @@ import java.util.LinkedList;
 
 import a.a.a.wq;
 import mod.hey.studios.util.Helper;
-import sketchware.plus.R;
-import sketchware.plus.databinding.DialogKeystoreCredentialsBinding;
+import sketchware.next.R;
+import sketchware.next.databinding.DialogKeystoreCredentialsBinding;
 import sketchware.plus.utility.SketchwareUtil;
 
 public class GetKeyStoreCredentialsDialog {

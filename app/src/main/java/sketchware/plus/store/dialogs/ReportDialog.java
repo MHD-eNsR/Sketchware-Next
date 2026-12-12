@@ -12,7 +12,7 @@ import androidx.appcompat.app.AlertDialog;
 import com.google.android.material.dialog.MaterialAlertDialogBuilder;
 import com.google.android.material.textfield.TextInputEditText;
 
-import sketchware.plus.R;
+import sketchware.next.R;
 import sketchware.plus.store.models.StoreReport;
 import sketchware.plus.store.models.StoreUser;
 import sketchware.plus.store.repository.RepositoryCallback;

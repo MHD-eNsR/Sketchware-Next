@@ -19,8 +19,8 @@ import a.a.a.Qp;
 import a.a.a.Yv;
 import a.a.a.mB;
 import a.a.a.ow;
-import sketchware.plus.R;
-import sketchware.plus.databinding.ManageSoundBinding;
+import sketchware.next.R;
+import sketchware.next.databinding.ManageSoundBinding;
 
 public class ManageSoundActivity extends BaseAppCompatActivity implements ViewPager.OnPageChangeListener {
 

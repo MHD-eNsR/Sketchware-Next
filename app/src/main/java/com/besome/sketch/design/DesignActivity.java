@@ -146,7 +146,7 @@ import mod.jbk.diagnostic.CompileErrorSaver;
 import mod.jbk.diagnostic.MissingFileException;
 import mod.jbk.util.LogUtil;
 import mod.khaled.logcat.LogReaderActivity;
-import sketchware.plus.R;
+import sketchware.next.R;
 import sketchware.plus.activities.appcompat.ManageAppCompatActivity;
 import sketchware.plus.activities.editor.command.ManageXMLCommandActivity;
 import sketchware.plus.activities.editor.command.ManageJavaCommandActivity;

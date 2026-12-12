@@ -20,8 +20,8 @@ import a.a.a.qA;
 import mod.hey.studios.util.Helper;
 import mod.hilal.saif.activities.tools.IconSelectorDialog;
 import mod.jbk.util.OldResourceIdMapper;
-import sketchware.plus.R;
-import sketchware.plus.databinding.FragmentEventsManagerCreatorBinding;
+import sketchware.next.R;
+import sketchware.next.databinding.FragmentEventsManagerCreatorBinding;
 import sketchware.plus.utility.FileUtil;
 import sketchware.plus.utility.SketchwareUtil;
 

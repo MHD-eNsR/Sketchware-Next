@@ -18,8 +18,8 @@ import java.util.List;
 
 import mod.hey.studios.util.Helper;
 import mod.jbk.util.OldResourceIdMapper;
-import sketchware.plus.databinding.DialogIconSelectorBinding;
-import sketchware.plus.databinding.ItemIconSelectorBinding;
+import sketchware.next.databinding.DialogIconSelectorBinding;
+import sketchware.next.databinding.ItemIconSelectorBinding;
 
 public class IconSelectorDialog {
     private final Activity activity;

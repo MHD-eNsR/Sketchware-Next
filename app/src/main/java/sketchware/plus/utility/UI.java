@@ -21,7 +21,7 @@ import com.bumptech.glide.Glide;
 
 import java.util.List;
 
-import sketchware.plus.R;
+import sketchware.next.R;
 
 public class UI {
     public static void loadImageFromUrl(ImageView image, String url) {

@@ -19,8 +19,8 @@ import a.a.a.iC;
 import a.a.a.mB;
 import mod.hey.studios.util.Helper;
 import mod.jbk.editor.manage.library.LibrarySettingsImporter;
-import sketchware.plus.R;
-import sketchware.plus.databinding.ManageLibraryAdmobBinding;
+import sketchware.next.R;
+import sketchware.next.databinding.ManageLibraryAdmobBinding;
 
 public class AdmobActivity extends BaseAppCompatActivity implements View.OnClickListener {
     private String[] stepTitles;

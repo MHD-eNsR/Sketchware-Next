@@ -11,7 +11,7 @@ import java.util.ArrayList;
 
 import a.a.a.jC;
 import a.a.a.mB;
-import sketchware.plus.databinding.ActivityLayoutPreviewBinding;
+import sketchware.next.databinding.ActivityLayoutPreviewBinding;
 import sketchware.plus.tools.ViewBeanParser;
 import sketchware.plus.utility.SketchwareUtil;
 import sketchware.plus.utility.UI;

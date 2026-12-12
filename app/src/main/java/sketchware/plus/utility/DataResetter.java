@@ -14,7 +14,7 @@ import a.a.a.wq;
 import a.a.a.yB;
 import mod.hey.studios.util.Helper;
 import mod.jbk.build.BuiltInLibraries;
-import sketchware.plus.R;
+import sketchware.next.R;
 import sketchware.plus.activities.main.activities.MainActivity;
 
 public class DataResetter {

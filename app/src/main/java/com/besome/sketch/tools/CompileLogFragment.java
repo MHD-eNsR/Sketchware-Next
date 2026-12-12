@@ -18,7 +18,7 @@ import java.util.List;
 import mod.hey.studios.util.CompileLogHelper;
 import mod.hey.studios.util.CompileLogParser;
 import sketchware.plus.ai.AiClient;
-import sketchware.plus.databinding.CompileLogPageBinding;
+import sketchware.next.databinding.CompileLogPageBinding;
 
 public class CompileLogFragment extends Fragment {
     private static final String ARG_CATEGORY = "category";

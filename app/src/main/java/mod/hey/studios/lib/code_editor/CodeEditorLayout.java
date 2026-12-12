@@ -33,7 +33,7 @@ import java.util.regex.Matcher;
 import a.a.a.Lx;
 import a.a.a.wB;
 import mod.hey.studios.util.Helper;
-import sketchware.plus.R;
+import sketchware.next.R;
 import sketchware.plus.utility.SketchwareUtil;
 
 /**

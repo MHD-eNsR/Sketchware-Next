@@ -11,7 +11,7 @@ import androidx.recyclerview.widget.RecyclerView;
 import java.util.ArrayList;
 import java.util.List;
 
-import sketchware.plus.R;
+import sketchware.next.R;
 
 public class ContentNamesAdapter extends RecyclerView.Adapter<ContentNamesAdapter.ViewHolder> {
 

@@ -47,10 +47,10 @@ import java.util.HashMap;
 import java.util.Map;
 import java.util.Objects;
 
-import sketchware.plus.R;
+import sketchware.next.R;
 import sketchware.plus.activities.importicon.ImportIconActivity;
-import sketchware.plus.databinding.FrManageImageListBinding;
-import sketchware.plus.databinding.ManageImageListItemBinding;
+import sketchware.next.databinding.FrManageImageListBinding;
+import sketchware.next.databinding.ManageImageListItemBinding;
 import sketchware.plus.utility.FilePathUtil;
 import sketchware.plus.utility.SvgUtils;
 

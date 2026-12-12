@@ -23,9 +23,9 @@ import java.util.List;
 
 import a.a.a.qA;
 import mod.hey.studios.util.Helper;
-import sketchware.plus.databinding.DialogAddCustomActivityBinding;
-import sketchware.plus.databinding.DialogSelectorActionsBinding;
-import sketchware.plus.databinding.FragmentBlockSelectorManagerBinding;
+import sketchware.next.databinding.DialogAddCustomActivityBinding;
+import sketchware.next.databinding.DialogSelectorActionsBinding;
+import sketchware.next.databinding.FragmentBlockSelectorManagerBinding;
 import sketchware.plus.fragments.settings.block.selector.BlockSelectorConsts;
 import sketchware.plus.fragments.settings.block.selector.Selector;
 import sketchware.plus.utility.FileUtil;

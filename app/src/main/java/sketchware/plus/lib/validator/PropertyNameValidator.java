@@ -8,7 +8,7 @@ import java.util.ArrayList;
 import java.util.regex.Pattern;
 
 import a.a.a.MB;
-import sketchware.plus.R;
+import sketchware.next.R;
 
 public class PropertyNameValidator extends MB {
 

@@ -5,7 +5,7 @@ import static com.google.android.material.color.MaterialColors.harmonizeWithPrim
 import android.content.Context;
 import android.view.ContextThemeWrapper;
 
-import sketchware.plus.R;
+import sketchware.next.R;
 import sketchware.plus.SketchApplication;
 import sketchware.plus.menu.DefaultExtraMenuBean;
 

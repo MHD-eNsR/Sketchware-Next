@@ -22,9 +22,9 @@ import a.a.a.kq;
 import a.a.a.mB;
 import a.a.a.wB;
 import mod.hey.studios.util.Helper;
-import sketchware.plus.R;
-import sketchware.plus.databinding.VarTypeItemBinding;
-import sketchware.plus.databinding.VarTypeSelectorDialogBinding;
+import sketchware.next.R;
+import sketchware.next.databinding.VarTypeItemBinding;
+import sketchware.next.databinding.VarTypeSelectorDialogBinding;
 
 @SuppressLint("ViewConstructor")
 public class VariableItemView extends LinearLayout {

@@ -9,7 +9,7 @@ import android.widget.TextView;
 import com.besome.sketch.tools.QuizBoard;
 
 import mod.hey.studios.util.Helper;
-import sketchware.plus.R;
+import sketchware.next.R;
 
 public class BuildingDialog extends Dialog {
 

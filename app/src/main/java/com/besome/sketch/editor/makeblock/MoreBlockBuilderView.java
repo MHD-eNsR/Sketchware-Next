@@ -27,8 +27,8 @@ import mod.hey.studios.moreblock.MoreblockValidator;
 import mod.hey.studios.moreblock.ReturnMoreblockManager;
 import mod.hey.studios.util.Helper;
 import mod.jbk.util.BlockUtil;
-import sketchware.plus.R;
-import sketchware.plus.databinding.MakeBlockLayoutBinding;
+import sketchware.next.R;
+import sketchware.next.databinding.MakeBlockLayoutBinding;
 import sketchware.plus.lib.base.BaseTextWatcher;
 
 @SuppressLint("ViewConstructor")

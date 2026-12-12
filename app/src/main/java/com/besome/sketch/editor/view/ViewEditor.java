@@ -64,7 +64,7 @@ import mod.agus.jcoderz.beans.ViewBeans;
 import mod.hey.studios.util.ProjectFile;
 import mod.jbk.util.LogUtil;
 import sketchware.plus.utility.SketchwareUtil;
-import sketchware.plus.R;
+import sketchware.next.R;
 import sketchware.plus.utility.ThemeUtils;
 import sketchware.plus.widgets.IconCustomWidget;
 import sketchware.plus.widgets.WidgetsCreatorManager;

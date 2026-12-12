@@ -27,9 +27,9 @@ import com.google.android.material.card.MaterialCardView;
 import java.io.File;
 import java.util.ArrayList;
 
-import sketchware.plus.R;
-import sketchware.plus.databinding.FrManageImageListBinding;
-import sketchware.plus.databinding.ManageImageListItemBinding;
+import sketchware.next.R;
+import sketchware.next.databinding.FrManageImageListBinding;
+import sketchware.next.databinding.ManageImageListItemBinding;
 
 public class fu extends qA implements View.OnClickListener {
 

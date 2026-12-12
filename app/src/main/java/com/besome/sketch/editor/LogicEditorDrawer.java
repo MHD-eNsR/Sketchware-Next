@@ -19,7 +19,7 @@ import a.a.a.Us;
 import a.a.a.wB;
 import mod.hey.studios.util.Helper;
 import mod.hilal.saif.activities.tools.AppSettings;
-import sketchware.plus.R;
+import sketchware.next.R;
 
 public class LogicEditorDrawer extends LinearLayout {
 

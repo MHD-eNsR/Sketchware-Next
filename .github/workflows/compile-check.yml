@@ -10,6 +10,7 @@ on:
   push:
     branches:
       - mcp-full-control
+      - next-branding
   workflow_dispatch:
 
 permissions:

@@ -12,8 +12,8 @@ import androidx.appcompat.app.AlertDialog;
 
 import com.google.android.material.dialog.MaterialAlertDialogBuilder;
 
-import sketchware.plus.R;
-import sketchware.plus.databinding.ProgressMsgBoxBinding;
+import sketchware.next.R;
+import sketchware.next.databinding.ProgressMsgBoxBinding;
 
 public class ProgressDialog {
 

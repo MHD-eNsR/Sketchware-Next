@@ -9,7 +9,7 @@ import java.util.regex.Pattern;
 
 import a.a.a.MB;
 import mod.hey.studios.util.Helper;
-import sketchware.plus.R;
+import sketchware.next.R;
 
 public class MoreblockValidator extends MB {
 

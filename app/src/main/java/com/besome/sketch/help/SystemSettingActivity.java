@@ -10,8 +10,8 @@ import androidx.core.view.WindowInsetsCompat;
 import com.besome.sketch.lib.base.BaseAppCompatActivity;
 
 import mod.hey.studios.util.Helper;
-import sketchware.plus.R;
-import sketchware.plus.databinding.PreferenceActivityBinding;
+import sketchware.next.R;
+import sketchware.next.databinding.PreferenceActivityBinding;
 import sketchware.plus.fragments.settings.system.SystemSettingFragment;
 
 public class SystemSettingActivity extends BaseAppCompatActivity {

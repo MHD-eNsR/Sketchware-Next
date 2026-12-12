@@ -22,7 +22,7 @@ import java.util.Locale;
 import java.util.Set;
 
 import sketchware.plus.activities.about.models.AboutResponseModel;
-import sketchware.plus.databinding.AboutChangelogBinding;
+import sketchware.next.databinding.AboutChangelogBinding;
 
 public class ChangeLogAdapter extends RecyclerView.Adapter<ChangeLogAdapter.ViewHolder> {
 

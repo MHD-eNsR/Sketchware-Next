@@ -25,7 +25,7 @@ import a.a.a.mB;
 import dev.chrisbanes.insetter.Insetter;
 import dev.chrisbanes.insetter.Side;
 import mod.hilal.saif.activities.tools.AppSettings;
-import sketchware.plus.R;
+import sketchware.next.R;
 import sketchware.plus.activities.about.AboutActivity;
 import sketchware.plus.utility.UI;
 

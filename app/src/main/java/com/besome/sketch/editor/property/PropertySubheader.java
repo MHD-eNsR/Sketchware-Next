@@ -7,7 +7,7 @@ import android.widget.RelativeLayout;
 import android.widget.TextView;
 
 import a.a.a.wB;
-import sketchware.plus.R;
+import sketchware.next.R;
 
 public class PropertySubheader extends RelativeLayout {
 

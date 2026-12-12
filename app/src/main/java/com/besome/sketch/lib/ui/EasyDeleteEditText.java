@@ -9,7 +9,7 @@ import android.widget.RelativeLayout;
 
 import com.google.android.material.textfield.TextInputLayout;
 
-import sketchware.plus.databinding.EasyDeleteEdittextBinding;
+import sketchware.next.databinding.EasyDeleteEdittextBinding;
 import sketchware.plus.lib.base.BaseTextWatcher;
 
 public class EasyDeleteEditText extends RelativeLayout {

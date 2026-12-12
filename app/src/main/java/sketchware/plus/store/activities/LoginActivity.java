@@ -24,7 +24,7 @@ import com.google.android.gms.tasks.Task;
 import com.google.android.material.appbar.MaterialToolbar;
 import com.google.android.material.button.MaterialButton;
 
-import sketchware.plus.R;
+import sketchware.next.R;
 import sketchware.plus.store.models.StoreUser;
 import sketchware.plus.store.repository.RepositoryCallback;
 import sketchware.plus.store.repository.RepositoryProvider;

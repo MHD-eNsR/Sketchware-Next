@@ -18,7 +18,7 @@ import com.google.android.material.floatingactionbutton.ExtendedFloatingActionBu
 import com.google.android.material.tabs.TabLayout;
 import com.google.android.material.tabs.TabLayoutMediator;
 
-import sketchware.plus.R;
+import sketchware.next.R;
 import sketchware.plus.store.adapters.StorePagerAdapter;
 import sketchware.plus.store.auth.SessionManager;
 import sketchware.plus.store.fragments.StorePageFragment;

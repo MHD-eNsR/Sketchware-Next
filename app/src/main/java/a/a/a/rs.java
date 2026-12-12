@@ -51,7 +51,7 @@ import mod.hey.studios.moreblock.importer.MoreblockImporterDialog;
 import mod.hey.studios.util.Helper;
 import mod.jbk.editor.manage.MoreblockImporter;
 import sketchware.plus.ai.DirectJavaClassManager;
-import sketchware.plus.R;
+import sketchware.next.R;
 import sketchware.plus.dialogs.ProgressDialog;
 import sketchware.plus.utility.FileUtil;
 

@@ -8,7 +8,7 @@ import androidx.recyclerview.widget.DiffUtil;
 import androidx.recyclerview.widget.ListAdapter;
 import androidx.recyclerview.widget.RecyclerView;
 
-import sketchware.plus.databinding.LayoutBlockSelectorBinding;
+import sketchware.next.databinding.LayoutBlockSelectorBinding;
 import sketchware.plus.fragments.settings.block.selector.BlockSelectorAdapter.OnClickListener;
 import sketchware.plus.utility.UI;
 

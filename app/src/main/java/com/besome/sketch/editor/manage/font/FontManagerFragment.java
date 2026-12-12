@@ -23,10 +23,10 @@ import a.a.a.oB;
 import a.a.a.qA;
 import a.a.a.wq;
 import mod.hey.studios.util.Helper;
-import sketchware.plus.R;
-import sketchware.plus.databinding.FrManageFontListBinding;
-import sketchware.plus.databinding.ManageFontBinding;
-import sketchware.plus.databinding.ManageFontListItemBinding;
+import sketchware.next.R;
+import sketchware.next.databinding.FrManageFontListBinding;
+import sketchware.next.databinding.ManageFontBinding;
+import sketchware.next.databinding.ManageFontListItemBinding;
 
 public class FontManagerFragment extends qA {
 

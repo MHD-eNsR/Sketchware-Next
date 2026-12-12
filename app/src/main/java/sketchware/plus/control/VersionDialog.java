@@ -8,8 +8,8 @@ import com.google.android.material.dialog.MaterialAlertDialogBuilder;
 
 import a.a.a.mB;
 import mod.hey.studios.util.Helper;
-import sketchware.plus.R;
-import sketchware.plus.databinding.DialogAdvancedVersionControlBinding;
+import sketchware.next.R;
+import sketchware.next.databinding.DialogAdvancedVersionControlBinding;
 import sketchware.plus.lib.validator.VersionNamePostfixValidator;
 
 public class VersionDialog {

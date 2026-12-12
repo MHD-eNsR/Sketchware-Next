@@ -38,10 +38,10 @@ import java.util.Objects;
 import java.util.Set;
 import java.util.concurrent.Executors;
 
-import sketchware.plus.R;
-import sketchware.plus.databinding.FrComponentListBinding;
-import sketchware.plus.databinding.FrLogicListItemComponentBinding;
-import sketchware.plus.databinding.FrLogicListItemEventPreviewBinding;
+import sketchware.next.R;
+import sketchware.next.databinding.FrComponentListBinding;
+import sketchware.next.databinding.FrLogicListItemComponentBinding;
+import sketchware.next.databinding.FrLogicListItemEventPreviewBinding;
 
 public class br extends qA implements View.OnClickListener {
 

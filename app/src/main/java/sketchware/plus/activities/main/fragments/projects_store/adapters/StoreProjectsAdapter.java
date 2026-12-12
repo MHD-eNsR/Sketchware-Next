@@ -17,7 +17,7 @@ import java.util.List;
 
 import sketchware.plus.activities.main.fragments.projects_store.ProjectPreviewActivity;
 import sketchware.plus.activities.main.fragments.projects_store.api.ProjectModel;
-import sketchware.plus.databinding.ViewStoreProjectItemBinding;
+import sketchware.next.databinding.ViewStoreProjectItemBinding;
 
 public class StoreProjectsAdapter extends RecyclerView.Adapter<StoreProjectsAdapter.ViewHolder> {
 

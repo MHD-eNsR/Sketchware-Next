@@ -10,7 +10,7 @@ import com.google.gson.annotations.Expose;
 import java.util.ArrayList;
 import java.util.HashMap;
 
-import sketchware.plus.R;
+import sketchware.next.R;
 
 public class ProjectLibraryBean implements Parcelable {
     public static final Parcelable.Creator<ProjectLibraryBean> CREATOR = new Parcelable.Creator<>() {
@@ -101,7 +101,7 @@ public class ProjectLibraryBean implements Parcelable {
             case 3 -> R.drawable.ic_mtrl_map;
             case 4 -> R.drawable.ic_mtrl_box;
             case 5 -> R.drawable.ic_mtrl_settings_input;
-            case 9 -> R.drawable.ic_mtrl_design;
+            case 9 -> R.drawable.ic_supabase;
             default -> 0;
         };
     }

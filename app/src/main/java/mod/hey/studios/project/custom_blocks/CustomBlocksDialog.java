@@ -29,10 +29,10 @@ import mod.hey.studios.editor.manage.block.ExtraBlockInfo;
 import mod.hey.studios.editor.manage.block.v2.BlockLoader;
 import mod.hey.studios.util.Helper;
 import mod.hilal.saif.activities.tools.ConfigActivity;
-import sketchware.plus.R;
-import sketchware.plus.databinding.DialogPaletteBinding;
-import sketchware.plus.databinding.ItemCustomBlockBinding;
-import sketchware.plus.databinding.ViewUsedCustomBlocksBinding;
+import sketchware.next.R;
+import sketchware.next.databinding.DialogPaletteBinding;
+import sketchware.next.databinding.ItemCustomBlockBinding;
+import sketchware.next.databinding.ViewUsedCustomBlocksBinding;
 import sketchware.plus.utility.FileUtil;
 import sketchware.plus.utility.SketchwareUtil;
 

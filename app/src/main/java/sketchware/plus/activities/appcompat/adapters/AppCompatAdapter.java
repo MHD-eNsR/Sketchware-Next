@@ -15,8 +15,8 @@ import androidx.recyclerview.widget.RecyclerView;
 
 import java.util.HashMap;
 
-import sketchware.plus.R;
-import sketchware.plus.databinding.CustomViewAttributeBinding;
+import sketchware.next.R;
+import sketchware.next.databinding.CustomViewAttributeBinding;
 import sketchware.plus.listeners.ItemClickListener;
 import sketchware.plus.utility.ThemeUtils;
 

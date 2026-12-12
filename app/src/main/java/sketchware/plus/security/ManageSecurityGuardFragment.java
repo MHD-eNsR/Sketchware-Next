@@ -20,7 +20,7 @@ import a.a.a.lC;
 import a.a.a.wq;
 import a.a.a.yB;
 import mod.hey.studios.project.stringfog.StringfogHandler;
-import sketchware.plus.databinding.FragmentSecurityGuardManagerBinding;
+import sketchware.next.databinding.FragmentSecurityGuardManagerBinding;
 import sketchware.plus.utility.FileUtil;
 import sketchware.plus.utility.HapticManager;
 import sketchware.plus.utility.apk.ApkSignatures;

@@ -16,7 +16,7 @@ import androidx.core.app.NotificationCompat;
 import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
 
-import sketchware.plus.R;
+import sketchware.next.R;
 
 /**
  * Foreground Service keeping the Sketchware Plus AI Remote Bridge alive in background.

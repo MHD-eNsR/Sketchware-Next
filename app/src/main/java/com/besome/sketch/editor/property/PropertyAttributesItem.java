@@ -31,10 +31,10 @@ import a.a.a.Kw;
 import a.a.a.mB;
 import a.a.a.wB;
 import mod.hey.studios.util.Helper;
-import sketchware.plus.R;
-import sketchware.plus.databinding.PropertyInputItemBinding;
-import sketchware.plus.databinding.PropertyPopupParentAttrBinding;
-import sketchware.plus.databinding.PropertySwitchItemSinglelineBinding;
+import sketchware.next.R;
+import sketchware.next.databinding.PropertyInputItemBinding;
+import sketchware.next.databinding.PropertyPopupParentAttrBinding;
+import sketchware.next.databinding.PropertySwitchItemSinglelineBinding;
 import sketchware.plus.utility.SketchwareUtil;
 import sketchware.plus.utility.relativelayout.CircularDependencyDetector;
 

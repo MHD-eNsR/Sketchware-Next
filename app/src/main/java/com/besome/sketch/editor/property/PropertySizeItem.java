@@ -14,7 +14,7 @@ import a.a.a.Kw;
 import a.a.a.mB;
 import a.a.a.wB;
 import mod.hey.studios.util.Helper;
-import sketchware.plus.R;
+import sketchware.next.R;
 import sketchware.plus.lib.validator.MinMaxInputValidator;
 
 @SuppressLint("ViewConstructor")

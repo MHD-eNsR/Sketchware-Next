@@ -12,7 +12,7 @@ import java.util.ArrayList;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 
-import sketchware.plus.R;
+import sketchware.next.R;
 import sketchware.plus.SketchApplication;
 import sketchware.plus.utility.ThemeUtils;
 

@@ -39,7 +39,7 @@ import java.util.List;
 import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
 
-import sketchware.plus.R;
+import sketchware.next.R;
 import sketchware.plus.git.GitHubApiClient;
 import sketchware.plus.git.JGitEngine;
 import sketchware.plus.git.SketchwareGitSync;

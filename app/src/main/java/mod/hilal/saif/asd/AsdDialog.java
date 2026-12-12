@@ -19,8 +19,8 @@ import a.a.a.Ss;
 import io.github.rosemoe.sora.widget.component.EditorAutoCompletion;
 import mod.hey.studios.code.SrcCodeEditor;
 import mod.hey.studios.util.Helper;
-import sketchware.plus.R;
-import sketchware.plus.databinding.CodeEditorHsAsdBinding;
+import sketchware.next.R;
+import sketchware.next.databinding.CodeEditorHsAsdBinding;
 import sketchware.plus.utility.EditorUtils;
 import sketchware.plus.utility.SketchwareUtil;
 

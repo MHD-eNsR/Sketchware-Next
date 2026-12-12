@@ -24,8 +24,8 @@ import com.google.android.material.shape.MaterialShapeUtils;
 import com.google.android.material.shape.ShapeAppearanceModel;
 
 import mod.hey.studios.util.Helper;
-import sketchware.plus.R;
-import sketchware.plus.databinding.DesignDrawerItemBinding;
+import sketchware.next.R;
+import sketchware.next.databinding.DesignDrawerItemBinding;
 import sketchware.plus.utility.SketchwareUtil;
 import sketchware.plus.utility.ThemeUtils;
 import sketchware.plus.utility.UI;

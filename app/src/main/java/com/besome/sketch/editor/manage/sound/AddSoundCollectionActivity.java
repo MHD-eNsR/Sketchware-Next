@@ -29,8 +29,8 @@ import a.a.a.uq;
 import a.a.a.wq;
 import a.a.a.yy;
 import mod.hey.studios.util.Helper;
-import sketchware.plus.R;
-import sketchware.plus.databinding.ManageSoundAddBinding;
+import sketchware.next.R;
+import sketchware.next.databinding.ManageSoundAddBinding;
 
 public class AddSoundCollectionActivity extends BaseDialogActivity implements View.OnClickListener {
 

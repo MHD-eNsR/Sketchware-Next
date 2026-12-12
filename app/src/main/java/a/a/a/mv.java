@@ -5,8 +5,8 @@ import android.widget.LinearLayout;
 import com.besome.sketch.beans.ProjectLibraryBean;
 import com.besome.sketch.editor.manage.library.firebase.FirebaseActivity;
 
-import sketchware.plus.R;
-import sketchware.plus.databinding.ManageLibraryFirebaseStorageUrlSettingsBinding;
+import sketchware.next.R;
+import sketchware.next.databinding.ManageLibraryFirebaseStorageUrlSettingsBinding;
 
 public class mv extends LinearLayout implements nv {
 

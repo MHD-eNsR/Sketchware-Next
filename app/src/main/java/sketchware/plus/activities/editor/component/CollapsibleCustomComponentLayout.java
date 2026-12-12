@@ -12,7 +12,7 @@ import com.besome.sketch.lib.ui.CollapsibleButton;
 import java.util.List;
 
 import mod.hey.studios.util.Helper;
-import sketchware.plus.R;
+import sketchware.next.R;
 
 public class CollapsibleCustomComponentLayout extends CollapsibleLayout<CollapsibleButton> {
     private CollapsibleButton delete;

@@ -8,7 +8,7 @@ import java.util.regex.Pattern;
 
 import a.a.a.MB;
 import a.a.a.uq;
-import sketchware.plus.R;
+import sketchware.next.R;
 
 public class PackageNameValidator extends MB {
 

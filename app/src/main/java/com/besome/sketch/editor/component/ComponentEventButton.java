@@ -10,7 +10,7 @@ import android.widget.TextView;
 import com.google.android.material.color.MaterialColors;
 
 import a.a.a.wB;
-import sketchware.plus.R;
+import sketchware.next.R;
 
 public class ComponentEventButton extends LinearLayout {
     private LinearLayout container;

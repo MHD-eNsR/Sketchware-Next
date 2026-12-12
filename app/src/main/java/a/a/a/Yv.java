@@ -28,10 +28,10 @@ import java.util.Locale;
 
 import mod.jbk.util.AudioMetadata;
 import mod.jbk.util.SoundPlayingAdapter;
-import sketchware.plus.R;
-import sketchware.plus.databinding.FrManageSoundListBinding;
-import sketchware.plus.databinding.ManageSoundBinding;
-import sketchware.plus.databinding.ManageSoundListItemBinding;
+import sketchware.next.R;
+import sketchware.next.databinding.FrManageSoundListBinding;
+import sketchware.next.databinding.ManageSoundBinding;
+import sketchware.next.databinding.ManageSoundListItemBinding;
 
 public class Yv extends qA {
     private String sc_id;

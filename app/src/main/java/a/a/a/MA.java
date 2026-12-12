@@ -5,7 +5,7 @@ import android.content.Context;
 import android.os.AsyncTask;
 import android.util.Log;
 
-import sketchware.plus.R;
+import sketchware.next.R;
 
 import java.lang.ref.WeakReference;
 

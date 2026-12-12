@@ -8,7 +8,7 @@ import android.widget.ProgressBar;
 import android.widget.TextView;
 import androidx.annotation.NonNull;
 import androidx.recyclerview.widget.RecyclerView;
-import sketchware.plus.R;
+import sketchware.next.R;
 import java.util.ArrayList;
 import java.util.List;
 

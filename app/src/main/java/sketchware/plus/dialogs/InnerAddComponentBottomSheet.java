@@ -33,8 +33,8 @@ import a.a.a.mB;
 import a.a.a.uq;
 import mod.hey.studios.util.Helper;
 import mod.hilal.saif.components.ComponentsHandler;
-import sketchware.plus.R;
-import sketchware.plus.databinding.LogicAddComponentDialogBinding;
+import sketchware.next.R;
+import sketchware.next.databinding.LogicAddComponentDialogBinding;
 import sketchware.plus.lib.DebouncedClickListener;
 
 public class InnerAddComponentBottomSheet extends BottomSheetDialogFragment {

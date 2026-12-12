@@ -30,8 +30,8 @@ import a.a.a.GB;
 import a.a.a.bB;
 import a.a.a.mB;
 import mod.hey.studios.util.Helper;
-import sketchware.plus.R;
-import sketchware.plus.databinding.ManageLibraryManageAdmobBinding;
+import sketchware.next.R;
+import sketchware.next.databinding.ManageLibraryManageAdmobBinding;
 
 public class ManageAdmobActivity extends BaseAppCompatActivity implements View.OnClickListener {
 

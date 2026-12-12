@@ -8,7 +8,7 @@ import com.google.gson.annotations.Expose;
 
 import a.a.a.Gx;
 import mod.hilal.saif.components.ComponentsHandler;
-import sketchware.plus.R;
+import sketchware.next.R;
 
 public class ComponentBean extends CollapsibleBean implements Parcelable {
     public static final Parcelable.Creator<ComponentBean> CREATOR = new Parcelable.Creator<>() {

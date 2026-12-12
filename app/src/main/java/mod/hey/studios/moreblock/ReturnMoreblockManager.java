@@ -7,7 +7,7 @@ import com.google.android.material.chip.ChipGroup;
 
 import java.util.Iterator;
 
-import sketchware.plus.R;
+import sketchware.next.R;
 
 public class ReturnMoreblockManager {
 

@@ -34,10 +34,10 @@ import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 
 import mod.hey.studios.util.Helper;
-import sketchware.plus.R;
-import sketchware.plus.databinding.ActivityLogcatreaderBinding;
-import sketchware.plus.databinding.EasyDeleteEdittextBinding;
-import sketchware.plus.databinding.ViewLogcatItemBinding;
+import sketchware.next.R;
+import sketchware.next.databinding.ActivityLogcatreaderBinding;
+import sketchware.next.databinding.EasyDeleteEdittextBinding;
+import sketchware.next.databinding.ViewLogcatItemBinding;
 import sketchware.plus.lib.base.BaseTextWatcher;
 import sketchware.plus.utility.FileUtil;
 import sketchware.plus.utility.SketchwareUtil;

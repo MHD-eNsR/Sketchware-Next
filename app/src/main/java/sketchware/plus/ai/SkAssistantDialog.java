@@ -13,7 +13,7 @@ import androidx.fragment.app.DialogFragment;
 
 import com.besome.sketch.beans.ProjectFileBean;
 
-import sketchware.plus.R;
+import sketchware.next.R;
 
 public class SkAssistantDialog extends DialogFragment {
 

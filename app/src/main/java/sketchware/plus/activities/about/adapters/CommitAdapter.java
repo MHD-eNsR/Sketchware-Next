@@ -17,12 +17,12 @@ import com.google.android.material.color.MaterialColors;
 import java.util.ArrayList;
 
 import io.noties.markwon.Markwon;
-import sketchware.plus.BuildConfig;
-import sketchware.plus.R;
+import sketchware.next.BuildConfig;
+import sketchware.next.R;
 import sketchware.plus.activities.about.models.AboutAppViewModel;
 import sketchware.plus.activities.about.models.AboutResponseModel;
-import sketchware.plus.databinding.AboutBetaChangesBinding;
-import sketchware.plus.databinding.AboutCommitAdapterItemProgressBinding;
+import sketchware.next.databinding.AboutBetaChangesBinding;
+import sketchware.next.databinding.AboutCommitAdapterItemProgressBinding;
 
 public class CommitAdapter extends RecyclerView.Adapter<RecyclerView.ViewHolder> {
     private static final int TYPE_ITEM = 0;

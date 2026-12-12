@@ -13,8 +13,8 @@ import androidx.recyclerview.widget.RecyclerView;
 import java.util.HashMap;
 
 import mod.hilal.saif.blocks.CommandBlock;
-import sketchware.plus.R;
-import sketchware.plus.databinding.ItemJavaCommandBinding;
+import sketchware.next.R;
+import sketchware.next.databinding.ItemJavaCommandBinding;
 import sketchware.plus.listeners.ItemClickListener;
 
 public class JavaCommandAdapter

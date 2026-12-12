@@ -17,8 +17,8 @@ import java.util.List;
 
 import a.a.a.Vs;
 import a.a.a.wB;
-import sketchware.plus.R;
-import sketchware.plus.databinding.PaletteSelectorItemBinding;
+import sketchware.next.R;
+import sketchware.next.databinding.PaletteSelectorItemBinding;
 
 public class PaletteSelectorAdapter extends RecyclerView.Adapter<PaletteSelectorAdapter.PaletteSelectorViewHolder> {
 

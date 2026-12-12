@@ -11,7 +11,7 @@ import androidx.lifecycle.ViewModelProvider;
 
 import sketchware.plus.activities.about.adapters.TeamAdapter;
 import sketchware.plus.activities.about.models.AboutAppViewModel;
-import sketchware.plus.databinding.FragmentAboutAppBinding;
+import sketchware.next.databinding.FragmentAboutAppBinding;
 
 public class TeamFragment extends Fragment {
     private FragmentAboutAppBinding binding;

@@ -18,7 +18,7 @@ import com.google.android.material.color.MaterialColors;
 import java.util.ArrayList;
 import java.util.List;
 
-import sketchware.plus.R;
+import sketchware.next.R;
 import sketchware.plus.utility.SketchwareUtil;
 
 public class CompileLogAdapter extends RecyclerView.Adapter<CompileLogAdapter.ViewHolder> {

@@ -41,11 +41,11 @@ import mod.alucard.tn.apksigner.ApkSigner;
 import mod.hey.studios.code.SrcCodeEditor;
 import mod.hey.studios.util.Helper;
 import mod.khaled.logcat.LogReaderActivity;
-import sketchware.plus.R;
+import sketchware.next.R;
 import sketchware.plus.activities.editor.component.ManageCustomComponentActivity;
 import sketchware.plus.activities.settings.SettingsActivity;
-import sketchware.plus.databinding.ActivityAppSettingsBinding;
-import sketchware.plus.databinding.DialogSelectApkToSignBinding;
+import sketchware.next.databinding.ActivityAppSettingsBinding;
+import sketchware.next.databinding.DialogSelectApkToSignBinding;
 import sketchware.plus.utility.FileUtil;
 import sketchware.plus.utility.SketchwareUtil;
 

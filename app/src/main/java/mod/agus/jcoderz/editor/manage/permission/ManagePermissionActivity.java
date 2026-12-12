@@ -21,9 +21,9 @@ import java.util.ArrayList;
 
 import dev.chrisbanes.insetter.Insetter;
 import mod.hey.studios.util.Helper;
-import sketchware.plus.R;
-import sketchware.plus.databinding.ManagePermissionBinding;
-import sketchware.plus.databinding.ViewItemPermissionBinding;
+import sketchware.next.R;
+import sketchware.next.databinding.ManagePermissionBinding;
+import sketchware.next.databinding.ViewItemPermissionBinding;
 import sketchware.plus.utility.FilePathUtil;
 import sketchware.plus.utility.FileResConfig;
 import sketchware.plus.utility.FileUtil;

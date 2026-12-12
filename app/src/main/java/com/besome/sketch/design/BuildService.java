@@ -38,7 +38,7 @@ import mod.hey.studios.project.stringfog.StringfogHandler;
 import mod.jbk.build.BuildProgressReceiver;
 import mod.jbk.build.BuiltInLibraries;
 import mod.jbk.diagnostic.MissingFileException;
-import sketchware.plus.R;
+import sketchware.next.R;
 import sketchware.plus.security.SecurityGuardHandler;
 import sketchware.plus.utility.AppIconManager;
 import sketchware.plus.utility.BuildStatsManager;

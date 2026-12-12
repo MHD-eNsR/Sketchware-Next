@@ -9,7 +9,7 @@ import androidx.annotation.StyleRes;
 import com.besome.sketch.beans.ProjectLibraryBean;
 
 import a.a.a.jC;
-import sketchware.plus.R;
+import sketchware.next.R;
 import sketchware.plus.utility.ThemeUtils;
 
 public class Material3LibraryManager {

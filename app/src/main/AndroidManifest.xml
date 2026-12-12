@@ -24,7 +24,7 @@
         android:allowBackup="true"
         android:appComponentFactory="androidx.core.app.CoreComponentFactory"
         android:forceDarkAllowed="false"
-        android:icon="@drawable/app_icon_plus"
+        android:icon="@mipmap/ic_launcher_next"
         android:label="@string/app_name"
         android:largeHeap="true"
         android:requestLegacyExternalStorage="true"

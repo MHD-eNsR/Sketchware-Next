@@ -27,7 +27,7 @@ import com.google.android.material.card.MaterialCardView;
 import com.google.android.material.dialog.MaterialAlertDialogBuilder;
 import com.google.android.material.textfield.TextInputLayout;
 
-import sketchware.plus.R;
+import sketchware.next.R;
 import sketchware.plus.git.GitHubApiClient;
 
 public class GitHubAuthActivity extends AppCompatActivity {

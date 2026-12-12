@@ -12,7 +12,7 @@ import androidx.recyclerview.widget.RecyclerView;
 import java.util.ArrayList;
 import java.util.List;
 
-import sketchware.plus.R;
+import sketchware.next.R;
 import sketchware.plus.store.models.LocalItem;
 
 public class LocalItemsAdapter extends RecyclerView.Adapter<LocalItemsAdapter.ViewHolder> {

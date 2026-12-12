@@ -30,8 +30,8 @@ import java.util.List;
 import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
 
-import sketchware.plus.R;
-import sketchware.plus.databinding.ActivityMcpManagerBinding;
+import sketchware.next.R;
+import sketchware.next.databinding.ActivityMcpManagerBinding;
 import sketchware.plus.utility.SketchwareUtil;
 
 public class McpManagerActivity extends BaseAppCompatActivity

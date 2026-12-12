@@ -18,13 +18,13 @@ import com.google.android.material.tabs.TabLayoutMediator;
 import com.google.gson.Gson;
 
 import mod.hey.studios.util.Helper;
-import sketchware.plus.R;
+import sketchware.next.R;
 import sketchware.plus.activities.about.fragments.BetaChangesFragment;
 import sketchware.plus.activities.about.fragments.ChangeLogFragment;
 import sketchware.plus.activities.about.fragments.TeamFragment;
 import sketchware.plus.activities.about.models.AboutAppViewModel;
 import sketchware.plus.activities.about.models.AboutResponseModel;
-import sketchware.plus.databinding.ActivityAboutAppBinding;
+import sketchware.next.databinding.ActivityAboutAppBinding;
 import sketchware.plus.utility.Network;
 
 public class AboutActivity extends BaseAppCompatActivity {

@@ -8,8 +8,8 @@ import com.besome.sketch.editor.manage.library.firebase.FirebaseActivity;
 import com.google.android.material.dialog.MaterialAlertDialogBuilder;
 
 import mod.hey.studios.util.Helper;
-import sketchware.plus.R;
-import sketchware.plus.databinding.ManageLibraryFirebasePreviewBinding;
+import sketchware.next.R;
+import sketchware.next.databinding.ManageLibraryFirebasePreviewBinding;
 import sketchware.plus.utility.SketchwareUtil;
 
 public class kv extends LinearLayout implements nv {

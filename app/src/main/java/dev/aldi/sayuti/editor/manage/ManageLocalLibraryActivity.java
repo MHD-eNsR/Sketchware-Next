@@ -39,10 +39,10 @@ import a.a.a.MA;
 import a.a.a.mB;
 import mod.hey.studios.build.BuildSettings;
 import mod.hey.studios.util.Helper;
-import sketchware.plus.R;
-import sketchware.plus.databinding.ManageLocallibrariesBinding;
-import sketchware.plus.databinding.ViewItemLocalLibBinding;
-import sketchware.plus.databinding.ViewItemLocalLibSearchBinding;
+import sketchware.next.R;
+import sketchware.next.databinding.ManageLocallibrariesBinding;
+import sketchware.next.databinding.ViewItemLocalLibBinding;
+import sketchware.next.databinding.ViewItemLocalLibSearchBinding;
 import sketchware.plus.utility.SketchwareUtil;
 
 public class ManageLocalLibraryActivity extends BaseAppCompatActivity {

@@ -7,7 +7,7 @@ import com.google.android.material.textfield.TextInputLayout;
 import java.util.regex.Pattern;
 
 import a.a.a.MB;
-import sketchware.plus.R;
+import sketchware.next.R;
 
 public class AppNameValidator extends MB {
 

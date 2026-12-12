@@ -13,8 +13,8 @@ import androidx.core.content.ContextCompat;
 import com.google.android.material.card.MaterialCardView;
 
 import mod.hey.studios.util.Helper;
-import sketchware.plus.R;
-import sketchware.plus.databinding.LogicEditorTopMenuBinding;
+import sketchware.next.R;
+import sketchware.next.databinding.LogicEditorTopMenuBinding;
 import sketchware.plus.utility.ThemeUtils;
 
 public class LogicTopMenu extends LinearLayout {

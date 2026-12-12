@@ -5,7 +5,7 @@ import android.content.Context;
 import android.content.SharedPreferences;
 import android.content.pm.PackageManager;
 
-import sketchware.plus.R;
+import sketchware.next.R;
 
 public class AppIconManager {
 

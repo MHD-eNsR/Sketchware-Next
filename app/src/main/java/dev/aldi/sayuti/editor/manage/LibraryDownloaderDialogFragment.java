@@ -26,8 +26,8 @@ import mod.hey.studios.build.BuildSettings;
 import mod.hey.studios.util.Helper;
 import mod.jbk.build.BuiltInLibraries;
 import mod.pranav.dependency.resolver.DependencyResolver;
-import sketchware.plus.R;
-import sketchware.plus.databinding.LibraryDownloaderDialogBinding;
+import sketchware.next.R;
+import sketchware.next.databinding.LibraryDownloaderDialogBinding;
 import sketchware.plus.utility.FileUtil;
 import sketchware.plus.utility.SketchwareUtil;
 

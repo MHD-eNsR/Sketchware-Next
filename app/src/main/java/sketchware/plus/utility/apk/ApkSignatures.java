@@ -6,8 +6,8 @@ import android.view.LayoutInflater;
 import com.google.android.material.dialog.MaterialAlertDialogBuilder;
 
 import mod.hey.studios.util.Helper;
-import sketchware.plus.R;
-import sketchware.plus.databinding.DialogAppSignaturesBinding;
+import sketchware.next.R;
+import sketchware.next.databinding.DialogAppSignaturesBinding;
 
 public class ApkSignatures {
 

@@ -102,7 +102,7 @@ import mod.agus.jcoderz.editor.view.item.ItemTimePicker;
 import mod.agus.jcoderz.editor.view.item.ItemVideoView;
 import mod.bobur.XmlToSvgConverter;
 import mod.hey.studios.util.ProjectFile;
-import sketchware.plus.R;
+import sketchware.next.R;
 import sketchware.plus.activities.resourceseditor.components.utils.ColorsEditorManager;
 import sketchware.plus.activities.resourceseditor.components.utils.StringsEditorManager;
 import sketchware.plus.managers.inject.InjectRootLayoutManager;
@@ -1419,8 +1419,8 @@ public class ViewPane extends RelativeLayout {
             default -> TabLayout.MODE_FIXED;
         });
         tabLayout.setSelectedTabIndicatorHeight(PropertiesUtil.resolveSize(indicatorHeight, 3));
-        int defaultPrimary = com.google.android.material.color.MaterialColors.getColor(tabLayout, sketchware.plus.R.attr.colorPrimary, 0xFF1976D2);
-        int defaultOnSurfaceVariant = com.google.android.material.color.MaterialColors.getColor(tabLayout, sketchware.plus.R.attr.colorOnSurfaceVariant, 0xFF757575);
+        int defaultPrimary = com.google.android.material.color.MaterialColors.getColor(tabLayout, sketchware.next.R.attr.colorPrimary, 0xFF1976D2);
+        int defaultOnSurfaceVariant = com.google.android.material.color.MaterialColors.getColor(tabLayout, sketchware.next.R.attr.colorOnSurfaceVariant, 0xFF757575);
 
         tabLayout.setSelectedTabIndicatorColor(PropertiesUtil.isHexColor(indicatorColor) ? PropertiesUtil.parseColor(indicatorColor) : defaultPrimary);
         int tabTextColor = PropertiesUtil.isHexColor(textColor) ? PropertiesUtil.parseColor(textColor) : defaultOnSurfaceVariant;

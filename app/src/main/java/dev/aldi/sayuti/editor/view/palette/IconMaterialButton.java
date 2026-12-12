@@ -10,7 +10,7 @@ import com.besome.sketch.editor.view.AndroidxOrMaterialView;
 import com.besome.sketch.editor.view.palette.IconBase;
 
 import mod.agus.jcoderz.beans.ViewBeans;
-import sketchware.plus.R;
+import sketchware.next.R;
 
 public class IconMaterialButton extends IconBase implements AndroidxOrMaterialView {
 

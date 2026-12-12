@@ -19,8 +19,8 @@ import a.a.a.MA;
 import a.a.a.Np;
 import a.a.a.mB;
 import mod.hey.studios.util.Helper;
-import sketchware.plus.R;
-import sketchware.plus.databinding.ManageFontBinding;
+import sketchware.next.R;
+import sketchware.next.databinding.ManageFontBinding;
 
 public class ManageFontActivity extends BaseAppCompatActivity {
 

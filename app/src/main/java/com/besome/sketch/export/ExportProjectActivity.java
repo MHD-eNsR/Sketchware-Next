@@ -55,7 +55,7 @@ import mod.jbk.build.compiler.bundle.AppBundleCompiler;
 import mod.jbk.export.GetKeyStoreCredentialsDialog;
 import mod.jbk.util.TestkeySignBridge;
 import mod.agus.jcoderz.editor.manage.library.locallibrary.ManageLocalLibrary;
-import sketchware.plus.R;
+import sketchware.next.R;
 import sketchware.plus.utility.FilePathUtil;
 import sketchware.plus.utility.FileUtil;
 import sketchware.plus.utility.SketchwareUtil;

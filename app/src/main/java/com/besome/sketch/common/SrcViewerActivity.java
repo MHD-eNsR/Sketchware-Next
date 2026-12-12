@@ -25,8 +25,8 @@ import a.a.a.bB;
 import a.a.a.jC;
 import a.a.a.yq;
 import mod.hey.studios.util.Helper;
-import sketchware.plus.R;
-import sketchware.plus.databinding.SrcViewerBinding;
+import sketchware.next.R;
+import sketchware.next.databinding.SrcViewerBinding;
 import sketchware.plus.utility.EditorUtils;
 
 public class SrcViewerActivity extends BaseAppCompatActivity {

@@ -23,15 +23,15 @@ import java.util.List;
 import java.util.Objects;
 
 import mod.hey.studios.util.Helper;
-import sketchware.plus.R;
+import sketchware.next.R;
 import sketchware.plus.activities.resourceseditor.ResourcesEditorActivity;
 import sketchware.plus.activities.resourceseditor.components.adapters.StylesAdapter;
 import sketchware.plus.activities.resourceseditor.components.models.StyleModel;
 import sketchware.plus.activities.resourceseditor.components.utils.StylesEditorManager;
-import sketchware.plus.databinding.PropertyPopupParentAttrBinding;
-import sketchware.plus.databinding.ResourcesEditorFragmentBinding;
-import sketchware.plus.databinding.StyleEditorAddAttrBinding;
-import sketchware.plus.databinding.StyleEditorAddBinding;
+import sketchware.next.databinding.PropertyPopupParentAttrBinding;
+import sketchware.next.databinding.ResourcesEditorFragmentBinding;
+import sketchware.next.databinding.StyleEditorAddAttrBinding;
+import sketchware.next.databinding.StyleEditorAddBinding;
 import sketchware.plus.utility.FileUtil;
 import sketchware.plus.utility.SketchwareUtil;
 

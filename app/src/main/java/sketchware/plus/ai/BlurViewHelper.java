@@ -3,7 +3,7 @@ package sketchware.plus.ai;
 import android.view.View;
 import androidx.recyclerview.widget.RecyclerView;
 import com.cilicalab.blur.BlurView;
-import sketchware.plus.R;
+import sketchware.next.R;
 
 public class BlurViewHelper {
 

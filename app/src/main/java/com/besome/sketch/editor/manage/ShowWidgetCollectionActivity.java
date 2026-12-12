@@ -24,8 +24,8 @@ import a.a.a.kC;
 import a.a.a.mB;
 import a.a.a.wq;
 import mod.hey.studios.util.Helper;
-import sketchware.plus.R;
-import sketchware.plus.databinding.ManageCollectionShowWidgetBinding;
+import sketchware.next.R;
+import sketchware.next.databinding.ManageCollectionShowWidgetBinding;
 
 public class ShowWidgetCollectionActivity extends BaseAppCompatActivity implements View.OnClickListener {
     private String widgetName;

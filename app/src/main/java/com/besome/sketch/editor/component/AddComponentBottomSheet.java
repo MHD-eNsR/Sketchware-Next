@@ -28,9 +28,9 @@ import java.util.ArrayList;
 
 import mod.hey.studios.util.Helper;
 import mod.hilal.saif.components.ComponentsHandler;
-import sketchware.plus.R;
-import sketchware.plus.databinding.ComponentAddItemBinding;
-import sketchware.plus.databinding.LogicAddComponentBinding;
+import sketchware.next.R;
+import sketchware.next.databinding.ComponentAddItemBinding;
+import sketchware.next.databinding.LogicAddComponentBinding;
 import sketchware.plus.dialogs.InnerAddComponentBottomSheet;
 
 public class AddComponentBottomSheet extends BottomSheetDialogFragment {

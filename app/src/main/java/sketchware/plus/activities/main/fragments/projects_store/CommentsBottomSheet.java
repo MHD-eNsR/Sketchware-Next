@@ -12,7 +12,7 @@ import androidx.recyclerview.widget.RecyclerView;
 import com.google.android.material.bottomsheet.BottomSheetDialogFragment;
 
 import sketchware.plus.activities.main.fragments.projects_store.adapters.CommentsAdapter;
-import sketchware.plus.databinding.FragmentStoreProjectPreviewCommentsBinding;
+import sketchware.next.databinding.FragmentStoreProjectPreviewCommentsBinding;
 
 public class CommentsBottomSheet extends BottomSheetDialogFragment {
     private FragmentStoreProjectPreviewCommentsBinding binding;

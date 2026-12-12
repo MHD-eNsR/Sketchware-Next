@@ -25,13 +25,13 @@ import java.util.Objects;
 
 import mod.hey.studios.util.Helper;
 import mod.hey.studios.util.ProjectFile;
-import sketchware.plus.R;
+import sketchware.next.R;
 import sketchware.plus.activities.resourceseditor.ResourcesEditorActivity;
 import sketchware.plus.activities.resourceseditor.components.adapters.ColorsAdapter;
 import sketchware.plus.activities.resourceseditor.components.models.ColorModel;
 import sketchware.plus.activities.resourceseditor.components.utils.ColorsEditorManager;
-import sketchware.plus.databinding.ColorEditorAddBinding;
-import sketchware.plus.databinding.ResourcesEditorFragmentBinding;
+import sketchware.next.databinding.ColorEditorAddBinding;
+import sketchware.next.databinding.ResourcesEditorFragmentBinding;
 import sketchware.plus.utility.FileUtil;
 import sketchware.plus.utility.PropertiesUtil;
 import sketchware.plus.utility.SketchwareUtil;

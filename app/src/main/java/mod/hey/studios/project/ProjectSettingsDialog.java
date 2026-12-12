@@ -9,7 +9,7 @@ import android.view.View;
 import com.google.android.material.bottomsheet.BottomSheetBehavior;
 import com.google.android.material.bottomsheet.BottomSheetDialog;
 
-import sketchware.plus.databinding.DialogProjectSettingsBinding;
+import sketchware.next.databinding.DialogProjectSettingsBinding;
 
 public class ProjectSettingsDialog {
 

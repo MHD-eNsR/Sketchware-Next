@@ -8,7 +8,7 @@ import java.util.ArrayList;
 import java.util.HashMap;
 
 import mod.hilal.saif.activities.tools.ConfigActivity;
-import sketchware.plus.R;
+import sketchware.next.R;
 import sketchware.plus.blocks.ExtraBlocks;
 import sketchware.plus.utility.ThemeUtils;
 

@@ -7,7 +7,7 @@ import android.view.ViewGroup;
 import androidx.annotation.NonNull;
 import androidx.recyclerview.widget.RecyclerView;
 
-import sketchware.plus.databinding.ThemePresetItemBinding;
+import sketchware.next.databinding.ThemePresetItemBinding;
 
 import java.util.List;
 

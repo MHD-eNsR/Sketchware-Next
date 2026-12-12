@@ -12,7 +12,7 @@ import android.widget.TextView;
 
 import a.a.a.mB;
 import a.a.a.wB;
-import sketchware.plus.R;
+import sketchware.next.R;
 
 public class BaseDialogActivity extends BaseAppCompatActivity {
 

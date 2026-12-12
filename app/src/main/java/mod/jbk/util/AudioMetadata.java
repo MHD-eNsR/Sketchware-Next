@@ -10,7 +10,7 @@ import com.bumptech.glide.Glide;
 import java.io.IOException;
 import java.nio.file.Path;
 
-import sketchware.plus.R;
+import sketchware.next.R;
 import sketchware.plus.utility.SketchwareUtil;
 
 public class AudioMetadata {

@@ -13,8 +13,8 @@ import com.google.android.material.dialog.MaterialAlertDialogBuilder;
 import java.util.Objects;
 
 import mod.hey.studios.util.Helper;
-import sketchware.plus.R;
-import sketchware.plus.databinding.ManageLibraryMaterial3Binding;
+import sketchware.next.R;
+import sketchware.next.databinding.ManageLibraryMaterial3Binding;
 import sketchware.plus.utility.HapticManager;
 
 public class Material3LibraryActivity extends BaseAppCompatActivity {

@@ -8,8 +8,8 @@ import androidx.appcompat.view.ContextThemeWrapper;
 import androidx.core.content.ContextCompat;
 
 import mod.hey.studios.util.Helper;
-import sketchware.plus.R;
-import sketchware.plus.databinding.CustomToastBinding;
+import sketchware.next.R;
+import sketchware.next.databinding.CustomToastBinding;
 import sketchware.plus.utility.ThemeUtils;
 
 public class bB {

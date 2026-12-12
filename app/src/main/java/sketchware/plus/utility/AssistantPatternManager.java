@@ -1,7 +1,7 @@
 package sketchware.plus.utility;
 
 import android.content.Context;
-import sketchware.plus.R;
+import sketchware.next.R;
 
 public class AssistantPatternManager {
 

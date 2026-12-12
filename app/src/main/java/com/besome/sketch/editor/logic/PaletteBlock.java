@@ -17,8 +17,8 @@ import com.google.android.material.card.MaterialCardView;
 import a.a.a.Rs;
 import a.a.a.Ts;
 import a.a.a.wB;
-import sketchware.plus.R;
-import sketchware.plus.databinding.PaletteBlockBinding;
+import sketchware.next.R;
+import sketchware.next.databinding.PaletteBlockBinding;
 
 public class PaletteBlock extends LinearLayout {
 

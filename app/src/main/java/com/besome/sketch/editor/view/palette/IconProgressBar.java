@@ -5,7 +5,7 @@ import android.content.Context;
 import com.besome.sketch.beans.LayoutBean;
 import com.besome.sketch.beans.ViewBean;
 
-import sketchware.plus.R;
+import sketchware.next.R;
 
 public class IconProgressBar extends IconBase {
     public IconProgressBar(Context context) {

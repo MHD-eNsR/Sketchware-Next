@@ -31,7 +31,7 @@ import java.util.Collections;
 import java.util.List;
 import java.util.Locale;
 
-import sketchware.plus.R;
+import sketchware.next.R;
 import sketchware.plus.utility.FileUtil;
 
 public class FilePickerDialogFragment extends BottomSheetDialogFragment {

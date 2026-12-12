@@ -16,11 +16,11 @@ import java.util.ArrayList;
 import java.util.Arrays;
 
 import mod.hey.studios.util.Helper;
-import sketchware.plus.R;
+import sketchware.next.R;
 import sketchware.plus.activities.about.adapters.CommitAdapter;
 import sketchware.plus.activities.about.models.AboutAppViewModel;
 import sketchware.plus.activities.about.models.AboutResponseModel;
-import sketchware.plus.databinding.FragmentBetaChangesBinding;
+import sketchware.next.databinding.FragmentBetaChangesBinding;
 import sketchware.plus.utility.Network;
 import sketchware.plus.utility.SketchwareUtil;
 

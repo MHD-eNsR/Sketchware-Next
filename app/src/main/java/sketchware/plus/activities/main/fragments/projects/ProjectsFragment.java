@@ -47,10 +47,10 @@ import a.a.a.lC;
 import dev.chrisbanes.insetter.Insetter;
 import mod.hey.studios.project.ProjectTracker;
 import mod.hey.studios.project.backup.BackupRestoreManager;
-import sketchware.plus.R;
+import sketchware.next.R;
 import sketchware.plus.activities.main.activities.MainActivity;
-import sketchware.plus.databinding.MyprojectsBinding;
-import sketchware.plus.databinding.SortProjectDialogBinding;
+import sketchware.next.databinding.MyprojectsBinding;
+import sketchware.next.databinding.SortProjectDialogBinding;
 import sketchware.plus.utility.UI;
 
 public class ProjectsFragment extends DA {

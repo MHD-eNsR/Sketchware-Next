@@ -30,7 +30,7 @@ import javax.xml.parsers.DocumentBuilderFactory;
 import a.a.a.lC;
 import a.a.a.wq;
 import a.a.a.yB;
-import sketchware.plus.R;
+import sketchware.next.R;
 import sketchware.plus.SketchApplication;
 import sketchware.plus.activities.resourceseditor.components.models.ColorModel;
 import sketchware.plus.utility.FileUtil;

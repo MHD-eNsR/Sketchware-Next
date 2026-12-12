@@ -24,15 +24,15 @@ import java.util.List;
 import java.util.Objects;
 
 import mod.hey.studios.util.Helper;
-import sketchware.plus.R;
+import sketchware.next.R;
 import sketchware.plus.activities.resourceseditor.ResourcesEditorActivity;
 import sketchware.plus.activities.resourceseditor.components.adapters.ArraysAdapter;
 import sketchware.plus.activities.resourceseditor.components.models.ArrayModel;
 import sketchware.plus.activities.resourceseditor.components.utils.ArraysEditorManager;
-import sketchware.plus.databinding.ArraysEditorAddAttrBinding;
-import sketchware.plus.databinding.ArraysEditorAddBinding;
-import sketchware.plus.databinding.PropertyPopupParentAttrBinding;
-import sketchware.plus.databinding.ResourcesEditorFragmentBinding;
+import sketchware.next.databinding.ArraysEditorAddAttrBinding;
+import sketchware.next.databinding.ArraysEditorAddBinding;
+import sketchware.next.databinding.PropertyPopupParentAttrBinding;
+import sketchware.next.databinding.ResourcesEditorFragmentBinding;
 import sketchware.plus.utility.FileUtil;
 import sketchware.plus.utility.SketchwareUtil;
 

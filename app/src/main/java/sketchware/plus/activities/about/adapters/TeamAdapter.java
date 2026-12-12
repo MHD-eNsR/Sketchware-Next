@@ -21,9 +21,9 @@ import java.util.ArrayList;
 
 import a.a.a.mB;
 import mod.hey.studios.util.Helper;
-import sketchware.plus.R;
+import sketchware.next.R;
 import sketchware.plus.activities.about.models.AboutResponseModel;
-import sketchware.plus.databinding.AboutTeamviewBinding;
+import sketchware.next.databinding.AboutTeamviewBinding;
 
 public class TeamAdapter extends RecyclerView.Adapter<TeamAdapter.ViewHolder> {
 

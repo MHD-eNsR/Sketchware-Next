@@ -10,7 +10,7 @@ import androidx.recyclerview.widget.RecyclerView;
 
 import java.util.List;
 
-import sketchware.plus.databinding.ViewStoreProjectScreenshotBinding;
+import sketchware.next.databinding.ViewStoreProjectScreenshotBinding;
 
 public class ProjectScreenshotsAdapter extends RecyclerView.Adapter<ProjectScreenshotsAdapter.ViewHolder> {
 

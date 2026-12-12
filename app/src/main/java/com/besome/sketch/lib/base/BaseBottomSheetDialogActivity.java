@@ -18,7 +18,7 @@ import com.google.android.material.bottomsheet.BottomSheetBehavior;
 
 import a.a.a.mB;
 import a.a.a.wB;
-import sketchware.plus.R;
+import sketchware.next.R;
 
 public class BaseBottomSheetDialogActivity extends BaseAppCompatActivity {
 

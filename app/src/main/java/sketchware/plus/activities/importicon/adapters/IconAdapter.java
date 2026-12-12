@@ -13,7 +13,7 @@ import java.io.File;
 import java.util.ArrayList;
 import java.util.List;
 
-import sketchware.plus.databinding.ImportIconListItemBinding;
+import sketchware.next.databinding.ImportIconListItemBinding;
 import sketchware.plus.utility.SvgUtils;
 
 public class IconAdapter extends RecyclerView.Adapter<IconAdapter.ViewHolder> {

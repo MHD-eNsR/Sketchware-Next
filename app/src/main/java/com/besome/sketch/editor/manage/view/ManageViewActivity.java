@@ -44,7 +44,7 @@ import a.a.a.jC;
 import a.a.a.mB;
 import a.a.a.wq;
 import a.a.a.xw;
-import sketchware.plus.R;
+import sketchware.next.R;
 
 public class ManageViewActivity extends BaseAppCompatActivity implements OnClickListener, ViewPager.OnPageChangeListener {
     private static final int TAB_COUNT = 2;

@@ -7,7 +7,7 @@ import com.google.android.material.textfield.TextInputLayout;
 import java.util.ArrayList;
 import java.util.regex.Pattern;
 
-import sketchware.plus.R;
+import sketchware.next.R;
 
 public class ZB extends MB {
 

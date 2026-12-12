@@ -22,8 +22,8 @@ import a.a.a.Op;
 import a.a.a.fu;
 import a.a.a.mB;
 import a.a.a.pu;
-import sketchware.plus.R;
-import sketchware.plus.databinding.ManageImageBinding;
+import sketchware.next.R;
+import sketchware.next.databinding.ManageImageBinding;
 
 public class ManageImageActivity extends BaseAppCompatActivity implements ViewPager.OnPageChangeListener {
     private String sc_id;

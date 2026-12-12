@@ -21,7 +21,7 @@ import okhttp3.OkHttpClient;
 import okhttp3.Request;
 import okhttp3.RequestBody;
 import okhttp3.Response;
-import sketchware.plus.BuildConfig;
+import sketchware.next.BuildConfig;
 import sketchware.plus.store.activities.LoginActivity;
 import sketchware.plus.store.auth.AuthRequest;
 import sketchware.plus.store.auth.AuthResponse;

@@ -14,7 +14,7 @@ import com.besome.sketch.editor.view.ItemView;
 import com.google.android.material.bottomnavigation.BottomNavigationView;
 
 import a.a.a.wB;
-import sketchware.plus.R;
+import sketchware.next.R;
 
 public class ItemBottomNavigationView extends BottomNavigationView implements ItemView {
 

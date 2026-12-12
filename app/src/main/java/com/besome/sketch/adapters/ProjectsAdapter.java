@@ -32,10 +32,10 @@ import a.a.a.yB;
 import mod.hey.studios.project.ProjectSettingsDialog;
 import mod.hey.studios.project.backup.BackupRestoreManager;
 import mod.hey.studios.util.Helper;
-import sketchware.plus.R;
+import sketchware.next.R;
 import sketchware.plus.activities.main.fragments.projects.ProjectsFragment;
-import sketchware.plus.databinding.BottomSheetProjectOptionsBinding;
-import sketchware.plus.databinding.MyprojectsItemBinding;
+import sketchware.next.databinding.BottomSheetProjectOptionsBinding;
+import sketchware.next.databinding.MyprojectsItemBinding;
 import sketchware.plus.snapshot.SnapshotManager;
 import sketchware.plus.snapshot.SnapshotsDialog;
 

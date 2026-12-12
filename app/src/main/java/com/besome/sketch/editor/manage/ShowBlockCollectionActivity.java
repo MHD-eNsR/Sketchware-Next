@@ -28,8 +28,8 @@ import a.a.a.Ss;
 import a.a.a.Ts;
 import a.a.a.bB;
 import mod.hey.studios.util.Helper;
-import sketchware.plus.R;
-import sketchware.plus.databinding.ManageCollectionShowBlockBinding;
+import sketchware.next.R;
+import sketchware.next.databinding.ManageCollectionShowBlockBinding;
 import sketchware.plus.tools.ImageFactory;
 import sketchware.plus.utility.SketchwareUtil;
 

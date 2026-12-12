@@ -26,7 +26,7 @@ import com.google.android.material.progressindicator.CircularProgressIndicator;
 
 import com.besome.sketch.design.DesignActivity;
 
-import sketchware.plus.R;
+import sketchware.next.R;
 
 public class FloatingBuildProgressManager {
 

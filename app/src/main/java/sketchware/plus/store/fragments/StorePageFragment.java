@@ -18,7 +18,7 @@ import com.google.android.material.snackbar.Snackbar;
 import java.util.ArrayList;
 import java.util.List;
 
-import sketchware.plus.R;
+import sketchware.next.R;
 import sketchware.plus.store.activities.ItemDetailActivity;
 import sketchware.plus.store.adapters.StoreItemAdapter;
 import sketchware.plus.store.models.StoreItem;

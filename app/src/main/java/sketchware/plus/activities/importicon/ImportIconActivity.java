@@ -49,12 +49,12 @@ import a.a.a.oB;
 import a.a.a.uq;
 import a.a.a.wq;
 import mod.hey.studios.util.Helper;
-import sketchware.plus.R;
+import sketchware.next.R;
 import sketchware.plus.activities.importicon.adapters.IconAdapter;
 import sketchware.plus.activities.resourceseditor.components.utils.ColorsEditorManager;
-import sketchware.plus.databinding.DialogFilterIconsLayoutBinding;
-import sketchware.plus.databinding.DialogSaveIconBinding;
-import sketchware.plus.databinding.ImportIconBinding;
+import sketchware.next.databinding.DialogFilterIconsLayoutBinding;
+import sketchware.next.databinding.DialogSaveIconBinding;
+import sketchware.next.databinding.ImportIconBinding;
 import sketchware.plus.utility.PropertiesUtil;
 import sketchware.plus.utility.SvgUtils;
 

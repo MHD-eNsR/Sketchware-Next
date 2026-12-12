@@ -17,8 +17,8 @@ import java.util.Random;
 
 import a.a.a.mB;
 import a.a.a.tq;
-import sketchware.plus.R;
-import sketchware.plus.databinding.QuizBoardBinding;
+import sketchware.next.R;
+import sketchware.next.databinding.QuizBoardBinding;
 
 public class QuizBoard extends LinearLayout implements View.OnClickListener {
 

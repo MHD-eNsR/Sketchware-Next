@@ -48,11 +48,11 @@ import java.util.Objects;
 
 import mod.hey.studios.editor.manage.block.v2.BlockLoader;
 import mod.hey.studios.util.Helper;
-import sketchware.plus.R;
-import sketchware.plus.databinding.ActivityBlocksManagerBinding;
-import sketchware.plus.databinding.DialogBlockConfigurationBinding;
-import sketchware.plus.databinding.DialogPaletteBinding;
-import sketchware.plus.databinding.PalletCustomviewBinding;
+import sketchware.next.R;
+import sketchware.next.databinding.ActivityBlocksManagerBinding;
+import sketchware.next.databinding.DialogBlockConfigurationBinding;
+import sketchware.next.databinding.DialogPaletteBinding;
+import sketchware.next.databinding.PalletCustomviewBinding;
 import sketchware.plus.utility.FileUtil;
 import sketchware.plus.utility.PropertiesUtil;
 import sketchware.plus.utility.SketchwareUtil;

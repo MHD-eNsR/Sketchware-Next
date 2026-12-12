@@ -14,7 +14,7 @@ import java.util.stream.Collectors;
 import sketchware.plus.activities.resourceseditor.ResourcesEditorActivity;
 import sketchware.plus.activities.resourceseditor.components.models.ColorModel;
 import sketchware.plus.activities.resourceseditor.components.utils.ColorsEditorManager;
-import sketchware.plus.databinding.PalletCustomviewBinding;
+import sketchware.next.databinding.PalletCustomviewBinding;
 import sketchware.plus.utility.PropertiesUtil;
 
 public class ColorsAdapter extends RecyclerView.Adapter<ColorsAdapter.ViewHolder> {

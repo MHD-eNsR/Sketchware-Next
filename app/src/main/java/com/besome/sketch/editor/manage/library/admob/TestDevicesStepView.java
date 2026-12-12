@@ -30,7 +30,7 @@ import a.a.a.bB;
 import a.a.a.gB;
 import a.a.a.wB;
 import mod.hey.studios.util.Helper;
-import sketchware.plus.R;
+import sketchware.next.R;
 
 public class TestDevicesStepView extends LinearLayout implements Uu, View.OnClickListener {
     private TestDeviceAdapter adapter;

@@ -33,7 +33,7 @@ import a.a.a.wq;
 import dev.aldi.sayuti.block.ExtraBlockFile;
 import mod.hey.studios.editor.manage.block.v2.BlockLoader;
 import mod.hilal.saif.components.ComponentsHandler;
-import sketchware.plus.R;
+import sketchware.next.R;
 import sketchware.plus.store.adapters.ContentNamesAdapter;
 import sketchware.plus.store.dialogs.ConflictDialog;
 import sketchware.plus.store.dialogs.ReportDialog;

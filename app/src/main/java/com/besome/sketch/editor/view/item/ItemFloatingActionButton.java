@@ -8,7 +8,7 @@ import com.besome.sketch.beans.ViewBean;
 import com.besome.sketch.editor.view.ItemView;
 import com.google.android.material.floatingactionbutton.FloatingActionButton;
 
-import sketchware.plus.R;
+import sketchware.next.R;
 
 public class ItemFloatingActionButton extends FloatingActionButton implements ItemView {
 

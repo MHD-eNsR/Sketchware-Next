@@ -26,8 +26,8 @@ import okhttp3.OkHttpClient;
 import okhttp3.Request;
 import okhttp3.RequestBody;
 import okhttp3.Response;
-import sketchware.plus.BuildConfig;
-import sketchware.plus.R;
+import sketchware.next.BuildConfig;
+import sketchware.next.R;
 
 public class CollectErrorActivity extends BaseAppCompatActivity {
     @SuppressLint("SetTextI18n")

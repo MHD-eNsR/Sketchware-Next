@@ -14,7 +14,7 @@ import java.util.List;
 
 import sketchware.plus.activities.resourceseditor.components.fragments.ArraysEditor;
 import sketchware.plus.activities.resourceseditor.components.models.ArrayModel;
-import sketchware.plus.databinding.PalletCustomviewBinding;
+import sketchware.next.databinding.PalletCustomviewBinding;
 
 public class ArraysAdapter extends RecyclerView.Adapter<ArraysAdapter.ArrayViewHolder> {
 

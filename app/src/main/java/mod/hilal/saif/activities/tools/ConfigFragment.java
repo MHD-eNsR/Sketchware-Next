@@ -24,9 +24,9 @@ import com.topjohnwu.superuser.Shell;
 
 import a.a.a.qA;
 import mod.hey.studios.util.Helper;
-import sketchware.plus.R;
-import sketchware.plus.databinding.DialogCreateNewFileLayoutBinding;
-import sketchware.plus.databinding.FragmentConfigBinding;
+import sketchware.next.R;
+import sketchware.next.databinding.DialogCreateNewFileLayoutBinding;
+import sketchware.next.databinding.FragmentConfigBinding;
 import sketchware.plus.utility.FloatingBuildProgressManager;
 import sketchware.plus.utility.HapticManager;
 

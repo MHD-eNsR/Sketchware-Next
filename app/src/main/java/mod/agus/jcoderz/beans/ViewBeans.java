@@ -3,7 +3,7 @@ package mod.agus.jcoderz.beans;
 import com.google.common.collect.BiMap;
 import com.google.common.collect.ImmutableBiMap;
 
-import sketchware.plus.R;
+import sketchware.next.R;
 
 public class ViewBeans {
 

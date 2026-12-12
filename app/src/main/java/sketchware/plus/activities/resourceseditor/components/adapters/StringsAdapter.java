@@ -27,10 +27,10 @@ import java.util.Objects;
 import a.a.a.eC;
 import a.a.a.jC;
 import mod.hey.studios.util.Helper;
-import sketchware.plus.R;
+import sketchware.next.R;
 import sketchware.plus.activities.resourceseditor.ResourcesEditorActivity;
-import sketchware.plus.databinding.PalletCustomviewBinding;
-import sketchware.plus.databinding.ViewStringEditorAddBinding;
+import sketchware.next.databinding.PalletCustomviewBinding;
+import sketchware.next.databinding.ViewStringEditorAddBinding;
 import sketchware.plus.utility.SketchwareUtil;
 
 public class StringsAdapter extends RecyclerView.Adapter<StringsAdapter.ViewHolder> {

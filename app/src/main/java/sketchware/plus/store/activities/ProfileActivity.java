@@ -25,7 +25,7 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.Locale;
 
-import sketchware.plus.R;
+import sketchware.next.R;
 import sketchware.plus.store.adapters.MyUploadsAdapter;
 import sketchware.plus.store.auth.AuthApi;
 import sketchware.plus.store.auth.SessionManager;
