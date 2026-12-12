@@ -277,7 +277,7 @@ public class BlocksManagerCreatorActivity extends BaseAppCompatActivity {
         textView.setTextColor(MaterialColors.getColor(textView, R.attr.colorPrimary));
         textView.setText(name);
         textView.setTextSize(14.0f);
-        textView.setTypeface(Typeface.DEFAULT_BOLD);
+        textView.setTypeface(sketchware.plus.utility.Typefaces.bold(this));
         textView.setOnClickListener(v -> {
             StringBuilder sb = new StringBuilder(Helper.getText(binding.spec));
             int selectionStart = binding.spec.getSelectionStart();

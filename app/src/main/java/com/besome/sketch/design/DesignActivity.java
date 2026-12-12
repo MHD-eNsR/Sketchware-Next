@@ -1460,7 +1460,7 @@ public class DesignActivity extends BaseAppCompatActivity implements View.OnClic
         TextView heading = new TextView(this);
         heading.setText(R.string.design_console_title);
         heading.setTextSize(12);
-        heading.setTypeface(Typeface.DEFAULT_BOLD);
+        heading.setTypeface(sketchware.plus.utility.Typefaces.bold(this));
         heading.setPadding((int) SketchwareUtil.getDip(20), (int) SketchwareUtil.getDip(8), (int) SketchwareUtil.getDip(16), (int) SketchwareUtil.getDip(4));
         root.addView(heading);
 

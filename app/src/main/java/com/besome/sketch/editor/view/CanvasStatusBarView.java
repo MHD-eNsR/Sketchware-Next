@@ -86,7 +86,7 @@ public class CanvasStatusBarView extends LinearLayout {
         tvTimeDate = new TextView(context);
         tvTimeDate.setTextColor(Color.WHITE);
         tvTimeDate.setTextSize(TypedValue.COMPLEX_UNIT_SP, 16f);
-        tvTimeDate.setTypeface(Typeface.DEFAULT_BOLD);
+        tvTimeDate.setTypeface(sketchware.plus.utility.Typefaces.bold(getContext()));
         tvTimeDate.setSingleLine(true);
         leftContainer.addView(tvTimeDate);
 

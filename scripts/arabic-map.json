@@ -1,0 +1,148 @@
+{
+ "Cancel": {
+  "ar": "إلغاء",
+  "key": "common_word_cancel"
+ },
+ "Save": {
+  "ar": "حفظ",
+  "key": "common_word_save"
+ },
+ "Delete": {
+  "ar": "حذف",
+  "key": "common_word_delete"
+ },
+ "Close": {
+  "ar": "إغلاق",
+  "key": "common_word_close"
+ },
+ "Create": {
+  "ar": "إنشاء",
+  "key": "common_word_create"
+ },
+ "Import": {
+  "ar": "استيراد",
+  "key": "common_word_import"
+ },
+ "Export": {
+  "ar": "تصدير",
+  "key": "common_word_export"
+ },
+ "Copy": {
+  "ar": "نسخ",
+  "key": "common_word_copy"
+ },
+ "Restore": {
+  "ar": "استرجاع",
+  "key": "common_word_restore"
+ },
+ "Select": {
+  "ar": "اختار",
+  "key": "common_word_select"
+ },
+ "Yes": {
+  "ar": "أيوه",
+  "key": "common_word_yes"
+ },
+ "No": {
+  "ar": "لأ",
+  "key": "common_word_no"
+ },
+ "Warning": {
+  "ar": "تحذير",
+  "key": "common_word_warning"
+ },
+ "OK": {
+  "ar": "تمام",
+  "key": "common_word_ok"
+ },
+ "Reset": {
+  "ar": "رجّع الافتراضي",
+  "key": "common_word_reset"
+ },
+ "Saved": "اتحفظ",
+ "Edit": "تعديل",
+ "Rename": "تغيير الاسم",
+ "Are you sure you want to delete ": "متأكد إنك عايز تحذف ",
+ "Undo": "تراجع",
+ "Redo": "إعادة",
+ "Not set": "مش متحدد",
+ "Please fill in all fields": "كمّل كل الحقول",
+ "All": "الكل",
+ "Components": "المكوّنات",
+ "Settings": "الإعدادات",
+ "Apply": "تطبيق",
+ "Custom Block #": "بلوك مخصص #",
+ "The selected file is empty!": "الملف المحدد فاضي",
+ "Name": "الاسم",
+ "Color": "اللون",
+ "Blocks": "البلوكات",
+ "Code Editor": "محرر الكود",
+ "Activity": "شاشة",
+ "Default": "الافتراضي",
+ "Show more ▾": "شوف المزيد ▾",
+ "Renamed successfully": "الاسم اتغيّر",
+ "GitHub Sign-In Required": "محتاج تسجّل دخول GitHub",
+ "Sign In Now": "سجّل دخول دلوقتي",
+ "Recycle bin": "سلة المحذوفات",
+ "Imported successfully": "الاستيراد خلص",
+ "BLOCK": "بلوك",
+ "Blocks & Components Store": "متجر البلوكات والمكوّنات",
+ "Submit Pack for Approval": "ابعت الحزمة للمراجعة",
+ "Search for libraries": "دوّر على مكتبة",
+ "Important note": "ملاحظة مهمة",
+ "Create view": "اعمل ويدجت",
+ "Title": "العنوان",
+ "Clear": "امسح",
+ "Rewarded Ad": "إعلان بمكافأة",
+ "Word wrap": "التفاف السطور",
+ "Pretty print": "تنسيق الكود",
+ "Find & Replace": "بحث واستبدال",
+ "Auto complete": "إكمال تلقائي",
+ "Auto complete symbol pair": "إكمال الأقواس تلقائي",
+ "Create new": "اعمل جديد",
+ "Deleted successfully": "اتحذف",
+ "Exported in ": "اتصدّر في ",
+ "Actions": "إجراءات",
+ "Are you sure you want to delete this item?": "متأكد إنك عايز تحذف العنصر ده",
+ "Layout Preview": "معاينة التصميم",
+ "Blocks: ": "البلوكات: ",
+ "Your code contains incorrectly nested parentheses": "الكود فيه أقواس مش متطابقة",
+ "Only XML files can be edited": "ملفات XML بس هي اللي تتعدل",
+ "Invalid ID entry for Custom Component #": "رقم المكوّن المخصص غلط #",
+ "Found invalid name data type in Custom Event #": "نوع اسم الحدث المخصص غلط #",
+ "Found invalid var data type in Custom Event #": "نوع متغير الحدث المخصص غلط #",
+ "Found invalid (null) Custom Event at position ": "حدث مخصص فاضي في المكان ",
+ "Invalid (null) Custom Component at position ": "مكوّن مخصص فاضي في المكان ",
+ "Invalid AndroidManifest attribute injection name in attribute #": "اسم حقن غلط في خصائص AndroidManifest #",
+ "Invalid AndroidManifest attribute injection value in attribute #": "قيمة حقن غلط في خصائص AndroidManifest #",
+ "EDIT": "تعديل",
+ "New Event": "حدث جديد",
+ "Light": "فاتح",
+ "Dark": "غامق",
+ "Comments": "التعليقات",
+ "Activated": "مفعّل",
+ "Groq (Recommended)": "Groq (الأسرع)",
+ "Resend": "ابعت تاني",
+ "Medium Focus": "تركيز متوسط",
+ "Send": "ابعت",
+ "Working for": "بيشتغل لمدة",
+ "Show less ▴": "شوف أقل ▴",
+ "APPROVED": "مقبول",
+ "Empty": "فاضي",
+ "Preview": "معاينة",
+ "Preparing source code...": "بنجهّز الكود المصدري…",
+ "New project": "مشروع جديد",
+ "Variable name": "اسم المتغير",
+ "Select .json selector file": "اختار ملف .json",
+ "Add to my collection": "ضيف لمجموعتي",
+ "Java name(with .java)": "اسم ملف Java (بـ .java)",
+ "Reference": "المرجع",
+ "Select command": "اختار أمر",
+ "Distance": "المسافة",
+ "Frontend": "واجهة",
+ "Backend": "خلفية",
+ "Input code": "الكود",
+ "Exclude built-in libraries": "استثناء المكتبات المدمجة",
+ "Projects": "المشاريع",
+ "Search": "بحث"
+}

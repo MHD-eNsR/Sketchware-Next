@@ -251,7 +251,7 @@ public class CompileLogActivity extends BaseAppCompatActivity {
         if (isChecked) {
             binding.tvCompileLog.setTypeface(Typeface.MONOSPACE);
         } else {
-            binding.tvCompileLog.setTypeface(Typeface.DEFAULT);
+            binding.tvCompileLog.setTypeface(sketchware.plus.utility.Typefaces.regular(this));
         }
     }
 

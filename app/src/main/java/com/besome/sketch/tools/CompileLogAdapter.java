@@ -73,8 +73,8 @@ public class CompileLogAdapter extends RecyclerView.Adapter<CompileLogAdapter.Vi
             holder.tvErrorMessage.setTypeface(Typeface.MONOSPACE);
             holder.tvFileName.setTypeface(Typeface.MONOSPACE);
         } else {
-            holder.tvErrorMessage.setTypeface(Typeface.DEFAULT);
-            holder.tvFileName.setTypeface(Typeface.DEFAULT);
+            holder.tvErrorMessage.setTypeface(sketchware.plus.utility.Typefaces.regular(context));
+            holder.tvFileName.setTypeface(sketchware.plus.utility.Typefaces.regular(context));
         }
         holder.tvErrorMessage.setTextSize(fontSize);
         holder.tvFileName.setTextSize(fontSize + 1);
