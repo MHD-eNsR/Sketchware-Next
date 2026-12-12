@@ -4,21 +4,21 @@
     {
       "user_username": "CilicaLab",
       "user_img": "https://github.com/CilicaLab.png",
-      "description": "Lead Developer & Project Maintainer of Sketchware-Plus",
+      "description": "Lead Developer & Project Maintainer of Sketchware-Next",
       "is_core_team": true,
       "is_active": true
     },
     {
       "user_username": "alfredterprey-prog",
       "user_img": "https://github.com/alfredterprey-prog.png",
-      "description": "Contributor to Sketchware-Plus",
+      "description": "Contributor to Sketchware-Next",
       "is_core_team": false,
       "is_active": true
     },
     {
       "user_username": "salman-909",
       "user_img": "https://github.com/salman-909.png",
-      "description": "Contributor to Sketchware-Plus",
+      "description": "Contributor to Sketchware-Next",
       "is_core_team": false,
       "is_active": true
     }

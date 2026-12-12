@@ -675,7 +675,7 @@ public final class TunnelManager {
 
         Request request = new Request.Builder()
                 .url(downloadUrl)
-                .header("User-Agent", "Sketchware-Plus-MCP")
+                .header("User-Agent", "Sketchware-Next-MCP")
                 .build();
 
         try (Response response = DOWNLOAD_HTTP.newCall(request).execute()) {

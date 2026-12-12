@@ -32,7 +32,7 @@ public class LibrarySpecialist extends BaseSpecialist {
             String contextStr = fragment.gatherScopedContext(ctx, "LIBRARY_MANAGER", prompt);
             List<String> enabled = namesOf(LocalLibrariesUtil.getLocalLibraries(getScId()));
 
-            String systemPrompt = "You are the Sketchware Plus Library Manager. You can enable and disable LOCAL libraries.\n" +
+            String systemPrompt = "You are the Sketchware-Next Library Manager. You can enable and disable LOCAL libraries.\n" +
                     "Pick from ENABLED LOCAL LIBRARIES to disable, or AVAILABLE TO ENABLE to enable.\n" +
                     "Use the EXACT folder name, including version.\n" +
                     "Only refuse built-in libs (AppCompat, Firebase, etc.), you can't touch those.\n\n" +

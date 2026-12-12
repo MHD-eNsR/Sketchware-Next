@@ -267,7 +267,7 @@ public class McpManagerActivity extends BaseAppCompatActivity
             if (pm != null && !pm.isIgnoringBatteryOptimizations(getPackageName())) {
                 new MaterialAlertDialogBuilder(this)
                         .setTitle("Unrestricted Battery Recommended")
-                        .setMessage("To ensure the AI Remote Bridge stays connected in the background when your phone screen turns off, please allow Sketchware Plus to ignore battery optimizations.")
+                        .setMessage("To ensure the AI Remote Bridge stays connected in the background when your phone screen turns off, please allow Sketchware-Next to ignore battery optimizations.")
                         .setPositiveButton("Allow Unrestricted", (d, w) -> {
                             try {
                                 Intent intent = new Intent(Settings.ACTION_REQUEST_IGNORE_BATTERY_OPTIMIZATIONS);

@@ -99,7 +99,7 @@ public class InitGitRepoDialog {
 
                         String token = GitHubApiClient.getStoredToken(context);
                         GitHubApiClient client = new GitHubApiClient();
-                        client.createRepository(token, repoName, "Created from Sketchware Plus", cbPrivate.isChecked(), new GitHubApiClient.ApiCallback<GitHubApiClient.RepositoryInfo>() {
+                        client.createRepository(token, repoName, "Created from Sketchware-Next", cbPrivate.isChecked(), new GitHubApiClient.ApiCallback<GitHubApiClient.RepositoryInfo>() {
                             @Override
                             public void onSuccess(GitHubApiClient.RepositoryInfo result) {
                                 try {

@@ -517,7 +517,7 @@ public class UploadActivity extends AppCompatActivity {
         Executors.newSingleThreadExecutor().execute(() -> {
             String exportedJson = getExportedJsonForSelectedItems(selectedLocalItems);
 
-            String systemPrompt = "You are an expert Sketchware Plus developer assistant. Analyze the provided custom blocks or component code/JSON and generate:\n" +
+            String systemPrompt = "You are an expert Sketchware-Next developer assistant. Analyze the provided custom blocks or component code/JSON and generate:\n" +
                     "1. A SHORT, concise, 1-2 sentence store pack description summarizing what it does and how to use it.\n" +
                     "2. At least 3 relevant hashtags (starting with #) related to what is being uploaded.\n\n" +
                     "Respond with a JSON object ONLY, with no markdown code fences:\n" +

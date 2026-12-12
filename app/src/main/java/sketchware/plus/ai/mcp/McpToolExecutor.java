@@ -20,8 +20,8 @@ import sketchware.plus.ai.SkAssistantFragment;
 import sketchware.plus.ai.ToolOrchestrator;
 
 /**
- * MCP Tool Executor for Sketchware Plus:
- * Dispatches MCP tools natively through Sketchware Plus's AssistantToolRegistry
+ * MCP Tool Executor for Sketchware-Next:
+ * Dispatches MCP tools natively through Sketchware-Next's AssistantToolRegistry
  * and ToolOrchestrator engine, adding action logging and 1-tap undo support.
  * Converted to standard MCP schema (name, description, inputSchema).
  */

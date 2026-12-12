@@ -26,7 +26,7 @@ import java.util.Set;
 import java.util.concurrent.ConcurrentHashMap;
 
 /**
- * Embedded OAuth 2.1 Authorization Server for Sketchware Plus MCP.
+ * Embedded OAuth 2.1 Authorization Server for Sketchware-Next MCP.
  * Enables seamless Remote MCP connection from:
  *  - Google Gemini Web & Mobile App (Connected Apps / Custom apps / Developer Mode)
  *  - Google Gemini Enterprise & Gemini CLI
@@ -167,7 +167,7 @@ public final class McpOAuthManager {
         bearerMethods.add("header");
         doc.add("bearer_methods_supported", bearerMethods);
 
-        doc.addProperty("resource_name", "Sketchware Plus");
+        doc.addProperty("resource_name", "Sketchware-Next");
         return GSON.toJson(doc);
     }
 
@@ -361,7 +361,7 @@ public final class McpOAuthManager {
             String displayName = resolveClientDisplayName(clientId, redirectUri);
             return renderConsentPage(displayName, clientId, redirectUri, state, scope,
                     codeChallenge, codeChallengeMethod, resource, true,
-                    "Invalid Access Token. Open Sketchware Plus → AI Remote Bridge → Copy Token and paste it here.");
+                    "Invalid Access Token. Open Sketchware-Next → AI Remote Bridge → Copy Token and paste it here.");
         }
 
         purgeExpiredAuthCodes();
@@ -648,7 +648,7 @@ public final class McpOAuthManager {
         StringBuilder html = new StringBuilder();
         html.append("<!DOCTYPE html><html lang=\"en\"><head><meta charset=\"utf-8\">");
         html.append("<meta name=\"viewport\" content=\"width=device-width,initial-scale=1\">");
-        html.append("<title>Authorize Sketchware Plus MCP</title>");
+        html.append("<title>Authorize Sketchware-Next MCP</title>");
         html.append("<style>");
         html.append("body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;background:#0f172a;color:#e2e8f0;margin:0;min-height:100vh;display:flex;align-items:center;justify-content:center;padding:16px;box-sizing:border-box}");
         html.append(".card{background:#1e293b;border:1px solid #334155;border-radius:16px;max-width:440px;width:100%;padding:24px;box-shadow:0 20px 45px rgba(0,0,0,.4)}");
@@ -666,9 +666,9 @@ public final class McpOAuthManager {
         html.append(".deny{background:#334155;color:#e2e8f0}.deny:hover{background:#475569}");
         html.append(".hint{font-size:12px;color:#94a3b8;margin-top:12px;line-height:1.4}");
         html.append("</style></head><body><div class=\"card\">");
-        html.append("<span class=\"badge\">Sketchware Plus • AI Remote Bridge</span>");
+        html.append("<span class=\"badge\">Sketchware-Next • AI Remote Bridge</span>");
         html.append("<h1>Connect ").append(escapeHtml(clientName)).append("</h1>");
-        html.append("<p class=\"sub\">Allow this AI assistant to inspect and edit your active Sketchware Plus project over MCP.</p>");
+        html.append("<p class=\"sub\">Allow this AI assistant to inspect and edit your active Sketchware-Next project over MCP.</p>");
         html.append("<div class=\"meta\">");
         html.append("<div><span class=\"lbl\">Client:</span> ").append(escapeHtml(clientName)).append("</div>");
         if (!host.isEmpty()) {
@@ -688,15 +688,15 @@ public final class McpOAuthManager {
         appendHidden(html, "code_challenge_method", codeChallengeMethod);
         appendHidden(html, "resource", resource);
         if (requireToken) {
-            html.append("<label for=\"access_token\">Sketchware Plus Access Token</label>");
-            html.append("<input id=\"access_token\" name=\"access_token\" type=\"password\" placeholder=\"Paste swp_... token from Sketchware Plus\" autocomplete=\"off\" autofocus required>");
+            html.append("<label for=\"access_token\">Sketchware-Next Access Token</label>");
+            html.append("<input id=\"access_token\" name=\"access_token\" type=\"password\" placeholder=\"Paste swp_... token from Sketchware-Next\" autocomplete=\"off\" autofocus required>");
         }
         html.append("<div class=\"row\">");
         html.append("<button class=\"deny\" type=\"submit\" name=\"decision\" value=\"deny\" formnovalidate>Deny</button>");
         html.append("<button class=\"allow\" type=\"submit\" name=\"decision\" value=\"allow\">Allow &amp; Connect</button>");
         html.append("</div>");
         if (requireToken) {
-            html.append("<p class=\"hint\">Find your token in Sketchware Plus → AI Remote Bridge (MCP) → <b>Copy Token</b>.</p>");
+            html.append("<p class=\"hint\">Find your token in Sketchware-Next → AI Remote Bridge (MCP) → <b>Copy Token</b>.</p>");
         }
         html.append("</form></div></body></html>");
 
@@ -717,7 +717,7 @@ public final class McpOAuthManager {
         String escapedJs = targetUrl.replace("\\", "\\\\").replace("\"", "\\\"").replace("<", "\\u003c");
         String html = "<!DOCTYPE html><html lang=\"en\"><head><meta charset=\"utf-8\">"
                 + "<meta http-equiv=\"refresh\" content=\"0;url=" + escapedHtml + "\">"
-                + "<title>Connecting to Sketchware Plus...</title>"
+                + "<title>Connecting to Sketchware-Next...</title>"
                 + "<style>body{font-family:sans-serif;background:#0f172a;color:#e2e8f0;display:flex;align-items:center;justify-content:center;min-height:100vh;margin:0}"
                 + ".box{text-align:center;padding:24px}a{color:#60a5fa}</style></head><body>"
                 + "<div class=\"box\"><p>Authorization approved. Returning to your AI assistant...</p>"
@@ -738,7 +738,7 @@ public final class McpOAuthManager {
                 + "<title>Authorization Error</title>"
                 + "<style>body{font-family:sans-serif;background:#0f172a;color:#fecaca;display:flex;align-items:center;justify-content:center;min-height:100vh;margin:0;padding:16px}"
                 + ".card{background:#1e293b;border:1px solid #dc2626;border-radius:14px;padding:24px;max-width:440px}</style></head><body>"
-                + "<div class=\"card\"><h2>Sketchware Plus OAuth Error</h2><p>" + escapeHtml(message) + "</p></div></body></html>";
+                + "<div class=\"card\"><h2>Sketchware-Next OAuth Error</h2><p>" + escapeHtml(message) + "</p></div></body></html>";
         Map<String, String> headers = new HashMap<>();
         headers.put("Cache-Control", "no-store");
         return new HttpResult(400, "Bad Request", "text/html",

@@ -40,7 +40,7 @@ public class CollectErrorActivity extends BaseAppCompatActivity {
 
         var dialogBuilder = new MaterialAlertDialogBuilder(this)
                 .setTitle(R.string.common_error_an_error_occurred)
-                .setMessage("An error occurred while running Sketchware Plus. Would you like to send this crash report?\n\n" + error)
+                .setMessage("An error occurred while running Sketchware-Next. Would you like to send this crash report?\n\n" + error)
                 .setPositiveButton("Send", (dialogInterface, which) -> sendCrashReport(error))
                 .setNeutralButton("Copy", null)
                 .setNegativeButton("Cancel", (dialogInterface, which) -> finish())
@@ -143,7 +143,7 @@ public class CollectErrorActivity extends BaseAppCompatActivity {
         String deviceModel = Build.MODEL;
         String androidVersion = Build.VERSION.RELEASE;
 
-        String deviceInfo = "Sketchware Plus " + versionName + "\n"
+        String deviceInfo = "Sketchware-Next " + versionName + "\n"
                 + "Android: " + androidVersion + "\n"
                 + "Model: " + deviceModel;
 

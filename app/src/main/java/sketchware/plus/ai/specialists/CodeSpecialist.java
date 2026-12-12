@@ -129,7 +129,7 @@ public class CodeSpecialist extends BaseSpecialist {
                 // Phase 1: Task Refinement
                 if (refinedGoal == null) {
                     log("[CodeSpecialist.process] PHASE 1: Requesting Refinement Plan from AI...");
-                    String refinePrompt = "You are the Task Architect for Sketchware Plus.\n" +
+                    String refinePrompt = "You are the Task Architect for Sketchware-Next.\n" +
                             "USER REQUEST: " + originalPrompt + "\n\n" +
                             "GOAL: Analyze the user's intent and refine it into a precise technical plan for patching Java source code.\n" +
                             "1. Explain what you understand the user wants to do.\n" +
@@ -161,7 +161,7 @@ public class CodeSpecialist extends BaseSpecialist {
                     // Phase 2: Step-by-step execution
                     log("[CodeSpecialist.process] PHASE 2: Requesting Next Step Execution from AI for Goal: " + refinedGoal);
 
-                    String systemPrompt = "You are the Logic Engineer for Sketchware Plus.\n" +
+                    String systemPrompt = "You are the Logic Engineer for Sketchware-Next.\n" +
                             "REFINED TECHNICAL GOAL: " + refinedGoal + "\n" +
                             "PREVIOUS STEPS HISTORY:\n" + String.join("\n", stepHistory) + "\n\n" +
                             "INSTRUCTIONS:\n" +

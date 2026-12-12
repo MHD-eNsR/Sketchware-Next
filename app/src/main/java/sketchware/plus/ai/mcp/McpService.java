@@ -19,7 +19,7 @@ import java.util.concurrent.Executors;
 import sketchware.next.R;
 
 /**
- * Foreground Service keeping the Sketchware Plus AI Remote Bridge alive in background.
+ * Foreground Service keeping the Sketchware-Next AI Remote Bridge alive in background.
  */
 public class McpService extends Service implements TunnelManager.Listener {
 

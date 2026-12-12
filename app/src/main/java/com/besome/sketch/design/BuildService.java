@@ -31,6 +31,7 @@ import a.a.a.lC;
 import a.a.a.wq;
 import a.a.a.yB;
 import a.a.a.yq;
+import sketchware.plus.build.ProjectBuildPipeline;
 import a.a.a.zy;
 import mod.hey.studios.compiler.kotlin.KotlinCompilerBridge;
 import mod.hey.studios.project.proguard.ProguardHandler;
@@ -154,173 +155,56 @@ public class BuildService extends Service implements BuildProgressReceiver {
     }
 
     private void doBuild(String sc_id, yq q) {
-        long buildStartTime = System.currentTimeMillis();
-        BuildStatsManager.clear();
-        BuildStatsManager.setResult("Running");
+        ProjectBuildPipeline.Outcome outcome = ProjectBuildPipeline.run(
+                this,
+                sc_id,
+                q,
+                new ProjectBuildPipeline.Callbacks() {
+                    @Override
+                    public void onProgress(String progress, int step) {
+                        BuildService.this.onProgress(progress, step);
+                    }
 
-        boolean hasError = false;
-        try {
-            onProgress("Deleting temporary files...", 1);
-            FileUtil.deleteFile(q.projectMyscPath);
+                    @Override
+                    public boolean isCanceled() {
+                        return canceled || Thread.interrupted();
+                    }
+                });
 
-            q.c(getApplicationContext());
-            q.a();
-            q.a(getApplicationContext(), wq.e("600"));
-            
-            HashMap<String, Object> projectInfo = lC.b(sc_id);
-            if (yB.a(projectInfo, "custom_icon")) {
-                q.aa(wq.e() + File.separator + sc_id + File.separator + "mipmaps");
-                if (yB.a(projectInfo, "isIconAdaptive", false)) {
-                    q.createLauncherIconXml("""
-                            <?xml version="1.0" encoding="utf-8"?>
-                            <adaptive-icon xmlns:android="http://schemas.android.com/apk/res/android" >
-                            <background android:drawable="@mipmap/ic_launcher_background"/>
-                            <foreground android:drawable="@mipmap/ic_launcher_foreground"/>
-                            </adaptive-icon>""");
-                } else {
-                    q.a(wq.e() + File.separator + sc_id + File.separator + "icon.png");
-                }
-            }
+        isBuilding = false;
+        isStopping = false;
 
-            onProgress("Generating source code...", 2);
-            long start = System.currentTimeMillis();
-            kC kC = jC.d(sc_id);
-            kC.b(q.resDirectoryPath + File.separator + "drawable-xhdpi");
-            kC = jC.d(sc_id);
-            kC.c(q.resDirectoryPath + File.separator + "raw");
-            kC = jC.d(sc_id);
-            kC.a(q.assetsPath + File.separator + "fonts");
-
-            ProjectBuilder builder = new ProjectBuilder(this, getApplicationContext(), q);
-
-            var fileManager = jC.b(sc_id);
-            var dataManager = jC.a(sc_id);
-            var libraryManager = jC.c(sc_id);
-            q.a(libraryManager, fileManager, dataManager);
-            builder.buildBuiltInLibraryInformation();
-            q.b(fileManager, dataManager, libraryManager, builder.getBuiltInLibraryManager());
-            q.f();
-            q.e();
-            BuildStatsManager.recordStat("Source Generation", System.currentTimeMillis() - start);
-
-            if (canceled || Thread.interrupted()) return;
-
-            builder.maybeExtractAapt2();
-            if (canceled || Thread.interrupted()) return;
-            
-            onProgress("Extracting built-in libraries...", 3);
-            start = System.currentTimeMillis();
-            BuiltInLibraries.extractCompileAssets(this);
-            BuildStatsManager.recordStat("Lib Extraction", System.currentTimeMillis() - start);
-            
-            if (canceled || Thread.interrupted()) return;
-            builder.compileResources();
-            BuildStatsManager.recordStat("AAPT2", System.currentTimeMillis() - start);
-
-            if (canceled || Thread.interrupted()) return;
-
-            onProgress("Generating view binding...", 6);
-            start = System.currentTimeMillis();
-            if (canceled || Thread.interrupted()) return;
-            builder.generateViewBinding();
-            BuildStatsManager.recordStat("View Binding", System.currentTimeMillis() - start);
-
-            if (canceled || Thread.interrupted()) return;
-
-            start = System.currentTimeMillis();
-            KotlinCompilerBridge.compileKotlinCodeIfPossible(this, builder);
-            BuildStatsManager.recordStat("Kotlin Compilation", System.currentTimeMillis() - start);
-
-            if (canceled || Thread.interrupted()) return;
-
-            onProgress("Java is compiling...", 8);
-            start = System.currentTimeMillis();
-            if (canceled || Thread.interrupted()) return;
-            builder.compileJavaCode();
-            BuildStatsManager.recordStat("Java Compilation", System.currentTimeMillis() - start);
-
-            if (canceled || Thread.interrupted()) return;
-            new SecurityGuardHandler(sc_id).reportProgress(this, 11);
-
-            start = System.currentTimeMillis();
-            new StringfogHandler(sc_id).start(this, builder);
-            BuildStatsManager.recordStat("Stringfog", System.currentTimeMillis() - start);
-
-            if (canceled || Thread.interrupted()) return;
-
-            start = System.currentTimeMillis();
-            new ProguardHandler(sc_id).start(this, builder);
-            BuildStatsManager.recordStat("Proguard/R8", System.currentTimeMillis() - start);
-
-            if (canceled || Thread.interrupted()) return;
-
-            onProgress(builder.getDxRunningText(), 15);
-            start = System.currentTimeMillis();
-            builder.createDexFilesFromClasses();
-            BuildStatsManager.recordStat("Dexing", System.currentTimeMillis() - start);
-
-            if (canceled || Thread.interrupted()) return;
-
-            onProgress("Merging DEX files...", 16);
-            start = System.currentTimeMillis();
-            builder.getDexFilesReady();
-            BuildStatsManager.recordStat("Dex Merging", System.currentTimeMillis() - start);
-
-            if (canceled || Thread.interrupted()) return;
-
-            onProgress("Building APK...", 18);
-            start = System.currentTimeMillis();
-            builder.buildApk();
-            BuildStatsManager.recordStat("APK Building", System.currentTimeMillis() - start);
-
-            if (canceled || Thread.interrupted()) return;
-
-            onProgress("Signing APK...", 20);
-            start = System.currentTimeMillis();
-            builder.signDebugApk();
-            BuildStatsManager.recordStat("APK Signing", System.currentTimeMillis() - start);
-
-            if (canceled || Thread.interrupted()) return;
-
-            BuildStatsManager.setResult("Success");
-            isBuilding = false;
-            if (resultListener != null) resultListener.onBuildSuccess();
-
-        } catch (MissingFileException e) {
-            hasError = true;
-            BuildStatsManager.updateMemoryStats();
-            BuildStatsManager.setResult("Failed (Missing File)");
-            FloatingBuildProgressManager.getInstance(this).showBuildError("Missing file: " + e.getMissingFile().getName());
-            if (resultListener != null) resultListener.onMissingFile(e);
-        } catch (zy zy) {
-            hasError = true;
-            BuildStatsManager.updateMemoryStats();
-            BuildStatsManager.setResult("Failed (Compiler)");
-            String errMsg = zy.getMessage();
-            FloatingBuildProgressManager.getInstance(this).showBuildError(errMsg != null && !errMsg.isEmpty() ? errMsg : "Compilation failed. Tap to view error.");
-            if (resultListener != null) resultListener.onBuildError(zy.getMessage());
-        } catch (Throwable tr) {
-            hasError = true;
-            BuildStatsManager.updateMemoryStats();
-            BuildStatsManager.setResult("Failed (Internal Error)");
-            LogUtil.e("BuildService", "Failed to build project", tr);
-            FloatingBuildProgressManager.getInstance(this).showBuildError("Internal build error: " + tr.getMessage());
-            if (resultListener != null) resultListener.onBuildError(Log.getStackTraceString(tr));
-        } finally {
-            isBuilding = false;
-            isStopping = false;
-            BuildStatsManager.setTotalTime(System.currentTimeMillis() - buildStartTime);
-            
-            if (canceled && resultListener != null) {
-                resultListener.onBuildCanceled();
-                FloatingBuildProgressManager.getInstance(this).dismissOverlay();
-            } else if (!hasError) {
+        switch (outcome.kind) {
+            case ProjectBuildPipeline.SUCCESS -> {
+                if (resultListener != null) resultListener.onBuildSuccess();
                 FloatingBuildProgressManager.getInstance(this).dismissOverlay();
             }
-
-            stopForeground(true);
-            stopSelf();
+            case ProjectBuildPipeline.CANCELED -> {
+                if (resultListener != null) resultListener.onBuildCanceled();
+                FloatingBuildProgressManager.getInstance(this).dismissOverlay();
+            }
+            case ProjectBuildPipeline.MISSING_FILE -> {
+                String message = outcome.missingFile != null && outcome.missingFile.getMissingFile() != null
+                        ? "Missing file: " + outcome.missingFile.getMissingFile().getName()
+                        : "Missing file";
+                FloatingBuildProgressManager.getInstance(this).showBuildError(message);
+                if (resultListener != null) resultListener.onMissingFile(outcome.missingFile);
+            }
+            case ProjectBuildPipeline.COMPILER -> {
+                String errMsg = outcome.error;
+                FloatingBuildProgressManager.getInstance(this).showBuildError(
+                        errMsg != null && !errMsg.isEmpty() ? errMsg : "Compilation failed. Tap to view error.");
+                if (resultListener != null) resultListener.onBuildError(outcome.error);
+            }
+            default -> {
+                FloatingBuildProgressManager.getInstance(this).showBuildError(
+                        "Internal build error: " + (outcome.error != null ? outcome.error : "unknown"));
+                if (resultListener != null) resultListener.onBuildError(outcome.error);
+            }
         }
+
+        stopForeground(true);
+        stopSelf();
     }
 
     @Override

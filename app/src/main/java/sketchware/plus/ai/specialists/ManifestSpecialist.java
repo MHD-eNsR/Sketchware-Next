@@ -63,7 +63,7 @@ public class ManifestSpecialist extends BaseSpecialist {
             String contextStr = fragment.gatherScopedContext(androidContext, "SYSTEM_MANIFEST", prompt);
             log("[ManifestSpecialist.process] Gathered Context Length: " + (contextStr != null ? contextStr.length() : 0) + " chars.");
 
-            String systemPrompt = "You are the Sketchware Plus Manifest Specialist.\n" +
+            String systemPrompt = "You are the Sketchware-Next Manifest Specialist.\n" +
                     "Help the user inspect, search, read, modify, and inject tags into AndroidManifest.xml.\n" +
                     "Full manifest XML is omitted from context to save tokens.\n\n" +
                     "INSTRUCTIONS:\n" +

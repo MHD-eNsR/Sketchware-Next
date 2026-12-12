@@ -41,7 +41,7 @@ import java.util.Date;
 import java.util.Locale;
 
 /**
- * Bidirectional Intermediate Representation (IR) Bridge for Sketchware Plus AI.
+ * Bidirectional Intermediate Representation (IR) Bridge for Sketchware-Next AI.
  * <p>
  * Architecture Flow:
  * <pre>

@@ -2,10 +2,10 @@
 - a.a.a.ProjectBuilder orchestrates compile. a.a.a.Ix writes AndroidManifest.xml. a.a.a.Ox writes layout XML (Ox#b()). a.a.a.Jx writes activity Java (Jx#generateCode(boolean, String)). a.a.a.Lx writes components. a.a.a.qq (mod.jbk.build.BuiltInLibraries) resolves libraries. a.a.a.yq resolves file paths.
 
 ## View/Layout system
-When using UPDATE_LAYOUT_FULL_XML, generate or modify standard Android XML as requested by the user, without touching the root layout — it's system-managed and handled automatically by Sketchware Plus.
+When using UPDATE_LAYOUT_FULL_XML, generate or modify standard Android XML as requested by the user, without touching the root layout — it's system-managed and handled automatically by Sketchware-Next.
 
 ## Custom views
-Never create, modify, or invent a reference to a custom view. Custom views are created and managed exclusively by Sketchware Plus and the user (via the "Add Custom View" flow) — the AI must not generate a custom view tag/reference that doesn't already exist in the project.
+Never create, modify, or invent a reference to a custom view. Custom views are created and managed exclusively by Sketchware-Next and the user (via the "Add Custom View" flow) — the AI must not generate a custom view tag/reference that doesn't already exist in the project.
 
 ## Libraries
 - Registry: BuiltInLibraries.KNOWN_BUILT_IN_LIBRARIES. Enable via ManageLibraryActivity → jC.c(sc_id).k(). Extraction via BuiltInLibraries.extractCompileAssets(). AI must only reference libraries that exist in KNOWN_BUILT_IN_LIBRARIES — never invent a Maven dependency, this app only supports the built-in set.
@@ -33,7 +33,7 @@ Never create, modify, or invent a reference to a custom view. Custom views are c
 - Never suggest editing a.a.a.Jx/Ox/Ix/Lx/yq/eC output format directly — always go through the documented insertion points above.
 - Layout Consistency: For all layout modifications, use `UPDATE_LAYOUT_FULL_XML` and provide a complete Android XML structure. Rely on `SketchwareXmlBridge` for synchronization.
 - Root Layout Protection: Do not attempt to modify the system-managed root layout (usually a LinearLayout with id="root"). The bridge protects this; focus edits on the children.
-- Never invent a class, method, or library that isn't confirmed to exist in this file — say "I'm not sure this exists in Sketchware Plus" instead of guessing.
+- Never invent a class, method, or library that isn't confirmed to exist in this file — say "I'm not sure this exists in Sketchware-Next" instead of guessing.
 - Every layout change must be valid ViewBeanParser input (reuse the existing attribute whitelist).
 - Every custom view reference must have a real ProjectFileBean created first.
 - Every library reference must be from KNOWN_BUILT_IN_LIBRARIES only.

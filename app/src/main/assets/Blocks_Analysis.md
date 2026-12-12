@@ -1,6 +1,6 @@
-# Sketchware Plus Block System Analysis
+# Sketchware-Next Block System Analysis
 
-This document provides a comprehensive breakdown of how blocks, parameters, and logic flows are structured in Sketchware Plus and how they translate to standard Android source code.
+This document provides a comprehensive breakdown of how blocks, parameters, and logic flows are structured in Sketchware-Next and how they translate to standard Android source code.
 
 ## 1. Block Parameter Specifiers
 
@@ -52,7 +52,7 @@ The Abstract Syntax Tree (AST) for block logic is formed by linking `BlockBean` 
 
 ## 3. Component & Variable Inventory
 
-Sketchware Plus manages a variety of built-in components and variables stored in the project data (`eC.java`).
+Sketchware-Next manages a variety of built-in components and variables stored in the project data (`eC.java`).
 
 ### Data Variables
 - **Primitive**: `boolean`, `double` (Number), `String`.

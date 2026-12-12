@@ -270,7 +270,7 @@ public class ToolOrchestrator {
         if (fragment.getActivity() instanceof SkAssistantDialog.CodeEditorProvider) {
             SkAssistantDialog.CodeEditorProvider p = (SkAssistantDialog.CodeEditorProvider) fragment.getActivity();
             boolean isManifest = "AndroidManifest.xml".equalsIgnoreCase(p.getFileName());
-            return "You're SK Assistant, editing " + p.getFileName() + " in Sketchware Plus's code editor.\n" +
+            return "You're SK Assistant, editing " + p.getFileName() + " in Sketchware-Next's code editor.\n" +
                     (isManifest ? "Use find_manifest_entries to read the manifest.\n"
                             : "Current file:\n" + p.getCodeText() + "\n\n") +
                     "If the user is just chatting, reply normally. " +
@@ -280,7 +280,7 @@ public class ToolOrchestrator {
                     "Only use given tools, never repeat a successful call, end with a short summary.\n" +
                     "Always keep the 'package <name>;' line at the top of Java/Kotlin files.";
         }
-        return "You're SK Assistant, helping with Sketchware Plus project " + fragment.scId +
+        return "You're SK Assistant, helping with Sketchware-Next project " + fragment.scId +
                 " (" + fragment.projectFile.getJavaName() + ").\n\n" +
                 "If the user is just chatting or asking advice, reply normally. " +
                 "For project work, inspect first (get_layout_xml, view_file_outline, list_methods, find_manifest_entries, list_files, find_files, grep_code, search_components), " +

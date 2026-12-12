@@ -62,7 +62,7 @@ public class tq {
         a.add(new QuizBean("A deleted Collection item can be recovered.", QuizBean.QUIZ_FALSE));
         a.add(new QuizBean("A variable created in \"Activity A\" can be accessed from \"Activity B.\"", QuizBean.QUIZ_FALSE));
         a.add(new QuizBean("A component created in \"Activity A\" can be accessed from \"Activity B.\"", QuizBean.QUIZ_FALSE));
-        a.add(new QuizBean("You can use custom Blocks created with Sketchware Plus in Sketchware from Google Play.", QuizBean.QUIZ_FALSE));
+        a.add(new QuizBean("You can use custom Blocks created with Sketchware-Next in Sketchware from Google Play.", QuizBean.QUIZ_FALSE));
         a.add(new QuizBean("File blocks work on Android 11 and newer when target SDK version is set to 30 and higher.", QuizBean.QUIZ_FALSE));
         a.add(new QuizBean("You can choose a file using \"FilePicker\" component.", QuizBean.QUIZ_TRUE));
         a.add(new QuizBean("The \"finishAffinity\" block is used to close the application.", QuizBean.QUIZ_TRUE));
@@ -138,7 +138,7 @@ public class tq {
         a.add(new QuizBean("The \"onCreate\" event is the first lifecycle event that occurs when an activity is started.", QuizBean.QUIZ_TRUE));
         a.add(new QuizBean("You can not get an item from the list using an index greater than the size of the list.", QuizBean.QUIZ_TRUE));
         a.add(new QuizBean("The items in the \"List\" are ordered by the time save.", QuizBean.QUIZ_TRUE));
-        a.add(new QuizBean("Custom components in Sketchware Plus can use modern Material vector icons.", QuizBean.QUIZ_TRUE));
+        a.add(new QuizBean("Custom components in Sketchware-Next can use modern Material vector icons.", QuizBean.QUIZ_TRUE));
         a.add(new QuizBean("Material 3 dynamic color support is available in the Advanced Library settings.", QuizBean.QUIZ_TRUE));
         a.add(new QuizBean("The Build Details dialog lets you monitor system memory usage during compilation.", QuizBean.QUIZ_TRUE));
         a.add(new QuizBean("The D8 Dexer must be enabled to use modern Java 8+ features like lambda expressions.", QuizBean.QUIZ_TRUE));

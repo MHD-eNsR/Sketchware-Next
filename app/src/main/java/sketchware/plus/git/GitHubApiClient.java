@@ -193,7 +193,7 @@ public class GitHubApiClient {
             try {
                 JSONObject payload = new JSONObject();
                 payload.put("name", repoName);
-                payload.put("description", description != null ? description : "Sketchware Plus Project");
+                payload.put("description", description != null ? description : "Sketchware-Next Project");
                 payload.put("private", isPrivate);
                 payload.put("auto_init", false);
 

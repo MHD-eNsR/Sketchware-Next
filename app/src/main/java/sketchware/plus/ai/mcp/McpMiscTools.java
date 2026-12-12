@@ -14,6 +14,7 @@ import a.a.a.jC;
 import a.a.a.yq;
 import mod.hey.studios.project.custom_blocks.CustomBlocksManager;
 import sketchware.plus.SketchApplication;
+import sketchware.plus.logcat.LogcatCollector;
 import sketchware.plus.utility.FileResConfig;
 import sketchware.plus.utility.FileUtil;
 
@@ -51,9 +52,16 @@ final class McpMiscTools {
         out.add(blocks);
 
         JsonObject logcat = McpProjectTools.def("logcat_reader",
-                "Logcat Reader: list the log files this project's built app exported, and read one. "
-                        + "Live capture only happens while the Logcat Reader screen is open.");
-        McpProjectTools.prop(logcat, "action", "string", "list | read");
+                "Logcat Reader: read the debug logs a running project broadcasts to the app. live_fetch returns "
+                        + "only the lines newer than a cursor, so an agent can watch a run without opening the "
+                        + "Logcat Reader screen; list and read cover the log files the screen exported.");
+        McpProjectTools.prop(logcat, "action", "string", "live_status | live_fetch | live_clear | list | read");
+        McpProjectTools.prop(logcat, "since", "integer", "live_fetch: return only entries with a sequence number greater than this (0 for everything buffered)");
+        McpProjectTools.prop(logcat, "limit", "integer", "live_fetch: maximum entries to return, newest kept (default 200)");
+        McpProjectTools.prop(logcat, "level", "string", "live_fetch: minimum level, V | D | I | W | E | A");
+        McpProjectTools.prop(logcat, "tag", "string", "live_fetch: only entries whose tag contains this text");
+        McpProjectTools.prop(logcat, "package", "string", "live_fetch: only entries from this package name");
+        McpProjectTools.prop(logcat, "grep", "string", "live_fetch: only entries whose message contains this text");
         McpProjectTools.prop(logcat, "file", "string", "exported log file name, for read");
         McpProjectTools.require(logcat, "action");
         out.add(logcat);
@@ -233,6 +241,11 @@ final class McpMiscTools {
 
     private static McpProjectTools.Result logcat(String scId, JsonObject args) {
         String action = McpProjectTools.str(args, "action", "list");
+
+        if ("live_status".equals(action) || "live_fetch".equals(action) || "live_clear".equals(action)) {
+            return liveLogcat(action, args);
+        }
+
         String packageName = new FileResConfig(scId).getPackageNameProject();
         if (packageName == null || packageName.isEmpty()) {
             return McpProjectTools.fail("This project has no package name yet");
@@ -266,5 +279,63 @@ final class McpMiscTools {
         }
 
         return McpProjectTools.fail("Unknown action '" + action + "'");
+    }
+
+    // ------------------------------------------------------------------ live logcat (collector)
+
+    private static McpProjectTools.Result liveLogcat(String action, JsonObject args) {
+        LogcatCollector collector = LogcatCollector.get();
+
+        if ("live_clear".equals(action)) {
+            collector.clear();
+            JsonObject out = new JsonObject();
+            out.addProperty("success", true);
+            out.addProperty("cleared", true);
+            out.addProperty("next_cursor", collector.newestSeq());
+            return McpProjectTools.ok(out.toString(), "Cleared the live log buffer");
+        }
+
+        if ("live_status".equals(action)) {
+            JsonObject out = new JsonObject();
+            out.addProperty("success", true);
+            out.addProperty("collecting", collector.isCollecting());
+            out.addProperty("buffered_entries", collector.size());
+            out.addProperty("buffer_limit", LogcatCollector.MAX_ENTRIES);
+            out.addProperty("oldest_seq", collector.oldestSeq());
+            out.addProperty("next_cursor", collector.newestSeq());
+            out.addProperty("dropped_entries", collector.droppedCount());
+            return McpProjectTools.ok(out.toString(), "Read the live log status");
+        }
+
+        long since = (long) McpProjectTools.num(args, "since", 0);
+        int limit = McpProjectTools.num(args, "limit", 200);
+        if (limit <= 0) limit = 200;
+        String level = McpProjectTools.str(args, "level", "");
+        String tag = McpProjectTools.str(args, "tag", "");
+        String pkg = McpProjectTools.str(args, "package", "");
+        String grep = McpProjectTools.str(args, "grep", "");
+
+        LogcatCollector.Snapshot snapshot = collector.fetch(since, limit, level, tag, pkg, grep);
+        JsonArray entries = new JsonArray();
+        for (LogcatCollector.Entry entry : snapshot.entries) {
+            JsonObject item = new JsonObject();
+            item.addProperty("seq", entry.seq);
+            item.addProperty("time_ms", entry.timeMs);
+            if (entry.packageName != null) item.addProperty("package", entry.packageName);
+            item.addProperty("level", entry.level);
+            item.addProperty("tag", entry.tag);
+            item.addProperty("message", entry.message);
+            item.addProperty("date", entry.date);
+            entries.add(item);
+        }
+
+        JsonObject out = new JsonObject();
+        out.addProperty("success", true);
+        out.addProperty("collecting", collector.isCollecting());
+        out.addProperty("count", entries.size());
+        out.addProperty("next_cursor", snapshot.nextSeq);
+        out.addProperty("dropped_entries", snapshot.dropped);
+        out.add("entries", entries);
+        return McpProjectTools.ok(out.toString(), "Read " + entries.size() + " live log entries");
     }
 }

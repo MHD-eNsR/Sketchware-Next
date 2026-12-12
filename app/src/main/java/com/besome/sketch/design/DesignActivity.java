@@ -1679,7 +1679,7 @@ public class DesignActivity extends BaseAppCompatActivity implements View.OnClic
             MaterialAlertDialogBuilder dialog = new MaterialAlertDialogBuilder(activity);
             if (isMissingDirectory) {
                 dialog.setTitle("Missing directory detected");
-                dialog.setMessage("A directory important for building is missing. Sketchware Plus can try creating " + e.getMissingFile().getAbsolutePath() + " if you'd like to.");
+                dialog.setMessage("A directory important for building is missing. Sketchware-Next can try creating " + e.getMissingFile().getAbsolutePath() + " if you'd like to.");
                 dialog.setNeutralButton("Create", (v, which) -> {
                     v.dismiss();
                     if (!e.getMissingFile().mkdirs()) {

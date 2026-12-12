@@ -97,7 +97,7 @@ public class jq {
 
     /**
      * Application's name of project,
-     * e.g. Sketchware Plus Remod Remod Demo.
+     * e.g. Sketchware-Next Remod Remod Demo.
      */
     public String projectName;
 

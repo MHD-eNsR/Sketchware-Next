@@ -2305,16 +2305,16 @@ Please try again later"</string>
     <string name="about_joindiscord">Join our Telegram channel</string>
 
     <!--  links  -->
-    <string name="link_github_release">https://github.com/CilicaLab/Sketchware-Plus/releases</string>
-    <string name="link_docs_url">https://docs.sketchware.pro</string>
+    <string name="link_github_release">https://github.com/MHD-eNsR/Sketchware-Next/releases</string>
+    <string name="link_docs_url">https://github.com/MHD-eNsR/Sketchware-Next#readme</string>
     <string name="link_ideas_url">https://t.me/SketchwareNext</string>
     <string name="link_discord_invite">https://t.me/SketchwareNext</string>
     <string name="link_telegram_invite">https://t.me/SketchwareNext</string>
-    <string name="link_about_team">https://raw.githubusercontent.com/CilicaLab/Sketchware-Plus/master/about.json</string>
-    <string name="link_github_commits_url"><![CDATA[https://api.github.com/repos/CilicaLab/Sketchware-Plus/commits?per_page=%s&page=%s]]></string>
+    <string name="link_about_team">https://raw.githubusercontent.com/MHD-eNsR/Sketchware-Next/main/about.json</string>
+    <string name="link_github_commits_url"><![CDATA[https://api.github.com/repos/MHD-eNsR/Sketchware-Next/commits?per_page=%s&page=%s]]></string>
     <string name="github_api_error_message">Something went wrong. Please wait and try again.</string>
     <string name="github_api_date_unavailable">Date unavailable</string>
-    <string name="link_github_url">https://github.com/CilicaLab/Sketchware-Plus</string>
+    <string name="link_github_url">https://github.com/MHD-eNsR/Sketchware-Next</string>
     <string name="change_launcher_activity_dialog_title">Launcher Activity</string>
     <string name="common_word_add_activtiy">Add Activity</string>
     <string name="delete_custom_activity_dialog_message">All features related to %1$s will be removed. Are you sure?</string>

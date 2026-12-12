@@ -199,7 +199,7 @@ public class JGitEngine {
             }
 
             PersonIdent author = new PersonIdent(
-                    authorName != null && !authorName.isEmpty() ? authorName : "Sketchware Plus User",
+                    authorName != null && !authorName.isEmpty() ? authorName : "Sketchware-Next User",
                     authorEmail != null && !authorEmail.isEmpty() ? authorEmail : "user@sketchware.plus"
             );
 

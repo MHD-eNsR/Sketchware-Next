@@ -39,13 +39,12 @@ import sketchware.next.databinding.ActivityLogcatreaderBinding;
 import sketchware.next.databinding.EasyDeleteEdittextBinding;
 import sketchware.next.databinding.ViewLogcatItemBinding;
 import sketchware.plus.lib.base.BaseTextWatcher;
+import sketchware.plus.logcat.LogcatCollector;
 import sketchware.plus.utility.FileUtil;
 import sketchware.plus.utility.SketchwareUtil;
 
-public class LogReaderActivity extends BaseAppCompatActivity {
+public class LogReaderActivity extends BaseAppCompatActivity implements LogcatCollector.Listener {
 
-    private final BroadcastReceiver logger = new Logger(this);
-    private final Pattern logPattern = Pattern.compile("^(.*\\d) ([VADEIW]) (.*): (.*)");
     private final ArrayList<HashMap<String, Object>> mainList = new ArrayList<>();
     private String pkgFilter = "";
     private String packageName = "sketchware.plus";
@@ -72,19 +71,25 @@ public class LogReaderActivity extends BaseAppCompatActivity {
     private void initialize() {
         binding.logsRecyclerView.setAdapter(new Adapter(new ArrayList<>(), this));
 
-        IntentFilter intentFilter = new IntentFilter();
-        intentFilter.addAction("sketchware.plus.ACTION_NEW_DEBUG_LOG");
-        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
-            registerReceiver(logger, intentFilter, Context.RECEIVER_EXPORTED);
-        } else {
-            registerReceiver(logger, intentFilter);
+        // The collector receives the generated app's log broadcasts process-wide, so this screen
+        // shows the same stream whether it was open when the lines arrived or not.
+        LogcatCollector collector = LogcatCollector.get();
+        collector.addListener(this);
+        ArrayList<HashMap<String, Object>> buffered = new ArrayList<>();
+        for (LogcatCollector.Entry entry : collector.all()) {
+            HashMap<String, Object> map = toLogMap(entry);
+            mainList.add(map);
+            buffered.add(map);
         }
+        binding.logsRecyclerView.setAdapter(new Adapter(buffered, this));
+        binding.noContentLayout.setVisibility(buffered.isEmpty() ? View.VISIBLE : View.GONE);
 
         binding.topAppBar.setNavigationOnClickListener(Helper.getBackPressedClickListener(this));
         binding.topAppBar.setOnMenuItemClickListener(item -> {
             int id = item.getItemId();
             if (id == R.id.action_clear) {
                 mainList.clear();
+                LogcatCollector.get().clear();
                 ((Adapter) binding.logsRecyclerView.getAdapter()).deleteAll();
             } else if (id == R.id.action_auto_scroll) {
                 autoScroll = !item.isChecked();
@@ -240,47 +245,33 @@ public class LogReaderActivity extends BaseAppCompatActivity {
     @Override
     public void onDestroy() {
         super.onDestroy();
-        unregisterReceiver(logger);
+        LogcatCollector.get().removeListener(this);
     }
 
-    private static class Logger extends BroadcastReceiver {
-        private final WeakReference<LogReaderActivity> activityRef;
-
-        public Logger(LogReaderActivity activity) {
-            activityRef = new WeakReference<>(activity);
+    /** Builds the row model the adapter renders, from one collected entry. */
+    private HashMap<String, Object> toLogMap(LogcatCollector.Entry entry) {
+        HashMap<String, Object> map = new HashMap<>();
+        if (entry.packageName != null) {
+            map.put("pkgName", entry.packageName);
+            packageName = entry.packageName;
         }
+        map.put("logRaw", entry.raw);
+        if (!entry.level.isEmpty()) {
+            map.put("date", entry.date);
+            map.put("type", entry.level);
+            map.put("header", entry.tag);
+            map.put("body", entry.message);
+            map.put("culturedLog", "true");
+        }
+        return map;
+    }
 
-        @Override
-        public void onReceive(Context context, Intent intent) {
-            LogReaderActivity activity = activityRef.get();
-            if (activity == null) return;
-            HashMap<String, Object> map = new HashMap<>();
-            if (intent.hasExtra("log") && intent.getStringExtra("log") != null) {
-                if (intent.hasExtra("packageName")) {
-                    map.put("pkgName", intent.getStringExtra("packageName"));
-                    activity.packageName = intent.getStringExtra("packageName");
-                }
-                map.put("logRaw", intent.getStringExtra("log"));
-                if (intent.getStringExtra("log") == null) return;
-
-                Matcher matcher = activity.logPattern.matcher(intent.getStringExtra("log"));
-                if (matcher.matches()) {
-                    //group 1 = pid, time stuff & idk
-                    //group 2 = log type (a,d,e,i,w)
-                    //group 3 = log tag,headers
-                    //group 4 = everything else
-                    map.put("date", matcher.group(1).trim());
-                    map.put("type", matcher.group(2).trim());
-                    map.put("header", matcher.group(3));
-                    map.put("body", matcher.group(4));
-                    map.put("culturedLog", "true");
-                }
-
-                activity.mainList.add(map);
-                if (activity.matchesFilters(map, Helper.getText(activity.binding.searchInput).toLowerCase())) {
-                    ((Adapter) activity.binding.logsRecyclerView.getAdapter()).updateList(map);
-                }
-            }
+    @Override
+    public void onLogEntry(LogcatCollector.Entry entry) {
+        HashMap<String, Object> map = toLogMap(entry);
+        mainList.add(map);
+        if (matchesFilters(map, Helper.getText(binding.searchInput).toLowerCase())) {
+            ((Adapter) binding.logsRecyclerView.getAdapter()).updateList(map);
         }
     }
 

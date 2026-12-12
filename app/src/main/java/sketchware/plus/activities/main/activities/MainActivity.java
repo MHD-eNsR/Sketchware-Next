@@ -455,7 +455,7 @@ public class MainActivity extends BasePermissionAppCompatActivity {
         BottomSheetDialogView bottomSheetDialog = new BottomSheetDialogView(this);
         bottomSheetDialog.setTitle("What's New in v7.0.6");
         bottomSheetDialog.setDescription("""
-                Meet Sketchware Plus v7.0.6!\
+                Meet Sketchware-Next v7.0.6!\
                 Featuring AI Remote Bridge (MCP) integration and stability improvements.""");
 
         bottomSheetDialog.setPositiveButton("View changes", (dialog, which) -> {
@@ -522,7 +522,7 @@ public class MainActivity extends BasePermissionAppCompatActivity {
                 MaterialAlertDialogBuilder dialog = new MaterialAlertDialogBuilder(this);
                 dialog.setIcon(R.drawable.ic_expire_48dp);
                 dialog.setTitle("Android 11 storage access");
-                dialog.setMessage("Starting with Android 11, Sketchware Plus needs a new permission to avoid " + "taking ages to build projects. Don't worry, we can't do more to storage than " + "with current granted permissions.");
+                dialog.setMessage("Starting with Android 11, Sketchware-Next needs a new permission to avoid " + "taking ages to build projects. Don't worry, we can't do more to storage than " + "with current granted permissions.");
                 dialog.setPositiveButton(Helper.getResString(R.string.common_word_settings), (v, which) -> {
                     FileUtil.requestAllFilesAccessPermission(this);
                     v.dismiss();

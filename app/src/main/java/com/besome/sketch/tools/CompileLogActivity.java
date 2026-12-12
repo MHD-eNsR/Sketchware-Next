@@ -302,7 +302,7 @@ public class CompileLogActivity extends BaseAppCompatActivity {
     public void explainErrorsWithSk(String errorLogs) {
         k();
         SketchwareUtil.toast("Asking SK to explain errors...");
-        String systemPrompt = "You are an expert Android developer specializing in Sketchware Plus. The user is using Sketchware Plus, a mobile IDE, which does not use a traditional Gradle/Groovy build system for its project configuration. Explain the following compilation errors clearly and provide specific instructions on how to fix them within the context of Sketchware (e.g., checking blocks, custom code, or local libraries). Avoid suggestions related to editing build.gradle or standard Android Studio IDE settings.";
+        String systemPrompt = "You are an expert Android developer specializing in Sketchware-Next. The user is using Sketchware-Next, a mobile IDE, which does not use a traditional Gradle/Groovy build system for its project configuration. Explain the following compilation errors clearly and provide specific instructions on how to fix them within the context of Sketchware (e.g., checking blocks, custom code, or local libraries). Avoid suggestions related to editing build.gradle or standard Android Studio IDE settings.";
         String trimmedLogs = trimLogsForAi(errorLogs);
         String userPrompt = "Compilation logs:\n" + trimmedLogs;
 

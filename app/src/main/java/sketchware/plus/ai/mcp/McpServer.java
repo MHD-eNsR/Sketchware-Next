@@ -500,7 +500,7 @@ public final class McpServer {
     private JsonObject buildHealthJson(String publicOrigin) {
         JsonObject health = new JsonObject();
         health.addProperty("status", "ok");
-        health.addProperty("server", "Sketchware-Plus-MCP");
+        health.addProperty("server", "Sketchware-Next-MCP");
         health.addProperty("sc_id", activeScId);
         health.addProperty("port", currentPort);
         health.addProperty("endpoint", publicOrigin + "/mcp");
