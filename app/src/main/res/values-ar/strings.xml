@@ -813,4 +813,39 @@ Firebase ممكن ميعملش صح لو غيّرت اسم الحزمة</string>
 مش بنلمس التخزين أكتر من اللي الصلاحية اللي اديتهالنا بتسمح بيه</string>
     <string name="main_storage_skip">تخطي</string>
     <string name="main_storage_dont_show">متظهرهاش تاني</string>
+    <string name="design_launch_failed">فتح التطبيق فشل: %1$s</string>
+    <string name="design_launch_no_launcher">مش قادرين نفتح المشروع
+مش متثبت أو مفيش شاشة بداية</string>
+    <string name="design_installed_ok">التطبيق اتثبت</string>
+    <string name="design_no_root">مفيش روت
+هنستخدم شاشة التثبيت العادية</string>
+    <string name="design_still_stopping">لسه بنوقف البناء اللي قبله…</string>
+    <string name="design_menu_build_settings">إعدادات البناء</string>
+    <string name="design_menu_clean_temp">امسح الملفات المؤقتة</string>
+    <string name="design_clean_done">الملفات المؤقتة اتمسحت</string>
+    <string name="design_menu_last_error">شوف آخر خطأ بناء</string>
+    <string name="design_menu_source">اعرض الكود المصدري</string>
+    <string name="design_menu_install_apk">ثبّت آخر APK اتبنى</string>
+    <string name="design_apk_missing">الـAPK مش موجود خلاص</string>
+    <string name="design_menu_signatures">شوف توقيعات الـAPK</string>
+    <string name="design_menu_direct_xml">محرر XML المباشر</string>
+    <string name="design_assistant_running">مش هتقدر تغيّر الشاشة ومساعد SK شغال</string>
+    <string name="design_source_failed">توليد الكود فشل</string>
+    <string name="design_console_title">مخرجات الكونسول</string>
+    <string name="design_metrics_title">قياس البناء والتشخيص</string>
+    <string name="design_dismiss">إغلاق</string>
+    <string name="design_starting_build">بنبدأ البناء…</string>
+    <string name="design_stopping">بنوقف…</string>
+    <string name="design_missing_dir_title">فيه مجلد ناقص</string>
+    <string name="design_missing_dir_message">فيه مجلد مهم للبناء ناقص
+Sketchware-Next يقدر يعمله %1$s</string>
+    <string name="design_missing_dir_create">إنشاء</string>
+    <string name="design_missing_dir_failed">إنشاء المجلد فشل</string>
+    <string name="design_missing_file_title">فيه ملف ناقص</string>
+    <string name="design_missing_file_message">فيه ملف مهم للبناء ناقص
+رجّع الملف الصح في %1$s وجرّب تبني تاني</string>
+    <string name="design_canceling">بنلغي البناء…</string>
+    <string name="design_run">تشغيل</string>
+    <string name="design_stop">إيقاف</string>
+    <string name="design_initializing">بنجهّز المشروع…</string>
 </resources>

@@ -2461,4 +2461,37 @@ AI Remote Bridge (MCP) integration and stability improvements</string>
 We still only touch storage the way the permission you already granted allows</string>
     <string name="main_storage_skip">Skip</string>
     <string name="main_storage_dont_show">Don\'t show again</string>
+    <string name="design_launch_failed">Failed to launch app: %1$s</string>
+    <string name="design_launch_no_launcher">Couldn\'t launch the project, it is not installed or has no launcher activity</string>
+    <string name="design_installed_ok">Package installed</string>
+    <string name="design_no_root">No root access, using the normal install prompt</string>
+    <string name="design_still_stopping">Still stopping the previous build…</string>
+    <string name="design_menu_build_settings">Build settings</string>
+    <string name="design_menu_clean_temp">Clean temporary files</string>
+    <string name="design_clean_done">Temporary files cleaned</string>
+    <string name="design_menu_last_error">Show last compile error</string>
+    <string name="design_menu_source">Show source code</string>
+    <string name="design_menu_install_apk">Install last built APK</string>
+    <string name="design_apk_missing">The APK does not exist anymore</string>
+    <string name="design_menu_signatures">Show APK signatures</string>
+    <string name="design_menu_direct_xml">Direct XML editor</string>
+    <string name="design_assistant_running">Cannot change the screen while SK Assistant is running</string>
+    <string name="design_source_failed">Failed to generate the source</string>
+    <string name="design_console_title">Console output</string>
+    <string name="design_metrics_title">Build metrics and diagnostics</string>
+    <string name="design_dismiss">Dismiss</string>
+    <string name="design_starting_build">Starting build…</string>
+    <string name="design_stopping">Stopping…</string>
+    <string name="design_missing_dir_title">Missing folder</string>
+    <string name="design_missing_dir_message">A folder needed for building is missing
+Sketchware-Next can create %1$s for you</string>
+    <string name="design_missing_dir_create">Create</string>
+    <string name="design_missing_dir_failed">Failed to create the folder</string>
+    <string name="design_missing_file_title">Missing file</string>
+    <string name="design_missing_file_message">A file needed for building is missing
+Put the right file back to %1$s and build again</string>
+    <string name="design_canceling">Cancelling the build…</string>
+    <string name="design_run">Run</string>
+    <string name="design_stop">Stop</string>
+    <string name="design_initializing">Preparing the project…</string>
 </resources>
