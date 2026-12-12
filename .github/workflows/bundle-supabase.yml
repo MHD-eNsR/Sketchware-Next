@@ -7,6 +7,12 @@ name: Bundle Supabase libraries
 
 on:
   workflow_dispatch:
+  push:
+    branches:
+      - next-branding
+    paths:
+      - 'tools/bundle_supabase.py'
+      - '.github/workflows/bundle-supabase.yml'
 
 permissions:
   contents: read
