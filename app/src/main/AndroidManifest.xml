@@ -20,7 +20,7 @@
     <uses-permission android:name="android.permission.REQUEST_IGNORE_BATTERY_OPTIMIZATIONS" />
 
     <application
-        android:name=".SketchApplication"
+        android:name="sketchware.plus.SketchApplication"
         android:allowBackup="true"
         android:appComponentFactory="androidx.core.app.CoreComponentFactory"
         android:forceDarkAllowed="false"
@@ -32,7 +32,7 @@
         android:usesCleartextTraffic="true"
         tools:targetApi="q">
         <activity
-            android:name=".activities.iconcreator.IconCreatorActivity"
+            android:name="sketchware.plus.activities.iconcreator.IconCreatorActivity"
             android:exported="false"
             android:label="@string/title_activity_icon_creator"
             android:theme="@style/Theme.SketchwarePro" />
@@ -138,7 +138,7 @@
         </activity>
 
         <activity-alias
-            android:name=".LauncherOriginal"
+            android:name="sketchware.plus.LauncherOriginal"
             android:enabled="true"
             android:exported="true"
             android:icon="@drawable/app_icon_plus"
@@ -150,7 +150,7 @@
         </activity-alias>
 
         <activity-alias
-            android:name=".LauncherBlue"
+            android:name="sketchware.plus.LauncherBlue"
             android:enabled="false"
             android:exported="true"
             android:icon="@drawable/app_icon_deep_blue"
@@ -162,7 +162,7 @@
         </activity-alias>
 
         <activity-alias
-            android:name=".LauncherPurple"
+            android:name="sketchware.plus.LauncherPurple"
             android:enabled="false"
             android:exported="true"
             android:icon="@drawable/app_icon_purple"
@@ -174,7 +174,7 @@
         </activity-alias>
 
         <activity-alias
-            android:name=".LauncherDark"
+            android:name="sketchware.plus.LauncherDark"
             android:enabled="false"
             android:exported="true"
             android:icon="@drawable/app_icon_dark"
@@ -186,7 +186,7 @@
         </activity-alias>
 
         <activity-alias
-            android:name=".LauncherLight"
+            android:name="sketchware.plus.LauncherLight"
             android:enabled="false"
             android:exported="true"
             android:icon="@drawable/app_icon_light"
@@ -198,7 +198,7 @@
         </activity-alias>
 
         <activity-alias
-            android:name=".LauncherGold"
+            android:name="sketchware.plus.LauncherGold"
             android:enabled="false"
             android:exported="true"
             android:icon="@drawable/app_icon_gold"
@@ -210,7 +210,7 @@
         </activity-alias>
 
         <activity-alias
-            android:name=".LauncherRed"
+            android:name="sketchware.plus.LauncherRed"
             android:enabled="false"
             android:exported="true"
             android:icon="@drawable/app_icon_red"
@@ -222,7 +222,7 @@
         </activity-alias>
 
         <activity-alias
-            android:name=".LauncherGreen"
+            android:name="sketchware.plus.LauncherGreen"
             android:enabled="false"
             android:exported="true"
             android:icon="@drawable/app_icon_green"
@@ -234,7 +234,7 @@
         </activity-alias>
 
         <activity-alias
-            android:name=".LauncherPink"
+            android:name="sketchware.plus.LauncherPink"
             android:enabled="false"
             android:exported="true"
             android:icon="@drawable/app_icon_pink"
@@ -246,7 +246,7 @@
         </activity-alias>
 
         <activity-alias
-            android:name=".LauncherPlatinum"
+            android:name="sketchware.plus.LauncherPlatinum"
             android:enabled="false"
             android:exported="true"
             android:icon="@drawable/app_icon_platinum"
@@ -258,7 +258,7 @@
         </activity-alias>
 
         <activity-alias
-            android:name=".LauncherOrange"
+            android:name="sketchware.plus.LauncherOrange"
             android:enabled="false"
             android:exported="true"
             android:icon="@drawable/app_icon_orange"
@@ -270,7 +270,7 @@
         </activity-alias>
 
         <activity-alias
-            android:name=".LauncherCyan"
+            android:name="sketchware.plus.LauncherCyan"
             android:enabled="false"
             android:exported="true"
             android:icon="@drawable/app_icon_cyan"
@@ -474,39 +474,39 @@
             android:configChanges="orientation|screenSize" />
 
         <activity
-            android:name=".activities.appcompat.ManageAppCompatActivity"
+            android:name="sketchware.plus.activities.appcompat.ManageAppCompatActivity"
             android:configChanges="orientation|screenSize" />
 
         <activity
-            android:name=".activities.editor.command.ManageXMLCommandActivity"
+            android:name="sketchware.plus.activities.editor.command.ManageXMLCommandActivity"
             android:configChanges="orientation|screenSize"
             android:windowSoftInputMode="adjustResize" />
         <activity
-            android:name=".activities.editor.command.ManageJavaCommandActivity"
+            android:name="sketchware.plus.activities.editor.command.ManageJavaCommandActivity"
             android:configChanges="orientation|screenSize"
             android:windowSoftInputMode="adjustResize" />
 
         <activity
-            android:name=".activities.editor.component.ManageCustomComponentActivity"
+            android:name="sketchware.plus.activities.editor.component.ManageCustomComponentActivity"
             android:configChanges="orientation|screenSize"
             android:windowSoftInputMode="stateAlwaysHidden" />
 
         <activity
-            android:name=".activities.editor.component.AddCustomComponentActivity"
+            android:name="sketchware.plus.activities.editor.component.AddCustomComponentActivity"
             android:configChanges="orientation|screenSize"
             android:windowSoftInputMode="adjustResize" />
 
         <activity
-            android:name=".activities.editor.view.ViewCodeEditorActivity"
+            android:name="sketchware.plus.activities.editor.view.ViewCodeEditorActivity"
             android:configChanges="orientation|screenSize"
             android:windowSoftInputMode="adjustResize" />
 
         <activity
-            android:name=".activities.editor.view.CodeViewerActivity"
+            android:name="sketchware.plus.activities.editor.view.CodeViewerActivity"
             android:configChanges="orientation|screenSize" />
 
         <activity
-            android:name=".activities.preview.LayoutPreviewActivity"
+            android:name="sketchware.plus.activities.preview.LayoutPreviewActivity"
             android:configChanges="orientation|screenSize" />
 
         <meta-data
