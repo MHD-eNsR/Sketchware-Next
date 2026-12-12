@@ -317,7 +317,7 @@
 ملاحظة: التفعيل هيتجاهل ملفات DEX للمكتبات دي</string>
     <string name="design_manager_view_message_slow_down">تضمين Drawer أو FAB ممكن يبطّأ البناء على بعض الأجهزة</string>
     <string name="myprojects_settings_description_create_icon">اضغط تعمل أيقونة جديدة</string>
-    <string name="invalid_value_rule_5">الرموز دي مش مسموحة (&, <, >, \\", ')</string>
+    <string name="invalid_value_rule_5">الرموز الخاصة زي علامة الأند وعلامة أصغر من مش مسموحة</string>
     <string name="myprojects_settings_message_contain_dot">اسم الحزمة لازم يحتوي على نقطة (.) على الأقل</string>
     <string name="message_device_not_support">جهازك مش بيدعم الهاردوير ده
 المكوّن ده ممكن ميعملش صح</string>
