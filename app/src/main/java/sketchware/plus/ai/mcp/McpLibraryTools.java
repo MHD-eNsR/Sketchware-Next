@@ -92,24 +92,24 @@ final class McpLibraryTools {
                     String query = McpProjectTools.str(args, "name", "");
                     boolean enable = McpProjectTools.bool(args, "enabled", true);
                     if (query.isEmpty()) return McpProjectTools.fail("Missing 'name'");
-                    ArrayList<HashMap<String, Object>> libs = LocalLibrariesUtil.getLocalLibraries(scId);
-                    List<String> pool = enable ? LocalLibrariesUtil.getAllLocalLibraryNames() : names(libs);
+                    ArrayList<HashMap<String, Object>> projectLibs = LocalLibrariesUtil.getLocalLibraries(scId);
+                    List<String> pool = enable ? LocalLibrariesUtil.getAllLocalLibraryNames() : names(projectLibs);
                     String match = matchName(pool, query);
                     if (match == null) {
                         return McpProjectTools.fail(enable
                                 ? "No local library matching '" + query + "' in /.sketchware/libs/local_libs/"
                                 : "No enabled local library matching '" + query + "'.");
                     }
-                    int idx = names(libs).indexOf(match);
+                    int idx = names(projectLibs).indexOf(match);
                     if (enable == (idx >= 0)) {
                         return McpProjectTools.fail("Local library '" + match + "' is already " + (enable ? "enabled" : "disabled"));
                     }
                     File libFile = LocalLibrariesUtil.getLocalLibFile(scId);
                     List<McpLog.FileSnapshot> snaps = new ArrayList<>();
                     snaps.add(McpLog.captureSnapshot(libFile));
-                    if (enable) libs.add(LocalLibrariesUtil.createLibraryMap(match, null));
-                    else libs.remove(idx);
-                    LocalLibrariesUtil.rewriteLocalLibFile(scId, GSON.toJson(libs));
+                    if (enable) projectLibs.add(LocalLibrariesUtil.createLibraryMap(match, null));
+                    else projectLibs.remove(idx);
+                    LocalLibrariesUtil.rewriteLocalLibFile(scId, GSON.toJson(projectLibs));
                     JsonObject out = new JsonObject();
                     out.addProperty("library", match);
                     out.addProperty("enabled", enable);
