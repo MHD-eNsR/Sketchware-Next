@@ -719,4 +719,56 @@ Firebase ممكن ميعملش صح لو غيّرت اسم الحزمة</string>
     <string name="common_word_deleted">اتحذف</string>
     <string name="design_library_firebase_message_not_input_text">لازم تدخل كل البيانات المطلوبة</string>
     <string name="design_manager_view_description_guide_create_activity">عشان تعمل شاشة جديدة ضيفها هنا</string>
+    <string name="appsettings_category_managers">المديرين</string>
+    <string name="appsettings_category_general">عام</string>
+    <string name="appsettings_block_manager">مدير البلوكات</string>
+    <string name="appsettings_block_manager_desc">اعمل بلوكات خاصة بيك تستخدمها في محرر المنطق</string>
+    <string name="appsettings_block_selector_manager">مدير قوائم اختيار البلوكات</string>
+    <string name="appsettings_block_selector_manager_desc">اعمل قوائم اختيار بلوكات خاصة بيك</string>
+    <string name="appsettings_component_manager">مدير المكوّنات</string>
+    <string name="appsettings_component_manager_desc">اعمل مكوّنات خاصة بيك</string>
+    <string name="appsettings_event_manager">مدير الأحداث</string>
+    <string name="appsettings_event_manager_desc">اعمل أحداث خاصة بيك</string>
+    <string name="appsettings_local_library_manager">مدير المكتبات المحلية</string>
+    <string name="appsettings_local_library_manager_desc">نزّل مكتبات محلية واديرها</string>
+    <string name="appsettings_mcp_title">جسر الذكاء الاصطناعي (MCP)</string>
+    <string name="appsettings_mcp_desc">اربط Cursor وWindsurf وClaude Desktop بمشروعك</string>
+    <string name="appsettings_app_settings">إعدادات التطبيق</string>
+    <string name="appsettings_app_settings_desc">غيّر إعدادات التطبيق العامة</string>
+    <string name="appsettings_open_working_directory">افتح مجلد العمل</string>
+    <string name="appsettings_open_working_directory_desc">افتح مجلد Sketchware-Next وعدّل ملفاته</string>
+    <string name="appsettings_sign_apk">وقّع ملف APK بمفتاح الاختبار</string>
+    <string name="appsettings_sign_apk_desc">وقّع APK موجود بمفتاح الاختبار لحد إصدار التوقيع V4</string>
+    <string name="appsettings_system_settings_desc">الحفظ التلقائي والاهتزاز</string>
+    <string name="appsettings_language">اللغة</string>
+    <string name="appsettings_language_desc">عربي أو إنجليزي أو لغة النظام</string>
+    <string name="appsettings_check_updates">التحقق من التحديثات</string>
+    <string name="appsettings_check_updates_desc">شوف اللي جديد وحدّث التطبيق</string>
+    <string name="appsettings_select_entry">اختار عنصر تعدّله</string>
+    <string name="appsettings_select_action">اختار إجراء</string>
+    <string name="appsettings_delete">حذف</string>
+    <string name="appsettings_edit">تعديل</string>
+    <string name="appsettings_delete_title">تحذف %1$s</string>
+    <string name="appsettings_delete_message">متأكد إنك عايز تحذف %1$s نهائي
+مش هتقدر ترجع في الخطوة دي</string>
+    <string name="appsettings_folder">المجلد</string>
+    <string name="appsettings_file">الملف</string>
+    <string name="appsettings_delete_file_title">تحذف الملف</string>
+    <string name="appsettings_delete_file_message">متأكد إنك عايز تحذف الملف نهائي
+مش هتقدر ترجع في الخطوة دي</string>
+    <string name="appsettings_sign_apk_dialog_title">توقيع APK بمفتاح الاختبار</string>
+    <string name="appsettings_continue">كمّل</string>
+    <string name="appsettings_select_apk_first">اختار ملف APK تعمل له توقيع الأول</string>
+    <string name="appsettings_file_exists">الملف موجود</string>
+    <string name="appsettings_overwrite_message">فيه APK بنفس الاسم %1$s في مجلد signed_apk
+تحب تستبدله</string>
+    <string name="appsettings_overwrite">استبدال</string>
+    <string name="appsettings_signing">بيوقّع الـAPK…</string>
+    <string name="appsettings_signed_saved">الـAPK الموقّع اتحفظ في signed_apk/%1$s</string>
+    <string name="appsettings_sign_failed">حصلت مشكلة
+راجع السجل للتفاصيل</string>
+    <string name="appsettings_language_title">اللغة</string>
+    <string name="appsettings_language_system">لغة النظام</string>
+    <string name="appsettings_language_arabic">العربية</string>
+    <string name="appsettings_language_english">English</string>
 </resources>
