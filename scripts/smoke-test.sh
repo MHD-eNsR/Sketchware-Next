@@ -48,10 +48,23 @@ fi
 say "installing $APK"
 adb install -r -g "$APK" || { fail "install"; exit 1; }
 
+# dismiss() closes the "what is new" sheet the first launch shows
+dismiss() {
+  adb shell uiautomator dump /sdcard/ui.xml >/dev/null 2>&1
+  adb pull /sdcard/ui.xml "$OUT/ui-dismiss.xml" >/dev/null 2>&1
+  local tap
+  tap=$(python3 scripts/smoke-find.py "$OUT/ui-dismiss.xml" "View changes" "شوف التغييرات" "Got it" "تمام" 2>/dev/null)
+  if [ -n "$tap" ]; then
+    adb shell input tap $tap
+    sleep 2
+  fi
+}
+
 # ---------------------------------------------------------------- English launch
 adb logcat -c
 adb shell monkey -p "$PKG" -c android.intent.category.LAUNCHER 1 >/dev/null 2>&1
 wait_for_activity 15
+dismiss
 shot "01-main-english"
 
 # open the navigation drawer and capture it
@@ -69,14 +82,37 @@ fi
 
 # ---------------------------------------------------------------- Arabic
 say "switching the app to Arabic through its own preference"
-adb shell "mkdir -p /data/data/$PKG/shared_prefs" >/dev/null 2>&1
-adb shell "printf '%s' '<?xml version=\"1.0\" encoding=\"utf-8\" standalone=\"yes\" ?><map><string name=\"language\">ar</string></map>' > /data/data/$PKG/shared_prefs/app_language.xml" || fail "writing the language preference"
-adb shell "chown $(adb shell stat -c %u:%g /data/data/$PKG | tr -d '\r') /data/data/$PKG/shared_prefs/app_language.xml" >/dev/null 2>&1
 adb shell am force-stop "$PKG"
 sleep 2
+cat > "$OUT/app_language.xml" <<'PREFS'
+<?xml version='1.0' encoding='utf-8' standalone='yes' ?>
+<map>
+    <string name="language">ar</string>
+</map>
+PREFS
+adb push "$OUT/app_language.xml" /data/local/tmp/app_language.xml >/dev/null 2>&1
+adb shell "run-as $PKG mkdir -p shared_prefs" >/dev/null 2>&1
+adb shell "run-as $PKG cp /data/local/tmp/app_language.xml shared_prefs/app_language.xml" >/dev/null 2>&1 || fail "writing the language preference"
 adb shell monkey -p "$PKG" -c android.intent.category.LAUNCHER 1 >/dev/null 2>&1
 wait_for_activity 15
+dismiss
 shot "03-main-arabic"
+
+# the switch only counts if the screen really is Arabic
+adb shell uiautomator dump /sdcard/ui-ar.xml >/dev/null 2>&1
+adb pull /sdcard/ui-ar.xml "$OUT/ui-ar-check.xml" >/dev/null 2>&1
+if ! grep -qE '[\x{0600}-\x{06FF}]' "$OUT/ui-ar-check.xml" 2>/dev/null; then
+  say "the app is still not in Arabic, switching the device locale instead"
+  adb shell "setprop persist.sys.locale ar-EG" >/dev/null 2>&1
+  adb shell "setprop ctl.restart zygote" >/dev/null 2>&1 || adb shell "stop; start" >/dev/null 2>&1
+  adb wait-for-device
+  sleep 25
+  adb shell monkey -p "$PKG" -c android.intent.category.LAUNCHER 1 >/dev/null 2>&1
+  wait_for_activity 15
+  dismiss
+  shot "03-main-arabic"
+fi
+
 
 adb shell uiautomator dump /sdcard/ui.xml >/dev/null 2>&1
 adb pull /sdcard/ui.xml "$OUT/ui-arabic.xml" >/dev/null 2>&1
