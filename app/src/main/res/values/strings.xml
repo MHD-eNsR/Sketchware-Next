@@ -3500,4 +3500,27 @@ Update the URL in Gemini, Claude, Cursor or Windsurf</string>
     <string name="ui_other_system_apps_measuring">Other System &amp; Apps: Measuring...</string>
     <string name="ui_free_storage_measuring">Free Storage: Measuring...</string>
     <string name="ui_clear_sketchware_cache">Clear Sketchware Cache</string>
+    <string name="ui_supabase">Supabase</string>
+    <string name="ui_project_url">Project URL</string>
+    <string name="ui_anon_key">Anon key</string>
+    <string name="ui_enable_supabase_for_this_project">Enable Supabase for this project</string>
+    <string name="ui_that_does_not_look_like_a_supabase_anon_key">That does not look like a Supabase anon key</string>
+    <string name="ui_add_the_url_and_anon_key_before_enabling_supabas">Add the URL and anon key before enabling Supabase</string>
+    <string name="ui_edit_value">Edit Value</string>
+    <string name="ui_permission">permission</string>
+    <string name="ui_delete_this_attribute">Delete this attribute?</string>
+    <string name="ui_this_action_cannot_be_undone">This action cannot be undone.</string>
+    <string name="ui_failed_to_get_custom_blocks_for_project">Failed to get Custom Blocks for project </string>
+    <string name="ui_invalid_name_entry_in_custom_block">Invalid name entry in Custom Block #</string>
+    <string name="ui_invalid_color_in_custom_block">Invalid color in Custom Block #</string>
+    <string name="ui_invalid_color_value_type_in_custom_block_palette">Invalid color value type in Custom Block palette #</string>
+    <string name="ui_invalid_palette_index_value_type_in_custom_block">Invalid palette index value type in Custom Block palette #</string>
+    <string name="ui_invalid_palette_number_in_custom_block">Invalid palette number in Custom Block #</string>
+    <string name="ui_invalid_palette_number_value_type_in_custom_bloc">Invalid palette number value type in Custom Block #</string>
+    <string name="ui_invalid_assets_path_of_enabled_local_library">Invalid assets path of enabled Local library #</string>
+    <string name="ui_invalid_dex_path_of_enabled_local_library">Invalid DEX path of enabled Local library #</string>
+    <string name="ui_invalid_jar_path_of_enabled_local_library">Invalid JAR path of enabled Local library #</string>
+    <string name="ui_invalid_package_name_of_enabled_local_library">Invalid package name of enabled Local library #</string>
+    <string name="ui_invalid_proguard_path_of_enabled_local_library">Invalid ProGuard path of enabled Local library #</string>
+    <string name="ui_invalid_res_folder_path_of_enabled_local_library">Invalid res/ folder path of enabled Local library #</string>
 </resources>

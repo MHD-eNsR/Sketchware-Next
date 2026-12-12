@@ -141,7 +141,7 @@ public class AndroidManifestInjectionDetails extends BaseAppCompatActivity {
 
     private void showDial(int pos) {
         MaterialAlertDialogBuilder dialog = new MaterialAlertDialogBuilder(this);
-        dialog.setTitle("Edit Value");
+        dialog.setTitle(getString(R.string.ui_edit_value));
         DialogCreateNewFileLayoutBinding attributeBinding = DialogCreateNewFileLayoutBinding.inflate(getLayoutInflater());
         attributeBinding.chipGroupTypes.setVisibility(View.GONE);
         dialog.setView(attributeBinding.getRoot());
@@ -164,7 +164,7 @@ public class AndroidManifestInjectionDetails extends BaseAppCompatActivity {
         if (type.equals("permission")) {
             attributeBinding.inputRes.setText("android");
             attributeBinding.inputAttr.setText("name");
-            attributeBinding.inputLayoutValue.setHint("permission");
+            attributeBinding.inputLayoutValue.setHint(getString(R.string.ui_permission));
         }
         dialog.setPositiveButton(R.string.common_word_save, (dialog1, which) -> {
             String res = Helper.getText(attributeBinding.inputRes).trim();
@@ -260,8 +260,8 @@ public class AndroidManifestInjectionDetails extends BaseAppCompatActivity {
             attributeView.setOnClickListener(v -> showDial(position));
             attributeView.setOnLongClickListener(v -> {
                 new MaterialAlertDialogBuilder(AndroidManifestInjectionDetails.this)
-                        .setTitle("Delete this attribute?")
-                        .setMessage("This action cannot be undone.")
+                        .setTitle(getString(R.string.ui_delete_this_attribute))
+                        .setMessage(getString(R.string.ui_this_action_cannot_be_undone))
                         .setPositiveButton(R.string.common_word_delete, (dialog, which) -> {
                             listMap.remove(position);
                             applyChange();

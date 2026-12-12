@@ -1859,4 +1859,27 @@ Sketchware-Next يقدر يعمله %1$s</string>
     <string name="ui_other_system_apps_measuring">النظام والتطبيقات التانية: بنقيس…</string>
     <string name="ui_free_storage_measuring">المساحة الفاضية: بنقيس…</string>
     <string name="ui_clear_sketchware_cache">امسح كاش سكتشوير</string>
+    <string name="ui_supabase">Supabase</string>
+    <string name="ui_project_url">لينك المشروع</string>
+    <string name="ui_anon_key">مفتاح anon</string>
+    <string name="ui_enable_supabase_for_this_project">شغّل Supabase للمشروع ده</string>
+    <string name="ui_that_does_not_look_like_a_supabase_anon_key">المفتاح ده مش شكله مفتاح anon بتاع Supabase</string>
+    <string name="ui_add_the_url_and_anon_key_before_enabling_supabas">اكتب اللينك والمفتاح قبل ما تشغّل Supabase</string>
+    <string name="ui_edit_value">عدّل القيمة</string>
+    <string name="ui_permission">الصلاحية</string>
+    <string name="ui_delete_this_attribute">تحذف الخاصية دي؟</string>
+    <string name="ui_this_action_cannot_be_undone">ده ما ينفعش يترجع.</string>
+    <string name="ui_failed_to_get_custom_blocks_for_project">جلب البلوكات المخصصة للمشروع فشل </string>
+    <string name="ui_invalid_name_entry_in_custom_block">اسم غلط في البلوك المخصص #</string>
+    <string name="ui_invalid_color_in_custom_block">لون غلط في البلوك المخصص #</string>
+    <string name="ui_invalid_color_value_type_in_custom_block_palette">نوع قيمة اللون غلط في مجموعة البلوكات المخصصة #</string>
+    <string name="ui_invalid_palette_index_value_type_in_custom_block">نوع رقم المجموعة غلط في مجموعة البلوكات المخصصة #</string>
+    <string name="ui_invalid_palette_number_in_custom_block">رقم المجموعة غلط في البلوك المخصص #</string>
+    <string name="ui_invalid_palette_number_value_type_in_custom_bloc">نوع رقم المجموعة غلط في البلوك المخصص #</string>
+    <string name="ui_invalid_assets_path_of_enabled_local_library">مسار الأصول غلط في المكتبة المحلية #</string>
+    <string name="ui_invalid_dex_path_of_enabled_local_library">مسار DEX غلط في المكتبة المحلية #</string>
+    <string name="ui_invalid_jar_path_of_enabled_local_library">مسار JAR غلط في المكتبة المحلية #</string>
+    <string name="ui_invalid_package_name_of_enabled_local_library">اسم الحزمة غلط في المكتبة المحلية #</string>
+    <string name="ui_invalid_proguard_path_of_enabled_local_library">مسار ProGuard غلط في المكتبة المحلية #</string>
+    <string name="ui_invalid_res_folder_path_of_enabled_local_library">مسار مجلد res غلط في المكتبة المحلية #</string>
 </resources>

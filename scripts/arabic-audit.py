@@ -26,6 +26,15 @@ TEXT_ATTRS = ['text', 'hint', 'title', 'summary', 'contentDescription', 'tooltip
               'dialogTitle', 'dialogMessage', 'textOn', 'textOff', 'message']
 
 EXEMPT_PREFIXES = ('event_', 'link_')
+# Literals that are identifiers or placeholders rather than prose: signing algorithm names,
+# numeric placeholders and layout tokens. Translating them would change behaviour or read wrong.
+NON_TEXT_LITERALS = {
+    'SHA256withRSA', 'SHA1withRSA', 'SHA256withECDSA', 'SHA512withRSA', 'MD5withRSA',
+    '0', '0%', '0:00', '0 / 0', '0 / 0 (0%)', '0% Used', '0 / 32,768 tokens used',
+    '********', 'dp', ':', '.', ' / ', 'fab', 'main', 'Your', 'TextView', 'android', 'name',
+    'res', 'attr', 'value', '#FFFFFF', '\\#', '%m.view change background colour %m.color',
+}
+
 EXEMPT_KEYS = {'app_name', 'title_sketchware', 'appbar_scrolling_view_behavior', 'strings_xml',
                'block_move_to_bin', 'update_language_toggle'}
 
@@ -99,7 +108,8 @@ def scan_layout(path):
                     rows.append({'where': where, 'key': name, 'text': item,
                                  'state': 'ok' if AR_ARRAYS.get(name) else 'missing'})
             elif not value.startswith(('@', '?')):
-                rows.append({'where': where, 'key': '', 'text': value, 'state': 'hardcoded'})
+                state = 'exempt' if value in NON_TEXT_LITERALS else 'hardcoded'
+                rows.append({'where': where, 'key': '', 'text': value, 'state': state})
     return rows
 
 
@@ -148,6 +158,8 @@ def scan_source(path):
                     if not group or group.startswith(('http', 'sketchware/', 'android.', 'com.', 'mod.')):
                         continue
                     if group in ('apk', 'xml', 'java', 'kt', 'json', 'so', 'zip'):
+                        continue
+                    if group in NON_TEXT_LITERALS:
                         continue
                     rows.append({'where': where, 'key': '', 'text': group, 'state': 'hardcoded'})
         for match in CHOICE.finditer(line):
