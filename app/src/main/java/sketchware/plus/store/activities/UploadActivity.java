@@ -178,7 +178,7 @@ public class UploadActivity extends AppCompatActivity {
                 selectedType = StoreItem.TYPE_COMPONENT;
             }
             boolean isBlock = selectedType.equalsIgnoreCase(StoreItem.TYPE_BLOCK);
-            tvLocalSectionTitle.setText("Select Local " + (isBlock ? "Block Palettes" : "Components") + " to Include");
+            tvLocalSectionTitle.setText(getString(R.string.ui_select_local) + (isBlock ? "Block Palettes" : "Components") + " to Include");
             btnSelectItems.setText(isBlock ? "Select Block Palettes" : "Select Components");
             isNameAutoFilled = true;
             isProgrammaticChange = true;

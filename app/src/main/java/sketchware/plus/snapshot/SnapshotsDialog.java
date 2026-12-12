@@ -95,7 +95,7 @@ public class SnapshotsDialog {
             String formatted = Formatter.formatFileSize(context, size);
             mainHandler.post(() -> {
                 if (dialog != null && dialog.isShowing()) {
-                    tvStorageInfo.setText("Storage size: " + formatted);
+                    tvStorageInfo.setText(Helper.getResString(R.string.ui_storage_size) + formatted);
                 }
             });
         }).start();
@@ -137,7 +137,7 @@ public class SnapshotsDialog {
             @Override
             public void onError(String message) {
                 progressLoading.setVisibility(View.GONE);
-                Toast.makeText(context, "Failed: " + message, Toast.LENGTH_SHORT).show();
+                Toast.makeText(context, Helper.getResString(R.string.ui_failed) + message, Toast.LENGTH_SHORT).show();
             }
         });
     }
@@ -159,7 +159,7 @@ public class SnapshotsDialog {
                         @Override
                         public void onError(String message) {
                             progressLoading.setVisibility(View.GONE);
-                            Toast.makeText(context, "Failed: " + message, Toast.LENGTH_SHORT).show();
+                            Toast.makeText(context, Helper.getResString(R.string.ui_failed) + message, Toast.LENGTH_SHORT).show();
                         }
                     });
                 })

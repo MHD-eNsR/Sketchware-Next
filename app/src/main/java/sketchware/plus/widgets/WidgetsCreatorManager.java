@@ -114,7 +114,7 @@ public class WidgetsCreatorManager {
             );
             widgetConfigurationsList.removeIf(this::isInvalidWidget);
         } catch (Exception e) {
-            SketchwareUtil.toastError("Error loading widgets: " + e.getMessage());
+            SketchwareUtil.toastError(Helper.getResString(R.string.ui_error_loading_widgets) + e.getMessage());
             createWidgetsFile();
         }
     }
@@ -123,18 +123,18 @@ public class WidgetsCreatorManager {
         List<String> requiredKeys = Arrays.asList("Class", "title", "name", "inject", "type", "position");
 
         if (!widgetData.keySet().containsAll(requiredKeys)) {
-            SketchwareUtil.toastError("Missing required keys for widget: " + widgetData.get("title"));
+            SketchwareUtil.toastError(Helper.getResString(R.string.ui_missing_required_keys_for_widget) + widgetData.get("title"));
             return true;
         }
 
         try {
             int typeId = ((Number) widgetData.get("type")).intValue();
             if (!availableWidgetsTypes.contains(String.valueOf(typeId))) {
-                SketchwareUtil.toastError("Invalid widget type: " + widgetData.get("title"));
+                SketchwareUtil.toastError(Helper.getResString(R.string.ui_invalid_widget_type) + widgetData.get("title"));
                 return true;
             }
         } catch (Exception e) {
-            SketchwareUtil.toastError("Invalid type format for widget: " + widgetData.get("title"));
+            SketchwareUtil.toastError(Helper.getResString(R.string.ui_invalid_type_format_for_widget) + widgetData.get("title"));
             return true;
         }
 
@@ -250,7 +250,7 @@ public class WidgetsCreatorManager {
                 viewEditorFragment.e();
                 v.dismiss();
             } catch (Exception e) {
-                SketchwareUtil.toastError("Failed: " + e.getMessage());
+                SketchwareUtil.toastError(Helper.getResString(R.string.ui_failed) + e.getMessage());
             }
         });
 

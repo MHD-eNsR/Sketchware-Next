@@ -35,7 +35,7 @@ public class GitDiffViewerDialog {
         layout.setPadding(32, 24, 32, 24);
 
         TextView tvHeader = new TextView(context);
-        tvHeader.setText("File: " + filePath + "\nStatus: " + statusType + "\n");
+        tvHeader.setText(Helper.getResString(R.string.ui_file) + filePath + "\nStatus: " + statusType + "\n");
         tvHeader.setTextSize(14);
         layout.addView(tvHeader);
 

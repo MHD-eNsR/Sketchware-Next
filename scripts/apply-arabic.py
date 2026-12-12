@@ -76,6 +76,11 @@ def main():
         used.add(key)
         key_for[text] = key
 
+    # a literal concatenated with something else usually carries a trailing space ("Package: " + name)
+    for text, key in list(key_for.items()):
+        if not text.endswith(' '):
+            key_for[text + ' '] = key
+
     en_text = EN_FILE.read_text(encoding='utf-8')
     ar_text = AR_FILE.read_text(encoding='utf-8')
     have_en = existing_keys(EN_FILE)
@@ -115,7 +120,13 @@ def main():
 
     java_patterns = []
     helper_patterns = []
+    # a literal concatenated with something else usually carries a trailing space ("Package: " + name)
+    variants = []
     for text, key in key_for.items():
+        variants.append((text, key))
+        if not text.endswith(' '):
+            variants.append((text + ' ', key))
+    for text, key in variants:
         quoted = re.escape(text)
         patterns = []
         for method in ID_METHODS:

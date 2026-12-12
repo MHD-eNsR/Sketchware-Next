@@ -126,7 +126,7 @@ public class GitControlActivity extends AppCompatActivity {
         // M3 Top App Bar
         AppBarLayout appBarLayout = new AppBarLayout(this);
         MaterialToolbar toolbar = new MaterialToolbar(this);
-        toolbar.setTitle("Git Version Control - " + (projectName != null ? projectName : scId));
+        toolbar.setTitle(getString(R.string.ui_git_version_control) + (projectName != null ? projectName : scId));
         setSupportActionBar(toolbar);
         if (getSupportActionBar() != null) {
             getSupportActionBar().setDisplayHomeAsUpEnabled(true);

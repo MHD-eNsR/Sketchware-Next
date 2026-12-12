@@ -1,5 +1,6 @@
 package sketchware.plus.store.adapters;
 
+import mod.hey.studios.util.Helper;
 import android.content.Context;
 import android.view.LayoutInflater;
 import android.view.View;
@@ -64,7 +65,7 @@ public class StoreItemAdapter extends RecyclerView.Adapter<StoreItemAdapter.View
 
         holder.tvBadgeType.setText(item.getType() != null ? item.getType().toUpperCase(Locale.US) : "PACK");
         holder.tvItemName.setText(item.getName());
-        holder.tvItemAuthor.setText("by " + (item.getAuthor() != null ? item.getAuthor() : "Anonymous"));
+        holder.tvItemAuthor.setText(Helper.getResString(R.string.ui_by) + (item.getAuthor() != null ? item.getAuthor() : "Anonymous"));
         holder.tvItemDesc.setText(item.getDescription());
 
         // Tags

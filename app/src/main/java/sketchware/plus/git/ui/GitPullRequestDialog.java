@@ -81,7 +81,7 @@ public class GitPullRequestDialog {
         String repo = ownerAndRepo[1];
 
         TextView tvSub = new TextView(context);
-        tvSub.setText("Repository: " + owner + "/" + repo);
+        tvSub.setText(Helper.getResString(R.string.ui_repository) + owner + "/" + repo);
         tvSub.setPadding(0, 8, 0, 12);
         tvSub.setTextSize(13);
         layout.addView(tvSub);

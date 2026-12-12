@@ -79,7 +79,7 @@ public class ManageSecurityGuardFragment extends BottomSheetDialogFragment {
         // Package Info
         HashMap<String, Object> projectInfo = lC.b(scId);
         String pkgName = yB.c(projectInfo, "my_sc_pkg_name");
-        binding.tvLockedPackage.setText("Package: " + pkgName);
+        binding.tvLockedPackage.setText(getString(R.string.ui_package) + pkgName);
         binding.tvLockedPackage.setAlpha(handler.isFeatureEnabled("package_lock") ? 1.0f : 0.5f);
 
         // Signature Info
@@ -93,7 +93,7 @@ public class ManageSecurityGuardFragment extends BottomSheetDialogFragment {
             if (locked.isEmpty()) {
                 binding.tvCurrentSignature.setText(getString(R.string.ui_signature_not_locked));
             } else {
-                binding.tvCurrentSignature.setText("Locked: " + (locked.length() > 8 ? locked.substring(0, 8) : locked) + "...");
+                binding.tvCurrentSignature.setText(getString(R.string.ui_locked) + (locked.length() > 8 ? locked.substring(0, 8) : locked) + "...");
             }
             binding.tvCurrentSignature.setAlpha(1.0f);
         }

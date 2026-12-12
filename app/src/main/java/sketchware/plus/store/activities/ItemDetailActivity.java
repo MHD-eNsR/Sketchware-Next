@@ -182,7 +182,7 @@ public class ItemDetailActivity extends AppCompatActivity {
         tvItemName.setText(item.getName());
 
         String dateStr = new SimpleDateFormat("MMM dd, yyyy", Locale.US).format(new Date(item.getCreatedAt()));
-        tvItemAuthor.setText("Uploaded by " + (item.getAuthor() != null ? item.getAuthor() : "Anonymous") + " • " + dateStr);
+        tvItemAuthor.setText(getString(R.string.ui_uploaded_by) + (item.getAuthor() != null ? item.getAuthor() : "Anonymous") + " • " + dateStr);
 
         tvItemDesc.setText(item.getDescription());
 
