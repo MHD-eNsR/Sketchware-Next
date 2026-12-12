@@ -90,6 +90,11 @@ public final class McpToolExecutor {
         undoProps.add("action_id", idProp);
         result.add(createMcpToolDef("undo_action", "Undo a previous MCP action by action_id (or omit action_id to undo the latest action).", undoProps));
 
+        // Manager tools: the editor managers the assistant registry never exposed.
+        for (JsonObject managerTool : McpProjectTools.listTools()) {
+            result.add(managerTool);
+        }
+
         return result;
     }
 
@@ -196,6 +201,14 @@ public final class McpToolExecutor {
                 McpLog.record(scId, toolName, msg, null, ok, err);
                 DesignActivity.refreshCurrentCanvas(scId);
                 return toolTextResult(GSON.toJson(mapOf("success", ok, "result", msg)), !ok);
+            }
+
+            if (McpProjectTools.handles(toolName)) {
+                McpProjectTools.Result managerResult = McpProjectTools.execute(scId, toolName, args);
+                McpLog.record(scId, toolName, managerResult.summary, managerResult.snapshots,
+                        !managerResult.isError, managerResult.isError ? managerResult.text : null);
+                DesignActivity.refreshCurrentCanvas(scId);
+                return toolTextResult(managerResult.text, managerResult.isError);
             }
 
             // Create orchestrator context for scId
