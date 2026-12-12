@@ -48,6 +48,9 @@ jobs:
 
       - name: Set up Gradle
         uses: gradle/actions/setup-gradle@v4
+        with:
+          cache-read-only: false
+          gradle-home-cache-cleanup: true
 
       - name: Check Arabic coverage
         run: python3 scripts/check-translations.py --strict

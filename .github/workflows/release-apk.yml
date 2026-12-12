@@ -75,6 +75,9 @@ jobs:
       - name: Set up Gradle
         if: ${{ env.POST_ONLY != 'true' }}
         uses: gradle/actions/setup-gradle@v4
+        with:
+          cache-read-only: false
+          gradle-home-cache-cleanup: true
 
       - name: Make gradlew executable
         if: ${{ env.POST_ONLY != 'true' }}
