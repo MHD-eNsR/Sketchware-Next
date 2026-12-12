@@ -18,6 +18,10 @@ on:
         description: 'Skip the build and only post the existing release APK to Telegram'
         type: boolean
         default: false
+      caption:
+        description: 'Caption for the Telegram post, used verbatim. Leave empty to build one from the commits.'
+        type: string
+        default: ''
 
 permissions:
   contents: write
@@ -112,8 +116,13 @@ jobs:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           VERSION: ${{ steps.apk.outputs.version }}
           SHORT_SHA: ${{ steps.apk.outputs.short_sha }}
+          MANUAL_CAPTION: ${{ inputs.caption }}
         run: |
           set -euo pipefail
+          if [ -n "${MANUAL_CAPTION:-}" ]; then
+            printf '%s' "$MANUAL_CAPTION" > /tmp/manual_caption.txt
+            echo "Using the supplied caption verbatim"
+          fi
           # Hidden markers in the last release notes: the last build (build-marker) and the last
           # build that was actually posted to Telegram (posted-marker). "What's new" is measured
           # from the last post, so changes that were never announced still get announced.
@@ -147,9 +156,16 @@ jobs:
           else:
               body = "First automated build."
           caption = f"{header}\n\n{body}\n\n{footer}"
+          manual = ""
+          try:
+              manual = open("/tmp/manual_caption.txt", encoding="utf-8").read()
+          except FileNotFoundError:
+              manual = ""
+          if manual.strip():
+              caption = manual
           # Telegram caption limit is 1024 characters; trim the change list, not the header/footer.
           LIMIT = 1024
-          if len(caption) > LIMIT:
+          if not manual.strip() and len(caption) > LIMIT:
               keep = LIMIT - len(header) - len(footer) - 20
               lines, total = [], 0
               for line in body.split("\n"):
@@ -164,7 +180,7 @@ jobs:
           open("/tmp/caption.txt", "w", encoding="utf-8").write(caption)
           open("/tmp/notes.md", "w", encoding="utf-8").write(notes)
           print("--- caption ---"); print(caption); print("--- chars:", len(caption))
-          has_changes = "true" if subjects or not prev else "false"
+          has_changes = "true" if subjects or not prev or manual.strip() else "false"
           with open(os.environ["GITHUB_OUTPUT"], "a") as f:
               f.write(f"has_changes={has_changes}\n")
           PY

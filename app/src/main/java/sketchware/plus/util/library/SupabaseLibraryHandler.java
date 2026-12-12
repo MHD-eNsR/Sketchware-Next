@@ -21,6 +21,8 @@ public class SupabaseLibraryHandler {
     /** Official Supabase Kotlin client, io.github.jan-tennert.supabase. */
     public static final String CLIENT_GROUP = "io.github.jan-tennert.supabase";
     public static final String CLIENT_VERSION = "3.9.0";
+    /** Kotlin Gradle plugin version the generated project needs for the Kotlin client. */
+    public static final String KOTLIN_VERSION = "2.4.20";
 
     public static final String MODULE_POSTGREST = "postgrest";
     public static final String MODULE_AUTH = "auth";
@@ -66,6 +68,10 @@ public class SupabaseLibraryHandler {
         HashMap<String, Object> config = getConfig();
         config.put(key, value);
         FileUtil.writeFile(configPath, GSON.toJson(config));
+    }
+
+    public static boolean isEnabled(String scId) {
+        return new SupabaseLibraryHandler(scId).isEnabled();
     }
 
     public boolean isEnabled() {

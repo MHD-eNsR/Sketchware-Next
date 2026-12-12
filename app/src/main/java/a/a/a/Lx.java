@@ -37,8 +37,11 @@ public class Lx {
      */
     public static String getBuildGradleString(int compileSdkVersion, int minSdkVersion, String targetSdkVersion, jq metadata, boolean isViewBindingEnabled) {
         StringBuilder content = new StringBuilder("plugins {\r\n" +
-                "id 'com.android.application'\r\n" +
-                "}\r\n" +
+                "id 'com.android.application'\r\n");
+        if (SupabaseLibraryHandler.isEnabled(metadata.sc_id)) {
+            content.append("id 'org.jetbrains.kotlin.android'\r\n");
+        }
+        content.append("}\r\n" +
                 "\r\n" +
                 "android {\r\n" +
                 "compileSdk " + compileSdkVersion + "\r\n" +
@@ -1585,6 +1588,10 @@ public class Lx {
      * @return A generated top-level <code>build.gradle</code> file, with indentation
      */
     public static String c(String androidGradlePluginVersion, String googleMobileServicesVersion) {
+        return c(androidGradlePluginVersion, googleMobileServicesVersion, null);
+    }
+
+    public static String c(String androidGradlePluginVersion, String googleMobileServicesVersion, String kotlinVersion) {
         return "// Top-level build file where you can add configuration options common to all sub-projects/modules.\r\n" +
                 "buildscript {\r\n" +
                 "    repositories {\r\n" +
@@ -1594,6 +1601,9 @@ public class Lx {
                 "    dependencies {\r\n" +
                 "        classpath 'com.android.tools.build:gradle:" + androidGradlePluginVersion + "'\r\n" +
                 "        classpath 'com.google.gms:google-services:" + googleMobileServicesVersion + "'\r\n" +
+                (kotlinVersion != null
+                        ? "        classpath 'org.jetbrains.kotlin:kotlin-gradle-plugin:" + kotlinVersion + "'\r\n"
+                        : "") +
                 "        // NOTE: Do not place your application dependencies here; they belong\r\n" +
                 "        // in the individual module build.gradle files\r\n" +
                 "    }\r\n" +
