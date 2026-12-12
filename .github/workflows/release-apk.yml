@@ -1,6 +1,7 @@
 name: Build APK
 
-# Builds the app on GitHub's runners and publishes the APK as a GitHub Release asset.
+# Builds the app on GitHub's runners, publishes the APK as a GitHub Release asset,
+# and posts the APK to the Telegram channel with a changelog caption.
 # Runs on every push to master, and on demand from the Actions tab ("Run workflow").
 on:
   push:
@@ -15,6 +16,10 @@ concurrency:
   group: apk-release-${{ github.ref }}
   cancel-in-progress: true
 
+env:
+  RELEASE_TAG: apk-latest
+  ASSET_NAME: app-release.apk
+
 jobs:
   build:
     name: Build and publish APK
@@ -22,6 +27,8 @@ jobs:
     steps:
       - name: Checkout
         uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
 
       - name: Set up JDK 17
         uses: actions/setup-java@v4
@@ -39,8 +46,6 @@ jobs:
             echo "Installing $pkg"
             "$SDKMANAGER" --install "$pkg" > /dev/null || echo "::warning::could not install $pkg (Gradle may fetch it itself)"
           done
-          echo "SDK packages installed:"
-          ls "$ANDROID_HOME/platforms" "$ANDROID_HOME/ndk" 2>/dev/null || true
 
       - name: Set up Gradle
         uses: gradle/actions/setup-gradle@v4
@@ -63,14 +68,70 @@ jobs:
             echo "No APK found in app/build/outputs/apk/release" >&2
             exit 1
           fi
-          cp "$APK_PATH" app-release.apk
+          cp "$APK_PATH" "$ASSET_NAME"
           VERSION="$(grep -oP 'versionName\s*=\s*"\K[^"]+' app/build.gradle | head -n 1)"
-          SHORT_SHA="${GITHUB_SHA::7}"
-          echo "apk=app-release.apk" >> "$GITHUB_OUTPUT"
-          echo "version=$VERSION" >> "$GITHUB_OUTPUT"
-          echo "short_sha=$SHORT_SHA" >> "$GITHUB_OUTPUT"
-          echo "size=$(stat -c %s app-release.apk)" >> "$GITHUB_OUTPUT"
-          ls -lh app-release.apk
+          echo "version=${VERSION:-unknown}" >> "$GITHUB_OUTPUT"
+          echo "short_sha=${GITHUB_SHA::7}" >> "$GITHUB_OUTPUT"
+          ls -lh "$ASSET_NAME"
+
+      - name: Build changelog
+        id: changelog
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          VERSION: ${{ steps.apk.outputs.version }}
+          SHORT_SHA: ${{ steps.apk.outputs.short_sha }}
+        run: |
+          set -euo pipefail
+          # The previous build's commit is recorded in a hidden marker inside the last release notes.
+          PREV_SHA="$(gh release view "$RELEASE_TAG" --json body -q .body 2>/dev/null \
+            | sed -n 's/.*build-marker:\([0-9a-f]\{7,40\}\).*/\1/p' | head -n 1 || true)"
+          echo "Previous build commit: ${PREV_SHA:-none}"
+          if [ -n "$PREV_SHA" ] && git cat-file -e "${PREV_SHA}^{commit}" 2>/dev/null; then
+            git log "${PREV_SHA}..HEAD" --no-merges --pretty=format:'%s' -- ':!.github' > /tmp/subjects.txt || true
+          else
+            git log -n 15 --no-merges --pretty=format:'%s' -- ':!.github' > /tmp/subjects.txt || true
+          fi
+          echo "--- commits ---"; cat /tmp/subjects.txt; echo
+          PREV_SHA="$PREV_SHA" VERSION="$VERSION" SHORT_SHA="$SHORT_SHA" \
+          REPO="${{ github.repository }}" \
+          python3 - <<'PY'
+          import os
+          prev = os.environ.get("PREV_SHA", "").strip()
+          version = os.environ.get("VERSION", "").strip() or "unknown"
+          sha = os.environ["SHORT_SHA"]
+          repo = os.environ["REPO"]
+          subjects = [l.strip() for l in open("/tmp/subjects.txt", encoding="utf-8") if l.strip()]
+          url = f"https://github.com/{repo}/releases/latest/download/app-release.apk"
+          header = f"Sketchware Next {version} (build {sha})"
+          footer = f"Download: {url}"
+          if subjects:
+              body = "What's new:\n" + "\n".join("- " + s for s in subjects)
+          elif prev:
+              body = f"No changes since the previous build ({prev[:7]})."
+          else:
+              body = "First automated build."
+          caption = f"{header}\n\n{body}\n\n{footer}"
+          # Telegram caption limit is 1024 characters; trim the change list, not the header/footer.
+          LIMIT = 1024
+          if len(caption) > LIMIT:
+              keep = LIMIT - len(header) - len(footer) - 20
+              lines, total = [], 0
+              for line in body.split("\n"):
+                  if total + len(line) + 1 > keep:
+                      lines.append("- ...")
+                      break
+                  lines.append(line)
+                  total += len(line) + 1
+              caption = f"{header}\n\n" + "\n".join(lines) + f"\n\n{footer}"
+              caption = caption[:LIMIT]
+          notes = caption.replace(f"Download: {url}", "") + f"\n\nAPK: {url}\n\nCommit: {os.environ.get('GITHUB_SHA', '')}\n\n<!-- build-marker:{os.environ.get('GITHUB_SHA','')} -->"
+          open("/tmp/caption.txt", "w", encoding="utf-8").write(caption)
+          open("/tmp/notes.md", "w", encoding="utf-8").write(notes)
+          print("--- caption ---"); print(caption); print("--- chars:", len(caption))
+          has_changes = "true" if subjects or not prev else "false"
+          with open(os.environ["GITHUB_OUTPUT"], "a") as f:
+              f.write(f"has_changes={has_changes}\n")
+          PY
 
       - name: Upload workflow artifact
         uses: actions/upload-artifact@v4
@@ -81,43 +142,36 @@ jobs:
       - name: Publish GitHub Release
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          TITLE: Sketchware Next ${{ steps.apk.outputs.version }} (build ${{ steps.apk.outputs.short_sha }})
         run: |
           set -euo pipefail
-          TAG="apk-latest"
-          TITLE="Sketchware Next ${{ steps.apk.outputs.version }} (build ${{ steps.apk.outputs.short_sha }})"
-          NOTES="APK built automatically from master at commit ${{ github.sha }} on $(date -u +'%Y-%m-%d %H:%M UTC').
-
-          - Variant: release
-          - Signed with the repo's built-in test key (testkey.keystore)
-          - minSdk 26 (Android 8.0), targetSdk 28
-
-          Direct download: https://github.com/${{ github.repository }}/releases/latest/download/app-release.apk"
-
-          if gh release view "$TAG" > /dev/null 2>&1; then
-            gh release upload "$TAG" app-release.apk --clobber
-            gh release edit "$TAG" --title "$TITLE" --notes "$NOTES" --latest
+          if gh release view "$RELEASE_TAG" > /dev/null 2>&1; then
+            gh release upload "$RELEASE_TAG" "$ASSET_NAME" --clobber
+            gh release edit "$RELEASE_TAG" --title "$TITLE" --notes-file /tmp/notes.md --latest
           else
-            gh release create "$TAG" app-release.apk --title "$TITLE" --notes "$NOTES" --target "$GITHUB_SHA" --latest
+            gh release create "$RELEASE_TAG" "$ASSET_NAME" --title "$TITLE" --notes-file /tmp/notes.md --target "$GITHUB_SHA" --latest
           fi
-          echo "Release: https://github.com/${{ github.repository }}/releases/tag/$TAG"
+          echo "Release: https://github.com/${{ github.repository }}/releases/tag/$RELEASE_TAG"
 
-      - name: Post APK to Telegram channel
+      - name: Post APK and changelog to Telegram channel
         env:
           TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
           TELEGRAM_CHAT_ID: ${{ vars.TELEGRAM_CHAT_ID || '@SketchwareNext' }}
+          HAS_CHANGES: ${{ steps.changelog.outputs.has_changes }}
         run: |
           set -euo pipefail
           if [ -z "${TELEGRAM_BOT_TOKEN:-}" ]; then
             echo "TELEGRAM_BOT_TOKEN secret is not set - skipping Telegram upload"
             exit 0
           fi
-          CAPTION="Sketchware Next ${{ steps.apk.outputs.version }} (build ${{ steps.apk.outputs.short_sha }})
-          https://github.com/${{ github.repository }}/releases/latest/download/app-release.apk"
-          CAPTION="$(echo "$CAPTION" | tr -s '\n' ' ')"
+          if [ "${HAS_CHANGES}" != "true" ]; then
+            echo "Nothing new since the previous build - skipping the Telegram post"
+            exit 0
+          fi
           RESPONSE="$(curl -sS --max-time 300 \
             -F "chat_id=${TELEGRAM_CHAT_ID}" \
-            -F "caption=${CAPTION}" \
-            -F "document=@app-release.apk" \
+            -F "caption=<$(cat /tmp/caption.txt)" \
+            -F "document=@${ASSET_NAME}" \
             "https://api.telegram.org/bot${TELEGRAM_BOT_TOKEN}/sendDocument")"
           echo "$RESPONSE" | grep -q '"ok":true' || { echo "Telegram upload failed: $RESPONSE"; exit 1; }
           echo "APK posted to ${TELEGRAM_CHAT_ID}"
