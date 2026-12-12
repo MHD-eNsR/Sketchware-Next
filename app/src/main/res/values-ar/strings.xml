@@ -27,8 +27,8 @@
     <string name="common_word_new">جديد</string>
     <string name="common_word_download">تنزيل</string>
     <string name="common_word_copy">نسخ</string>
-    <string name="common_message_confirm">متأكد</string>
-    <string name="common_message_loading">بيتحمّل</string>
+    <string name="common_message_confirm">متأكد؟</string>
+    <string name="common_message_loading">بيحمّل…</string>
     <string name="common_message_progress">بيتنفّذ</string>
     <string name="common_message_check_network">اتأكد من اتصال الإنترنت</string>
     <string name="common_message_name_unavailable">الاسم ده مش متاح</string>
@@ -52,7 +52,7 @@
     <string name="myprojects_list_menu_title_create_a_new_project">مشروع جديد</string>
     <string name="search_header">بحث…</string>
     <string name="common_word_step">الخطوة %d</string>
-    <string name="design_manager_message_edit_complete">اتعدّل</string>
+    <string name="design_manager_message_edit_complete">التعديل اتحفظ</string>
     <string name="design_manager_message_add_complete">اتضاف</string>
     <string name="design_manager_message_import_complete">اتستورد</string>
     <string name="design_manager_image_title_add_image">إضافة صورة</string>
@@ -81,7 +81,7 @@
     <string name="design_library_admob_title_ad_name">اسم الإعلان</string>
     <string name="design_library_admob_title_ad_unit_id">معرّف وحدة الإعلان</string>
     <string name="design_library_admob_title_banner">إعلان بانر</string>
-    <string name="design_library_admob_title_interstitial">إعلان بيني</string>
+    <string name="design_library_admob_title_interstitial">إعلان بين الشاشات</string>
     <string name="design_library_admob_button_goto_setting">افتح إعدادات AdMob</string>
     <string name="design_library_admob_button_manual_add_to_adunit">إضافة يدوي</string>
     <string name="design_library_admob_button_set_test_device">إضافة أجهزة اختبار</string>
@@ -153,7 +153,7 @@
     <string name="lib_downloader_dexing">بيتحوّل %1$s (%2$d/%3$d فئة)</string>
     <string name="code_shrinker_use_r8">استخدام R8</string>
     <string name="code_shrinker_rules">قواعد تقليص الكود</string>
-    <string name="code_shrinker_obfuscate_def">تفعيل R8/ProGuard بيقلّل حجم المشروع وبيشوّش الكود بإعادة تسمية الفئات والدوال وقت البناء</string>
+    <string name="code_shrinker_obfuscate_def">تفعيل R8/ProGuard بيصغّر المشروع وبيعمل تشويش للكود بإعادة تسمية الفئات والدوال وقت البناء</string>
     <string name="code_shrinker_warning">استخدام R8/ProGuard فيه مخاطرة
 وفّر ملف قواعد مناسب عشان المشروع ميتعطلش</string>
     <string name="code_shrinker_generate_debug_files">إنشاء ملفات التصحيح</string>
@@ -277,7 +277,7 @@
 فرّغ شوية وجرّب تاني</string>
     <string name="design_library_firebase_dialog_description_confirm_uncheck_firebase">لو لغيت تفعيل Firebase DB هيتم حذف مكوّنات Firebase الحالية
 تحب تكمّل</string>
-    <string name="common_message_permission_storage">عشان نوصل للصور والملفات ادي Sketchware الصلاحية في الخطوة الجاية</string>
+    <string name="common_message_permission_storage">عشان نوصل للصور والملفات ادي Sketchware-Next الصلاحية في الخطوة الجاية</string>
     <string name="common_message_permission_storage1">الصلاحية مرفوضة
 اضغط الإعدادات واسمح بصلاحية التخزين
 من غيرها فيه مزايا مش هتشتغل</string>
@@ -306,10 +306,10 @@
     <string name="developer_tools_component_build_class">فئة البناء</string>
     <string name="developer_tools_component_type_class">فئة النوع</string>
     <string name="developer_tools_component_define_add_var">تعريف متغيرات إضافية</string>
-    <string name="design_library_material_3_description">تفعيل Material 3 بيضيف أحدث مبادئ Material You لتطبيقك بشكل أحدث وأحلى</string>
+    <string name="design_library_material_3_description">تفعيل Material 3 بيخلي التطبيق يمشي على أحدث مبادئ Material You بمظهر أقرب لتصميم Google الحالي</string>
     <string name="design_library_material_3_theme_mode_description">وضع الثيم بيخصّص شكل التطبيق
 اختار DayNight عشان يتكيّف مع وضع النظام</string>
-    <string name="design_library_dynamic_colors_description">الألوان الديناميكية بتخلي ألوان التطبيق تتكيّف مع تفضيلات النظام بشكل شخصي ومتناسق</string>
+    <string name="design_library_dynamic_colors_description">الألوان الديناميكية بتخلي ألوان التطبيق تمشي مع ألوان النظام اللي المستخدم مختارها</string>
     <string name="design_library_material_3_enable_warning">تفعيل المكتبة دي ممكن يأثر على تصميم التطبيق خصوصًا لو المشروع قديم</string>
     <string name="code_shrinker_configure_shrinker">اظبط R8/ProGuard بتعديل ملف القواعد
 الخطوة دي مهمة لأن الإعداد الغلط ممكن يعطّل المشروع</string>
