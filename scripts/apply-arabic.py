@@ -167,6 +167,13 @@ def main():
                 continue
             for pattern, replacement in patterns:
                 source = pattern.sub(replacement, source)
+        if source != original and 'R.string.' in source and 'import sketchware.next.R;' not in source:
+            lines = source.split('\n')
+            for i, line in enumerate(lines):
+                if line.startswith('import '):
+                    lines.insert(i, 'import sketchware.next.R;')
+                    break
+            source = '\n'.join(lines)
         if not is_ui and source != original and 'Helper.getResString' in source \
                 and 'import mod.hey.studios.util.Helper;' not in source:
             lines = source.split('\n')
