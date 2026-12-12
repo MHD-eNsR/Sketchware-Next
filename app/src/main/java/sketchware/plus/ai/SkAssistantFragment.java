@@ -2568,7 +2568,7 @@ public class SkAssistantFragment extends Fragment {
                     if (clipboard != null) {
                         ClipData clip = ClipData.newPlainText("Message", contentText);
                         clipboard.setPrimaryClip(clip);
-                        Toast.makeText(v.getContext(), getString(R.string.ui_copied_to_clipboard), Toast.LENGTH_SHORT).show();
+                        Toast.makeText(v.getContext(), Helper.getResString(R.string.ui_copied_to_clipboard), Toast.LENGTH_SHORT).show();
                     }
                     popupWindow.dismiss();
                 });
