@@ -92,7 +92,7 @@
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
                         android:layout_marginTop="4dp"
-                        android:text="1. Tap 'Start AI Bridge' below to generate your secure HTTPS MCP URL.\n2. For Gemini App: tap 'Connect Gemini', paste the URL in gemini.google.com → Connected Apps → Custom apps (or Developer Mode), and approve with your Access Token.\n3. For Claude, Cursor, Windsurf, or Gemini CLI: tap 'Copy JSON' or 'Connect Gemini' to copy your ready-to-use config."
+                        android:text="@string/ui_1_tap_start_ai_bridge_below_to_generate_your_sec"
                         android:textAppearance="?attr/textAppearanceBodySmall"
                         android:textColor="?attr/colorOnSecondaryContainer" />
                 </LinearLayout>
@@ -306,7 +306,7 @@
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
                         android:layout_marginTop="2dp"
-                        android:text="Every edit made by remote AI agents is recorded with full snapshots. You can undo any file change at any time."
+                        android:text="@string/ui_every_edit_made_by_remote_ai_agents_is_recorded_"
                         android:textAppearance="?attr/textAppearanceBodySmall"
                         android:textColor="?attr/colorOnSurfaceVariant" />
 

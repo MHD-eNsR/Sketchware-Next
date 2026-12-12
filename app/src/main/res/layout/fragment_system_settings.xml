@@ -18,7 +18,7 @@
             android:layout_marginHorizontal="24dp"
             android:layout_marginTop="16dp"
             android:layout_marginBottom="8dp"
-            android:text="General Settings"
+            android:text="@string/ui_general_settings"
             android:textAppearance="?attr/textAppearanceTitleMedium"
             android:textColor="?attr/colorPrimary" />
 
@@ -211,14 +211,14 @@
                     <TextView
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        android:text="Direct Java Code Editing"
+                        android:text="@string/ui_direct_java_code_editing"
                         android:textAppearance="?attr/textAppearanceBodyLargeEmphasized" />
 
                     <TextView
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:layout_marginTop="2dp"
-                        android:text="Enable direct Java text editing for logic blocks"
+                        android:text="@string/ui_enable_direct_java_text_editing_for_logic_blocks"
                         android:textAppearance="?attr/textAppearanceBodyMedium"
                         android:textColor="?attr/colorOnSurfaceVariant" />
                 </LinearLayout>
@@ -237,7 +237,7 @@
             android:layout_marginHorizontal="24dp"
             android:layout_marginTop="24dp"
             android:layout_marginBottom="8dp"
-            android:text="AI Features"
+            android:text="@string/ui_ai_features"
             android:textAppearance="?attr/textAppearanceTitleMedium"
             android:textColor="?attr/colorPrimary" />
 
@@ -386,7 +386,7 @@
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:layout_marginTop="2dp"
-                        android:text="Use individual API keys for Groq and Google Gemini"
+                        android:text="@string/ui_use_individual_api_keys_for_groq_and_google_gemi"
                         android:textAppearance="?attr/textAppearanceBodyMedium"
                         android:textColor="?attr/colorOnSurfaceVariant" />
                 </LinearLayout>
@@ -430,7 +430,7 @@
                     <TextView
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        android:text="Groq API Key"
+                        android:text="@string/ui_groq_api_key"
                         android:textAppearance="?attr/textAppearanceBodyLargeEmphasized" />
 
                     <TextView
@@ -483,7 +483,7 @@
                     <TextView
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        android:text="Google Gemini API Key"
+                        android:text="@string/ui_google_gemini_api_key"
                         android:textAppearance="?attr/textAppearanceBodyLargeEmphasized" />
 
                     <TextView
