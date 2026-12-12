@@ -143,9 +143,9 @@ public class FilePickerDialogFragment extends BottomSheetDialogFragment {
             btnSelect.setEnabled(count > 0);
             if (tvSelection != null) {
                 if (count == 0) {
-                    tvSelection.setText("Nothing selected");
+                    tvSelection.setText(getString(R.string.ui_nothing_selected));
                 } else if (count == 1) {
-                    tvSelection.setText("1 item selected");
+                    tvSelection.setText(getString(R.string.ui_1_item_selected));
                 } else {
                     tvSelection.setText(count + " items selected");
                 }
@@ -183,7 +183,7 @@ public class FilePickerDialogFragment extends BottomSheetDialogFragment {
                     "Size (Smallest first)"
             };
             new MaterialAlertDialogBuilder(ctx)
-                    .setTitle("Sort by")
+                    .setTitle(getString(R.string.ui_sort_by))
                     .setSingleChoiceItems(sortOptions, sortMode, (dialog, which) -> {
                         sortMode = which;
                         loadDirectory(currentDirectory);

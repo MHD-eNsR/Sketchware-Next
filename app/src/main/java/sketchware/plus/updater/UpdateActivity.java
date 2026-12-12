@@ -85,7 +85,7 @@ public class UpdateActivity extends BaseAppCompatActivity {
         action = findViewById(R.id.action);
         actionHint = findViewById(R.id.action_hint);
 
-        versionBig.setText("");
+        versionBig.setText(installedVersionName());
         versionCurrent.setText(installedVersionText());
         action.setOnClickListener(v -> startUpdate());
         stateAction.setOnClickListener(v -> load());
@@ -105,32 +105,38 @@ public class UpdateActivity extends BaseAppCompatActivity {
 
         switch (state) {
             case CHECKING:
+                headerLabel.setText(R.string.update_header_checking);
                 stateBlock.setVisibility(View.VISIBLE);
                 stateSpinner.setVisibility(View.VISIBLE);
                 stateTitle.setText(R.string.update_checking_title);
                 stateMessage.setText(R.string.update_checking_message);
                 break;
             case LATEST:
+                headerLabel.setText(R.string.update_header_current);
                 stateBlock.setVisibility(View.VISIBLE);
                 stateTitle.setText(R.string.update_status_latest);
                 stateMessage.setText(R.string.update_state_latest_message);
                 break;
             case NO_MANIFEST:
+                headerLabel.setText(R.string.update_header_current);
                 stateBlock.setVisibility(View.VISIBLE);
                 stateTitle.setText(R.string.update_status_latest);
                 stateMessage.setText(R.string.update_state_no_manifest_message);
                 break;
             case ERROR:
+                headerLabel.setText(R.string.update_header_failed);
                 stateBlock.setVisibility(View.VISIBLE);
                 stateTitle.setText(R.string.update_state_failed_title);
                 stateAction.setVisibility(View.VISIBLE);
                 break;
             case READY:
+                headerLabel.setText(R.string.update_header_ready);
                 stateBlock.setVisibility(View.VISIBLE);
                 stateTitle.setText(R.string.update_state_ready_title);
                 stateMessage.setText(R.string.update_state_ready_message);
                 break;
             case AVAILABLE:
+                headerLabel.setText(R.string.update_header_new);
                 updateBlock.setVisibility(View.VISIBLE);
                 ctaBar.setVisibility(View.VISIBLE);
                 progressBlock.setVisibility(View.GONE);
@@ -139,6 +145,7 @@ public class UpdateActivity extends BaseAppCompatActivity {
                 actionHint.setVisibility(View.VISIBLE);
                 break;
             case WORKING:
+                headerLabel.setText(R.string.update_header_new);
                 updateBlock.setVisibility(View.VISIBLE);
                 ctaBar.setVisibility(View.VISIBLE);
                 progressBlock.setVisibility(View.VISIBLE);
@@ -150,6 +157,7 @@ public class UpdateActivity extends BaseAppCompatActivity {
 
     private void showError(int messageId) {
         show(State.ERROR);
+        versionBig.setText(installedVersionName());
         stateMessage.setText(messageId);
     }
 
@@ -160,6 +168,7 @@ public class UpdateActivity extends BaseAppCompatActivity {
         UpdateManager.check(this, (update, failure) -> runOnUiThread(() -> {
             if (failure == UpdateManager.Failure.NO_MANIFEST) {
                 show(State.NO_MANIFEST);
+                versionBig.setText(installedVersionName());
                 return;
             }
             if (failure != UpdateManager.Failure.NONE) {
@@ -168,6 +177,7 @@ public class UpdateActivity extends BaseAppCompatActivity {
             }
             if (update == null) {
                 show(State.LATEST);
+                versionBig.setText(installedVersionName());
                 return;
             }
             info = update;
@@ -270,6 +280,14 @@ public class UpdateActivity extends BaseAppCompatActivity {
 
     private boolean isArabicUi() {
         return "ar".equals(getResources().getConfiguration().getLocales().get(0).getLanguage());
+    }
+
+    private String installedVersionName() {
+        try {
+            return getPackageManager().getPackageInfo(getPackageName(), 0).versionName;
+        } catch (Exception e) {
+            return "";
+        }
     }
 
     private String installedVersionText() {

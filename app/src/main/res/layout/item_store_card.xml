@@ -98,7 +98,7 @@
                 android:layout_height="wrap_content"
                 android:minHeight="36dp"
                 android:paddingHorizontal="16dp"
-                android:text="Install"
+                android:text="@string/ui_install"
                 android:textSize="13sp" />
         </LinearLayout>
 

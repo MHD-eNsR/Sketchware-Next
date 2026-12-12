@@ -303,10 +303,10 @@ public class ItemDetailActivity extends AppCompatActivity {
         input.setText(currentItem.getName() + " (2)");
 
         new MaterialAlertDialogBuilder(this)
-                .setTitle("Rename Item")
-                .setMessage("Enter a new name for this pack to avoid conflict:")
+                .setTitle(getString(R.string.ui_rename_item))
+                .setMessage(getString(R.string.ui_enter_a_new_name_for_this_pack_to_avoid_conflict))
                 .setView(input)
-                .setPositiveButton("Install", (dialog, which) -> {
+                .setPositiveButton(getString(R.string.ui_install),  (dialog, which) -> {
                     String newName = input.getText() != null ? input.getText().toString().trim() : "";
                     if (!newName.isEmpty()) {
                         currentItem.setName(newName);
@@ -446,7 +446,7 @@ public class ItemDetailActivity extends AppCompatActivity {
         } else if (currentItem.getId() != null) {
             repository.incrementDownloads(currentItem.getId());
         }
-        btnInstall.setText("Installed");
+        btnInstall.setText(getString(R.string.ui_installed));
         btnInstall.setEnabled(false);
         Snackbar.make(btnInstall, "Pack " + statusMessage + " successfully!", Snackbar.LENGTH_LONG).show();
     }

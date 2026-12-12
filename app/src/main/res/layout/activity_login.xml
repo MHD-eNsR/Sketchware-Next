@@ -17,7 +17,7 @@
             android:layout_width="match_parent"
             android:layout_height="?attr/actionBarSize"
             app:navigationIcon="@drawable/abc_ic_ab_back_material"
-            app:title="Store Account"
+            app:title="@string/ui_store_account"
             app:titleTextAppearance="?attr/textAppearanceTitleLarge" />
 
     </com.google.android.material.appbar.AppBarLayout>
@@ -40,7 +40,7 @@
                 android:layout_width="80dp"
                 android:layout_height="80dp"
                 android:layout_marginTop="32dp"
-                android:contentDescription="Store Account"
+                android:contentDescription="@string/ui_store_account"
                 android:src="@drawable/ic_person_white_96dp"
                 app:tint="@color/color_primary" />
 
@@ -49,7 +49,7 @@
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="20dp"
-                android:text="Welcome to Store"
+                android:text="@string/ui_welcome_to_store"
                 android:textAppearance="?attr/textAppearanceHeadlineMedium"
                 android:textStyle="bold" />
 
@@ -74,7 +74,7 @@
                     style="@style/Widget.Material3.Button.Icon"
                     android:layout_width="match_parent"
                     android:layout_height="56dp"
-                    android:text="Continue with Google"
+                    android:text="@string/ui_continue_with_google"
                     android:textSize="16sp"
                     app:icon="@drawable/ic_mtrl_firebase_google"
                     app:iconGravity="textStart"

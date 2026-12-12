@@ -192,7 +192,7 @@ public class AndroidManifestInjection extends BaseAppCompatActivity {
                 SketchwareUtil.toast(getString(R.string.ui_saved));
                 v.dismiss();
             } else {
-                activity_name_input.setError("Enter activity name");
+                activity_name_input.setError(getString(R.string.ui_enter_activity_name));
             }
         });
         dialog.setNegativeButton(Helper.getResString(R.string.common_word_cancel), null);
@@ -213,10 +213,10 @@ public class AndroidManifestInjection extends BaseAppCompatActivity {
         dialog.setPositiveButton(Helper.getResString(R.string.common_word_save), (v, which) -> {
             if (!Helper.getText(activity_name_input).trim().isEmpty()) {
                 addNewActivity(Helper.getText(activity_name_input));
-                SketchwareUtil.toast("New Activity added");
+                SketchwareUtil.toast(getString(R.string.ui_new_activity_added));
                 v.dismiss();
             } else {
-                activity_name_input.setError("Enter activity name");
+                activity_name_input.setError(getString(R.string.ui_enter_activity_name));
             }
         });
         dialog.setNegativeButton(Helper.getResString(R.string.common_word_cancel), null);
@@ -312,7 +312,7 @@ public class AndroidManifestInjection extends BaseAppCompatActivity {
         FileUtil.writeFile(path, getGson().toJson(data));
         refreshList();
         removeComponents(activity_name);
-        SketchwareUtil.toast("Activity removed");
+        SketchwareUtil.toast(getString(R.string.ui_activity_removed));
     }
 
     private void removeComponents(String str) {
@@ -333,7 +333,7 @@ public class AndroidManifestInjection extends BaseAppCompatActivity {
         setSupportActionBar(toolbar);
         getSupportActionBar().setDisplayShowTitleEnabled(true);
         getSupportActionBar().setDisplayHomeAsUpEnabled(true);
-        getSupportActionBar().setTitle("AndroidManifest Manager");
+        getSupportActionBar().setTitle(getString(R.string.ui_androidmanifest_manager));
         toolbar.setNavigationOnClickListener(view -> onBackPressed());
     }
 
@@ -351,13 +351,13 @@ public class AndroidManifestInjection extends BaseAppCompatActivity {
             showQuickManifestSourceDialog();
         } else if (title.equals("Restore generated manifest")) {
             new MaterialAlertDialogBuilder(this)
-                    .setTitle("Restore generated manifest?")
+                    .setTitle(getString(R.string.ui_restore_generated_manifest))
                     .setMessage("Remove all direct XML edits for this project? Sketchware will generate the manifest from your current project settings and injections.")
                     .setNegativeButton(R.string.common_word_cancel, null)
                     .setPositiveButton(getString(R.string.common_word_restore),  (d, which) -> {
                         try {
                             ManifestEdits.reset(sc_id);
-                            SketchwareUtil.toast("Restored generated manifest");
+                            SketchwareUtil.toast(getString(R.string.ui_restored_generated_manifest));
                         } catch (Exception e) {
                             SketchwareUtil.toastError(e.getMessage());
                         }

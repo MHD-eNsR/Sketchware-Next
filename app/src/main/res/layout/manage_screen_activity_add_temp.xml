@@ -240,7 +240,7 @@
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
                         android:layout_marginLeft="8dp"
-                        android:text="Type"
+                        android:text="@string/ui_type"
                         android:textColor="?colorPrimary" />
 
                     <HorizontalScrollView

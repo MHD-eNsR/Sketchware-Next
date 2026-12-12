@@ -101,7 +101,7 @@ shot "03-main-arabic"
 # the switch only counts if the screen really is Arabic
 adb shell uiautomator dump /sdcard/ui-ar.xml >/dev/null 2>&1
 adb pull /sdcard/ui-ar.xml "$OUT/ui-ar-check.xml" >/dev/null 2>&1
-if ! grep -qE '[\x{0600}-\x{06FF}]' "$OUT/ui-ar-check.xml" 2>/dev/null; then
+if ! python3 scripts/smoke-has-arabic.py "$OUT/ui-ar-check.xml"; then
   say "the app is still not in Arabic, switching the device locale instead"
   adb shell "setprop persist.sys.locale ar-EG" >/dev/null 2>&1
   adb shell "setprop ctl.restart zygote" >/dev/null 2>&1 || adb shell "stop; start" >/dev/null 2>&1
@@ -111,6 +111,15 @@ if ! grep -qE '[\x{0600}-\x{06FF}]' "$OUT/ui-ar-check.xml" 2>/dev/null; then
   wait_for_activity 15
   dismiss
   shot "03-main-arabic"
+fi
+
+# an English render is not an Arabic check: the captured screen must contain Arabic glyphs
+adb shell uiautomator dump /sdcard/ui-verify.xml >/dev/null 2>&1
+adb pull /sdcard/ui-verify.xml "$OUT/ui-verify.xml" >/dev/null 2>&1
+if python3 scripts/smoke-has-arabic.py "$OUT/ui-verify.xml"; then
+  say "the screen is in Arabic"
+else
+  fail "the screen shows no Arabic text - the language switch did not take effect"
 fi
 
 

@@ -62,7 +62,7 @@
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
                             android:layout_marginStart="12dp"
-                            android:text="What is AI Remote Bridge?"
+                            android:text="@string/ui_what_is_ai_remote_bridge"
                             android:textAppearance="?attr/textAppearanceTitleMedium"
                             android:textColor="?attr/colorOnSecondaryContainer" />
                     </LinearLayout>
@@ -84,7 +84,7 @@
                     <TextView
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
-                        android:text="3-Step Setup Guide:"
+                        android:text="@string/ui_3_step_setup_guide"
                         android:textAppearance="?attr/textAppearanceLabelLarge"
                         android:textColor="?attr/colorOnSecondaryContainer" />
 
@@ -129,7 +129,7 @@
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
                             android:layout_marginStart="12dp"
-                            android:text="Server Connection"
+                            android:text="@string/ui_server_connection"
                             android:textAppearance="?attr/textAppearanceTitleMedium" />
                     </LinearLayout>
 
@@ -163,7 +163,7 @@
                             android:layout_height="wrap_content"
                             android:layout_marginEnd="6dp"
                             android:layout_weight="1"
-                            android:text="New URL"
+                            android:text="@string/ui_new_url"
                             app:icon="@drawable/ic_mtrl_refresh" />
 
                         <com.google.android.material.button.MaterialButton
@@ -172,7 +172,7 @@
                             android:layout_width="0dp"
                             android:layout_height="wrap_content"
                             android:layout_weight="1"
-                            android:text="Token Settings"
+                            android:text="@string/ui_token_settings"
                             app:icon="@drawable/ic_mtrl_key" />
                     </LinearLayout>
                 </LinearLayout>
@@ -196,7 +196,7 @@
                     <TextView
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
-                        android:text="Quick AI Integration"
+                        android:text="@string/ui_quick_ai_integration"
                         android:textAppearance="?attr/textAppearanceTitleSmall"
                         android:textColor="?attr/colorOnSurfaceVariant" />
 
@@ -223,7 +223,7 @@
                             android:layout_weight="1"
                             android:paddingHorizontal="4dp"
                             android:singleLine="true"
-                            android:text="Copy URL" />
+                            android:text="@string/ui_copy_url" />
 
                         <com.google.android.material.button.MaterialButton
                             android:id="@+id/btn_copy_key"
@@ -234,7 +234,7 @@
                             android:layout_weight="1"
                             android:paddingHorizontal="4dp"
                             android:singleLine="true"
-                            android:text="Copy Token" />
+                            android:text="@string/ui_copy_token" />
 
                         <com.google.android.material.button.MaterialButton
                             android:id="@+id/btn_copy_config"
@@ -244,7 +244,7 @@
                             android:layout_weight="1"
                             android:paddingHorizontal="4dp"
                             android:singleLine="true"
-                            android:text="Copy JSON"
+                            android:text="@string/ui_copy_json"
                             app:icon="@drawable/ic_mtrl_copy" />
                     </LinearLayout>
 
@@ -254,7 +254,7 @@
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
                         android:layout_marginTop="8dp"
-                        android:text="Connect Gemini (App / CLI)"
+                        android:text="@string/ui_connect_gemini_app_cli"
                         app:icon="@drawable/ic_mcp_server" />
                 </LinearLayout>
             </com.google.android.material.card.MaterialCardView>
@@ -299,7 +299,7 @@
                             style="@style/Widget.Material3.Button.TextButton"
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
-                            android:text="Clear Log" />
+                            android:text="@string/ui_clear_log" />
                     </LinearLayout>
 
                     <TextView
