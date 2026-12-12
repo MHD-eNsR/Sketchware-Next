@@ -44,6 +44,7 @@ public class SketchApplication extends Application {
             }
         });
         super.onCreate();
+        sketchware.plus.utility.LanguageManager.apply(this);
         ThemeManager.applyTheme(this, ThemeManager.getCurrentTheme(this));
         // Debug logs from a running project land here even when the Logcat Reader screen is closed.
         sketchware.plus.logcat.LogcatCollector.get().start(this);

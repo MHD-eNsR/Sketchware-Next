@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Arabic UI copy, written the way an Egyptian developer would write it. No commas, no full stops. -->
+<resources>
+    <string name="common_word_cancel">إلغاء</string>
+    <string name="common_word_save">حفظ</string>
+    <string name="common_word_delete">حذف</string>
+    <string name="cancel">إلغاء</string>
+    <string name="common_word_ok">تمام</string>
+    <string name="common_word_select">اختار</string>
+    <string name="common_word_yes">أيوه</string>
+    <string name="common_word_no">لأ</string>
+    <string name="common_word_warning">تحذير</string>
+    <string name="common_word_add">إضافة</string>
+    <string name="common_word_import">استيراد</string>
+    <string name="common_word_reset">رجّع الافتراضي</string>
+    <string name="common_word_choose">اختار</string>
+    <string name="common_word_exit">خروج</string>
+    <string name="common_word_settings">الإعدادات</string>
+    <string name="common_word_next">التالي</string>
+    <string name="common_word_prev">السابق</string>
+    <string name="common_word_remove">شيل</string>
+    <string name="common_word_continue">كمّل</string>
+    <string name="common_word_create">إنشاء</string>
+    <string name="common_word_export">تصدير</string>
+    <string name="common_word_saved">اتحفظ</string>
+    <string name="common_word_preview">معاينة</string>
+    <string name="common_word_new">جديد</string>
+    <string name="common_word_download">تنزيل</string>
+    <string name="common_word_copy">نسخ</string>
+    <string name="common_message_confirm">متأكد</string>
+    <string name="common_message_loading">بيتحمّل</string>
+    <string name="common_message_progress">بيتنفّذ</string>
+    <string name="common_message_check_network">اتأكد من اتصال الإنترنت</string>
+    <string name="common_message_name_unavailable">الاسم ده مش متاح</string>
+    <string name="common_message_complete_delete">اتحذف</string>
+    <string name="common_message_complete_save">اتحفظ</string>
+    <string name="common_error_an_error_occurred">حصل خطأ</string>
+    <string name="common_error_failed_to_save">الحفظ فشل</string>
+    <string name="common_error_activity_not_found">الشاشة مش موجودة</string>
+    <string name="design_actionbar_title_manager_image">مدير الصور</string>
+    <string name="design_actionbar_title_manager_font">مدير الخطوط</string>
+    <string name="design_actionbar_title_manager_view">مدير الشاشات</string>
+    <string name="design_actionbar_title_manager_resources">محرر الموارد</string>
+    <string name="design_drawer_menu_title_logcat_reader">مدير سجلات Logcat</string>
+    <string name="design_drawer_menu_title_collection">مدير المجموعات</string>
+    <string name="assets_manager_title">مدير الأصول</string>
+    <string name="mcp_manager_title">جسر الذكاء الاصطناعي (MCP)</string>
+    <string name="about_title">عن Sketchware-Next</string>
+    <string name="about_changelog_title">سجل التغييرات</string>
+    <string name="about_team_title">الفريق</string>
+    <string name="main_drawer_title_system_settings">إعدادات النظام</string>
+    <string name="myprojects_list_menu_title_create_a_new_project">مشروع جديد</string>
+    <string name="search_header">بحث…</string>
+    <string name="common_word_step">الخطوة %d</string>
+</resources>

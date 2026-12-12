@@ -114,6 +114,9 @@ public class AppSettings extends BaseAppCompatActivity {
         generalCategory.addLibraryItem(createPreference(R.drawable.ic_mtrl_apk_document, "Sign an APK file with testkey", "Sign an already existing APK file with testkey and signature schemes up to V4", v -> signApkFileDialog()), true);
         generalCategory.addLibraryItem(createPreference(R.drawable.ic_mtrl_settings, Helper.getResString(R.string.main_drawer_title_system_settings), "Auto-save and vibrations", new ActivityLauncher(new Intent(getApplicationContext(), SystemSettingActivity.class))), false);
 
+        generalCategory.addLibraryItem(createPreference(R.drawable.ic_mtrl_settings, "Language", "Arabic, English, or the system language", v -> showLanguageDialog()), true);
+        generalCategory.addLibraryItem(createPreference(R.drawable.ic_mtrl_apk_document, "Check for updates", "See what is new and update the app", new ActivityLauncher(new Intent(getApplicationContext(), sketchware.plus.updater.UpdateActivity.class))), true);
+
         preferences.forEach(content::addView);
     }
 
@@ -322,5 +325,24 @@ public class AppSettings extends BaseAppCompatActivity {
             }
             startActivity(launchIntent);
         }
+    }
+
+    private void showLanguageDialog() {
+        String[] labels = {"System language", "العربية", "English"};
+        String[] values = {sketchware.plus.utility.LanguageManager.SYSTEM,
+                sketchware.plus.utility.LanguageManager.ARABIC,
+                sketchware.plus.utility.LanguageManager.ENGLISH};
+        String current = sketchware.plus.utility.LanguageManager.get(this);
+        int checked = 0;
+        for (int i = 0; i < values.length; i++) if (values[i].equals(current)) checked = i;
+        new com.google.android.material.dialog.MaterialAlertDialogBuilder(this)
+                .setTitle("Language")
+                .setSingleChoiceItems(labels, checked, (dialog, which) -> {
+                    sketchware.plus.utility.LanguageManager.set(this, values[which]);
+                    dialog.dismiss();
+                    recreate();
+                })
+                .setNegativeButton(Helper.getResString(R.string.common_word_cancel), null)
+                .show();
     }
 }
