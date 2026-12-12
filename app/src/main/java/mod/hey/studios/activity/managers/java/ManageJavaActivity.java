@@ -181,7 +181,7 @@ public class ManageJavaActivity extends BaseAppCompatActivity {
         var dialog = new MaterialAlertDialogBuilder(this)
                 .setView(dialogBinding.getRoot())
                 .setTitle(R.string.ui_create_new)
-                .setMessage("File extension will be added automatically based on the file type you select")
+                .setMessage(getString(R.string.ui_file_extension_will_be_added_automatically_based))
                 .setNegativeButton(getString(R.string.common_word_cancel),  (dialogInterface, i) -> dialogInterface.dismiss())
                 .setPositiveButton(getString(R.string.common_word_create),  null)
                 .create();

@@ -278,7 +278,7 @@ public class ExcludeBuiltInLibrariesActivity extends BaseAppCompatActivity {
         MaterialAlertDialogBuilder dialog = new MaterialAlertDialogBuilder(this);
         dialog.setIcon(R.drawable.rollback_96);
         dialog.setTitle(Helper.getResString(R.string.common_word_reset));
-        dialog.setMessage("Reset excluded built-in libraries? This action cannot be undone.");
+        dialog.setMessage(getString(R.string.ui_reset_excluded_built_in_libraries_this_action_ca));
         dialog.setPositiveButton(Helper.getResString(R.string.common_word_reset), (v, which) -> {
             saveConfig(sc_id, false, Collections.emptyList());
             binding.libSwitch.setChecked(false);

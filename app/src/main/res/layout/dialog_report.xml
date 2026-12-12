@@ -17,7 +17,7 @@
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:layout_marginTop="4dp"
-        android:text="Help us maintain quality by reporting harmful, stolen, or broken packs."
+        android:text="@string/ui_help_us_maintain_quality_by_reporting_harmful_st"
         android:textAppearance="?attr/textAppearanceBodyMedium"
         android:textColor="?attr/colorOnSurfaceVariant" />
 

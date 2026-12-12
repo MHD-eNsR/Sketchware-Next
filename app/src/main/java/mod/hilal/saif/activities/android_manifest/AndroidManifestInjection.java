@@ -352,7 +352,7 @@ public class AndroidManifestInjection extends BaseAppCompatActivity {
         } else if (title.equals("Restore generated manifest")) {
             new MaterialAlertDialogBuilder(this)
                     .setTitle(getString(R.string.ui_restore_generated_manifest))
-                    .setMessage("Remove all direct XML edits for this project? Sketchware will generate the manifest from your current project settings and injections.")
+                    .setMessage(getString(R.string.ui_remove_all_direct_xml_edits_for_this_project_ske))
                     .setNegativeButton(R.string.common_word_cancel, null)
                     .setPositiveButton(getString(R.string.common_word_restore),  (d, which) -> {
                         try {

@@ -100,7 +100,7 @@
                         android:layout_height="wrap_content"
                         android:layout_marginTop="8dp"
                         android:gravity="center"
-                        android:text="Enable this feature if disabled, and tap a floating action button to select and exclude built-in library."
+                        android:text="@string/ui_enable_this_feature_if_disabled_and_tap_a_floati"
                         android:textAppearance="?attr/textAppearanceBodyMedium"
                         android:textColor="?attr/colorOnSurfaceVariant" />
                 </LinearLayout>
@@ -149,7 +149,7 @@
                         android:layout_marginTop="16dp"
                         android:drawablePadding="12dp"
                         android:paddingEnd="16dp"
-                        android:text="This might break your project if you don't know what you're doing!"
+                        android:text="@string/ui_this_might_break_your_project_if_you_don_t_know_"
                         android:textColor="?attr/colorError"
                         app:drawableStartCompat="@drawable/ic_mtrl_warning"
                         app:drawableTint="?attr/colorError" />

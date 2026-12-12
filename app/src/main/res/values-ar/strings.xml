@@ -1586,4 +1586,42 @@ Sketchware-Next يقدر يعمله %1$s</string>
     <string name="ui_widget_component_name">اسم الويدجت أو المكوّن</string>
     <string name="ui_icon">الأيقونة</string>
     <string name="ui_spec_variable_name">الوصف (### = اسم المتغير)</string>
+    <string name="ui_sign_in_with_your_google_account_to_upload_manag">سجّل دخول بحساب Google عشان ترفع وتدير وتشارك بلوكات ومكوّنات مخصصة</string>
+    <string name="ui_either_enter_a_hex_color_code_or_pick_a_color_fr">اكتب كود اللون HEX أو اختار لون من اللي تحت</string>
+    <string name="ui_remove_all_direct_xml_edits_for_this_project_ske">تشيل كل تعديلات XML المباشرة للمشروع ده؟ سكتشوير هيعمل المانيفست من إعدادات المشروع والحقن الحالية</string>
+    <string name="ui_bridge_is_offline_tap_start_ai_bridge_first_to_g">الجسر مقفول. اضغط \'شغّل جسر الذكاء الاصطناعي\' الأول عشان نطلع لينك HTTPS لـ Gemini</string>
+    <string name="ui_1_open_gemini_google_com_settings_connected_apps">١. افتح gemini.google.com ← الإعدادات ← التطبيقات المربوطة ← تطبيقات مخصصة ← ضيف تطبيق مخصص (أو gemini.google.com/devmode ← إنشاء جديد).
+٢. الصق لينك سيرفر MCP واضغط Next. OAuth 2.1 بيتسجل تلقائي أو افتح الخيارات المتقدمة والصق معرّف العميل والتوكن.
+٣. في شاشة موافقة Sketchware-Next الصق التوكن واضغط اسمح واربط.
+٤. في أي شات Gemini ويب أو موبايل اكتب @ واختار Sketchware-Next.</string>
+    <string name="ui_the_access_token_authenticates_your_ai_assistant">التوكن بيسجّل دخول مساعدك (Gemini وClaude وCursor وWindsurf). لو غيّرته أو عملت واحد جديد الجلسات المفتوحة هتتقفل</string>
+    <string name="ui_help_us_maintain_quality_by_reporting_harmful_st">ساعدنا نحافظ على الجودة وبلّغ عن الحزم الضارة أو المسروقة أو البايظة</string>
+    <string name="ui_no_snapshots_available_for_this_project_yet_nena">مفيش نسخ للمشروع ده لسه.
+شغّل النسخ السريع من فوق أو اضغط خد نسخة</string>
+    <string name="ui_are_you_sure_you_want_to_delete_all_snapshots_fo">متأكد إنك عايز تمسح كل نسخ المشروع؟ ده ما ينفعش يترجع</string>
+    <string name="ui_enable_this_feature_if_disabled_and_tap_a_floati">شغّل الخاصية لو مقفولة واضغط الزر العائم عشان تختار مكتبة مدمجة تستثنيها</string>
+    <string name="ui_this_might_break_your_project_if_you_don_t_know_">ده ممكن يبوّظ مشروعك لو مش عارف بتعمل إيه!</string>
+    <string name="ui_reset_excluded_built_in_libraries_this_action_ca">ترجّع المكتبات المدمجة المستثناة؟ ده ما ينفعش يترجع</string>
+    <string name="ui_configure_firebase_settings_first_either_by_impo">ظبط إعدادات Firebase الأول يا إما باستيراد google-services.json أو </string>
+    <string name="ui_custom_view_can_be_used_to_change_the_way_items_">الويدجت المخصص بيغيّر شكل العناصر جوه الـListView أو الـSpinner</string>
+    <string name="ui_this_block_menu_was_initially_used_to_parse_reso">القائمة دي كانت بتستخدم لقراءة قيم الموارد لكن كانت تقيلة على الجهاز واتشالت. استخدم محرر الكود بدالها</string>
+    <string name="ui_file_extension_will_be_added_automatically_based">امتداد الملف هيتضاف تلقائي حسب النوع اللي بتختاره</string>
+    <string name="ui_only_use_letters_a_za_z_numbers_and_special_char">استخدم حروف إنجليزي وأرقام ورموز زي (_) بس</string>
+    <string name="ui_access_modifier_can_only_set_one_of_public_prote">تقدر تحدد واحد بس: public أو protected أو private</string>
+    <string name="ui_don_t_forget_to_enable_d8_to_be_able_to_compile_">ما تنساش تشغّل D8 عشان تقدر تبني كود Java 8 أو أحدث</string>
+    <string name="ui_note_that_this_option_may_cause_issues_if_reques">الخيار ده ممكن يعمل مشاكل لو مستخدم مكوّن RequestNetwork</string>
+    <string name="ui_this_will_reset_all_modified_project_files_back__2">ده هيرجّع كل ملفات المشروع لآخر كوميت. أي شغل ما اتعملوش كوميت هيضيع خالص</string>
+    <string name="ui_a_pull_request_pr_proposed_code_changes_from_a_b_2">طلب الدمج هو تغييرات كود من فرع للمشروع الأساسي. زمايلك يقدروا يراجعوا ويعلّقوا ويدمجوا بأمان</string>
+    <string name="ui_no_github_repository_linked_please_initialize_gi_2">مفيش ريبو GitHub مربوط. ظبط Git واربط لينك ريموت عشان تشوف طلبات الدمج</string>
+    <string name="ui_enter_the_project_url_and_anon_key_from_your_sup">اكتب لينك المشروع ومفتاح anon من لوحة Supabase </string>
+    <string name="ui_project_url_must_look_like_https_your_project_su">لينك المشروع لازم يكون زي https://your-project.supabase.co</string>
+    <string name="ui_directory_inside_internal_storage_e_g_sketchware">مجلد جوه التخزين الداخلي (مثال: .sketchware/backups)</string>
+    <string name="ui_failed_to_parse_androidmanifest_attribute_inject">قراءة حقن خصائص AndroidManifest فشلت. السبب: </string>
+    <string name="ui_enable_this_feature_if_disabled_and_tap_the_floa">شغّل الخاصية لو مقفولة واضغط الزر العائم عشان تختار مكتبات مدمجة تضيفها</string>
+    <string name="ui_built_in_libraries_will_be_force_included_in_you">المكتبات المدمجة هتتضاف غصب على اعتماديات البناء</string>
+    <string name="ui_reset_included_built_in_libraries_this_action_ca">ترجّع المكتبات المدمجة المضافة؟ ده ما ينفعش يترجع</string>
+    <string name="ui_please_select_at_least_one_signature_scheme_v1_v">اختار نوع توقيع واحد على الأقل (V1 أو V2 أو V3)</string>
+    <string name="ui_are_you_sure_you_want_to_reset_all_permissions_t">متأكد إنك عايز ترجّع كل الصلاحيات؟ ده ما ينفعش يترجع!</string>
+    <string name="ui_illegalstateexception_circular_dependencies_cann">خطأ: ما ينفعش يكون فيه اعتماد دائري في RelativeLayout</string>
+    <string name="ui_sketchware_folder_cleaning_apk_download_cache_do">مجلد .sketchware: بنمسح كاش تنزيل الـAPK (download/apk/)…</string>
 </resources>

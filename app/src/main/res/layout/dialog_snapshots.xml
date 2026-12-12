@@ -104,7 +104,7 @@
             android:layout_height="wrap_content"
             android:layout_gravity="center"
             android:gravity="center"
-            android:text="No snapshots available for this project yet.\nEnable Super Snapshot above or tap Take Snapshot."
+            android:text="@string/ui_no_snapshots_available_for_this_project_yet_nena"
             android:textAppearance="?attr/textAppearanceBodyMedium"
             android:textColor="?attr/colorOnSurfaceVariant"
             android:visibility="gone" />

@@ -1,5 +1,6 @@
 package sketchware.plus.lib.validator;
 
+import mod.hey.studios.util.Helper;
 import android.content.Context;
 
 import com.google.android.material.textfield.TextInputLayout;
@@ -26,7 +27,7 @@ public class VersionNamePostfixValidator extends MB {
             b.setError("Spaces aren't allowed to prevent crashes");
             d = false;
         } else {
-            b.setError("Only use letters (a-zA-Z), numbers and Special characters (_)");
+            b.setError(Helper.getResString(R.string.ui_only_use_letters_a_za_z_numbers_and_special_char));
             d = false;
         }
     }

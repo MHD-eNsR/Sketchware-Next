@@ -209,7 +209,7 @@ public class PropertyAttributesItem extends LinearLayout implements View.OnClick
                                                         valueChangeListener.a(key, value);
                                                     adapter.submitList(new ArrayList<>(value.keySet()));
                                                 } else {
-                                                    SketchwareUtil.toastError("IllegalStateException : Circular dependencies cannot exist in RelativeLayout");
+                                                    SketchwareUtil.toastError(Helper.getResString(R.string.ui_illegalstateexception_circular_dependencies_cann));
                                                 }
                                             })
                                             .setNegativeButton(Helper.getResString(R.string.common_word_cancel),  (d2, which) -> d.dismiss())

@@ -185,7 +185,7 @@ public class IncludeBuiltInLibrariesActivity extends BaseAppCompatActivity {
                 tv1.setText("No included built-in libraries found");
             }
             if (noContentLayout.getChildAt(1) instanceof TextView tv2) {
-                tv2.setText("Enable this feature if disabled, and tap the floating action button to select built-in libraries to include.");
+                tv2.setText(getString(R.string.ui_enable_this_feature_if_disabled_and_tap_the_floa));
             }
         }
 
@@ -194,7 +194,7 @@ public class IncludeBuiltInLibrariesActivity extends BaseAppCompatActivity {
         ViewGroup actualContentLayout = binding.actualContent;
         View lastChild = actualContentLayout.getChildAt(actualContentLayout.getChildCount() - 1);
         if (lastChild instanceof TextView warningTv) {
-            warningTv.setText("Built-in libraries will be force-included in your project build dependencies.");
+            warningTv.setText(getString(R.string.ui_built_in_libraries_will_be_force_included_in_you));
         }
 
         binding.excludeLibrary.setOnClickListener(v -> showSelectBuiltInLibrariesDialog());
@@ -301,7 +301,7 @@ public class IncludeBuiltInLibrariesActivity extends BaseAppCompatActivity {
         MaterialAlertDialogBuilder dialog = new MaterialAlertDialogBuilder(this);
         dialog.setIcon(R.drawable.rollback_96);
         dialog.setTitle(Helper.getResString(R.string.common_word_reset));
-        dialog.setMessage("Reset included built-in libraries? This action cannot be undone.");
+        dialog.setMessage(getString(R.string.ui_reset_included_built_in_libraries_this_action_ca));
         dialog.setPositiveButton(Helper.getResString(R.string.common_word_reset), (v, which) -> {
             saveConfig(sc_id, false, Collections.emptyList());
             binding.libSwitch.setChecked(false);

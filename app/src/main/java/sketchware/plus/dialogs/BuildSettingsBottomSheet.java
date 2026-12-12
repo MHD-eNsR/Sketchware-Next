@@ -78,7 +78,7 @@ public class BuildSettingsBottomSheet extends BottomSheetDialogFragment {
 
     public static void handleJavaVersionChange(String choice) {
         if (!choice.equals(SETTING_JAVA_VERSION_1_7)) {
-            SketchwareUtil.toast("Don't forget to enable D8 to be able to compile Java 8+ code");
+            SketchwareUtil.toast(getString(R.string.ui_don_t_forget_to_enable_d8_to_be_able_to_compile_));
         }
     }
 
@@ -244,7 +244,7 @@ public class BuildSettingsBottomSheet extends BottomSheetDialogFragment {
         checkBox.setOnCheckedChangeListener((buttonView, isChecked) -> {
             if (isChecked) {
                 if (key.equals(SETTING_NO_HTTP_LEGACY)) {
-                    SketchwareUtil.toast("Note that this option may cause issues if RequestNetwork component is used");
+                    SketchwareUtil.toast(getString(R.string.ui_note_that_this_option_may_cause_issues_if_reques));
                 }
             }
         });

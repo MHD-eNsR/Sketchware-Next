@@ -55,7 +55,7 @@ public class GitPullRequestDialog {
         innerInfo.addView(tvTitleInfo);
 
         TextView tvDescInfo = new TextView(context);
-        tvDescInfo.setText("A Pull Request (PR) proposed code changes from a branch to the main project repository. Teammates can review, comment, and merge updates safely.");
+        tvDescInfo.setText(Helper.getResString(R.string.ui_a_pull_request_pr_proposed_code_changes_from_a_b_2));
         tvDescInfo.setTextSize(12);
         tvDescInfo.setPadding(0, 6, 0, 0);
         innerInfo.addView(tvDescInfo);
@@ -65,7 +65,7 @@ public class GitPullRequestDialog {
 
         if (ownerAndRepo == null || ownerAndRepo.length < 2) {
             TextView tvError = new TextView(context);
-            tvError.setText("No GitHub repository linked. Please initialize Git and connect a remote URL to view Pull Requests.");
+            tvError.setText(Helper.getResString(R.string.ui_no_github_repository_linked_please_initialize_gi_2));
             tvError.setPadding(0, 16, 0, 16);
             layout.addView(tvError);
 

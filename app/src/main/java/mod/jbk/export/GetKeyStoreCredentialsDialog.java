@@ -120,7 +120,7 @@ public class GetKeyStoreCredentialsDialog {
         }
 
         if (!binding.cbV1.isChecked() && !binding.cbV2.isChecked() && !binding.cbV3.isChecked()) {
-            SketchwareUtil.toastError("Please select at least one signature scheme (V1, V2, or V3)");
+            SketchwareUtil.toastError(Helper.getResString(R.string.ui_please_select_at_least_one_signature_scheme_v1_v));
             isValid = false;
         }
 

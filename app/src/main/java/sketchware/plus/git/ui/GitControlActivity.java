@@ -864,7 +864,7 @@ public class GitControlActivity extends AppCompatActivity {
     private void doResetHard() {
         new MaterialAlertDialogBuilder(GitControlActivity.this)
                 .setTitle(R.string.ui_discard_all_uncommitted_changes)
-                .setMessage("This will reset all modified project files back to the last commit. All uncommitted work will be permanently discarded.")
+                .setMessage(getString(R.string.ui_this_will_reset_all_modified_project_files_back__2))
                 .setPositiveButton(getString(R.string.ui_discard_changes),  (d, w) -> {
                     LinearLayout layout = new LinearLayout(GitControlActivity.this);
                     layout.setOrientation(LinearLayout.VERTICAL);

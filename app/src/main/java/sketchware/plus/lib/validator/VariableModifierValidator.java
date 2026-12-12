@@ -1,5 +1,6 @@
 package sketchware.plus.lib.validator;
 
+import mod.hey.studios.util.Helper;
 import android.content.Context;
 
 import com.google.android.material.textfield.TextInputLayout;
@@ -47,7 +48,7 @@ public class VariableModifierValidator extends MB {
             }
             if (isAccessModifier(word)) {
                 if (hasAccessModifier) {
-                    b.setError("Access modifier can only set one of public / protected / private");
+                    b.setError(Helper.getResString(R.string.ui_access_modifier_can_only_set_one_of_public_prote));
                     d = false;
                     return;
                 }

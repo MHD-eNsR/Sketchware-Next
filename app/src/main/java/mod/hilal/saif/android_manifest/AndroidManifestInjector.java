@@ -75,7 +75,7 @@ public class AndroidManifestInjector {
             }
 
             attributes = new ArrayList<>();
-            SketchwareUtil.toastError("Failed to parse AndroidManifest attribute injections; Reason: " + errorMessage);
+            SketchwareUtil.toastError(Helper.getResString(R.string.ui_failed_to_parse_androidmanifest_attribute_inject) + errorMessage);
         }
 
         return attributes;

@@ -272,7 +272,7 @@ public class SystemInfoActivity extends BaseAppCompatActivity {
 
                     // 2. Clean .sketchware/download/apk/
                     runOnUiThread(() -> {
-                        if (sketchwareStats != null) sketchwareStats.setText(".sketchware Folder: Cleaning APK download cache (download/apk/)...");
+                        if (sketchwareStats != null) sketchwareStats.setText(getString(R.string.ui_sketchware_folder_cleaning_apk_download_cache_do));
                     });
                     File apkDir = new File(new File(sketchwareDir, "download"), "apk");
                     deleteRecursive(apkDir);

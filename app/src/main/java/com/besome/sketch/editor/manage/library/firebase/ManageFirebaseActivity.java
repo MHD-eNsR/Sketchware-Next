@@ -169,7 +169,7 @@ public class ManageFirebaseActivity extends BaseAppCompatActivity implements Vie
                     firebaseLibraryBean.useYn = "Y";
                 }
             } else {
-                SketchwareUtil.toast("Configure Firebase settings first, either by importing google-services.json, " +
+                SketchwareUtil.toast(getString(R.string.ui_configure_firebase_settings_first_either_by_impo) +
                         "or by manually entering the project's details.", Toast.LENGTH_LONG);
             }
         }

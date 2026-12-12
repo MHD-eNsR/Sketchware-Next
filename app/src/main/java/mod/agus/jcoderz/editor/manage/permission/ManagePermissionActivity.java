@@ -111,7 +111,7 @@ public class ManagePermissionActivity extends BaseAppCompatActivity {
             if (item.getItemId() == R.id.action_reset) {
                 new MaterialAlertDialogBuilder(this)
                         .setTitle("Reset permissions")
-                        .setMessage("Are you sure you want to reset all permissions? This cannot be undone!")
+                        .setMessage(getString(R.string.ui_are_you_sure_you_want_to_reset_all_permissions_t))
                         .setPositiveButton(getString(R.string.common_word_reset),  (dialog, which) -> {
                             FileUtil.writeFile(new FilePathUtil().getPathPermission(numProj), "[]");
                             //As FileResConfig only refreshes permissions during <init>()V, this is required.

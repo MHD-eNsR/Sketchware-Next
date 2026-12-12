@@ -54,8 +54,7 @@ public class SupabaseSetupActivity extends BaseAppCompatActivity {
                 ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT));
 
         TextView hint = new TextView(this);
-        hint.setText("Enter the project URL and anon key from your Supabase dashboard. "
-                + "They are saved with this project and used by the generated app.");
+        hint.setText(getString(R.string.ui_enter_the_project_url_and_anon_key_from_your_sup) + "They are saved with this project and used by the generated app.");
         hint.setPadding(0, pad / 2, 0, pad);
         root.addView(hint);
 
@@ -100,7 +99,7 @@ public class SupabaseSetupActivity extends BaseAppCompatActivity {
         String key = keyInput.getText() != null ? keyInput.getText().toString().trim() : "";
 
         if (!url.isEmpty() && !SupabaseLibraryHandler.isValidUrl(url)) {
-            SketchwareUtil.toastError("Project URL must look like https://your-project.supabase.co");
+            SketchwareUtil.toastError(getString(R.string.ui_project_url_must_look_like_https_your_project_su));
             return;
         }
         if (!key.isEmpty() && !SupabaseLibraryHandler.isValidAnonKey(key)) {

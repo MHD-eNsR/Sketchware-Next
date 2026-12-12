@@ -145,7 +145,7 @@ public class SnapshotsDialog {
     private void confirmClearAll() {
         new MaterialAlertDialogBuilder(context)
                 .setTitle(Helper.getResString(R.string.ui_clear_all_snapshots))
-                .setMessage("Are you sure you want to delete all snapshots for this project? This cannot be undone.")
+                .setMessage(Helper.getResString(R.string.ui_are_you_sure_you_want_to_delete_all_snapshots_fo))
                 .setPositiveButton(Helper.getResString(R.string.ui_clear_all),  (d, which) -> {
                     progressLoading.setVisibility(View.VISIBLE);
                     manager.clearSnapshots(scId, new SnapshotManager.SnapshotCallback() {

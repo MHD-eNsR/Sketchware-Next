@@ -89,7 +89,7 @@
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:padding="12dp"
-                    android:text="Bridge is offline. Tap 'Start AI Bridge' first to generate your public HTTPS URL for Gemini."
+                    android:text="@string/ui_bridge_is_offline_tap_start_ai_bridge_first_to_g"
                     android:textAppearance="?attr/textAppearanceBodySmall"
                     android:textColor="?attr/colorOnErrorContainer" />
             </com.google.android.material.card.MaterialCardView>
