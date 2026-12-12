@@ -1,0 +1,116 @@
+#!/usr/bin/env bash
+# Device smoke test: installs the debug APK on a running emulator, launches the app, switches it to
+# Arabic through the app's own language preference, and captures the screens a person would look at.
+# Fails the job when the process crashes or logcat shows a FATAL EXCEPTION from our package.
+set -uo pipefail
+
+PKG="sketchware.next"
+OUT="artifacts"
+APK="$(ls -1 app/build/outputs/apk/debug/*.apk 2>/dev/null | head -1)"
+FAILED=0
+
+mkdir -p "$OUT"
+
+say() { echo "[smoke] $*"; }
+
+fail() {
+  echo "[smoke] FAIL: $*"
+  FAILED=1
+}
+
+shot() {
+  local name="$1"
+  adb exec-out screencap -p > "$OUT/$name.png" 2>/dev/null || fail "screenshot $name"
+  say "captured $name"
+}
+
+wait_for_activity() {
+  local seconds="$1"
+  sleep "$seconds"
+}
+
+# ---------------------------------------------------------------- device ready
+say "waiting for the device"
+adb wait-for-device
+for _ in $(seq 1 60); do
+  if [ "$(adb shell getprop sys.boot_completed 2>/dev/null | tr -d '\r')" = "1" ]; then break; fi
+  sleep 2
+done
+say "device is up: $(adb shell getprop ro.build.version.release | tr -d '\r')"
+
+adb root >/dev/null 2>&1 || say "adb root unavailable; falling back to shell user"
+adb wait-for-device
+
+if [ -z "$APK" ]; then
+  fail "no debug APK was built"
+  exit 1
+fi
+say "installing $APK"
+adb install -r -g "$APK" || { fail "install"; exit 1; }
+
+# ---------------------------------------------------------------- English launch
+adb logcat -c
+adb shell monkey -p "$PKG" -c android.intent.category.LAUNCHER 1 >/dev/null 2>&1
+wait_for_activity 15
+shot "01-main-english"
+
+# open the navigation drawer and capture it
+adb shell uiautomator dump /sdcard/ui.xml >/dev/null 2>&1
+adb pull /sdcard/ui.xml "$OUT/ui-main.xml" >/dev/null 2>&1
+TAP=$(python3 scripts/smoke-find.py "$OUT/ui-main.xml" "Navigate up" "Open navigation" "Menu" "Show navigation" 2>/dev/null)
+if [ -n "$TAP" ]; then
+  say "tapping the drawer handle at $TAP"
+  adb shell input tap $TAP
+  wait_for_activity 3
+  shot "02-drawer"
+else
+  say "no drawer handle found in the UI dump"
+fi
+
+# ---------------------------------------------------------------- Arabic
+say "switching the app to Arabic through its own preference"
+adb shell "mkdir -p /data/data/$PKG/shared_prefs" >/dev/null 2>&1
+adb shell "printf '%s' '<?xml version=\"1.0\" encoding=\"utf-8\" standalone=\"yes\" ?><map><string name=\"language\">ar</string></map>' > /data/data/$PKG/shared_prefs/app_language.xml" || fail "writing the language preference"
+adb shell "chown $(adb shell stat -c %u:%g /data/data/$PKG | tr -d '\r') /data/data/$PKG/shared_prefs/app_language.xml" >/dev/null 2>&1
+adb shell am force-stop "$PKG"
+sleep 2
+adb shell monkey -p "$PKG" -c android.intent.category.LAUNCHER 1 >/dev/null 2>&1
+wait_for_activity 15
+shot "03-main-arabic"
+
+adb shell uiautomator dump /sdcard/ui.xml >/dev/null 2>&1
+adb pull /sdcard/ui.xml "$OUT/ui-arabic.xml" >/dev/null 2>&1
+
+# ---------------------------------------------------------------- settings and update screens
+say "opening App Settings"
+adb shell am start -W -n "$PKG/mod.hilal.saif.activities.tools.AppSettings" >/dev/null 2>&1 || fail "AppSettings did not start"
+wait_for_activity 6
+shot "04-app-settings-arabic"
+
+say "opening the update screen"
+adb shell am start -W -n "$PKG/sketchware.plus.updater.UpdateActivity" >/dev/null 2>&1 || fail "UpdateActivity did not start"
+wait_for_activity 10
+shot "05-update-arabic"
+
+# ---------------------------------------------------------------- crash check
+adb logcat -d > "$OUT/logcat.txt" 2>/dev/null
+adb shell pidof "$PKG" > "$OUT/pid.txt" 2>/dev/null
+if [ ! -s "$OUT/pid.txt" ]; then
+  fail "the app process is not running at the end of the run"
+fi
+if grep -n "FATAL EXCEPTION" "$OUT/logcat.txt" > "$OUT/fatal.txt" 2>/dev/null; then
+  if grep -n "$PKG" "$OUT/fatal.txt" >/dev/null 2>&1 || \
+     awk '/FATAL EXCEPTION/{flag=1} flag&&NR<100000{print}' "$OUT/logcat.txt" | grep -q "$PKG"; then
+    fail "logcat shows a FATAL EXCEPTION for $PKG"
+    cat "$OUT/fatal.txt"
+  fi
+fi
+
+say "screenshots:"
+ls -l "$OUT"/*.png 2>/dev/null || true
+
+if [ "$FAILED" -ne 0 ]; then
+  echo "[smoke] smoke test failed"
+  exit 1
+fi
+echo "[smoke] smoke test passed"

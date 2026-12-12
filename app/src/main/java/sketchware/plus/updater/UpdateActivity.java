@@ -276,7 +276,7 @@ public class UpdateActivity extends BaseAppCompatActivity {
         try {
             PackageInfo packageInfo = getPackageManager().getPackageInfo(getPackageName(), 0);
             return getString(R.string.update_current,
-                    packageInfo.versionName + " (" + packageInfo.getVersionCode() + ")");
+                    packageInfo.versionName + " (" + packageInfo.getLongVersionCode() + ")");
         } catch (Exception e) {
             return "";
         }
