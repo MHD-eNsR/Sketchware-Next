@@ -1,5 +1,6 @@
 package sketchware.plus.dialogs;
 
+import mod.hey.studios.util.Helper;
 import sketchware.next.R;
 import static mod.hey.studios.build.BuildSettings.SETTING_ANDROID_JAR_PATH;
 import static mod.hey.studios.build.BuildSettings.SETTING_CLASSPATH;
