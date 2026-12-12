@@ -51,7 +51,7 @@
                             android:id="@+id/events_creator_eventname"
                             android:layout_width="match_parent"
                             android:layout_height="wrap_content"
-                            android:hint="Event Name" />
+                            android:hint="@string/ui_event_name" />
                     </com.google.android.material.textfield.TextInputLayout>
 
                     <com.google.android.material.textfield.TextInputLayout
@@ -63,7 +63,7 @@
                             android:id="@+id/events_creator_varname"
                             android:layout_width="match_parent"
                             android:layout_height="wrap_content"
-                            android:hint="Widget/Component name" />
+                            android:hint="@string/ui_widget_component_name" />
                     </com.google.android.material.textfield.TextInputLayout>
 
                     <RelativeLayout
@@ -83,7 +83,7 @@
                                 android:id="@+id/events_creator_icon"
                                 android:layout_width="match_parent"
                                 android:layout_height="wrap_content"
-                                android:hint="Icon"
+                                android:hint="@string/ui_icon"
                                 android:inputType="number" />
                         </com.google.android.material.textfield.TextInputLayout>
 
@@ -133,7 +133,7 @@
                             android:id="@+id/events_creator_spec"
                             android:layout_width="match_parent"
                             android:layout_height="wrap_content"
-                            android:hint="Spec  (### => Variable name)"
+                            android:hint="@string/ui_spec_variable_name"
                             android:textSize="14sp" />
                     </com.google.android.material.textfield.TextInputLayout>
 

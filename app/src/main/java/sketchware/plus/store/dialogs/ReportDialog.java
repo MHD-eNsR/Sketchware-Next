@@ -36,7 +36,7 @@ public class ReportDialog {
 
         AlertDialog dialog = new MaterialAlertDialogBuilder(context)
                 .setView(dialogView)
-                .setPositiveButton("Submit Report", null) // Set listener later to control dismiss
+                .setPositiveButton(Helper.getResString(R.string.ui_submit_report),  null) // Set listener later to control dismiss
                 .setNegativeButton(Helper.getResString(R.string.common_word_cancel),  (d, which) -> d.dismiss())
                 .create();
 

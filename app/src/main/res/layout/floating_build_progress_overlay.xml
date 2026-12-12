@@ -17,7 +17,7 @@
         android:layout_width="52dp"
         android:layout_height="52dp"
         android:clickable="true"
-        android:contentDescription="Build progress"
+        android:contentDescription="@string/ui_build_progress"
         android:focusable="true"
         app:cardCornerRadius="26dp"
         app:cardElevation="4dp"
@@ -75,7 +75,7 @@
                 android:id="@+id/tv_floating_title"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:text="Building project..."
+                android:text="@string/ui_building_project"
                 android:textAppearance="?attr/textAppearanceTitleSmall"
                 android:textColor="?attr/colorPrimary"
                 android:textStyle="bold" />
@@ -87,7 +87,7 @@
                 android:layout_marginTop="4dp"
                 android:ellipsize="end"
                 android:maxLines="6"
-                android:text="Starting build..."
+                android:text="@string/ui_starting_build"
                 android:textAppearance="?attr/textAppearanceBodyMedium"
                 android:textColor="?attr/colorOnSurfaceVariant" />
 
@@ -106,7 +106,7 @@
                 android:paddingTop="4dp"
                 android:paddingEnd="12dp"
                 android:paddingBottom="4dp"
-                android:text="Open App"
+                android:text="@string/ui_open_app"
                 android:textColor="?attr/colorPrimary"
                 android:textSize="13sp" />
 

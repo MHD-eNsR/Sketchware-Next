@@ -143,7 +143,7 @@ public class ExploreFragment extends Fragment {
         if (getActivity() != null) {
             ExtendedFloatingActionButton fab = getActivity().findViewById(R.id.create_new_project);
             if (fab != null) {
-                fab.setText("Upload Pack");
+                fab.setText(getString(R.string.ui_upload_pack));
                 fab.setIconResource(R.drawable.ic_add_white_24dp);
                 fab.setOnClickListener(v -> {
                     v.performHapticFeedback(HapticFeedbackConstants.KEYBOARD_TAP);

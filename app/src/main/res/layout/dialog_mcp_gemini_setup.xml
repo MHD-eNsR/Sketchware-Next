@@ -35,14 +35,14 @@
             <TextView
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:text="Connect to Google Gemini"
+                android:text="@string/ui_connect_to_google_gemini"
                 android:textAppearance="?attr/textAppearanceTitleLarge"
                 android:textColor="?attr/colorOnSurface" />
 
             <TextView
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:text="Streamable HTTP • OAuth 2.1 Ready"
+                android:text="@string/ui_streamable_http_oauth_2_1_ready"
                 android:textAppearance="?attr/textAppearanceBodySmall"
                 android:textColor="?attr/colorOnSurfaceVariant" />
         </LinearLayout>
@@ -127,7 +127,7 @@
                             android:layout_height="wrap_content"
                             android:layout_marginStart="8dp"
                             android:layout_weight="1"
-                            android:text="MCP Server URL"
+                            android:text="@string/ui_mcp_server_url"
                             android:textAppearance="?attr/textAppearanceLabelLarge"
                             android:textColor="?attr/colorOnSurface" />
 
@@ -187,14 +187,14 @@
                             <TextView
                                 android:layout_width="wrap_content"
                                 android:layout_height="wrap_content"
-                                android:text="OAuth Client ID"
+                                android:text="@string/ui_oauth_client_id"
                                 android:textAppearance="?attr/textAppearanceLabelLarge"
                                 android:textColor="?attr/colorOnSurface" />
 
                             <TextView
                                 android:layout_width="wrap_content"
                                 android:layout_height="wrap_content"
-                                android:text="Optional • for Advanced / Enterprise"
+                                android:text="@string/ui_optional_for_advanced_enterprise"
                                 android:textAppearance="?attr/textAppearanceLabelSmall"
                                 android:textColor="?attr/colorOnSurfaceVariant" />
                         </LinearLayout>
@@ -208,7 +208,7 @@
                             android:insetBottom="0dp"
                             android:minWidth="0dp"
                             android:paddingHorizontal="12dp"
-                            android:text="Copy ID"
+                            android:text="@string/ui_copy_id"
                             android:textSize="12sp"
                             app:icon="@drawable/ic_mtrl_copy"
                             app:iconSize="16dp" />
@@ -255,7 +255,7 @@
                             <TextView
                                 android:layout_width="wrap_content"
                                 android:layout_height="wrap_content"
-                                android:text="Access Token (Client Secret)"
+                                android:text="@string/ui_access_token_client_secret"
                                 android:textAppearance="?attr/textAppearanceLabelLarge"
                                 android:textColor="?attr/colorOnSurface" />
 
@@ -376,7 +376,7 @@
                             android:layout_height="wrap_content"
                             android:layout_marginStart="8dp"
                             android:layout_weight="1"
-                            android:text="Gemini CLI Command"
+                            android:text="@string/ui_gemini_cli_command"
                             android:textAppearance="?attr/textAppearanceLabelLarge"
                             android:textColor="?attr/colorOnSurface" />
 

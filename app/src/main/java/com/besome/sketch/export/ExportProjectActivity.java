@@ -283,7 +283,7 @@ public class ExportProjectActivity extends BaseAppCompatActivity {
             confirmationDialog.setMessage("The generated .aab file must be signed.\nCopy your keystore to /Internal storage/sketchware/keystore/release_key.jks and enter the alias' password.");
             confirmationDialog.setIcon(R.drawable.ic_mtrl_info);
 
-            confirmationDialog.setPositiveButton("Understood", (v, which) -> {
+            confirmationDialog.setPositiveButton(getString(R.string.ui_understood),  (v, which) -> {
                 showAabSigningDialog();
                 v.dismiss();
             });
@@ -357,7 +357,7 @@ public class ExportProjectActivity extends BaseAppCompatActivity {
                     You can sign your APK using V1, V2, or V3 signature schemes.""");
             confirmationDialog.setIcon(R.drawable.ic_mtrl_info);
 
-            confirmationDialog.setPositiveButton("Understood", (v, which) -> {
+            confirmationDialog.setPositiveButton(getString(R.string.ui_understood),  (v, which) -> {
                 showApkSigningDialog();
                 v.dismiss();
             });
@@ -814,7 +814,7 @@ public class ExportProjectActivity extends BaseAppCompatActivity {
             if (buildingAppBundle && new File(Environment.getExternalStorageDirectory(), "sketchware" + File.separator + "signed_aab" + File.separator + aabFilename).exists()) {
                 MaterialAlertDialogBuilder dialog = new MaterialAlertDialogBuilder(activity.get());
                 dialog.setIcon(R.drawable.open_box_48);
-                dialog.setTitle("Finished exporting AAB");
+                dialog.setTitle(getString(R.string.ui_finished_exporting_aab));
                 dialog.setMessage("You can find the generated, signed AAB file at:\n" +
                         "/Internal storage/sketchware/signed_aab/" + aabFilename);
                 dialog.setPositiveButton(Helper.getResString(R.string.common_word_ok), null);

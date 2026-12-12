@@ -138,7 +138,7 @@
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
                         android:layout_marginTop="8dp"
-                        android:text="OFFLINE • Bridge Disconnected"
+                        android:text="@string/ui_offline_bridge_disconnected"
                         android:textAppearance="?attr/textAppearanceBodyMediumEmphasized"
                         android:textColor="?attr/colorPrimary" />
 

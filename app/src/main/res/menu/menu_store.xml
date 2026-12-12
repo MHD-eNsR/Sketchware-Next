@@ -12,7 +12,7 @@
     <item
         android:id="@+id/action_profile"
         android:icon="@drawable/ic_mtrl_person_profile"
-        android:title="Profile"
+        android:title="@string/ui_profile"
         app:showAsAction="ifRoom" />
 
     <item

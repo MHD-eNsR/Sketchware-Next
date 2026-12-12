@@ -203,7 +203,7 @@ public class ConfigFragment extends qA {
 
         AlertDialog dialog = new MaterialAlertDialogBuilder(requireContext())
                 .setView(dialogBinding.getRoot())
-                .setTitle("Backup directory")
+                .setTitle(Helper.getResString(R.string.ui_backup_directory))
                 .setMessage("Directory inside /Internal storage/, e.g. .sketchware/backups")
                 .setNegativeButton(R.string.common_word_cancel, null)
                 .setPositiveButton(R.string.common_word_save, null)
@@ -232,7 +232,7 @@ public class ConfigFragment extends qA {
 
         AlertDialog dialog = new MaterialAlertDialogBuilder(requireContext())
                 .setView(dialogBinding.getRoot())
-                .setTitle("Backup filename format")
+                .setTitle(Helper.getResString(R.string.ui_backup_filename_format))
                 .setMessage("This defines how SWB backup files get named.\n" +
                         "Available variables:\n" +
                         " - $projectName - Project name\n" +

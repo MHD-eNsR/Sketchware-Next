@@ -29,7 +29,7 @@
             android:id="@+id/name"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:hint="Name, e.g. dataList"
+            android:hint="@string/ui_name_e_g_datalist"
             android:singleLine="true" />
     </com.google.android.material.textfield.TextInputLayout>
 

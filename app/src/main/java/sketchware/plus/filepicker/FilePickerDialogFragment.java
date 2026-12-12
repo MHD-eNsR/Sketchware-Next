@@ -329,9 +329,9 @@ public class FilePickerDialogFragment extends BottomSheetDialogFragment {
 
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.R && !Environment.isExternalStorageManager()) {
             new MaterialAlertDialogBuilder(ctx)
-                    .setTitle("Permission Required")
-                    .setMessage("Reading directory '" + dir.getName() + "' requires 'All Files Access' permission on Android 11+. Would you like to grant it?")
-                    .setPositiveButton("Grant", (dialog, which) -> {
+                    .setTitle(getString(R.string.ui_permission_required))
+                    .setMessage(getString(R.string.ui_reading_directory) + dir.getName() + "' requires 'All Files Access' permission on Android 11+. Would you like to grant it?")
+                    .setPositiveButton(getString(R.string.ui_grant),  (dialog, which) -> {
                         Context currentCtx = getSafeContext();
                         if (currentCtx == null) return;
                         try {

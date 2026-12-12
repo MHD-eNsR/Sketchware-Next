@@ -55,14 +55,14 @@
                     <TextView
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        android:text="Built-in blocks"
+                        android:text="@string/ui_built_in_blocks"
                         android:textAppearance="?attr/textAppearanceBodyLargeEmphasized" />
 
                     <TextView
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:layout_marginTop="2dp"
-                        android:text="May slow down loading blocks in Logic Editor."
+                        android:text="@string/ui_may_slow_down_loading_blocks_in_logic_editor"
                         android:textAppearance="?attr/textAppearanceBodyMedium"
                         android:textColor="?attr/colorOnSurfaceVariant" />
                 </LinearLayout>
@@ -107,7 +107,7 @@
                     <TextView
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        android:text="Show all variable blocks"
+                        android:text="@string/ui_show_all_variable_blocks"
                         android:textAppearance="?attr/textAppearanceBodyLargeEmphasized" />
 
                     <TextView
@@ -159,7 +159,7 @@
                     <TextView
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        android:text="Show all blocks of palettes"
+                        android:text="@string/ui_show_all_blocks_of_palettes"
                         android:textAppearance="?attr/textAppearanceBodyLargeEmphasized" />
 
                     <TextView
@@ -211,7 +211,7 @@
                     <TextView
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        android:text="Enable block text input highlighting"
+                        android:text="@string/ui_enable_block_text_input_highlighting"
                         android:textAppearance="?attr/textAppearanceBodyLargeEmphasized" />
 
                     <TextView
@@ -274,7 +274,7 @@
                     <TextView
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        android:text="Install projects with root access"
+                        android:text="@string/ui_install_projects_with_root_access"
                         android:textAppearance="?attr/textAppearanceBodyLargeEmphasized" />
 
                     <TextView
@@ -326,7 +326,7 @@
                     <TextView
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        android:text="Launch projects after installing"
+                        android:text="@string/ui_launch_projects_after_installing"
                         android:textAppearance="?attr/textAppearanceBodyLargeEmphasized" />
 
                     <TextView
@@ -378,14 +378,14 @@
                     <TextView
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        android:text="Use new Version Control"
+                        android:text="@string/ui_use_new_version_control"
                         android:textAppearance="?attr/textAppearanceBodyLargeEmphasized" />
 
                     <TextView
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:layout_marginTop="2dp"
-                        android:text="Enables custom version code and name for projects."
+                        android:text="@string/ui_enables_custom_version_code_and_name_for_project"
                         android:textAppearance="?attr/textAppearanceBodyMedium"
                         android:textColor="?attr/colorOnSurfaceVariant" />
                 </LinearLayout>
@@ -492,7 +492,7 @@
                     <TextView
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        android:text="Backup directory"
+                        android:text="@string/ui_backup_directory"
                         android:textAppearance="?attr/textAppearanceBodyLargeEmphasized" />
 
                     <TextView
@@ -545,7 +545,7 @@
                     <TextView
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        android:text="Backup filename format"
+                        android:text="@string/ui_backup_filename_format"
                         android:textAppearance="?attr/textAppearanceBodyLargeEmphasized" />
 
                     <TextView

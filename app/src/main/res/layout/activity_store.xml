@@ -83,7 +83,7 @@
         android:layout_gravity="bottom|end"
         android:layout_marginEnd="16dp"
         android:layout_marginBottom="96dp"
-        android:text="Upload Pack"
+        android:text="@string/ui_upload_pack"
         android:textColor="@android:color/white"
         android:visibility="visible"
         app:elevation="12dp"
