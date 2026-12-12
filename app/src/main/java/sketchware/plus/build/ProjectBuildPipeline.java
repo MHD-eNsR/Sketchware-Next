@@ -17,6 +17,7 @@ import a.a.a.zy;
 import mod.hey.studios.compiler.kotlin.KotlinCompilerBridge;
 import mod.hey.studios.project.proguard.ProguardHandler;
 import mod.hey.studios.project.stringfog.StringfogHandler;
+import mod.jbk.build.BuildProgressReceiver;
 import mod.jbk.build.BuiltInLibraries;
 import mod.jbk.diagnostic.MissingFileException;
 import mod.jbk.util.LogUtil;
@@ -94,6 +95,7 @@ public final class ProjectBuildPipeline {
 
     public static Outcome run(Context context, String sc_id, yq q, Callbacks callbacks) {
         long buildStartTime = System.currentTimeMillis();
+        BuildProgressReceiver receiver = (progress, step) -> callbacks.onProgress(progress, step);
         BuildStatsManager.clear();
         BuildStatsManager.setResult("Running");
 
@@ -129,7 +131,7 @@ public final class ProjectBuildPipeline {
             kC = jC.d(sc_id);
             kC.a(q.assetsPath + File.separator + "fonts");
 
-            ProjectBuilder builder = new ProjectBuilder(context, context.getApplicationContext(), q);
+            ProjectBuilder builder = new ProjectBuilder(receiver, context, q);
 
             var fileManager = jC.b(sc_id);
             var dataManager = jC.a(sc_id);
@@ -148,7 +150,7 @@ public final class ProjectBuildPipeline {
 
             callbacks.onProgress("Extracting built-in libraries...", 3);
             start = System.currentTimeMillis();
-            BuiltInLibraries.extractCompileAssets(context);
+            BuiltInLibraries.extractCompileAssets(receiver);
             BuildStatsManager.recordStat("Lib Extraction", System.currentTimeMillis() - start);
 
             if (callbacks.isCanceled()) return canceled(buildStartTime);
@@ -166,7 +168,7 @@ public final class ProjectBuildPipeline {
             if (callbacks.isCanceled()) return canceled(buildStartTime);
 
             start = System.currentTimeMillis();
-            KotlinCompilerBridge.compileKotlinCodeIfPossible(context, builder);
+            KotlinCompilerBridge.compileKotlinCodeIfPossible(receiver, builder);
             BuildStatsManager.recordStat("Kotlin Compilation", System.currentTimeMillis() - start);
 
             if (callbacks.isCanceled()) return canceled(buildStartTime);
@@ -178,16 +180,16 @@ public final class ProjectBuildPipeline {
             BuildStatsManager.recordStat("Java Compilation", System.currentTimeMillis() - start);
 
             if (callbacks.isCanceled()) return canceled(buildStartTime);
-            new SecurityGuardHandler(sc_id).reportProgress((progress, step) -> callbacks.onProgress(progress, step), 11);
+            new SecurityGuardHandler(sc_id).reportProgress(receiver, 11);
 
             start = System.currentTimeMillis();
-            new StringfogHandler(sc_id).start((progress, step) -> callbacks.onProgress(progress, step), builder);
+            new StringfogHandler(sc_id).start(receiver, builder);
             BuildStatsManager.recordStat("Stringfog", System.currentTimeMillis() - start);
 
             if (callbacks.isCanceled()) return canceled(buildStartTime);
 
             start = System.currentTimeMillis();
-            new ProguardHandler(sc_id).start((progress, step) -> callbacks.onProgress(progress, step), builder);
+            new ProguardHandler(sc_id).start(receiver, builder);
             BuildStatsManager.recordStat("Proguard/R8", System.currentTimeMillis() - start);
 
             if (callbacks.isCanceled()) return canceled(buildStartTime);
