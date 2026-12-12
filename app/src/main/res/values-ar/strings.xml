@@ -800,4 +800,17 @@ Firebase ممكن ميعملش صح لو غيّرت اسم الحزمة</string>
     <string name="compilelog_rate_limit">وصلنا حد الاستخدام هنجرب تاني بعد </string>
     <string name="compilelog_explain_title">شرح أخطاء SK</string>
     <string name="compilelog_dismiss">إغلاق</string>
+    <string name="main_backup_warning_title">تحذير</string>
+    <string name="main_backup_copy">انسخ</string>
+    <string name="main_backup_dont_copy">متنسخش</string>
+    <string name="main_backup_copy_failed">نسخ ملف النسخة الاحتياطية للمكان المؤقت فشل: %1$s</string>
+    <string name="main_whats_new_title">اللي جديد في %1$s</string>
+    <string name="main_whats_new_description">Sketchware-Next %1$s معاك
+جسر الذكاء الاصطناعي MCP وتحسينات في الاستقرار</string>
+    <string name="main_whats_new_view_changes">شوف التغييرات</string>
+    <string name="main_storage_title">صلاحية التخزين في Android 11</string>
+    <string name="main_storage_message">من Android 11 محتاجين صلاحية كمان عشان البناء ميبقاش بطيء
+مش بنلمس التخزين أكتر من اللي الصلاحية اللي اديتهالنا بتسمح بيه</string>
+    <string name="main_storage_skip">تخطي</string>
+    <string name="main_storage_dont_show">متظهرهاش تاني</string>
 </resources>

@@ -51,6 +51,7 @@ import mod.hey.studios.project.backup.BackupRestoreManager;
 import mod.hey.studios.util.Helper;
 import mod.hilal.saif.activities.tools.ConfigActivity;
 import mod.tyron.backup.SingleCopyTask;
+import sketchware.next.BuildConfig;
 import sketchware.next.R;
 import sketchware.plus.activities.about.AboutActivity;
 import sketchware.plus.activities.main.fragments.projects.ProjectsFragment;
@@ -226,10 +227,10 @@ public class MainActivity extends BasePermissionAppCompatActivity {
 
                             if (BackupFactory.zipContainsFile(path, "local_libs")) {
                                 new MaterialAlertDialogBuilder(MainActivity.this)
-                                        .setTitle("Warning")
+                                        .setTitle(R.string.main_backup_warning_title)
                                         .setMessage(BackupRestoreManager.getRestoreIntegratedLocalLibrariesMessage(false, -1, -1, null))
-                                        .setPositiveButton("Copy", (dialog, which) -> manager.doRestore(path, true))
-                                        .setNegativeButton("Don't copy", (dialog, which) -> manager.doRestore(path, false))
+                                        .setPositiveButton(R.string.main_backup_copy, (dialog, which) -> manager.doRestore(path, true))
+                                        .setNegativeButton(R.string.main_backup_dont_copy, (dialog, which) -> manager.doRestore(path, false))
                                         .setNeutralButton(R.string.common_word_cancel, null)
                                         .show();
                             } else {
@@ -239,14 +240,14 @@ public class MainActivity extends BasePermissionAppCompatActivity {
                             // Clear intent so it doesn't duplicate
                             getIntent().setData(null);
                         } else {
-                            SketchwareUtil.toastError("Failed to copy backup file to temporary location: " + reason, Toast.LENGTH_LONG);
+                            SketchwareUtil.toastError(getString(R.string.main_backup_copy_failed, reason), Toast.LENGTH_LONG);
                         }
                     }
                 }).copyFile(data);
             }
         } else if (!ConfigActivity.isSettingEnabled(ConfigActivity.SETTING_CRITICAL_UPDATE_REMINDER)) {
             BottomSheetDialogView bottomSheetDialog = getBottomSheetDialogView();
-            bottomSheetDialog.setPositiveButtonText("View changes");
+            bottomSheetDialog.setPositiveButtonText(Helper.getResString(R.string.main_whats_new_view_changes));
             bottomSheetDialog.getPositiveButton().setEnabled(true);
 
             bottomSheetDialog.setOnDismissListener(dialog -> {
@@ -453,12 +454,10 @@ public class MainActivity extends BasePermissionAppCompatActivity {
     @NonNull
     private BottomSheetDialogView getBottomSheetDialogView() {
         BottomSheetDialogView bottomSheetDialog = new BottomSheetDialogView(this);
-        bottomSheetDialog.setTitle("What's New in v7.0.6");
-        bottomSheetDialog.setDescription("""
-                Meet Sketchware-Next v7.0.6!\
-                Featuring AI Remote Bridge (MCP) integration and stability improvements.""");
+        bottomSheetDialog.setTitle(getString(R.string.main_whats_new_title, BuildConfig.VERSION_NAME));
+        bottomSheetDialog.setDescription(getString(R.string.main_whats_new_description, BuildConfig.VERSION_NAME));
 
-        bottomSheetDialog.setPositiveButton("View changes", (dialog, which) -> {
+        bottomSheetDialog.setPositiveButton(Helper.getResString(R.string.main_whats_new_view_changes), (dialog, which) -> {
             ConfigActivity.setSetting(ConfigActivity.SETTING_CRITICAL_UPDATE_REMINDER, true);
             Intent launcher = new Intent(this, AboutActivity.class);
             launcher.putExtra("select", "changelog");
@@ -521,14 +520,14 @@ public class MainActivity extends BasePermissionAppCompatActivity {
             if (!optOutFile.exists() && !granted) {
                 MaterialAlertDialogBuilder dialog = new MaterialAlertDialogBuilder(this);
                 dialog.setIcon(R.drawable.ic_expire_48dp);
-                dialog.setTitle("Android 11 storage access");
-                dialog.setMessage("Starting with Android 11, Sketchware-Next needs a new permission to avoid " + "taking ages to build projects. Don't worry, we can't do more to storage than " + "with current granted permissions.");
+                dialog.setTitle(R.string.main_storage_title);
+                dialog.setMessage(R.string.main_storage_message);
                 dialog.setPositiveButton(Helper.getResString(R.string.common_word_settings), (v, which) -> {
                     FileUtil.requestAllFilesAccessPermission(this);
                     v.dismiss();
                 });
-                dialog.setNegativeButton("Skip", null);
-                dialog.setNeutralButton("Don't show anymore", (v, which) -> {
+                dialog.setNegativeButton(R.string.main_storage_skip, null);
+                dialog.setNeutralButton(R.string.main_storage_dont_show, (v, which) -> {
                     try {
                         if (!optOutFile.createNewFile())
                             throw new IOException("Failed to create file " + optOutFile);

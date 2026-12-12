@@ -2448,4 +2448,17 @@ Switch to one of the tabs or clear the log</string>
     <string name="compilelog_rate_limit">Rate limit hit, retrying in </string>
     <string name="compilelog_explain_title">SK error explanation</string>
     <string name="compilelog_dismiss">Dismiss</string>
+    <string name="main_backup_warning_title">Warning</string>
+    <string name="main_backup_copy">Copy</string>
+    <string name="main_backup_dont_copy">Don\'t copy</string>
+    <string name="main_backup_copy_failed">Failed to copy the backup file to a temporary location: %1$s</string>
+    <string name="main_whats_new_title">What\'s new in %1$s</string>
+    <string name="main_whats_new_description">Meet Sketchware-Next %1$s
+AI Remote Bridge (MCP) integration and stability improvements</string>
+    <string name="main_whats_new_view_changes">View changes</string>
+    <string name="main_storage_title">Android 11 storage access</string>
+    <string name="main_storage_message">Starting with Android 11 Sketchware-Next needs one more permission so builds do not take forever
+We still only touch storage the way the permission you already granted allows</string>
+    <string name="main_storage_skip">Skip</string>
+    <string name="main_storage_dont_show">Don\'t show again</string>
 </resources>
