@@ -22,6 +22,10 @@ on:
         description: 'Caption for the Telegram post, used verbatim. Leave empty to build one from the commits.'
         type: string
         default: ''
+      preview:
+        description: 'Preview build: publish the APK to its own preview-<sha> prerelease and skip the apk-latest release and the Telegram post'
+        type: boolean
+        default: false
 
 permissions:
   contents: write
@@ -34,6 +38,7 @@ env:
   RELEASE_TAG: apk-latest
   ASSET_NAME: app-release.apk
   POST_ONLY: ${{ inputs.post_only || 'false' }}
+  PREVIEW: ${{ inputs.preview || 'false' }}
 
 jobs:
   build:
@@ -192,8 +197,26 @@ jobs:
           name: app-release-${{ steps.apk.outputs.short_sha }}
           path: app-release.apk
 
+      - name: Publish preview release
+        if: ${{ env.PREVIEW == 'true' }}
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          SHORT_SHA: ${{ steps.apk.outputs.short_sha }}
+          VERSION: ${{ steps.apk.outputs.version }}
+        run: |
+          set -euo pipefail
+          TAG="preview-${SHORT_SHA}"
+          NOTES="Preview build of commit ${GITHUB_SHA} (${VERSION}), built for testing before it goes to the channel.
+          This is not the public release: https://github.com/${{ github.repository }}/releases/download/${TAG}/${ASSET_NAME}"
+          if gh release view "$TAG" > /dev/null 2>&1; then
+            gh release upload "$TAG" "$ASSET_NAME" --clobber
+          else
+            gh release create "$TAG" "$ASSET_NAME" --title "Preview build ${SHORT_SHA}" --notes "$NOTES" --target "$GITHUB_SHA" --prerelease
+          fi
+          echo "Preview download: https://github.com/${{ github.repository }}/releases/download/${TAG}/${ASSET_NAME}"
+
       - name: Publish GitHub Release
-        if: ${{ env.POST_ONLY != 'true' }}
+        if: ${{ env.POST_ONLY != 'true' && env.PREVIEW != 'true' }}
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           TITLE: Sketchware Next ${{ steps.apk.outputs.version }} (build ${{ steps.apk.outputs.short_sha }})
@@ -208,6 +231,7 @@ jobs:
           echo "Release: https://github.com/${{ github.repository }}/releases/tag/$RELEASE_TAG"
 
       - name: Post APK and changelog to Telegram channel
+        if: ${{ env.PREVIEW != 'true' }}
         env:
           TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
           TELEGRAM_API_ID: ${{ secrets.TELEGRAM_API_ID }}
