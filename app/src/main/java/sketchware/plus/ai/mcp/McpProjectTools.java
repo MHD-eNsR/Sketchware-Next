@@ -41,11 +41,13 @@ public final class McpProjectTools {
         List<JsonObject> out = new ArrayList<>();
         out.addAll(McpLibraryTools.definitions());
         out.addAll(McpFileTools.definitions());
+        out.addAll(McpMediaTools.definitions());
         return out;
     }
 
     public static boolean handles(String toolName) {
-        return McpLibraryTools.handles(toolName) || McpFileTools.handles(toolName);
+        return McpLibraryTools.handles(toolName) || McpFileTools.handles(toolName)
+                || McpMediaTools.handles(toolName);
     }
 
     public static Result execute(String scId, String toolName, JsonObject args) {
@@ -54,6 +56,9 @@ public final class McpProjectTools {
         }
         if (McpFileTools.handles(toolName)) {
             return McpFileTools.execute(scId, toolName, args);
+        }
+        if (McpMediaTools.handles(toolName)) {
+            return McpMediaTools.execute(scId, toolName, args);
         }
         return fail("Unknown tool: " + toolName);
     }
