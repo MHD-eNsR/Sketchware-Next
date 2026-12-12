@@ -1679,16 +1679,16 @@ public class DesignActivity extends BaseAppCompatActivity implements View.OnClic
             MaterialAlertDialogBuilder dialog = new MaterialAlertDialogBuilder(activity);
             if (isMissingDirectory) {
                 dialog.setTitle(R.string.design_missing_dir_title);
-                dialog.setMessage(getString(R.string.design_missing_dir_message, e.getMissingFile().getAbsolutePath()));
+                dialog.setMessage(activity.getString(R.string.design_missing_dir_message, e.getMissingFile().getAbsolutePath()));
                 dialog.setNeutralButton(R.string.design_missing_dir_create, (v, which) -> {
                     v.dismiss();
                     if (!e.getMissingFile().mkdirs()) {
-                        SketchwareUtil.toastError(R.string.design_missing_dir_failed);
+                        SketchwareUtil.toastError(Helper.getResString(R.string.design_missing_dir_failed));
                     }
                 });
             } else {
                 dialog.setTitle(R.string.design_missing_file_title);
-                dialog.setMessage(getString(R.string.design_missing_file_message, e.getMissingFile().getAbsolutePath()));
+                dialog.setMessage(activity.getString(R.string.design_missing_file_message, e.getMissingFile().getAbsolutePath()));
             }
             dialog.setPositiveButton(R.string.design_dismiss, null);
             dialog.show();
