@@ -40,16 +40,20 @@ public final class McpProjectTools {
     public static List<JsonObject> listTools() {
         List<JsonObject> out = new ArrayList<>();
         out.addAll(McpLibraryTools.definitions());
+        out.addAll(McpFileTools.definitions());
         return out;
     }
 
     public static boolean handles(String toolName) {
-        return McpLibraryTools.handles(toolName);
+        return McpLibraryTools.handles(toolName) || McpFileTools.handles(toolName);
     }
 
     public static Result execute(String scId, String toolName, JsonObject args) {
         if (McpLibraryTools.handles(toolName)) {
             return McpLibraryTools.execute(scId, toolName, args);
+        }
+        if (McpFileTools.handles(toolName)) {
+            return McpFileTools.execute(scId, toolName, args);
         }
         return fail("Unknown tool: " + toolName);
     }
