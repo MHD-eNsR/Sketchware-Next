@@ -110,7 +110,7 @@
                 android:id="@+id/bottom_bar"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:background="?attr/colorSurfaceContainer"
+                android:background="?attr/colorSurfaceContainerHigh"
                 android:gravity="center_vertical"
                 android:orientation="horizontal"
                 android:paddingVertical="4dp">
@@ -124,7 +124,10 @@
                     android:layout_weight="1"
                     android:clickable="true"
                     app:cardBackgroundColor="?attr/colorSurfaceContainerLowest"
-                    app:contentPadding="8dp">
+                    app:cardCornerRadius="14dp"
+                    app:contentPadding="8dp"
+                    app:strokeColor="?attr/colorOutlineVariant"
+                    app:strokeWidth="1dp">
 
                     <LinearLayout
                         android:layout_width="match_parent"
@@ -139,7 +142,7 @@
                             android:layout_marginStart="4dp"
                             android:layout_marginEnd="8dp"
                             android:src="@drawable/ic_mtrl_screen"
-                            app:tint="?attr/colorControlNormal" />
+                            app:tint="?attr/colorPrimary" />
 
                         <TextView
                             android:id="@+id/file_name"
@@ -149,14 +152,15 @@
                             android:layout_weight="1"
                             android:singleLine="true"
                             android:text="main"
-                            android:textAppearance="?attr/textAppearanceBodyMedium" />
+                            android:textAppearance="?attr/textAppearanceTitleSmall"
+                            android:textColor="?attr/colorOnSurface" />
 
                         <ImageView
                             android:layout_width="20dp"
                             android:layout_height="20dp"
                             android:layout_marginEnd="4dp"
                             android:src="@drawable/ic_arrow_drop_down_24px"
-                            app:tint="?attr/colorControlNormal" />
+                            app:tint="?attr/colorOnSurfaceVariant" />
 
                     </LinearLayout>
                 </com.google.android.material.card.MaterialCardView>
