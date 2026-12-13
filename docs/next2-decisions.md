@@ -32,8 +32,12 @@ with no network, and everything else is a component the user installs when they 
 
 Inside the APK:
 
-* the compile engine (javac, ECJ, D8/R8, the signer, AAPT2 for arm64-v8a and armeabi-v7a),
-* one Android platform, `android.jar` API 36, so the first build works offline,
+* the compile engine (javac, ECJ, D8/R8, the signer, and AAPT2 for all four architectures the
+  project ships it for: arm64-v8a, armeabi-v7a, x86 and x86_64),
+* one Android platform, `android.jar` API 34, so the first build works offline. 34 is not an
+  accident: it is the target a new project gets (`VAR_DEFAULT_TARGET_SDK_VERSION`), so the platform
+  inside the APK is the one the default project actually compiles against. A project that needs a
+  newer platform downloads it from the Components screen,
 * the core AndroidX set: the libraries a fresh project links against, closed over the dependency
   graph the app already declares in `BuiltInLibraries.KNOWN_BUILT_IN_LIBRARIES`,
 * icons, animations, and the API completion database.
@@ -82,19 +86,23 @@ button that installs everything required. The same card is reachable from the Li
 
 ## Size budget
 
-Measured, not estimated. The current app's 7.0.9 APK: 185,161,519 bytes, 185.16 MB.
+The only number here that was measured is the last row. The current app's 7.0.9 APK is
+185,161,519 bytes, 185.16 MB.
 
 | step | APK |
 | --- | --- |
 | today, the current app's 7.0.9 APK | 185.16 MB (185,161,519 bytes) |
-| strip the 130 optional libraries and their dex copies from the shipped archives | 133.9 MB |
-| drop the x86 AAPT2 build (emulators use x86_64, which stays) | 132.0 MB |
-| new screens and features for this version | 136 to 142 MB |
-| measured on the build at ec1a547 | 136,686,087 bytes (130.4 MiB) |
+| strip the 130 optional libraries and their dex copies from the shipped archives | 133.9 MB, planned |
+| new screens and features for this version | 136 to 142 MB, planned |
+| measured on the build at ec1a547 | 136,686,087 bytes (130.4 MiB), built |
 
 The release build fails if the APK lands outside 130 to 150 MB, so the band cannot drift silently.
-A fully lean build, with no libraries and no platform inside, measures about 85 to 95 MB, below the
-floor, so the floor and "ship lean" pull in opposite directions. Lean-ness applies to everything
+The rows above marked planned are the arithmetic that was done before the build; only the last row
+is a measurement. One planned step was not taken: the x86 AAPT2 build is still shipped. It costs a
+few megabytes, the build is inside the band without dropping it, and removing it stays available as
+a lever if a future change pushes the APK over 150 MB.
+A fully lean build, with no libraries and no platform inside, was estimated at about 85 to 95 MB,
+below the floor, so the floor and "ship lean" pull in opposite directions. Lean-ness applies to everything
 above the bootstrap minimum above.
 
 ## Deliberately not in this version
