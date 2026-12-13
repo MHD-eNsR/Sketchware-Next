@@ -60,6 +60,9 @@ jobs:
       - name: Make gradlew executable
         run: chmod +x ./gradlew
 
+      - name: Check string resources before aapt2 does
+        run: python3 scripts/check_strings.py
+
       - name: Split the library packs out of the APK
         run: |
           set -euo pipefail
