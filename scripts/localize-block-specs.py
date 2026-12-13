@@ -34,7 +34,9 @@ def slug(text):
 
 
 def escape(text):
-    return text.replace('&', '&amp;').replace('<', '&lt;').replace('>', '&gt;')
+    # aapt2 refuses an unescaped apostrophe, and treats it as opening a quoted section
+    return (text.replace('&', '&amp;').replace('<', '&lt;').replace('>', '&gt;')
+                .replace("'", "\\'"))
 
 
 def keys(path):

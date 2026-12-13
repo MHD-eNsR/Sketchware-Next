@@ -3103,4 +3103,225 @@ Sketchware-Next يقدر يعمله %1$s</string>
     <string name="block_vibrator_action_tail">مللي</string>
     <string name="block_view_on_click_head">لما</string>
     <string name="block_view_on_click_tail">يتداس</string>
+    <string name="ui_spec_java_command_block_reference_s_distance_d_fronte" formatted="false">بلوك أوامر Java: المرجع %s المسافة %d المقدمة %d المؤخرة %d الأمر</string>
+    <string name="ui_spec_xml_command_block_reference_s_distance_d_fronten" formatted="false">بلوك أوامر XML: المرجع %s المسافة %d المقدمة %d المؤخرة %d الأمر</string>
+    <string name="ui_spec_when_m_view_clicked" formatted="false">لما %m.view يتداس</string>
+    <string name="ui_spec_when_m_view_long_clicked" formatted="false">لما %m.view يتداس ضغطة طويلة</string>
+    <string name="ui_spec_when_m_view_touched" formatted="false">لما %m.view يتلمس</string>
+    <string name="ui_spec_when_m_checkbox_checked" formatted="false">لما %m.checkbox يتعلّم</string>
+    <string name="ui_spec_when_m_swiperefreshlayout_refreshed" formatted="false">لما %m.swiperefreshlayout يتحدّث</string>
+    <string name="ui_spec_set_recyclerviewlayoutparams_width_m_layoutparam" formatted="false">حدد RecyclerViewLayoutParams العرض %m.LayoutParam الطول %m.LayoutParam</string>
+    <string name="ui_spec_m_listview_invalidate_views" formatted="false">%m.listview حدّث الفيوهات</string>
+    <string name="ui_spec_m_listview_add_header_view_m_view_data_s_selecta" formatted="false">%m.listview ضيف فيو هيدر %m.view بيانات %s قابل للاختيار؟ %b</string>
+    <string name="ui_spec_m_listview_add_footer_view_m_view_data_s_selecta" formatted="false">%m.listview ضيف فيو فوتر %m.view بيانات %s قابل للاختيار؟ %b</string>
+    <string name="ui_spec_m_listview_remove_header_m_view" formatted="false">%m.listview شيل الهيدر %m.view</string>
+    <string name="ui_spec_m_listview_remove_footer_m_view" formatted="false">%m.listview شيل الفوتر %m.view</string>
+    <string name="ui_spec_m_progressdialog_create_in_m_activity" formatted="false">%m.progressdialog اعمل في %m.activity</string>
+    <string name="ui_spec_m_listview_set_selection_d" formatted="false">%m.listview حدد الاختيار %d</string>
+    <string name="ui_spec_m_edittext_disable_suggestions" formatted="false">%m.edittext اقفل الاقتراحات</string>
+    <string name="ui_spec_m_edittext_set_lines_d" formatted="false">%m.edittext حدد السطور %d</string>
+    <string name="ui_spec_m_edittext_singleline_b" formatted="false">%m.edittext سطر واحد؟ %b</string>
+    <string name="ui_spec_m_edittext_show_error_s" formatted="false">%m.edittext اعرض الخطأ %s</string>
+    <string name="ui_spec_m_edittext_select_all_text" formatted="false">%m.edittext حدد كل النص</string>
+    <string name="ui_spec_m_edittext_set_selection_start_d_end_d" formatted="false">%m.edittext حدد الاختيار البداية %d النهاية %d</string>
+    <string name="ui_spec_m_edittext_set_max_lines_d" formatted="false">%m.edittext حدد أقصى سطور %d</string>
+    <string name="ui_spec_m_edittext_get_selection_start" formatted="false">%m.edittext هات بداية الاختيار</string>
+    <string name="ui_spec_m_edittext_get_selection_end" formatted="false">%m.edittext هات نهاية الاختيار</string>
+    <string name="ui_spec_m_view_performclick" formatted="false">%m.view اعمل ضغطة</string>
+    <string name="ui_spec_m_asynctask_execute_message_s" formatted="false">%m.asynctask نفّذ الرسالة %s</string>
+    <string name="ui_spec_publish_progress_d" formatted="false">انشر التقدم %d</string>
+    <string name="ui_spec_m_progressdialog_setcancelablewhentouchoutside_b" formatted="false">%m.progressdialog يتقفل باللمس بره؟ %b</string>
+    <string name="ui_spec_datepickerdialog_show" formatted="false">DatePickerDialog اعرض</string>
+    <string name="ui_spec_m_timepickerdialog_show" formatted="false">%m.timepickerdialog اعرض</string>
+    <string name="ui_spec_cropimageview_fromfilepath_s_requestcode_d" formatted="false">CropImageView من المسار %s كود الطلب %d</string>
+    <string name="ui_spec_customtoast_s_textcolor_m_color_textsize_d_bgcol" formatted="false">توست مخصص %s لون النص %m.color حجم النص %d لون الخلفية %m.color استدارة الحواف %d</string>
+    <string name="ui_spec_customtoastwithicon_s_textcolor_m_color_textsize" formatted="false">توست مخصص بأيقونة %s لون النص %m.color حجم النص %d لون الخلفية %m.color</string>
+    <string name="ui_spec_hide_keyboard" formatted="false">اقفل الكيبورد</string>
+    <string name="ui_spec_show_keyboard" formatted="false">اعرض الكيبورد</string>
+    <string name="ui_spec_m_progressdialog_settitle_s" formatted="false">%m.progressdialog حدد العنوان %s</string>
+    <string name="ui_spec_m_progressdialog_setmessage_s" formatted="false">%m.progressdialog حدد الرسالة %s</string>
+    <string name="ui_spec_m_progressdialog_setmax_d" formatted="false">%m.progressdialog حدد الأقصى %d</string>
+    <string name="ui_spec_m_progressdialog_setprogress_d" formatted="false">%m.progressdialog حدد التقدم %d</string>
+    <string name="ui_spec_m_progressdialog_setcancelable_b" formatted="false">%m.progressdialog يتقفل؟ %b</string>
+    <string name="ui_spec_m_progressdialog_setcanceledontouchoutside_b" formatted="false">%m.progressdialog يتقفل باللمس بره؟ %b</string>
+    <string name="ui_spec_m_progressdialog_setprogressstyle_m_styleprogres" formatted="false">%m.progressdialog حدد ستايل التقدم %m.styleprogress</string>
+    <string name="ui_spec_m_progressdialog_dismiss" formatted="false">%m.progressdialog اقفل</string>
+    <string name="ui_spec_m_progressdialog_show" formatted="false">%m.progressdialog اعرض</string>
+    <string name="ui_spec_startservice_m_activity" formatted="false">شغّل الخدمة %m.activity</string>
+    <string name="ui_spec_stopservice_m_activity" formatted="false">اقفل الخدمة %m.activity</string>
+    <string name="ui_spec_sendbroadcast_s" formatted="false">ابعت بث %s</string>
+    <string name="ui_spec_startactivity_m_intent_with_chooser_s" formatted="false">ابدأ الشاشة %m.intent باختيار %s</string>
+    <string name="ui_spec_finish_affinity" formatted="false">اقفل كل الشاشات</string>
+    <string name="ui_spec_b_s_s" formatted="false">%b ؟ %s : %s</string>
+    <string name="ui_spec_b_d_d" formatted="false">%b ؟ %d : %d</string>
+    <string name="ui_spec_refreshdata" formatted="false">حدّث الداتا</string>
+    <string name="ui_spec_menu_get_menu_from_file_m_menu" formatted="false">المنيو هات منيو من الملف %m.menu</string>
+    <string name="ui_spec_menu_add_id_d_title_s" formatted="false">المنيو ضيف رقم %d عنوان %s</string>
+    <string name="ui_spec_m_menuitem_add_id_d_title_s_icon_m_resource_show" formatted="false">%m.menuitem ضيف رقم %d عنوان %s أيقونة %m.resource مكانها %m.menuaction</string>
+    <string name="ui_spec_menu_add_m_submenu_title_s" formatted="false">المنيو ضيف %m.submenu عنوان %s;</string>
+    <string name="ui_spec_m_submenu_add_id_d_title_s" formatted="false">%m.submenu ضيف رقم %d عنوان %s</string>
+    <string name="ui_spec_m_inputstream_getfilefromasset_path_s" formatted="false">%m.inputstream هات الملف من الأصول في المسار %s</string>
+    <string name="ui_spec_rename_file_path_s_to_s" formatted="false">غيّر اسم الملف من المسار %s لـ %s</string>
+    <string name="ui_spec_m_inputstream_to_string" formatted="false">%m.inputstream لنص</string>
+    <string name="ui_spec_sort_m_listmap_key_s_isnumber_b_isascending_b" formatted="false">رتّب %m.listMap المفتاح %s رقم؟ %b تصاعدي؟ %b</string>
+    <string name="ui_spec_delete_m_varmap_of_m_listmap" formatted="false">احذف %m.varMap من %m.listMap</string>
+    <string name="ui_spec_html_s" formatted="false">HTML %s</string>
+    <string name="ui_spec_reverse_s" formatted="false">اعكس %s</string>
+    <string name="ui_spec_tohashcode_s" formatted="false">كود الهاش لـ %s</string>
+    <string name="ui_spec_s_matches_regexp_s" formatted="false">%s مطابق للـ RegExp %s</string>
+    <string name="ui_spec_s_replace_first_regexp_s_with_s" formatted="false">%s استبدل أول RegExp %s بـ %s</string>
+    <string name="ui_spec_s_replace_all_regexp_s_with_s" formatted="false">%s استبدل كل RegExp %s بـ %s</string>
+    <string name="ui_spec_split_s_regexp_s_into_m_liststr" formatted="false">قسّم %s بالـ RegExp %s في %m.listStr</string>
+    <string name="ui_spec_m_varmap_contain_value_s" formatted="false">%m.varMap بيحتوي قيمة %s</string>
+    <string name="ui_spec_m_view_removeview_m_view" formatted="false">%m.view شيل الفيو %m.view</string>
+    <string name="ui_spec_m_view_removeallviews" formatted="false">%m.view شيل كل الفيوهات</string>
+    <string name="ui_spec_m_view_addview_m_view" formatted="false">%m.view ضيف فيو %m.view</string>
+    <string name="ui_spec_m_view_addview_m_view_index_d" formatted="false">%m.view ضيف فيو %m.view عند الترتيب %d</string>
+    <string name="ui_spec_m_view_setgravity_m_gravity_v_m_gravity_h" formatted="false">%m.view حدد المحاذاة %m.gravity_v %m.gravity_h</string>
+    <string name="ui_spec_m_imageview_set_image_by_name_s" formatted="false">%m.imageview حدد الصورة بالاسم %s</string>
+    <string name="ui_spec_m_imageview_setimage_m_image" formatted="false">%m.imageview حدد الصورة %m.image</string>
+    <string name="ui_spec_m_listview_setselector_m_color" formatted="false">%m.listview حدد لون التحديد %m.color</string>
+    <string name="ui_spec_m_gridview_setgridcustomviewdata_m_listmap" formatted="false">%m.gridview حدد داتا الجريد %m.listMap</string>
+    <string name="ui_spec_m_gridview_setnumcolumns_d" formatted="false">%m.gridview حدد عدد الأعمدة %d</string>
+    <string name="ui_spec_m_gridview_setcolumnwidth_d" formatted="false">%m.gridview حدد عرض العمود %d</string>
+    <string name="ui_spec_m_gridview_setverticalspacing_d" formatted="false">%m.gridview حدد المسافة الرأسية %d</string>
+    <string name="ui_spec_m_gridview_sethorizontalspacing_d" formatted="false">%m.gridview حدد المسافة الأفقية %d</string>
+    <string name="ui_spec_m_listview_settranscriptmode_m_transcriptmode" formatted="false">%m.listview حدد وضع السجل %m.transcriptmode</string>
+    <string name="ui_spec_m_listview_setstackfrombottom_b" formatted="false">%m.listview يرص من تحت؟ %b</string>
+    <string name="ui_spec_m_view_setelevation_d" formatted="false">%m.view حدد الارتفاع %d</string>
+    <string name="ui_spec_m_textview_settextsize_d" formatted="false">%m.textview حدد حجم النص %d</string>
+    <string name="ui_spec_m_view_setcolorfilter_m_color_with_m_porterduff" formatted="false">%m.view حدد فلتر اللون %m.color بـ %m.porterduff</string>
+    <string name="ui_spec_m_view_setcornerradius_d_color_m_color" formatted="false">%m.view حدد استدارة الحواف %d اللون %m.color</string>
+    <string name="ui_spec_m_view_setgradientbackground_m_color_and_m_color" formatted="false">%m.view حدد خلفية متدرجة %m.color و %m.color</string>
+    <string name="ui_spec_m_view_setstroke_d_strokecolor_m_color_bgcolor_m" formatted="false">%m.view حدد الحد %d لون الحد %m.color لون الخلفية %m.color</string>
+    <string name="ui_spec_m_view_setcornerradius_d_stroke_d_strokecolor_m_" formatted="false">%m.view حدد استدارة الحواف %d الحد %d لون الحد %m.color لون الخلفية %m.color</string>
+    <string name="ui_spec_m_view_showsnackbar_text_s_actiontext_s_onclick" formatted="false">%m.view اعرض سناكبار النص %s نص الزرار %s عند الضغط</string>
+    <string name="ui_spec_m_tablayout_addtabtitle_s" formatted="false">%m.tablayout ضيف تاب بالعنوان %s</string>
+    <string name="ui_spec_m_tablayout_setupwithviewpager_m_viewpager" formatted="false">%m.tablayout اربطه بالـ ViewPager %m.viewpager</string>
+    <string name="ui_spec_m_tablayout_setinlinelabel_b" formatted="false">%m.tablayout لابل جوه التاب؟ %b</string>
+    <string name="ui_spec_m_tablayout_settabtextcolors_normal_m_color_sele" formatted="false">%m.tablayout ألوان نص التاب العادي %m.color المختار %m.color</string>
+    <string name="ui_spec_m_tablayout_settabripplecolor_m_color" formatted="false">%m.tablayout حدد لون موجة التاب %m.color</string>
+    <string name="ui_spec_m_tablayout_setselectedtabindicatorcolor_m_color" formatted="false">%m.tablayout حدد لون مؤشر التاب المختار %m.color</string>
+    <string name="ui_spec_m_tablayout_setselectedtabindicatorheight_d" formatted="false">%m.tablayout حدد ارتفاع مؤشر التاب المختار %d</string>
+    <string name="ui_spec_return_title_s" formatted="false">رجّع العنوان %s</string>
+    <string name="ui_spec_return_fragment_m_activity" formatted="false">رجّع الشاشة %m.activity</string>
+    <string name="ui_spec_m_bottomnavigation_add_item_id_d_title_s_icon_m_" formatted="false">%m.bottomnavigation ضيف عنصر رقم %d عنوان %s أيقونة %m.resource</string>
+    <string name="ui_spec_m_codeview_setcode_s" formatted="false">%m.codeview حدد الكود %s</string>
+    <string name="ui_spec_m_codeview_settheme_m_cv_theme" formatted="false">%m.codeview حدد الثيم %m.cv_theme</string>
+    <string name="ui_spec_m_codeview_setlanguage_m_cv_language" formatted="false">%m.codeview حدد اللغة %m.cv_language</string>
+    <string name="ui_spec_fab_set_icon_m_resource" formatted="false">الزرار العائم حدد الأيقونة %m.resource</string>
+    <string name="ui_spec_fab_setsize_m_fabsize" formatted="false">الزرار العائم حدد الحجم %m.fabsize</string>
+    <string name="ui_spec_fab_setvisibility_m_fabvisible" formatted="false">الزرار العائم حدد الظهور %m.fabvisible</string>
+    <string name="ui_spec_m_view_setbackgrounddrawable_m_drawable" formatted="false">%m.view حدد خلفية %m.drawable</string>
+    <string name="ui_spec_m_cardview_setcardbackgroundcolor_m_color" formatted="false">%m.cardview حدد لون خلفية الكارت %m.color</string>
+    <string name="ui_spec_m_cardview_setcornerradius_d" formatted="false">%m.cardview حدد استدارة الحواف %d</string>
+    <string name="ui_spec_m_cardview_setcardelevation_d" formatted="false">%m.cardview حدد ارتفاع الكارت %d</string>
+    <string name="ui_spec_m_cardview_setpreventcorneroverlap_b" formatted="false">%m.cardview يمنع تراكب الحواف؟ %b</string>
+    <string name="ui_spec_m_cardview_setusecompatpadding_b" formatted="false">%m.cardview يستخدم مسافة متوافقة؟ %b</string>
+    <string name="ui_spec_m_spinner_setspinnercustomviewdata_m_listmap" formatted="false">%m.spinner حدد داتا القائمة %m.listMap</string>
+    <string name="ui_spec_m_lottie_setanimationfromasset_s" formatted="false">%m.lottie حدد الأنيميشن من الأصول %s</string>
+    <string name="ui_spec_m_lottie_setanimationfromjson_s" formatted="false">%m.lottie حدد الأنيميشن من JSON %s</string>
+    <string name="ui_spec_m_lottie_setanimationfromurl_s" formatted="false">%m.lottie حدد الأنيميشن من الرابط %s</string>
+    <string name="ui_spec_m_lottie_setrepeatcount_d" formatted="false">%m.lottie حدد عدد التكرار %d</string>
+    <string name="ui_spec_m_lottie_setspeed_d" formatted="false">%m.lottie حدد السرعة %d</string>
+    <string name="ui_spec_m_firebasestorage_cancel_upload" formatted="false">%m.firebasestorage الغي الرفع</string>
+    <string name="ui_spec_m_firebasestorage_upload_task_s_path_s_name_as_s" formatted="false">%m.firebasestorage ارفع المهمة %s المسار %s الاسم %s</string>
+    <string name="ui_spec_if_task_failed" formatted="false">لو المهمة فشلت</string>
+    <string name="ui_spec_else_if_task_succeeded" formatted="false">غير كده لو المهمة نجحت</string>
+    <string name="ui_spec_cancel_upload_task_s" formatted="false">الغي مهمة الرفع %s</string>
+    <string name="ui_spec_get_download_url_to_m_varstr" formatted="false">هات رابط التنزيل في %m.varStr</string>
+    <string name="ui_spec_m_vibrator_perform_haptic_effect_m_hapticeffect" formatted="false">%m.vibrator اعمل تأثير اهتزاز %m.hapticEffect</string>
+    <string name="ui_spec_m_vibrator_vibrate_for_d_ms_with_amplitude_d" formatted="false">%m.vibrator اهتز %d مللي بقوة %d</string>
+    <string name="ui_spec_m_vibrator_cancel_vibration" formatted="false">%m.vibrator الغي الاهتزاز</string>
+    <string name="ui_spec_m_view_perform_haptic_feedback_m_hapticfeedback" formatted="false">%m.view اعمل رد اهتزاز %m.hapticFeedback</string>
+    <string name="ui_spec_m_recyclerview_setrecyclercustomviewdata_m_listm" formatted="false">%m.recyclerview حدد داتا الليستة %m.listMap</string>
+    <string name="ui_spec_m_recyclerview_setlayoutmanager" formatted="false">%m.recyclerview حدد مدير اللياوت</string>
+    <string name="ui_spec_m_recyclerview_set_horizontal_layoutmanager" formatted="false">%m.recyclerview حدد مدير لياوت أفقي</string>
+    <string name="ui_spec_m_recyclerview_sethasfixedsize_b" formatted="false">%m.recyclerview حجم ثابت؟ %b</string>
+    <string name="ui_spec_m_recyclerview_smoothscrolltoposition_d" formatted="false">%m.recyclerview مرّر بسلاسة للترتيب %d</string>
+    <string name="ui_spec_m_recyclerview_scrolltoposition_d" formatted="false">%m.recyclerview مرّر للترتيب %d</string>
+    <string name="ui_spec_m_recyclerview_scrolltoposition_d_offset_d" formatted="false">%m.recyclerview مرّر للترتيب %d بإزاحة %d </string>
+    <string name="ui_spec_m_recyclerview_refresh_data" formatted="false">%m.recyclerview حدّث الداتا</string>
+    <string name="ui_spec_m_recyclerview_notifyitemchanged_at_position_d" formatted="false">%m.recyclerview بلّغ إن العنصر اتغيّر عند %d</string>
+    <string name="ui_spec_m_recyclerview_notifyiteminserted_at_position_d" formatted="false">%m.recyclerview بلّغ إن عنصر اتضاف عند %d</string>
+    <string name="ui_spec_m_recyclerview_notifyitemremoved_at_position_d" formatted="false">%m.recyclerview بلّغ إن عنصر اتشال عند %d</string>
+    <string name="ui_spec_m_viewpager_setpagercustomviewdata_m_listmap" formatted="false">%m.viewpager حدد داتا الصفحات %m.listMap</string>
+    <string name="ui_spec_m_viewpager_setfragmentadapter_m_fragmentadapter" formatted="false">%m.viewpager حدد محول الشاشات %m.fragmentAdapter عدد التابات %d</string>
+    <string name="ui_spec_m_viewpager_getoffscreenpagelimit" formatted="false">%m.viewpager هات حد الصفحات بره الشاشة</string>
+    <string name="ui_spec_m_viewpager_setoffscreenpagelimit_d" formatted="false">%m.viewpager حدد حد الصفحات بره الشاشة %d</string>
+    <string name="ui_spec_m_viewpager_getcurrentitem" formatted="false">%m.viewpager هات العنصر الحالي</string>
+    <string name="ui_spec_m_viewpager_setcurrentitem_d" formatted="false">%m.viewpager حدد العنصر الحالي %d</string>
+    <string name="ui_spec_m_swiperefreshlayout_setrefreshing_b" formatted="false">%m.swiperefreshlayout بيتحدّث؟ %b</string>
+    <string name="ui_spec_m_sidebar_setcustomletter_string_s_inputonly" formatted="false">%m.sidebar حدد الحروف المخصصة %s.inputOnly</string>
+    <string name="ui_spec_bubblelayout_m_view_setbubblecolor_m_color" formatted="false">BubbleLayout %m.view حدد لون الفقاعة %m.color</string>
+    <string name="ui_spec_bubblelayout_m_view_setstrokecolor_m_color" formatted="false">BubbleLayout %m.view حدد لون الحد %m.color</string>
+    <string name="ui_spec_bubblelayout_m_view_setstrokewidth_d" formatted="false">BubbleLayout %m.view حدد عرض الحد %d</string>
+    <string name="ui_spec_bubblelayout_m_view_setcornerradius_d" formatted="false">BubbleLayout %m.view حدد استدارة الحواف %d</string>
+    <string name="ui_spec_bubblelayout_m_view_setarrowheight_d" formatted="false">BubbleLayout %m.view حدد ارتفاع السهم %d</string>
+    <string name="ui_spec_bubblelayout_m_view_setarrowwidth_d" formatted="false">BubbleLayout %m.view حدد عرض السهم %d</string>
+    <string name="ui_spec_bubblelayout_m_view_setarrowposition_d" formatted="false">BubbleLayout %m.view حدد مكان السهم %d</string>
+    <string name="ui_spec_m_patternview_getpattern_from_m_liststr_to_strin" formatted="false">%m.patternview هات النمط من %m.listStr لنص </string>
+    <string name="ui_spec_m_patternview_getpattern_from_m_liststr_to_md5" formatted="false">%m.patternview هات النمط من %m.listStr لـ MD5</string>
+    <string name="ui_spec_m_patternview_getpattern_from_m_liststr_to_sha1" formatted="false">%m.patternview هات النمط من %m.listStr لـ SHA1</string>
+    <string name="ui_spec_m_patternview_setdotcount_d" formatted="false">%m.patternview حدد عدد النقط %d </string>
+    <string name="ui_spec_m_patternview_setnormalstatecolor_m_color" formatted="false">%m.patternview حدد لون الحالة العادية %m.color</string>
+    <string name="ui_spec_m_patternview_setcorrectstatecolor_m_color" formatted="false">%m.patternview حدد لون الحالة الصح %m.color</string>
+    <string name="ui_spec_m_patternview_setwrongstatecolor_m_color" formatted="false">%m.patternview حدد لون الحالة الغلط %m.color</string>
+    <string name="ui_spec_m_patternview_setviewmode_m_patternviewmode" formatted="false">%m.patternview حدد وضع العرض %m.patternviewmode</string>
+    <string name="ui_spec_m_patternview_clearpattern" formatted="false">%m.patternview امسح النمط</string>
+    <string name="ui_spec_m_textinputlayout_setboxbackgroundcolor_m_color" formatted="false">%m.textinputlayout حدد لون خلفية الصندوق %m.color</string>
+    <string name="ui_spec_m_textinputlayout_setboxstrokecolor_m_color" formatted="false">%m.textinputlayout حدد لون حد الصندوق %m.color</string>
+    <string name="ui_spec_m_textinputlayout_setboxbackgroundmode_m_til_box" formatted="false">%m.textinputlayout حدد وضع خلفية الصندوق %m.til_box_mode</string>
+    <string name="ui_spec_m_textinputlayout_setboxcornerradius_tl_d_tr_d_b" formatted="false">%m.textinputlayout استدارة الحواف فوق شمال %d فوق يمين %d تحت شمال %d تحت يمين %d </string>
+    <string name="ui_spec_m_textinputlayout_seterror_s" formatted="false">%m.textinputlayout حدد الخطأ %s </string>
+    <string name="ui_spec_m_textinputlayout_seterrorenabled_b" formatted="false">%m.textinputlayout الخطأ مفعّل؟ %b </string>
+    <string name="ui_spec_m_textinputlayout_setcounterenabled_b" formatted="false">%m.textinputlayout العداد مفعّل؟ %b </string>
+    <string name="ui_spec_m_textinputlayout_setcountermaxlength_d" formatted="false">%m.textinputlayout حدد أقصى طول للعداد %d </string>
+    <string name="ui_spec_m_textinputlayout_getcountermaxlength" formatted="false">%m.textinputlayout هات أقصى طول للعداد</string>
+    <string name="ui_spec_m_youtubeview_addyoutubeplayerlistener_videoid_s" formatted="false">%m.youtubeview ضيف مستمع يوتيوب برقم الفيديو %s</string>
+    <string name="ui_spec_m_intent_set_app_package_s" formatted="false">%m.intent حدد باكدج التطبيق %s</string>
+    <string name="ui_spec_m_activity_set_statebar_color_m_color" formatted="false">%m.activity حدد لون شريط الحالة %m.color</string>
+    <string name="ui_spec_m_dialog_seticon_m_resource_bg" formatted="false">%m.dialog حدد الأيقونة %m.resource_bg</string>
+    <string name="ui_spec_repeat_d_s_inputonly" formatted="false">كرر %d: %s.inputOnly ++</string>
+    <string name="ui_spec_repeat_d_s_inputonly_2" formatted="false">كرر %d: %s.inputOnly --</string>
+    <string name="ui_spec_while_b" formatted="false">طول ما %b</string>
+    <string name="ui_spec_switch_s" formatted="false">اختار على %s</string>
+    <string name="ui_spec_switch_d" formatted="false">اختار على %d</string>
+    <string name="ui_spec_case_s" formatted="false">حالة %s</string>
+    <string name="ui_spec_case_d" formatted="false">حالة %d</string>
+    <string name="ui_spec_reverse_m_list" formatted="false">اعكس %m.list</string>
+    <string name="ui_spec_shuffle_m_list" formatted="false">اخلط %m.list</string>
+    <string name="ui_spec_sort_m_liststr" formatted="false">رتّب %m.listStr</string>
+    <string name="ui_spec_sort_m_listint" formatted="false">رتّب %m.listInt</string>
+    <string name="ui_spec_swap_m_list_position_d_with_d" formatted="false">بدّل في %m.list المكان %d بـ %d</string>
+    <string name="ui_spec_get_map_at_d_of_m_listmap" formatted="false">هات الماب عند %d من %m.listMap</string>
+    <string name="ui_spec_set_m_varmap_at_d_of_m_listmap" formatted="false">حدد %m.varMap عند %d من %m.listMap</string>
+    <string name="ui_spec_set_s_at_d_of_m_liststr" formatted="false">حدد %s عند %d من %m.listStr</string>
+    <string name="ui_spec_set_d_at_d_of_m_listint" formatted="false">حدد %d عند %d من %m.listInt</string>
+    <string name="ui_spec_m_list_to_json_string" formatted="false">%m.list لنص JSON</string>
+    <string name="ui_spec_json_s_to_m_liststr" formatted="false">JSON %s لـ %m.listStr</string>
+    <string name="ui_spec_json_s_to_m_listint" formatted="false">JSON %s لـ %m.listInt</string>
+    <string name="ui_spec_m_varmap_get_number_key_s" formatted="false">%m.varMap هات رقم بمفتاح %s</string>
+    <string name="ui_spec_m_varmap_put_key_s_value_int_d" formatted="false">%m.varMap حط مفتاح %s قيمة رقم %d</string>
+    <string name="ui_spec_m_varmap_put_key_s_value_double_d" formatted="false">%m.varMap حط مفتاح %s قيمة رقم عشري %d</string>
+    <string name="ui_spec_m_varmap_get_boolean_key_s" formatted="false">%m.varMap هات بوليان بمفتاح %s</string>
+    <string name="ui_spec_m_varmap_put_key_s_value_b" formatted="false">%m.varMap حط مفتاح %s قيمة %b</string>
+    <string name="ui_spec_m_varmap_get_map_key_s" formatted="false">%m.varMap هات ماب بمفتاح %s</string>
+    <string name="ui_spec_m_varmap_put_key_s_value_m_varmap" formatted="false">%m.varMap حط مفتاح %s قيمة %m.varMap</string>
+    <string name="ui_spec_m_varmap_get_list_string_key_s" formatted="false">%m.varMap هات ليستة نصوص بمفتاح %s</string>
+    <string name="ui_spec_m_varmap_put_key_s_value_m_liststr" formatted="false">%m.varMap حط مفتاح %s قيمة %m.listStr</string>
+    <string name="ui_spec_m_varmap_get_list_map_key_s" formatted="false">%m.varMap هات ليستة مابات بمفتاح %s</string>
+    <string name="ui_spec_m_varmap_put_key_s_value_m_listmap" formatted="false">%m.varMap حط مفتاح %s قيمة %m.listMap</string>
+    <string name="ui_spec_add_source_directly_s_inputonly" formatted="false">ضيف كود مباشر %s.inputOnly</string>
+    <string name="ui_spec_boolean_s_inputonly" formatted="false">بوليان %s.inputOnly</string>
+    <string name="ui_spec_number_s_inputonly" formatted="false">رقم %s.inputOnly</string>
+    <string name="ui_spec_string_s_inputonly" formatted="false">نص %s.inputOnly</string>
+    <string name="ui_spec_m_interstitialad_load_in_m_activity" formatted="false">%m.interstitialad حمّل في %m.activity</string>
+    <string name="ui_spec_m_interstitialad_show_ad_in_m_activity" formatted="false">%m.interstitialad اعرض الإعلان في %m.activity</string>
+    <string name="ui_spec_m_interstitialad_is_loaded" formatted="false">%m.interstitialad متحمّل</string>
+    <string name="ui_spec_get_string_from_m_resstring" formatted="false">هات نص من %m.ResString</string>
+    <string name="ui_spec_isconnected" formatted="false">متصل</string>
+    <string name="ui_spec_ischecked" formatted="false">متعلّم</string>
+    <string name="ui_spec_ad_interstitial_callbacks" formatted="false">%m.interstitialad سجّل ردود محتوى الشاشة الكاملة (البلوك ده مش محتاجه خالص امسحه)</string>
+    <string name="ui_spec_ad_video_callbacks" formatted="false">%m.videoad سجّل ردود محتوى الشاشة الكاملة (البلوك ده مش محتاجه خالص امسحه)</string>
 </resources>

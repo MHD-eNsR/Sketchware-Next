@@ -3840,4 +3840,225 @@ Update the URL in Gemini, Claude, Cursor or Windsurf</string>
     <string name="ui_pack_status">Pack %1$s successfully!</string>
     <string name="ui_pack_submitted">Your %1$s pack %2$s has been submitted successfully!\n\nIt is now pending administrator review before it will be visible in the public store.</string>
     <string name="search_menu_title">Search</string>
+    <string name="ui_spec_java_command_block_reference_s_distance_d_fronte" formatted="false">Java Command Block: reference %s distance %d frontend %d backend %d command</string>
+    <string name="ui_spec_xml_command_block_reference_s_distance_d_fronten" formatted="false">XML Command Block: reference %s distance %d frontend %d backend %d command</string>
+    <string name="ui_spec_when_m_view_clicked" formatted="false">When %m.view clicked</string>
+    <string name="ui_spec_when_m_view_long_clicked" formatted="false">When %m.view long clicked</string>
+    <string name="ui_spec_when_m_view_touched" formatted="false">When %m.view touched</string>
+    <string name="ui_spec_when_m_checkbox_checked" formatted="false">When %m.checkbox checked</string>
+    <string name="ui_spec_when_m_swiperefreshlayout_refreshed" formatted="false">When %m.swiperefreshlayout refreshed</string>
+    <string name="ui_spec_set_recyclerviewlayoutparams_width_m_layoutparam" formatted="false">set RecyclerViewLayoutParams width %m.LayoutParam height %m.LayoutParam</string>
+    <string name="ui_spec_m_listview_invalidate_views" formatted="false">%m.listview invalidate views</string>
+    <string name="ui_spec_m_listview_add_header_view_m_view_data_s_selecta" formatted="false">%m.listview add Header view %m.view data %s selectable? %b</string>
+    <string name="ui_spec_m_listview_add_footer_view_m_view_data_s_selecta" formatted="false">%m.listview add Footer view %m.view data %s selectable? %b</string>
+    <string name="ui_spec_m_listview_remove_header_m_view" formatted="false">%m.listview remove Header %m.view</string>
+    <string name="ui_spec_m_listview_remove_footer_m_view" formatted="false">%m.listview remove Footer %m.view</string>
+    <string name="ui_spec_m_progressdialog_create_in_m_activity" formatted="false">%m.progressdialog Create in %m.activity</string>
+    <string name="ui_spec_m_listview_set_selection_d" formatted="false">%m.listview set selection %d</string>
+    <string name="ui_spec_m_edittext_disable_suggestions" formatted="false">%m.edittext disable suggestions</string>
+    <string name="ui_spec_m_edittext_set_lines_d" formatted="false">%m.edittext set lines %d</string>
+    <string name="ui_spec_m_edittext_singleline_b" formatted="false">%m.edittext singleLine? %b</string>
+    <string name="ui_spec_m_edittext_show_error_s" formatted="false">%m.edittext show error %s</string>
+    <string name="ui_spec_m_edittext_select_all_text" formatted="false">%m.edittext select all text</string>
+    <string name="ui_spec_m_edittext_set_selection_start_d_end_d" formatted="false">%m.edittext set selection start %d end %d</string>
+    <string name="ui_spec_m_edittext_set_max_lines_d" formatted="false">%m.edittext set max lines %d</string>
+    <string name="ui_spec_m_edittext_get_selection_start" formatted="false">%m.edittext get selection start</string>
+    <string name="ui_spec_m_edittext_get_selection_end" formatted="false">%m.edittext get selection end</string>
+    <string name="ui_spec_m_view_performclick" formatted="false">%m.view performClick</string>
+    <string name="ui_spec_m_asynctask_execute_message_s" formatted="false">%m.asynctask execute message %s</string>
+    <string name="ui_spec_publish_progress_d" formatted="false">publish progress %d</string>
+    <string name="ui_spec_m_progressdialog_setcancelablewhentouchoutside_b" formatted="false">%m.progressdialog setCancelableWhenTouchOutside %b</string>
+    <string name="ui_spec_datepickerdialog_show" formatted="false">DatePickerDialog show</string>
+    <string name="ui_spec_m_timepickerdialog_show" formatted="false">%m.timepickerdialog show</string>
+    <string name="ui_spec_cropimageview_fromfilepath_s_requestcode_d" formatted="false">CropImageView fromFilePath %s RequestCode %d</string>
+    <string name="ui_spec_customtoast_s_textcolor_m_color_textsize_d_bgcol" formatted="false">CustomToast %s textColor %m.color textSize %d bgColor %m.color cornerRadius %d</string>
+    <string name="ui_spec_customtoastwithicon_s_textcolor_m_color_textsize" formatted="false">CustomToastWithIcon %s textColor %m.color textSize %d bgColor %m.color</string>
+    <string name="ui_spec_hide_keyboard" formatted="false">Hide keyboard</string>
+    <string name="ui_spec_show_keyboard" formatted="false">Show keyboard</string>
+    <string name="ui_spec_m_progressdialog_settitle_s" formatted="false">%m.progressdialog setTitle %s</string>
+    <string name="ui_spec_m_progressdialog_setmessage_s" formatted="false">%m.progressdialog setMessage %s</string>
+    <string name="ui_spec_m_progressdialog_setmax_d" formatted="false">%m.progressdialog setMax %d</string>
+    <string name="ui_spec_m_progressdialog_setprogress_d" formatted="false">%m.progressdialog setProgress %d</string>
+    <string name="ui_spec_m_progressdialog_setcancelable_b" formatted="false">%m.progressdialog setCancelable %b</string>
+    <string name="ui_spec_m_progressdialog_setcanceledontouchoutside_b" formatted="false">%m.progressdialog setCanceledOnTouchOutside %b</string>
+    <string name="ui_spec_m_progressdialog_setprogressstyle_m_styleprogres" formatted="false">%m.progressdialog setProgressStyle %m.styleprogress</string>
+    <string name="ui_spec_m_progressdialog_dismiss" formatted="false">%m.progressdialog dismiss</string>
+    <string name="ui_spec_m_progressdialog_show" formatted="false">%m.progressdialog show</string>
+    <string name="ui_spec_startservice_m_activity" formatted="false">startService %m.activity</string>
+    <string name="ui_spec_stopservice_m_activity" formatted="false">stopService %m.activity</string>
+    <string name="ui_spec_sendbroadcast_s" formatted="false">sendBroadcast %s</string>
+    <string name="ui_spec_startactivity_m_intent_with_chooser_s" formatted="false">StartActivity %m.intent with Chooser %s</string>
+    <string name="ui_spec_finish_affinity" formatted="false">Finish Affinity</string>
+    <string name="ui_spec_b_s_s" formatted="false">%b ? %s : %s</string>
+    <string name="ui_spec_b_d_d" formatted="false">%b ? %d : %d</string>
+    <string name="ui_spec_refreshdata" formatted="false">RefreshData</string>
+    <string name="ui_spec_menu_get_menu_from_file_m_menu" formatted="false">Menu get menu from file %m.menu</string>
+    <string name="ui_spec_menu_add_id_d_title_s" formatted="false">Menu add id %d title %s</string>
+    <string name="ui_spec_m_menuitem_add_id_d_title_s_icon_m_resource_show" formatted="false">%m.menuitem add id %d title %s icon %m.resource showAsAction %m.menuaction</string>
+    <string name="ui_spec_menu_add_m_submenu_title_s" formatted="false">Menu add %m.submenu title %s;</string>
+    <string name="ui_spec_m_submenu_add_id_d_title_s" formatted="false">%m.submenu add id %d title %s</string>
+    <string name="ui_spec_m_inputstream_getfilefromasset_path_s" formatted="false">%m.inputstream getFileFromAsset path %s</string>
+    <string name="ui_spec_rename_file_path_s_to_s" formatted="false">rename file path %s to %s</string>
+    <string name="ui_spec_m_inputstream_to_string" formatted="false">%m.inputstream to String</string>
+    <string name="ui_spec_sort_m_listmap_key_s_isnumber_b_isascending_b" formatted="false">sort %m.listMap key %s isNumber %b isAscending %b</string>
+    <string name="ui_spec_delete_m_varmap_of_m_listmap" formatted="false">delete %m.varMap of %m.listMap</string>
+    <string name="ui_spec_html_s" formatted="false">html %s</string>
+    <string name="ui_spec_reverse_s" formatted="false">reverse %s</string>
+    <string name="ui_spec_tohashcode_s" formatted="false">toHashCode %s</string>
+    <string name="ui_spec_s_matches_regexp_s" formatted="false">%s matches RegExp %s</string>
+    <string name="ui_spec_s_replace_first_regexp_s_with_s" formatted="false">%s replace first RegExp %s with %s</string>
+    <string name="ui_spec_s_replace_all_regexp_s_with_s" formatted="false">%s replace all RegExp %s with %s</string>
+    <string name="ui_spec_split_s_regexp_s_into_m_liststr" formatted="false">split %s RegExp %s into %m.listStr</string>
+    <string name="ui_spec_m_varmap_contain_value_s" formatted="false">%m.varMap contain value %s</string>
+    <string name="ui_spec_m_view_removeview_m_view" formatted="false">%m.view removeView %m.view</string>
+    <string name="ui_spec_m_view_removeallviews" formatted="false">%m.view removeAllViews</string>
+    <string name="ui_spec_m_view_addview_m_view" formatted="false">%m.view addView %m.view</string>
+    <string name="ui_spec_m_view_addview_m_view_index_d" formatted="false">%m.view addView %m.view index %d</string>
+    <string name="ui_spec_m_view_setgravity_m_gravity_v_m_gravity_h" formatted="false">%m.view setGravity %m.gravity_v %m.gravity_h</string>
+    <string name="ui_spec_m_imageview_set_image_by_name_s" formatted="false">%m.imageview set image by name %s</string>
+    <string name="ui_spec_m_imageview_setimage_m_image" formatted="false">%m.imageview setImage %m.image</string>
+    <string name="ui_spec_m_listview_setselector_m_color" formatted="false">%m.listview setSelector %m.color</string>
+    <string name="ui_spec_m_gridview_setgridcustomviewdata_m_listmap" formatted="false">%m.gridview setGridCustomViewData %m.listMap</string>
+    <string name="ui_spec_m_gridview_setnumcolumns_d" formatted="false">%m.gridview setNumColumns %d</string>
+    <string name="ui_spec_m_gridview_setcolumnwidth_d" formatted="false">%m.gridview setColumnWidth %d</string>
+    <string name="ui_spec_m_gridview_setverticalspacing_d" formatted="false">%m.gridview setVerticalSpacing %d</string>
+    <string name="ui_spec_m_gridview_sethorizontalspacing_d" formatted="false">%m.gridview setHorizontalSpacing %d</string>
+    <string name="ui_spec_m_listview_settranscriptmode_m_transcriptmode" formatted="false">%m.listview setTranscriptMode %m.transcriptmode</string>
+    <string name="ui_spec_m_listview_setstackfrombottom_b" formatted="false">%m.listview setStackFromBottom %b</string>
+    <string name="ui_spec_m_view_setelevation_d" formatted="false">%m.view setElevation %d</string>
+    <string name="ui_spec_m_textview_settextsize_d" formatted="false">%m.textview setTextSize %d</string>
+    <string name="ui_spec_m_view_setcolorfilter_m_color_with_m_porterduff" formatted="false">%m.view setColorFilter %m.color with %m.porterduff</string>
+    <string name="ui_spec_m_view_setcornerradius_d_color_m_color" formatted="false">%m.view setCornerRadius %d color %m.color</string>
+    <string name="ui_spec_m_view_setgradientbackground_m_color_and_m_color" formatted="false">%m.view setGradientBackground %m.color and %m.color</string>
+    <string name="ui_spec_m_view_setstroke_d_strokecolor_m_color_bgcolor_m" formatted="false">%m.view setStroke %d strokeColor %m.color bgColor %m.color</string>
+    <string name="ui_spec_m_view_setcornerradius_d_stroke_d_strokecolor_m_" formatted="false">%m.view setCornerRadius %d stroke %d strokeColor %m.color bgColor %m.color</string>
+    <string name="ui_spec_m_view_showsnackbar_text_s_actiontext_s_onclick" formatted="false">%m.view showSnackbar text %s actionText %s onClick</string>
+    <string name="ui_spec_m_tablayout_addtabtitle_s" formatted="false">%m.tablayout addTabTitle %s</string>
+    <string name="ui_spec_m_tablayout_setupwithviewpager_m_viewpager" formatted="false">%m.tablayout setupWithViewPager %m.viewpager</string>
+    <string name="ui_spec_m_tablayout_setinlinelabel_b" formatted="false">%m.tablayout setInlineLabel %b</string>
+    <string name="ui_spec_m_tablayout_settabtextcolors_normal_m_color_sele" formatted="false">%m.tablayout setTabTextColors Normal %m.color Selected %m.color</string>
+    <string name="ui_spec_m_tablayout_settabripplecolor_m_color" formatted="false">%m.tablayout setTabRippleColor %m.color</string>
+    <string name="ui_spec_m_tablayout_setselectedtabindicatorcolor_m_color" formatted="false">%m.tablayout setSelectedTabIndicatorColor %m.color</string>
+    <string name="ui_spec_m_tablayout_setselectedtabindicatorheight_d" formatted="false">%m.tablayout setSelectedTabIndicatorHeight %d</string>
+    <string name="ui_spec_return_title_s" formatted="false">return Title %s</string>
+    <string name="ui_spec_return_fragment_m_activity" formatted="false">return Fragment %m.activity</string>
+    <string name="ui_spec_m_bottomnavigation_add_item_id_d_title_s_icon_m_" formatted="false">%m.bottomnavigation add item id %d title %s icon %m.resource</string>
+    <string name="ui_spec_m_codeview_setcode_s" formatted="false">%m.codeview setCode %s</string>
+    <string name="ui_spec_m_codeview_settheme_m_cv_theme" formatted="false">%m.codeview setTheme %m.cv_theme</string>
+    <string name="ui_spec_m_codeview_setlanguage_m_cv_language" formatted="false">%m.codeview setLanguage %m.cv_language</string>
+    <string name="ui_spec_fab_set_icon_m_resource" formatted="false">FAB set icon %m.resource</string>
+    <string name="ui_spec_fab_setsize_m_fabsize" formatted="false">FAB setSize %m.fabsize</string>
+    <string name="ui_spec_fab_setvisibility_m_fabvisible" formatted="false">FAB setVisibility %m.fabvisible</string>
+    <string name="ui_spec_m_view_setbackgrounddrawable_m_drawable" formatted="false">%m.view setBackgroundDrawable %m.drawable</string>
+    <string name="ui_spec_m_cardview_setcardbackgroundcolor_m_color" formatted="false">%m.cardview setCardBackgroundColor %m.color</string>
+    <string name="ui_spec_m_cardview_setcornerradius_d" formatted="false">%m.cardview setCornerRadius %d</string>
+    <string name="ui_spec_m_cardview_setcardelevation_d" formatted="false">%m.cardview setCardElevation %d</string>
+    <string name="ui_spec_m_cardview_setpreventcorneroverlap_b" formatted="false">%m.cardview setPreventCornerOverlap %b</string>
+    <string name="ui_spec_m_cardview_setusecompatpadding_b" formatted="false">%m.cardview setUseCompatPadding %b</string>
+    <string name="ui_spec_m_spinner_setspinnercustomviewdata_m_listmap" formatted="false">%m.spinner setSpinnerCustomViewData %m.listMap</string>
+    <string name="ui_spec_m_lottie_setanimationfromasset_s" formatted="false">%m.lottie setAnimationFromAsset %s</string>
+    <string name="ui_spec_m_lottie_setanimationfromjson_s" formatted="false">%m.lottie setAnimationFromJson %s</string>
+    <string name="ui_spec_m_lottie_setanimationfromurl_s" formatted="false">%m.lottie setAnimationFromUrl %s</string>
+    <string name="ui_spec_m_lottie_setrepeatcount_d" formatted="false">%m.lottie setRepeatCount %d</string>
+    <string name="ui_spec_m_lottie_setspeed_d" formatted="false">%m.lottie setSpeed %d</string>
+    <string name="ui_spec_m_firebasestorage_cancel_upload" formatted="false">%m.firebasestorage cancel upload</string>
+    <string name="ui_spec_m_firebasestorage_upload_task_s_path_s_name_as_s" formatted="false">%m.firebasestorage upload task %s path %s name as %s</string>
+    <string name="ui_spec_if_task_failed" formatted="false">if task failed</string>
+    <string name="ui_spec_else_if_task_succeeded" formatted="false">else if task succeeded</string>
+    <string name="ui_spec_cancel_upload_task_s" formatted="false">cancel upload task %s</string>
+    <string name="ui_spec_get_download_url_to_m_varstr" formatted="false">get download url to %m.varStr</string>
+    <string name="ui_spec_m_vibrator_perform_haptic_effect_m_hapticeffect" formatted="false">%m.vibrator perform haptic effect %m.hapticEffect</string>
+    <string name="ui_spec_m_vibrator_vibrate_for_d_ms_with_amplitude_d" formatted="false">%m.vibrator vibrate for %d ms with amplitude %d</string>
+    <string name="ui_spec_m_vibrator_cancel_vibration" formatted="false">%m.vibrator cancel vibration</string>
+    <string name="ui_spec_m_view_perform_haptic_feedback_m_hapticfeedback" formatted="false">%m.view perform haptic feedback %m.hapticFeedback</string>
+    <string name="ui_spec_m_recyclerview_setrecyclercustomviewdata_m_listm" formatted="false">%m.recyclerview setRecyclerCustomViewData %m.listMap</string>
+    <string name="ui_spec_m_recyclerview_setlayoutmanager" formatted="false">%m.recyclerview setLayoutManager</string>
+    <string name="ui_spec_m_recyclerview_set_horizontal_layoutmanager" formatted="false">%m.recyclerview set Horizontal LayoutManager</string>
+    <string name="ui_spec_m_recyclerview_sethasfixedsize_b" formatted="false">%m.recyclerview setHasFixedSize %b</string>
+    <string name="ui_spec_m_recyclerview_smoothscrolltoposition_d" formatted="false">%m.recyclerview smoothScrollToPosition %d</string>
+    <string name="ui_spec_m_recyclerview_scrolltoposition_d" formatted="false">%m.recyclerview scrollToPosition %d</string>
+    <string name="ui_spec_m_recyclerview_scrolltoposition_d_offset_d" formatted="false">%m.recyclerview scrollToPosition %d offset %d </string>
+    <string name="ui_spec_m_recyclerview_refresh_data" formatted="false">%m.recyclerview refresh data</string>
+    <string name="ui_spec_m_recyclerview_notifyitemchanged_at_position_d" formatted="false">%m.recyclerview notifyItemChanged at position %d</string>
+    <string name="ui_spec_m_recyclerview_notifyiteminserted_at_position_d" formatted="false">%m.recyclerview notifyItemInserted at position %d</string>
+    <string name="ui_spec_m_recyclerview_notifyitemremoved_at_position_d" formatted="false">%m.recyclerview notifyItemRemoved at position %d</string>
+    <string name="ui_spec_m_viewpager_setpagercustomviewdata_m_listmap" formatted="false">%m.viewpager setPagerCustomViewData %m.listMap</string>
+    <string name="ui_spec_m_viewpager_setfragmentadapter_m_fragmentadapter" formatted="false">%m.viewpager setFragmentAdapter %m.fragmentAdapter TabCount %d</string>
+    <string name="ui_spec_m_viewpager_getoffscreenpagelimit" formatted="false">%m.viewpager getOffscreenPageLimit</string>
+    <string name="ui_spec_m_viewpager_setoffscreenpagelimit_d" formatted="false">%m.viewpager setOffscreenPageLimit %d</string>
+    <string name="ui_spec_m_viewpager_getcurrentitem" formatted="false">%m.viewpager getCurrentItem</string>
+    <string name="ui_spec_m_viewpager_setcurrentitem_d" formatted="false">%m.viewpager setCurrentItem %d</string>
+    <string name="ui_spec_m_swiperefreshlayout_setrefreshing_b" formatted="false">%m.swiperefreshlayout setRefreshing %b</string>
+    <string name="ui_spec_m_sidebar_setcustomletter_string_s_inputonly" formatted="false">%m.sidebar setCustomLetter String[] %s.inputOnly</string>
+    <string name="ui_spec_bubblelayout_m_view_setbubblecolor_m_color" formatted="false">BubbleLayout %m.view setBubbleColor %m.color</string>
+    <string name="ui_spec_bubblelayout_m_view_setstrokecolor_m_color" formatted="false">BubbleLayout %m.view setStrokeColor %m.color</string>
+    <string name="ui_spec_bubblelayout_m_view_setstrokewidth_d" formatted="false">BubbleLayout %m.view setStrokeWidth %d</string>
+    <string name="ui_spec_bubblelayout_m_view_setcornerradius_d" formatted="false">BubbleLayout %m.view setCornerRadius %d</string>
+    <string name="ui_spec_bubblelayout_m_view_setarrowheight_d" formatted="false">BubbleLayout %m.view setArrowHeight %d</string>
+    <string name="ui_spec_bubblelayout_m_view_setarrowwidth_d" formatted="false">BubbleLayout %m.view setArrowWidth %d</string>
+    <string name="ui_spec_bubblelayout_m_view_setarrowposition_d" formatted="false">BubbleLayout %m.view setArrowPosition %d</string>
+    <string name="ui_spec_m_patternview_getpattern_from_m_liststr_to_strin" formatted="false">%m.patternview getPattern from %m.listStr to String </string>
+    <string name="ui_spec_m_patternview_getpattern_from_m_liststr_to_md5" formatted="false">%m.patternview getPattern from %m.listStr to MD5</string>
+    <string name="ui_spec_m_patternview_getpattern_from_m_liststr_to_sha1" formatted="false">%m.patternview getPattern from %m.listStr to SHA1</string>
+    <string name="ui_spec_m_patternview_setdotcount_d" formatted="false">%m.patternview setDotCount %d </string>
+    <string name="ui_spec_m_patternview_setnormalstatecolor_m_color" formatted="false">%m.patternview setNormalStateColor %m.color</string>
+    <string name="ui_spec_m_patternview_setcorrectstatecolor_m_color" formatted="false">%m.patternview setCorrectStateColor %m.color</string>
+    <string name="ui_spec_m_patternview_setwrongstatecolor_m_color" formatted="false">%m.patternview setWrongStateColor %m.color</string>
+    <string name="ui_spec_m_patternview_setviewmode_m_patternviewmode" formatted="false">%m.patternview setViewMode %m.patternviewmode</string>
+    <string name="ui_spec_m_patternview_clearpattern" formatted="false">%m.patternview clearPattern</string>
+    <string name="ui_spec_m_textinputlayout_setboxbackgroundcolor_m_color" formatted="false">%m.textinputlayout setBoxBackgroundColor %m.color</string>
+    <string name="ui_spec_m_textinputlayout_setboxstrokecolor_m_color" formatted="false">%m.textinputlayout setBoxStrokeColor %m.color</string>
+    <string name="ui_spec_m_textinputlayout_setboxbackgroundmode_m_til_box" formatted="false">%m.textinputlayout setBoxBackgroundMode %m.til_box_mode</string>
+    <string name="ui_spec_m_textinputlayout_setboxcornerradius_tl_d_tr_d_b" formatted="false">%m.textinputlayout setBoxCornerRadius TL %d TR %d BL %d BR %d </string>
+    <string name="ui_spec_m_textinputlayout_seterror_s" formatted="false">%m.textinputlayout setError %s </string>
+    <string name="ui_spec_m_textinputlayout_seterrorenabled_b" formatted="false">%m.textinputlayout setErrorEnabled %b </string>
+    <string name="ui_spec_m_textinputlayout_setcounterenabled_b" formatted="false">%m.textinputlayout setCounterEnabled %b </string>
+    <string name="ui_spec_m_textinputlayout_setcountermaxlength_d" formatted="false">%m.textinputlayout setCounterMaxLength %d </string>
+    <string name="ui_spec_m_textinputlayout_getcountermaxlength" formatted="false">%m.textinputlayout getCounterMaxLength</string>
+    <string name="ui_spec_m_youtubeview_addyoutubeplayerlistener_videoid_s" formatted="false">%m.youtubeview addYouTubePlayerListener VideoID %s</string>
+    <string name="ui_spec_m_intent_set_app_package_s" formatted="false">%m.intent set app package %s</string>
+    <string name="ui_spec_m_activity_set_statebar_color_m_color" formatted="false">%m.activity set statebar color %m.color</string>
+    <string name="ui_spec_m_dialog_seticon_m_resource_bg" formatted="false">%m.dialog setIcon %m.resource_bg</string>
+    <string name="ui_spec_repeat_d_s_inputonly" formatted="false">repeat %d: %s.inputOnly ++</string>
+    <string name="ui_spec_repeat_d_s_inputonly_2" formatted="false">repeat %d: %s.inputOnly --</string>
+    <string name="ui_spec_while_b" formatted="false">while %b</string>
+    <string name="ui_spec_switch_s" formatted="false">switch %s</string>
+    <string name="ui_spec_switch_d" formatted="false">switch %d</string>
+    <string name="ui_spec_case_s" formatted="false">case %s</string>
+    <string name="ui_spec_case_d" formatted="false">case %d</string>
+    <string name="ui_spec_reverse_m_list" formatted="false">reverse %m.list</string>
+    <string name="ui_spec_shuffle_m_list" formatted="false">shuffle %m.list</string>
+    <string name="ui_spec_sort_m_liststr" formatted="false">sort %m.listStr</string>
+    <string name="ui_spec_sort_m_listint" formatted="false">sort %m.listInt</string>
+    <string name="ui_spec_swap_m_list_position_d_with_d" formatted="false">swap %m.list position %d with %d</string>
+    <string name="ui_spec_get_map_at_d_of_m_listmap" formatted="false">get Map at %d of %m.listMap</string>
+    <string name="ui_spec_set_m_varmap_at_d_of_m_listmap" formatted="false">set %m.varMap at %d of %m.listMap</string>
+    <string name="ui_spec_set_s_at_d_of_m_liststr" formatted="false">set %s at %d of %m.listStr</string>
+    <string name="ui_spec_set_d_at_d_of_m_listint" formatted="false">set %d at %d of %m.listInt</string>
+    <string name="ui_spec_m_list_to_json_string" formatted="false">%m.list to JSON String</string>
+    <string name="ui_spec_json_s_to_m_liststr" formatted="false">JSON %s to %m.listStr</string>
+    <string name="ui_spec_json_s_to_m_listint" formatted="false">JSON %s to %m.listInt</string>
+    <string name="ui_spec_m_varmap_get_number_key_s" formatted="false">%m.varMap get number key %s</string>
+    <string name="ui_spec_m_varmap_put_key_s_value_int_d" formatted="false">%m.varMap put key %s value int %d</string>
+    <string name="ui_spec_m_varmap_put_key_s_value_double_d" formatted="false">%m.varMap put key %s value double %d</string>
+    <string name="ui_spec_m_varmap_get_boolean_key_s" formatted="false">%m.varMap get boolean key %s</string>
+    <string name="ui_spec_m_varmap_put_key_s_value_b" formatted="false">%m.varMap put key %s value %b</string>
+    <string name="ui_spec_m_varmap_get_map_key_s" formatted="false">%m.varMap get Map key %s</string>
+    <string name="ui_spec_m_varmap_put_key_s_value_m_varmap" formatted="false">%m.varMap put key %s value %m.varMap</string>
+    <string name="ui_spec_m_varmap_get_list_string_key_s" formatted="false">%m.varMap get List String key %s</string>
+    <string name="ui_spec_m_varmap_put_key_s_value_m_liststr" formatted="false">%m.varMap put key %s value %m.listStr</string>
+    <string name="ui_spec_m_varmap_get_list_map_key_s" formatted="false">%m.varMap get List Map key %s</string>
+    <string name="ui_spec_m_varmap_put_key_s_value_m_listmap" formatted="false">%m.varMap put key %s value %m.listMap</string>
+    <string name="ui_spec_add_source_directly_s_inputonly" formatted="false">add source directly %s.inputOnly</string>
+    <string name="ui_spec_boolean_s_inputonly" formatted="false">boolean %s.inputOnly</string>
+    <string name="ui_spec_number_s_inputonly" formatted="false">number %s.inputOnly</string>
+    <string name="ui_spec_string_s_inputonly" formatted="false">string %s.inputOnly</string>
+    <string name="ui_spec_m_interstitialad_load_in_m_activity" formatted="false">%m.interstitialad load in %m.activity</string>
+    <string name="ui_spec_m_interstitialad_show_ad_in_m_activity" formatted="false">%m.interstitialad show ad in %m.activity</string>
+    <string name="ui_spec_m_interstitialad_is_loaded" formatted="false">%m.interstitialad is loaded</string>
+    <string name="ui_spec_get_string_from_m_resstring" formatted="false">get String from %m.ResString</string>
+    <string name="ui_spec_isconnected" formatted="false">isConnected</string>
+    <string name="ui_spec_ischecked" formatted="false">isChecked</string>
+    <string name="ui_spec_ad_interstitial_callbacks" formatted="false">%m.interstitialad register fullscreen content callbacks (This Block isn\'t needed anymore, please remove it)</string>
+    <string name="ui_spec_ad_video_callbacks" formatted="false">%m.videoad register fullscreen content callbacks (This Block isn\'t needed anymore, please remove it)</string>
 </resources>

@@ -1,5 +1,6 @@
 package mod.hilal.saif.blocks;
 
+import mod.hey.studios.util.Helper;
 import androidx.annotation.ColorInt;
 
 import com.besome.sketch.editor.LogicEditorActivity;
@@ -35,7 +36,7 @@ public class BlocksHandler {
         hashMap.put("palette", "0");
         hashMap.put(
                 "spec",
-                "Java Command Block: reference %s distance %d frontend %d backend %d command"
+                Helper.getResString(R.string.ui_spec_java_command_block_reference_s_distance_d_fronte)
                         + " %m.Command %c");
         arrayList.add(hashMap);
 
@@ -58,7 +59,7 @@ public class BlocksHandler {
         hashMap.put("palette", "0");
         hashMap.put(
                 "spec",
-                "XML Command Block: reference %s distance %d frontend %d backend %d command"
+                Helper.getResString(R.string.ui_spec_xml_command_block_reference_s_distance_d_fronten)
                         + " %m.Command xml name %s.inputOnly %c");
         arrayList.add(hashMap);
 
@@ -76,7 +77,7 @@ public class BlocksHandler {
                         + "});");
         hashMap.put("color", "#4A6CD4");
         hashMap.put("palette", "0");
-        hashMap.put("spec", "When %m.view clicked");
+        hashMap.put("spec", Helper.getResString(R.string.ui_spec_when_m_view_clicked));
         arrayList.add(hashMap);
 
         hashMap = new HashMap<>();
@@ -92,7 +93,7 @@ public class BlocksHandler {
         hashMap.put("color", "#4A6CD4");
         hashMap.put("palette", "7");
         hashMap.put(
-                "spec", "set RecyclerViewLayoutParams width %m.LayoutParam height %m.LayoutParam");
+                "spec", Helper.getResString(R.string.ui_spec_set_recyclerviewlayoutparams_width_m_layoutparam));
         arrayList.add(hashMap);
 
         hashMap = new HashMap<>();
@@ -102,7 +103,7 @@ public class BlocksHandler {
         hashMap.put("code", "%s.invalidateViews();");
         hashMap.put("color", "#4A6CD4");
         hashMap.put("palette", "0");
-        hashMap.put("spec", "%m.listview invalidate views");
+        hashMap.put("spec", Helper.getResString(R.string.ui_spec_m_listview_invalidate_views));
         arrayList.add(hashMap);
 
         hashMap = new HashMap<>();
@@ -112,7 +113,7 @@ public class BlocksHandler {
         hashMap.put("code", "%s.addHeaderView(%s,%s,%s);");
         hashMap.put("color", "#4A6CD4");
         hashMap.put("palette", "0");
-        hashMap.put("spec", "%m.listview add Header view %m.view data %s selectable? %b");
+        hashMap.put("spec", Helper.getResString(R.string.ui_spec_m_listview_add_header_view_m_view_data_s_selecta));
         arrayList.add(hashMap);
 
         hashMap = new HashMap<>();
@@ -122,7 +123,7 @@ public class BlocksHandler {
         hashMap.put("code", "%s.addFooterView(%s,%s,%s);");
         hashMap.put("color", "#4A6CD4");
         hashMap.put("palette", "0");
-        hashMap.put("spec", "%m.listview add Footer view %m.view data %s selectable? %b");
+        hashMap.put("spec", Helper.getResString(R.string.ui_spec_m_listview_add_footer_view_m_view_data_s_selecta));
         arrayList.add(hashMap);
 
         hashMap = new HashMap<>();
@@ -132,7 +133,7 @@ public class BlocksHandler {
         hashMap.put("code", "%s.removeHeaderView(%s);");
         hashMap.put("color", "#4A6CD4");
         hashMap.put("palette", "0");
-        hashMap.put("spec", "%m.listview remove Header %m.view");
+        hashMap.put("spec", Helper.getResString(R.string.ui_spec_m_listview_remove_header_m_view));
         arrayList.add(hashMap);
 
         hashMap = new HashMap<>();
@@ -142,7 +143,7 @@ public class BlocksHandler {
         hashMap.put("code", "%s.removeFooterView(%s);");
         hashMap.put("color", "#4A6CD4");
         hashMap.put("palette", "0");
-        hashMap.put("spec", "%m.listview remove Footer %m.view");
+        hashMap.put("spec", Helper.getResString(R.string.ui_spec_m_listview_remove_footer_m_view));
         arrayList.add(hashMap);
 
         hashMap = new HashMap<>();
@@ -152,7 +153,7 @@ public class BlocksHandler {
         hashMap.put("code", "%s = new ProgressDialog(%s.this);");
         hashMap.put("color", "#29A7E4");
         hashMap.put("palette", "7");
-        hashMap.put("spec", "%m.progressdialog Create in %m.activity");
+        hashMap.put("spec", Helper.getResString(R.string.ui_spec_m_progressdialog_create_in_m_activity));
         arrayList.add(hashMap);
 
         hashMap = new HashMap<>();
@@ -162,7 +163,7 @@ public class BlocksHandler {
         hashMap.put("code", "%s.setSelection((int)%s);");
         hashMap.put("color", "#4A6CD4");
         hashMap.put("palette", "7");
-        hashMap.put("spec", "%m.listview set selection %d");
+        hashMap.put("spec", Helper.getResString(R.string.ui_spec_m_listview_set_selection_d));
         arrayList.add(hashMap);
 
         hashMap = new HashMap<>();
@@ -172,7 +173,7 @@ public class BlocksHandler {
         hashMap.put("code", "%s.setInputType(InputType.TYPE_TEXT_FLAG_NO_SUGGESTIONS);");
         hashMap.put("color", "#4A6CD4");
         hashMap.put("palette", "0");
-        hashMap.put("spec", "%m.edittext disable suggestions");
+        hashMap.put("spec", Helper.getResString(R.string.ui_spec_m_edittext_disable_suggestions));
         arrayList.add(hashMap);
 
         hashMap = new HashMap<>();
@@ -182,7 +183,7 @@ public class BlocksHandler {
         hashMap.put("code", "%s.setLines(%s);");
         hashMap.put("color", "#4A6CD4");
         hashMap.put("palette", "0");
-        hashMap.put("spec", "%m.edittext set lines %d");
+        hashMap.put("spec", Helper.getResString(R.string.ui_spec_m_edittext_set_lines_d));
         arrayList.add(hashMap);
 
         hashMap = new HashMap<>();
@@ -192,7 +193,7 @@ public class BlocksHandler {
         hashMap.put("code", "%s.setSingleLine(%2$s);");
         hashMap.put("color", "#4A6CD4");
         hashMap.put("palette", "0");
-        hashMap.put("spec", "%m.edittext singleLine? %b");
+        hashMap.put("spec", Helper.getResString(R.string.ui_spec_m_edittext_singleline_b));
         arrayList.add(hashMap);
 
         hashMap = new HashMap<>();
@@ -202,7 +203,7 @@ public class BlocksHandler {
         hashMap.put("code", "((EditText)%s).setError(%s);");
         hashMap.put("color", "#4A6CD4");
         hashMap.put("palette", "0");
-        hashMap.put("spec", "%m.edittext show error %s");
+        hashMap.put("spec", Helper.getResString(R.string.ui_spec_m_edittext_show_error_s));
         arrayList.add(hashMap);
 
         hashMap = new HashMap<>();
@@ -212,7 +213,7 @@ public class BlocksHandler {
         hashMap.put("code", "((EditText)%s).selectAll();");
         hashMap.put("color", "#4A6CD4");
         hashMap.put("palette", "0");
-        hashMap.put("spec", "%m.edittext select all text");
+        hashMap.put("spec", Helper.getResString(R.string.ui_spec_m_edittext_select_all_text));
         arrayList.add(hashMap);
 
         hashMap = new HashMap<>();
@@ -222,7 +223,7 @@ public class BlocksHandler {
         hashMap.put("code", "((EditText)%s).setSelection((int)%s, (int)%s);");
         hashMap.put("color", "#4A6CD4");
         hashMap.put("palette", "0");
-        hashMap.put("spec", "%m.edittext set selection start %d end %d");
+        hashMap.put("spec", Helper.getResString(R.string.ui_spec_m_edittext_set_selection_start_d_end_d));
         arrayList.add(hashMap);
 
         hashMap = new HashMap<>();
@@ -232,7 +233,7 @@ public class BlocksHandler {
         hashMap.put("code", "((EditText)%s).setMaxLines((int)%s);");
         hashMap.put("color", "#4A6CD4");
         hashMap.put("palette", "0");
-        hashMap.put("spec", "%m.edittext set max lines %d");
+        hashMap.put("spec", Helper.getResString(R.string.ui_spec_m_edittext_set_max_lines_d));
         arrayList.add(hashMap);
 
         hashMap = new HashMap<>();
@@ -242,7 +243,7 @@ public class BlocksHandler {
         hashMap.put("code", "%s.getSelectionStart()");
         hashMap.put("color", "#4A6CD4");
         hashMap.put("palette", "0");
-        hashMap.put("spec", "%m.edittext get selection start");
+        hashMap.put("spec", Helper.getResString(R.string.ui_spec_m_edittext_get_selection_start));
         arrayList.add(hashMap);
 
         hashMap = new HashMap<>();
@@ -252,7 +253,7 @@ public class BlocksHandler {
         hashMap.put("code", "%s.getSelectionEnd()");
         hashMap.put("color", "#4A6CD4");
         hashMap.put("palette", "0");
-        hashMap.put("spec", "%m.edittext get selection end");
+        hashMap.put("spec", Helper.getResString(R.string.ui_spec_m_edittext_get_selection_end));
         arrayList.add(hashMap);
 
         hashMap = new HashMap<>();
@@ -261,7 +262,7 @@ public class BlocksHandler {
         hashMap.put("code", "%s.performClick();");
         hashMap.put("color", "#4A6CD4");
         hashMap.put("palette", "0");
-        hashMap.put("spec", "%m.view performClick");
+        hashMap.put("spec", Helper.getResString(R.string.ui_spec_m_view_performclick));
         arrayList.add(hashMap);
 
         hashMap = new HashMap<>();
@@ -271,7 +272,7 @@ public class BlocksHandler {
         hashMap.put("code", "new %s().execute(%s);");
         hashMap.put("color", "#29A7E4");
         hashMap.put("palette", "7");
-        hashMap.put("spec", "%m.asynctask execute message %s");
+        hashMap.put("spec", Helper.getResString(R.string.ui_spec_m_asynctask_execute_message_s));
         arrayList.add(hashMap);
 
         hashMap = new HashMap<>();
@@ -281,7 +282,7 @@ public class BlocksHandler {
         hashMap.put("code", "publishProgress((int)%s);");
         hashMap.put("color", "#29A7E4");
         hashMap.put("palette", "7");
-        hashMap.put("spec", "publish progress %d");
+        hashMap.put("spec", Helper.getResString(R.string.ui_spec_publish_progress_d));
         arrayList.add(hashMap);
 
         hashMap = new HashMap<>();
@@ -291,7 +292,7 @@ public class BlocksHandler {
         hashMap.put("code", "%s.setCanceledOnTouchOutside(%s);");
         hashMap.put("color", "#29A7E4");
         hashMap.put("palette", "7");
-        hashMap.put("spec", "%m.progressdialog setCancelableWhenTouchOutside %b");
+        hashMap.put("spec", Helper.getResString(R.string.ui_spec_m_progressdialog_setcancelablewhentouchoutside_b));
         arrayList.add(hashMap);
 
         hashMap = new HashMap<>();
@@ -303,7 +304,7 @@ public class BlocksHandler {
                         + "datePicker.show(getSupportFragmentManager(), \"datePicker\");");
         hashMap.put("color", "#2CA5E2");
         hashMap.put("palette", "-1");
-        hashMap.put("spec", "DatePickerDialog show");
+        hashMap.put("spec", Helper.getResString(R.string.ui_spec_datepickerdialog_show));
         arrayList.add(hashMap);
 
         hashMap = new HashMap<>();
@@ -312,7 +313,7 @@ public class BlocksHandler {
         hashMap.put("code", "%s.show();");
         hashMap.put("color", "#2CA5E2");
         hashMap.put("palette", "-1");
-        hashMap.put("spec", "%m.timepickerdialog show");
+        hashMap.put("spec", Helper.getResString(R.string.ui_spec_m_timepickerdialog_show));
         arrayList.add(hashMap);
 
         hashMap = new HashMap<>();
@@ -321,7 +322,7 @@ public class BlocksHandler {
         hashMap.put("code", "SketchwareUtil.CropImage(this, %s, (int) %s);");
         hashMap.put("color", "#2CA5E2");
         hashMap.put("palette", "-1");
-        hashMap.put("spec", "CropImageView fromFilePath %s RequestCode %d");
+        hashMap.put("spec", Helper.getResString(R.string.ui_spec_cropimageview_fromfilepath_s_requestcode_d));
         arrayList.add(hashMap);
 
         hashMap = new HashMap<>();
@@ -330,7 +331,7 @@ public class BlocksHandler {
         hashMap.put("code", "SketchwareUtil.isConnected(getApplicationContext())");
         hashMap.put("color", "#2CA5E2");
         hashMap.put("palette", "-1");
-        hashMap.put("spec", "isConnected");
+        hashMap.put("spec", Helper.getResString(R.string.ui_spec_isconnected));
         arrayList.add(hashMap);
 
         hashMap = new HashMap<>();
@@ -362,7 +363,7 @@ public class BlocksHandler {
         hashMap.put("palette", "-1");
         hashMap.put(
                 "spec",
-                "CustomToast %s textColor %m.color textSize %d bgColor %m.color cornerRadius %d"
+                Helper.getResString(R.string.ui_spec_customtoast_s_textcolor_m_color_textsize_d_bgcol)
                         + " gravity %m.gravity_t");
         arrayList.add(hashMap);
 
@@ -377,7 +378,7 @@ public class BlocksHandler {
         hashMap.put("palette", "-1");
         hashMap.put(
                 "spec",
-                "CustomToastWithIcon %s textColor %m.color textSize %d bgColor %m.color"
+                Helper.getResString(R.string.ui_spec_customtoastwithicon_s_textcolor_m_color_textsize)
                         + " cornerRadius %d gravity %m.gravity_t Icon %m.resource");
         arrayList.add(hashMap);
 
@@ -399,7 +400,7 @@ public class BlocksHandler {
         hashMap.put("code", "SketchwareUtil.hideKeyboard(getApplicationContext());");
         hashMap.put("color", "#2CA5E2");
         hashMap.put("palette", "-1");
-        hashMap.put("spec", "Hide keyboard");
+        hashMap.put("spec", Helper.getResString(R.string.ui_spec_hide_keyboard));
         arrayList.add(hashMap);
 
         hashMap = new HashMap<>();
@@ -408,7 +409,7 @@ public class BlocksHandler {
         hashMap.put("code", "SketchwareUtil.showKeyboard(getApplicationContext());");
         hashMap.put("color", "#2CA5E2");
         hashMap.put("palette", "-1");
-        hashMap.put("spec", "Show keyboard");
+        hashMap.put("spec", Helper.getResString(R.string.ui_spec_show_keyboard));
         arrayList.add(hashMap);
 
         hashMap = new HashMap<>();
@@ -417,7 +418,7 @@ public class BlocksHandler {
         hashMap.put("code", "%s.setTitle(%s);");
         hashMap.put("color", "#2CA5E2");
         hashMap.put("palette", "-1");
-        hashMap.put("spec", "%m.progressdialog setTitle %s");
+        hashMap.put("spec", Helper.getResString(R.string.ui_spec_m_progressdialog_settitle_s));
         arrayList.add(hashMap);
 
         hashMap = new HashMap<>();
@@ -426,7 +427,7 @@ public class BlocksHandler {
         hashMap.put("code", "%s.setMessage(%s);");
         hashMap.put("color", "#2CA5E2");
         hashMap.put("palette", "-1");
-        hashMap.put("spec", "%m.progressdialog setMessage %s");
+        hashMap.put("spec", Helper.getResString(R.string.ui_spec_m_progressdialog_setmessage_s));
         arrayList.add(hashMap);
 
         hashMap = new HashMap<>();
@@ -435,7 +436,7 @@ public class BlocksHandler {
         hashMap.put("code", "%s.setMax((int)%s);");
         hashMap.put("color", "#2CA5E2");
         hashMap.put("palette", "-1");
-        hashMap.put("spec", "%m.progressdialog setMax %d");
+        hashMap.put("spec", Helper.getResString(R.string.ui_spec_m_progressdialog_setmax_d));
         arrayList.add(hashMap);
 
         hashMap = new HashMap<>();
@@ -444,7 +445,7 @@ public class BlocksHandler {
         hashMap.put("code", "%s.setProgress((int)%s);");
         hashMap.put("color", "#2CA5E2");
         hashMap.put("palette", "-1");
-        hashMap.put("spec", "%m.progressdialog setProgress %d");
+        hashMap.put("spec", Helper.getResString(R.string.ui_spec_m_progressdialog_setprogress_d));
         arrayList.add(hashMap);
 
         hashMap = new HashMap<>();
@@ -453,7 +454,7 @@ public class BlocksHandler {
         hashMap.put("code", "%s.setCancelable(%s);");
         hashMap.put("color", "#2CA5E2");
         hashMap.put("palette", "-1");
-        hashMap.put("spec", "%m.progressdialog setCancelable %b");
+        hashMap.put("spec", Helper.getResString(R.string.ui_spec_m_progressdialog_setcancelable_b));
         arrayList.add(hashMap);
 
         hashMap = new HashMap<>();
@@ -462,7 +463,7 @@ public class BlocksHandler {
         hashMap.put("code", "%s.setCanceledOnTouchOutside(%s);");
         hashMap.put("color", "#2CA5E2");
         hashMap.put("palette", "-1");
-        hashMap.put("spec", "%m.progressdialog setCanceledOnTouchOutside %b");
+        hashMap.put("spec", Helper.getResString(R.string.ui_spec_m_progressdialog_setcanceledontouchoutside_b));
         arrayList.add(hashMap);
 
         hashMap = new HashMap<>();
@@ -471,7 +472,7 @@ public class BlocksHandler {
         hashMap.put("code", "%s.setProgressStyle(ProgressDialog.%s);");
         hashMap.put("color", "#2CA5E2");
         hashMap.put("palette", "-1");
-        hashMap.put("spec", "%m.progressdialog setProgressStyle %m.styleprogress");
+        hashMap.put("spec", Helper.getResString(R.string.ui_spec_m_progressdialog_setprogressstyle_m_styleprogres));
         arrayList.add(hashMap);
 
         hashMap = new HashMap<>();
@@ -480,7 +481,7 @@ public class BlocksHandler {
         hashMap.put("code", "%s.dismiss();");
         hashMap.put("color", "#2CA5E2");
         hashMap.put("palette", "-1");
-        hashMap.put("spec", "%m.progressdialog dismiss");
+        hashMap.put("spec", Helper.getResString(R.string.ui_spec_m_progressdialog_dismiss));
         arrayList.add(hashMap);
 
         hashMap = new HashMap<>();
@@ -489,7 +490,7 @@ public class BlocksHandler {
         hashMap.put("code", "%s.show();");
         hashMap.put("color", "#2CA5E2");
         hashMap.put("palette", "-1");
-        hashMap.put("spec", "%m.progressdialog show");
+        hashMap.put("spec", Helper.getResString(R.string.ui_spec_m_progressdialog_show));
         arrayList.add(hashMap);
 
         hashMap = new HashMap<>();
@@ -498,7 +499,7 @@ public class BlocksHandler {
         hashMap.put("code", "startService(new Intent(getApplicationContext(), %s.class));");
         hashMap.put("color", "#2CA5E2");
         hashMap.put("palette", "-1");
-        hashMap.put("spec", "startService %m.activity");
+        hashMap.put("spec", Helper.getResString(R.string.ui_spec_startservice_m_activity));
         arrayList.add(hashMap);
 
         hashMap = new HashMap<>();
@@ -507,7 +508,7 @@ public class BlocksHandler {
         hashMap.put("code", "stopService(new Intent(getApplicationContext(), %s.class));");
         hashMap.put("color", "#2CA5E2");
         hashMap.put("palette", "-1");
-        hashMap.put("spec", "stopService %m.activity");
+        hashMap.put("spec", Helper.getResString(R.string.ui_spec_stopservice_m_activity));
         arrayList.add(hashMap);
 
         hashMap = new HashMap<>();
@@ -516,7 +517,7 @@ public class BlocksHandler {
         hashMap.put("code", "sendBroadcast(%s);");
         hashMap.put("color", "#2CA5E2");
         hashMap.put("palette", "-1");
-        hashMap.put("spec", "sendBroadcast %s");
+        hashMap.put("spec", Helper.getResString(R.string.ui_spec_sendbroadcast_s));
         arrayList.add(hashMap);
 
         hashMap = new HashMap<>();
@@ -525,7 +526,7 @@ public class BlocksHandler {
         hashMap.put("code", "startActivity(Intent.createChooser(%s, %s));");
         hashMap.put("color", "#2CA5E2");
         hashMap.put("palette", "-1");
-        hashMap.put("spec", "StartActivity %m.intent with Chooser %s");
+        hashMap.put("spec", Helper.getResString(R.string.ui_spec_startactivity_m_intent_with_chooser_s));
         arrayList.add(hashMap);
 
         hashMap = new HashMap<>();
@@ -534,7 +535,7 @@ public class BlocksHandler {
         hashMap.put("code", "finishAffinity();");
         hashMap.put("color", "#2CA5E2");
         hashMap.put("palette", "-1");
-        hashMap.put("spec", "Finish Affinity");
+        hashMap.put("spec", Helper.getResString(R.string.ui_spec_finish_affinity));
         arrayList.add(hashMap);
 
         hashMap = new HashMap<>();
@@ -543,7 +544,7 @@ public class BlocksHandler {
         hashMap.put("code", "%s ? %s : %s");
         hashMap.put("color", "#E1A928");
         hashMap.put("palette", "-1");
-        hashMap.put("spec", "%b ? %s : %s");
+        hashMap.put("spec", Helper.getResString(R.string.ui_spec_b_s_s));
         arrayList.add(hashMap);
 
         hashMap = new HashMap<>();
@@ -552,7 +553,7 @@ public class BlocksHandler {
         hashMap.put("code", "%s ? (int)%s : (int)%s");
         hashMap.put("color", "#E1A928");
         hashMap.put("palette", "-1");
-        hashMap.put("spec", "%b ? %d : %d");
+        hashMap.put("spec", Helper.getResString(R.string.ui_spec_b_d_d));
         arrayList.add(hashMap);
 
         hashMap = new HashMap<>();
@@ -570,7 +571,7 @@ public class BlocksHandler {
         hashMap.put("code", "notifyDataSetChanged();");
         hashMap.put("color", "#4A6CD4");
         hashMap.put("palette", "-1");
-        hashMap.put("spec", "RefreshData");
+        hashMap.put("spec", Helper.getResString(R.string.ui_spec_refreshdata));
         arrayList.add(hashMap);
 
         hashMap = new HashMap<>();
@@ -597,7 +598,7 @@ public class BlocksHandler {
         hashMap.put("code", "getMenuInflater().inflate(R.menu.%s, menu);");
         hashMap.put("color", "#4A6CD4");
         hashMap.put("palette", "-1");
-        hashMap.put("spec", "Menu get menu from file %m.menu");
+        hashMap.put("spec", Helper.getResString(R.string.ui_spec_menu_get_menu_from_file_m_menu));
         arrayList.add(hashMap);
 
         hashMap = new HashMap<>();
@@ -606,7 +607,7 @@ public class BlocksHandler {
         hashMap.put("code", "menu.add(0, %s, 0, %s);");
         hashMap.put("color", "#4A6CD4");
         hashMap.put("palette", "-1");
-        hashMap.put("spec", "Menu add id %d title %s");
+        hashMap.put("spec", Helper.getResString(R.string.ui_spec_menu_add_id_d_title_s));
         arrayList.add(hashMap);
 
         hashMap = new HashMap<>();
@@ -621,7 +622,7 @@ public class BlocksHandler {
         hashMap.put("palette", "-1");
         hashMap.put(
                 "spec",
-                "%m.menuitem add id %d title %s icon %m.resource showAsAction %m.menuaction");
+                Helper.getResString(R.string.ui_spec_m_menuitem_add_id_d_title_s_icon_m_resource_show));
         arrayList.add(hashMap);
 
         hashMap = new HashMap<>();
@@ -630,7 +631,7 @@ public class BlocksHandler {
         hashMap.put("code", "SubMenu %s = menu.addSubMenu(%s);\r\n%s");
         hashMap.put("color", "#4A6CD4");
         hashMap.put("palette", "-1");
-        hashMap.put("spec", "Menu add %m.submenu title %s;");
+        hashMap.put("spec", Helper.getResString(R.string.ui_spec_menu_add_m_submenu_title_s));
         arrayList.add(hashMap);
 
         hashMap = new HashMap<>();
@@ -639,7 +640,7 @@ public class BlocksHandler {
         hashMap.put("code", "%s.add(0, %s, 0, %s);");
         hashMap.put("color", "#4A6CD4");
         hashMap.put("palette", "-1");
-        hashMap.put("spec", "%m.submenu add id %d title %s");
+        hashMap.put("spec", Helper.getResString(R.string.ui_spec_m_submenu_add_id_d_title_s));
         arrayList.add(hashMap);
 
         hashMap = new HashMap<>();
@@ -648,7 +649,7 @@ public class BlocksHandler {
         hashMap.put("code", "java.io.InputStream %s = getAssets().open(%s);");
         hashMap.put("color", "#A1887F");
         hashMap.put("palette", "-1");
-        hashMap.put("spec", "%m.inputstream getFileFromAsset path %s");
+        hashMap.put("spec", Helper.getResString(R.string.ui_spec_m_inputstream_getfilefromasset_path_s));
         arrayList.add(hashMap);
 
         hashMap = new HashMap<>();
@@ -663,7 +664,7 @@ public class BlocksHandler {
                         + "}");
         hashMap.put("color", "#A1887F");
         hashMap.put("palette", "-1");
-        hashMap.put("spec", "rename file path %s to %s");
+        hashMap.put("spec", Helper.getResString(R.string.ui_spec_rename_file_path_s_to_s));
         arrayList.add(hashMap);
 
         hashMap = new HashMap<>();
@@ -672,7 +673,7 @@ public class BlocksHandler {
         hashMap.put("code", "SketchwareUtil.copyFromInputStream(%s)");
         hashMap.put("color", "#A1887F");
         hashMap.put("palette", "-1");
-        hashMap.put("spec", "%m.inputstream to String");
+        hashMap.put("spec", Helper.getResString(R.string.ui_spec_m_inputstream_to_string));
         arrayList.add(hashMap);
 
         hashMap = new HashMap<>();
@@ -681,7 +682,7 @@ public class BlocksHandler {
         hashMap.put("code", "SketchwareUtil.sortListMap(%s, %s, %s, %s);");
         hashMap.put("color", "#CC5B21");
         hashMap.put("palette", "-1");
-        hashMap.put("spec", "sort %m.listMap key %s isNumber %b isAscending %b");
+        hashMap.put("spec", Helper.getResString(R.string.ui_spec_sort_m_listmap_key_s_isnumber_b_isascending_b));
         arrayList.add(hashMap);
 
         hashMap = new HashMap<>();
@@ -690,7 +691,7 @@ public class BlocksHandler {
         hashMap.put("code", "%2$s.remove(%1$s);");
         hashMap.put("color", "#CC5B21");
         hashMap.put("palette", "-1");
-        hashMap.put("spec", "delete %m.varMap of %m.listMap");
+        hashMap.put("spec", Helper.getResString(R.string.ui_spec_delete_m_varmap_of_m_listmap));
         arrayList.add(hashMap);
 
         hashMap = new HashMap<>();
@@ -700,7 +701,7 @@ public class BlocksHandler {
         hashMap.put("code", "Html.fromHtml(%s)");
         hashMap.put("color", "#5CB721");
         hashMap.put("palette", "-1");
-        hashMap.put("spec", "html %s");
+        hashMap.put("spec", Helper.getResString(R.string.ui_spec_html_s));
         arrayList.add(hashMap);
 
         hashMap = new HashMap<>();
@@ -709,7 +710,7 @@ public class BlocksHandler {
         hashMap.put("code", "new StringBuilder(%s).reverse().toString()");
         hashMap.put("color", "#5CB721");
         hashMap.put("palette", "-1");
-        hashMap.put("spec", "reverse %s");
+        hashMap.put("spec", Helper.getResString(R.string.ui_spec_reverse_s));
         arrayList.add(hashMap);
 
         hashMap = new HashMap<>();
@@ -718,7 +719,7 @@ public class BlocksHandler {
         hashMap.put("code", "%s.hashCode()");
         hashMap.put("color", "#5CB721");
         hashMap.put("palette", "-1");
-        hashMap.put("spec", "toHashCode %s");
+        hashMap.put("spec", Helper.getResString(R.string.ui_spec_tohashcode_s));
         arrayList.add(hashMap);
 
         hashMap = new HashMap<>();
@@ -727,7 +728,7 @@ public class BlocksHandler {
         hashMap.put("code", "%s.matches(%s)");
         hashMap.put("color", "#5CB721");
         hashMap.put("palette", "-1");
-        hashMap.put("spec", "%s matches RegExp %s");
+        hashMap.put("spec", Helper.getResString(R.string.ui_spec_s_matches_regexp_s));
         arrayList.add(hashMap);
 
         hashMap = new HashMap<>();
@@ -736,7 +737,7 @@ public class BlocksHandler {
         hashMap.put("code", "%s.replaceFirst(%s, %s)");
         hashMap.put("color", "#5CB721");
         hashMap.put("palette", "-1");
-        hashMap.put("spec", "%s replace first RegExp %s with %s");
+        hashMap.put("spec", Helper.getResString(R.string.ui_spec_s_replace_first_regexp_s_with_s));
         arrayList.add(hashMap);
 
         hashMap = new HashMap<>();
@@ -745,7 +746,7 @@ public class BlocksHandler {
         hashMap.put("code", "%s.replaceAll(%s, %s)");
         hashMap.put("color", "#5CB721");
         hashMap.put("palette", "-1");
-        hashMap.put("spec", "%s replace all RegExp %s with %s");
+        hashMap.put("spec", Helper.getResString(R.string.ui_spec_s_replace_all_regexp_s_with_s));
         arrayList.add(hashMap);
 
         hashMap = new HashMap<>();
@@ -754,7 +755,7 @@ public class BlocksHandler {
         hashMap.put("code", "%3$s = new ArrayList<String>(Arrays.asList(%1$s.split(%2$s)));");
         hashMap.put("color", "#5CB721");
         hashMap.put("palette", "-1");
-        hashMap.put("spec", "split %s RegExp %s into %m.listStr");
+        hashMap.put("spec", Helper.getResString(R.string.ui_spec_split_s_regexp_s_into_m_liststr));
         arrayList.add(hashMap);
 
         hashMap = new HashMap<>();
@@ -763,7 +764,7 @@ public class BlocksHandler {
         hashMap.put("code", "%s.containsValue(%s)");
         hashMap.put("color", "#EE7D15");
         hashMap.put("palette", "-1");
-        hashMap.put("spec", "%m.varMap contain value %s");
+        hashMap.put("spec", Helper.getResString(R.string.ui_spec_m_varmap_contain_value_s));
         arrayList.add(hashMap);
 
         hashMap = new HashMap<>();
@@ -793,7 +794,7 @@ public class BlocksHandler {
         hashMap.put("code", "%s.removeView(%s);");
         hashMap.put("color", "#4A6CD4");
         hashMap.put("palette", "-1");
-        hashMap.put("spec", "%m.view removeView %m.view");
+        hashMap.put("spec", Helper.getResString(R.string.ui_spec_m_view_removeview_m_view));
         arrayList.add(hashMap);
 
         hashMap = new HashMap<>();
@@ -803,7 +804,7 @@ public class BlocksHandler {
         hashMap.put("code", "%s.removeAllViews();");
         hashMap.put("color", "#4A6CD4");
         hashMap.put("palette", "-1");
-        hashMap.put("spec", "%m.view removeAllViews");
+        hashMap.put("spec", Helper.getResString(R.string.ui_spec_m_view_removeallviews));
         arrayList.add(hashMap);
 
         hashMap = new HashMap<>();
@@ -813,7 +814,7 @@ public class BlocksHandler {
         hashMap.put("code", "%s.addView(%s);");
         hashMap.put("color", "#4A6CD4");
         hashMap.put("palette", "-1");
-        hashMap.put("spec", "%m.view addView %m.view");
+        hashMap.put("spec", Helper.getResString(R.string.ui_spec_m_view_addview_m_view));
         arrayList.add(hashMap);
 
         hashMap = new HashMap<>();
@@ -823,7 +824,7 @@ public class BlocksHandler {
         hashMap.put("code", "%s.addView(%s, %s);");
         hashMap.put("color", "#4A6CD4");
         hashMap.put("palette", "-1");
-        hashMap.put("spec", "%m.view addView %m.view index %d");
+        hashMap.put("spec", Helper.getResString(R.string.ui_spec_m_view_addview_m_view_index_d));
         arrayList.add(hashMap);
 
         hashMap = new HashMap<>();
@@ -832,7 +833,7 @@ public class BlocksHandler {
         hashMap.put("code", "%s.setGravity(Gravity.%s | Gravity.%s);");
         hashMap.put("color", "#4A6CD4");
         hashMap.put("palette", "-1");
-        hashMap.put("spec", "%m.view setGravity %m.gravity_v %m.gravity_h");
+        hashMap.put("spec", Helper.getResString(R.string.ui_spec_m_view_setgravity_m_gravity_v_m_gravity_h));
         arrayList.add(hashMap);
 
         hashMap = new HashMap<>();
@@ -844,7 +845,7 @@ public class BlocksHandler {
                         + " getPackageName()));");
         hashMap.put("color", "#4A6CD4");
         hashMap.put("palette", "-1");
-        hashMap.put("spec", "%m.imageview set image by name %s");
+        hashMap.put("spec", Helper.getResString(R.string.ui_spec_m_imageview_set_image_by_name_s));
         arrayList.add(hashMap);
 
         hashMap = new HashMap<>();
@@ -853,7 +854,7 @@ public class BlocksHandler {
         hashMap.put("code", "%s.setImageResource(R.drawable.%s);");
         hashMap.put("color", "#4A6CD4");
         hashMap.put("palette", "-1");
-        hashMap.put("spec", "%m.imageview setImage %m.image");
+        hashMap.put("spec", Helper.getResString(R.string.ui_spec_m_imageview_setimage_m_image));
         arrayList.add(hashMap);
 
         hashMap = new HashMap<>();
@@ -985,7 +986,7 @@ public class BlocksHandler {
         hashMap.put("code", "%s.setSelector(%s);");
         hashMap.put("color", "#4A6CD4");
         hashMap.put("palette", "-1");
-        hashMap.put("spec", "%m.listview setSelector %m.color");
+        hashMap.put("spec", Helper.getResString(R.string.ui_spec_m_listview_setselector_m_color));
         arrayList.add(hashMap);
 
         hashMap = new HashMap<>();
@@ -994,7 +995,7 @@ public class BlocksHandler {
         hashMap.put("code", "");
         hashMap.put("color", "#4A6CD4");
         hashMap.put("palette", "-1");
-        hashMap.put("spec", "%m.gridview setGridCustomViewData %m.listMap");
+        hashMap.put("spec", Helper.getResString(R.string.ui_spec_m_gridview_setgridcustomviewdata_m_listmap));
         arrayList.add(hashMap);
 
         hashMap = new HashMap<>();
@@ -1003,7 +1004,7 @@ public class BlocksHandler {
         hashMap.put("code", "%s.setNumColumns((int)%s);");
         hashMap.put("color", "#4A6CD4");
         hashMap.put("palette", "-1");
-        hashMap.put("spec", "%m.gridview setNumColumns %d");
+        hashMap.put("spec", Helper.getResString(R.string.ui_spec_m_gridview_setnumcolumns_d));
         arrayList.add(hashMap);
 
         hashMap = new HashMap<>();
@@ -1012,7 +1013,7 @@ public class BlocksHandler {
         hashMap.put("code", "%s.setColumnWidth((int)%s);");
         hashMap.put("color", "#4A6CD4");
         hashMap.put("palette", "-1");
-        hashMap.put("spec", "%m.gridview setColumnWidth %d");
+        hashMap.put("spec", Helper.getResString(R.string.ui_spec_m_gridview_setcolumnwidth_d));
         arrayList.add(hashMap);
 
         hashMap = new HashMap<>();
@@ -1021,7 +1022,7 @@ public class BlocksHandler {
         hashMap.put("code", "%s.setVerticalSpacing((int)%s);");
         hashMap.put("color", "#4A6CD4");
         hashMap.put("palette", "-1");
-        hashMap.put("spec", "%m.gridview setVerticalSpacing %d");
+        hashMap.put("spec", Helper.getResString(R.string.ui_spec_m_gridview_setverticalspacing_d));
         arrayList.add(hashMap);
 
         hashMap = new HashMap<>();
@@ -1030,7 +1031,7 @@ public class BlocksHandler {
         hashMap.put("code", "%s.setHorizontalSpacing((int)%s);");
         hashMap.put("color", "#4A6CD4");
         hashMap.put("palette", "-1");
-        hashMap.put("spec", "%m.gridview setHorizontalSpacing %d");
+        hashMap.put("spec", Helper.getResString(R.string.ui_spec_m_gridview_sethorizontalspacing_d));
         arrayList.add(hashMap);
 
         hashMap = new HashMap<>();
@@ -1139,7 +1140,7 @@ public class BlocksHandler {
         hashMap.put("code", "%s.setTranscriptMode(ListView.%s);");
         hashMap.put("color", "#4A6CD4");
         hashMap.put("palette", "-1");
-        hashMap.put("spec", "%m.listview setTranscriptMode %m.transcriptmode");
+        hashMap.put("spec", Helper.getResString(R.string.ui_spec_m_listview_settranscriptmode_m_transcriptmode));
         arrayList.add(hashMap);
 
         hashMap = new HashMap<>();
@@ -1149,7 +1150,7 @@ public class BlocksHandler {
         hashMap.put("code", "%s.setStackFromBottom(%s);");
         hashMap.put("color", "#4A6CD4");
         hashMap.put("palette", "-1");
-        hashMap.put("spec", "%m.listview setStackFromBottom %b");
+        hashMap.put("spec", Helper.getResString(R.string.ui_spec_m_listview_setstackfrombottom_b));
         arrayList.add(hashMap);
 
         hashMap = new HashMap<>();
@@ -1158,7 +1159,7 @@ public class BlocksHandler {
         hashMap.put("code", "%s.setElevation((float)%s);");
         hashMap.put("color", "#4A6CD4");
         hashMap.put("palette", "-1");
-        hashMap.put("spec", "%m.view setElevation %d");
+        hashMap.put("spec", Helper.getResString(R.string.ui_spec_m_view_setelevation_d));
         arrayList.add(hashMap);
 
         hashMap = new HashMap<>();
@@ -1167,7 +1168,7 @@ public class BlocksHandler {
         hashMap.put("code", "%s.setTextSize((int)%s);");
         hashMap.put("color", "#4A6CD4");
         hashMap.put("palette", "-1");
-        hashMap.put("spec", "%m.textview setTextSize %d");
+        hashMap.put("spec", Helper.getResString(R.string.ui_spec_m_textview_settextsize_d));
         arrayList.add(hashMap);
 
         hashMap = new HashMap<>();
@@ -1176,7 +1177,7 @@ public class BlocksHandler {
         hashMap.put("code", "%s.getBackground().setColorFilter(%s, PorterDuff.Mode.%s);");
         hashMap.put("color", "#4A6CD4");
         hashMap.put("palette", "-1");
-        hashMap.put("spec", "%m.view setColorFilter %m.color with %m.porterduff");
+        hashMap.put("spec", Helper.getResString(R.string.ui_spec_m_view_setcolorfilter_m_color_with_m_porterduff));
         arrayList.add(hashMap);
 
         hashMap = new HashMap<>();
@@ -1189,7 +1190,7 @@ public class BlocksHandler {
                         + " }.getIns((int)%s, %s));");
         hashMap.put("color", "#4A6CD4");
         hashMap.put("palette", "-1");
-        hashMap.put("spec", "%m.view setCornerRadius %d color %m.color");
+        hashMap.put("spec", Helper.getResString(R.string.ui_spec_m_view_setcornerradius_d_color_m_color));
         arrayList.add(hashMap);
 
         hashMap = new HashMap<>();
@@ -1201,7 +1202,7 @@ public class BlocksHandler {
                         + " int[] {%s,%s}));");
         hashMap.put("color", "#4A6CD4");
         hashMap.put("palette", "-1");
-        hashMap.put("spec", "%m.view setGradientBackground %m.color and %m.color");
+        hashMap.put("spec", Helper.getResString(R.string.ui_spec_m_view_setgradientbackground_m_color_and_m_color));
         arrayList.add(hashMap);
 
         hashMap = new HashMap<>();
@@ -1214,7 +1215,7 @@ public class BlocksHandler {
                         + " }.getIns((int)%s, %s, %s));");
         hashMap.put("color", "#4A6CD4");
         hashMap.put("palette", "-1");
-        hashMap.put("spec", "%m.view setStroke %d strokeColor %m.color bgColor %m.color");
+        hashMap.put("spec", Helper.getResString(R.string.ui_spec_m_view_setstroke_d_strokecolor_m_color_bgcolor_m));
         arrayList.add(hashMap);
 
         hashMap = new HashMap<>();
@@ -1229,7 +1230,7 @@ public class BlocksHandler {
         hashMap.put("palette", "-1");
         hashMap.put(
                 "spec",
-                "%m.view setCornerRadius %d stroke %d strokeColor %m.color bgColor %m.color");
+                Helper.getResString(R.string.ui_spec_m_view_setcornerradius_d_stroke_d_strokecolor_m_));
         arrayList.add(hashMap);
 
         hashMap = new HashMap<>();
@@ -1247,7 +1248,7 @@ public class BlocksHandler {
                         + "}).show();");
         hashMap.put("color", "#4A6CD4");
         hashMap.put("palette", "-1");
-        hashMap.put("spec", "%m.view showSnackbar text %s actionText %s onClick");
+        hashMap.put("spec", Helper.getResString(R.string.ui_spec_m_view_showsnackbar_text_s_actiontext_s_onclick));
         arrayList.add(hashMap);
 
         hashMap = new HashMap<>();
@@ -1256,7 +1257,7 @@ public class BlocksHandler {
         hashMap.put("code", "%1$s.addTab(%1$s.newTab().setText(%2$s));");
         hashMap.put("color", "#4A6CD4");
         hashMap.put("palette", "-1");
-        hashMap.put("spec", "%m.tablayout addTabTitle %s");
+        hashMap.put("spec", Helper.getResString(R.string.ui_spec_m_tablayout_addtabtitle_s));
         arrayList.add(hashMap);
 
         hashMap = new HashMap<>();
@@ -1265,7 +1266,7 @@ public class BlocksHandler {
         hashMap.put("code", "%s.setupWithViewPager(%s);");
         hashMap.put("color", "#4A6CD4");
         hashMap.put("palette", "-1");
-        hashMap.put("spec", "%m.tablayout setupWithViewPager %m.viewpager");
+        hashMap.put("spec", Helper.getResString(R.string.ui_spec_m_tablayout_setupwithviewpager_m_viewpager));
         arrayList.add(hashMap);
 
         hashMap = new HashMap<>();
@@ -1274,7 +1275,7 @@ public class BlocksHandler {
         hashMap.put("code", "%s.setInlineLabel(%s);");
         hashMap.put("color", "#4A6CD4");
         hashMap.put("palette", "-1");
-        hashMap.put("spec", "%m.tablayout setInlineLabel %b");
+        hashMap.put("spec", Helper.getResString(R.string.ui_spec_m_tablayout_setinlinelabel_b));
         arrayList.add(hashMap);
 
         hashMap = new HashMap<>();
@@ -1283,7 +1284,7 @@ public class BlocksHandler {
         hashMap.put("code", "%s.setTabTextColors(%s, %s);");
         hashMap.put("color", "#4A6CD4");
         hashMap.put("palette", "-1");
-        hashMap.put("spec", "%m.tablayout setTabTextColors Normal %m.color Selected %m.color");
+        hashMap.put("spec", Helper.getResString(R.string.ui_spec_m_tablayout_settabtextcolors_normal_m_color_sele));
         arrayList.add(hashMap);
 
         hashMap = new HashMap<>();
@@ -1296,7 +1297,7 @@ public class BlocksHandler {
                         + "new int[] {%s}));");
         hashMap.put("color", "#4A6CD4");
         hashMap.put("palette", "-1");
-        hashMap.put("spec", "%m.tablayout setTabRippleColor %m.color");
+        hashMap.put("spec", Helper.getResString(R.string.ui_spec_m_tablayout_settabripplecolor_m_color));
         arrayList.add(hashMap);
 
         hashMap = new HashMap<>();
@@ -1305,7 +1306,7 @@ public class BlocksHandler {
         hashMap.put("code", "%s.setSelectedTabIndicatorColor(%s);");
         hashMap.put("color", "#4A6CD4");
         hashMap.put("palette", "-1");
-        hashMap.put("spec", "%m.tablayout setSelectedTabIndicatorColor %m.color");
+        hashMap.put("spec", Helper.getResString(R.string.ui_spec_m_tablayout_setselectedtabindicatorcolor_m_color));
         arrayList.add(hashMap);
 
         hashMap = new HashMap<>();
@@ -1314,7 +1315,7 @@ public class BlocksHandler {
         hashMap.put("code", "%s.setSelectedTabIndicatorHeight(%s);");
         hashMap.put("color", "#4A6CD4");
         hashMap.put("palette", "-1");
-        hashMap.put("spec", "%m.tablayout setSelectedTabIndicatorHeight %d");
+        hashMap.put("spec", Helper.getResString(R.string.ui_spec_m_tablayout_setselectedtabindicatorheight_d));
         arrayList.add(hashMap);
 
         hashMap = new HashMap<>();
@@ -1323,7 +1324,7 @@ public class BlocksHandler {
         hashMap.put("code", "return %s;");
         hashMap.put("color", "#4A6CD4");
         hashMap.put("palette", "-1");
-        hashMap.put("spec", "return Title %s");
+        hashMap.put("spec", Helper.getResString(R.string.ui_spec_return_title_s));
         arrayList.add(hashMap);
 
         hashMap = new HashMap<>();
@@ -1332,7 +1333,7 @@ public class BlocksHandler {
         hashMap.put("code", "return new %s();");
         hashMap.put("color", "#4A6CD4");
         hashMap.put("palette", "-1");
-        hashMap.put("spec", "return Fragment %m.activity");
+        hashMap.put("spec", Helper.getResString(R.string.ui_spec_return_fragment_m_activity));
         arrayList.add(hashMap);
 
         hashMap = new HashMap<>();
@@ -1341,7 +1342,7 @@ public class BlocksHandler {
         hashMap.put("code", "%s.getMenu().add(0, %s, 0, %s).setIcon(R.drawable.%s);");
         hashMap.put("color", "#4A6CD4");
         hashMap.put("palette", "-1");
-        hashMap.put("spec", "%m.bottomnavigation add item id %d title %s icon %m.resource");
+        hashMap.put("spec", Helper.getResString(R.string.ui_spec_m_bottomnavigation_add_item_id_d_title_s_icon_m_));
         arrayList.add(hashMap);
 
         hashMap = new HashMap<>();
@@ -1350,7 +1351,7 @@ public class BlocksHandler {
         hashMap.put("code", "%s.setCode(%s);");
         hashMap.put("color", "#4A6CD4");
         hashMap.put("palette", "-1");
-        hashMap.put("spec", "%m.codeview setCode %s");
+        hashMap.put("spec", Helper.getResString(R.string.ui_spec_m_codeview_setcode_s));
         arrayList.add(hashMap);
 
         hashMap = new HashMap<>();
@@ -1359,7 +1360,7 @@ public class BlocksHandler {
         hashMap.put("code", "%s.setTheme(Theme.%s);");
         hashMap.put("color", "#4A6CD4");
         hashMap.put("palette", "-1");
-        hashMap.put("spec", "%m.codeview setTheme %m.cv_theme");
+        hashMap.put("spec", Helper.getResString(R.string.ui_spec_m_codeview_settheme_m_cv_theme));
         arrayList.add(hashMap);
 
         hashMap = new HashMap<>();
@@ -1368,7 +1369,7 @@ public class BlocksHandler {
         hashMap.put("code", "%s.setLanguage(Language.%s);");
         hashMap.put("color", "#4A6CD4");
         hashMap.put("palette", "-1");
-        hashMap.put("spec", "%m.codeview setLanguage %m.cv_language");
+        hashMap.put("spec", Helper.getResString(R.string.ui_spec_m_codeview_setlanguage_m_cv_language));
         arrayList.add(hashMap);
 
         hashMap = new HashMap<>();
@@ -1386,7 +1387,7 @@ public class BlocksHandler {
         hashMap.put("code", "_fab.setImageResource(R.drawable.%s);");
         hashMap.put("color", "#4A6CD4");
         hashMap.put("palette", "-1");
-        hashMap.put("spec", "FAB set icon %m.resource");
+        hashMap.put("spec", Helper.getResString(R.string.ui_spec_fab_set_icon_m_resource));
         arrayList.add(hashMap);
 
         hashMap = new HashMap<>();
@@ -1395,7 +1396,7 @@ public class BlocksHandler {
         hashMap.put("code", "_fab.setSize(FloatingActionButton.SIZE_%s);");
         hashMap.put("color", "#4A6CD4");
         hashMap.put("palette", "-1");
-        hashMap.put("spec", "FAB setSize %m.fabsize");
+        hashMap.put("spec", Helper.getResString(R.string.ui_spec_fab_setsize_m_fabsize));
         arrayList.add(hashMap);
 
         hashMap = new HashMap<>();
@@ -1404,7 +1405,7 @@ public class BlocksHandler {
         hashMap.put("code", "_fab.%s();");
         hashMap.put("color", "#4A6CD4");
         hashMap.put("palette", "-1");
-        hashMap.put("spec", "FAB setVisibility %m.fabvisible");
+        hashMap.put("spec", Helper.getResString(R.string.ui_spec_fab_setvisibility_m_fabvisible));
         arrayList.add(hashMap);
 
         hashMap = new HashMap<>();
@@ -1413,7 +1414,7 @@ public class BlocksHandler {
         hashMap.put("code", "%s.setBackgroundDrawable(getResources().getDrawable(R.drawable.%s));");
         hashMap.put("color", "#4A6CD4");
         hashMap.put("palette", "-1");
-        hashMap.put("spec", "%m.view setBackgroundDrawable %m.drawable");
+        hashMap.put("spec", Helper.getResString(R.string.ui_spec_m_view_setbackgrounddrawable_m_drawable));
         arrayList.add(hashMap);
 
         hashMap = new HashMap<>();
@@ -1422,7 +1423,7 @@ public class BlocksHandler {
         hashMap.put("code", "%s.setCardBackgroundColor(%s);");
         hashMap.put("color", "#4A6CD4");
         hashMap.put("palette", "-1");
-        hashMap.put("spec", "%m.cardview setCardBackgroundColor %m.color");
+        hashMap.put("spec", Helper.getResString(R.string.ui_spec_m_cardview_setcardbackgroundcolor_m_color));
         arrayList.add(hashMap);
 
         hashMap = new HashMap<>();
@@ -1431,7 +1432,7 @@ public class BlocksHandler {
         hashMap.put("code", "%s.setRadius((float)%s);");
         hashMap.put("color", "#4A6CD4");
         hashMap.put("palette", "-1");
-        hashMap.put("spec", "%m.cardview setCornerRadius %d");
+        hashMap.put("spec", Helper.getResString(R.string.ui_spec_m_cardview_setcornerradius_d));
         arrayList.add(hashMap);
 
         hashMap = new HashMap<>();
@@ -1440,7 +1441,7 @@ public class BlocksHandler {
         hashMap.put("code", "%s.setCardElevation((float)%s);");
         hashMap.put("color", "#4A6CD4");
         hashMap.put("palette", "-1");
-        hashMap.put("spec", "%m.cardview setCardElevation %d");
+        hashMap.put("spec", Helper.getResString(R.string.ui_spec_m_cardview_setcardelevation_d));
         arrayList.add(hashMap);
 
         hashMap = new HashMap<>();
@@ -1449,7 +1450,7 @@ public class BlocksHandler {
         hashMap.put("code", "%s.setPreventCornerOverlap(%s);");
         hashMap.put("color", "#4A6CD4");
         hashMap.put("palette", "-1");
-        hashMap.put("spec", "%m.cardview setPreventCornerOverlap %b");
+        hashMap.put("spec", Helper.getResString(R.string.ui_spec_m_cardview_setpreventcorneroverlap_b));
         arrayList.add(hashMap);
 
         hashMap = new HashMap<>();
@@ -1458,7 +1459,7 @@ public class BlocksHandler {
         hashMap.put("code", "%s.setUseCompatPadding(%s);");
         hashMap.put("color", "#4A6CD4");
         hashMap.put("palette", "-1");
-        hashMap.put("spec", "%m.cardview setUseCompatPadding %b");
+        hashMap.put("spec", Helper.getResString(R.string.ui_spec_m_cardview_setusecompatpadding_b));
         arrayList.add(hashMap);
 
         hashMap = new HashMap<>();
@@ -1467,7 +1468,7 @@ public class BlocksHandler {
         hashMap.put("code", "");
         hashMap.put("color", "#4A6CD4");
         hashMap.put("palette", "-1");
-        hashMap.put("spec", "%m.spinner setSpinnerCustomViewData %m.listMap");
+        hashMap.put("spec", Helper.getResString(R.string.ui_spec_m_spinner_setspinnercustomviewdata_m_listmap));
         arrayList.add(hashMap);
 
         hashMap = new HashMap<>();
@@ -1476,7 +1477,7 @@ public class BlocksHandler {
         hashMap.put("code", "%s.setAnimation(%s);");
         hashMap.put("color", "#4A6CD4");
         hashMap.put("palette", "-1");
-        hashMap.put("spec", "%m.lottie setAnimationFromAsset %s");
+        hashMap.put("spec", Helper.getResString(R.string.ui_spec_m_lottie_setanimationfromasset_s));
         arrayList.add(hashMap);
 
         hashMap = new HashMap<>();
@@ -1485,7 +1486,7 @@ public class BlocksHandler {
         hashMap.put("code", "%s.setAnimationFromJson(%s);");
         hashMap.put("color", "#4A6CD4");
         hashMap.put("palette", "-1");
-        hashMap.put("spec", "%m.lottie setAnimationFromJson %s");
+        hashMap.put("spec", Helper.getResString(R.string.ui_spec_m_lottie_setanimationfromjson_s));
         arrayList.add(hashMap);
 
         hashMap = new HashMap<>();
@@ -1494,7 +1495,7 @@ public class BlocksHandler {
         hashMap.put("code", "%s.setAnimationFromUrl(%s);");
         hashMap.put("color", "#4A6CD4");
         hashMap.put("palette", "-1");
-        hashMap.put("spec", "%m.lottie setAnimationFromUrl %s");
+        hashMap.put("spec", Helper.getResString(R.string.ui_spec_m_lottie_setanimationfromurl_s));
         arrayList.add(hashMap);
 
         hashMap = new HashMap<>();
@@ -1503,7 +1504,7 @@ public class BlocksHandler {
         hashMap.put("code", "%s.setRepeatCount((int)%s);");
         hashMap.put("color", "#4A6CD4");
         hashMap.put("palette", "-1");
-        hashMap.put("spec", "%m.lottie setRepeatCount %d");
+        hashMap.put("spec", Helper.getResString(R.string.ui_spec_m_lottie_setrepeatcount_d));
         arrayList.add(hashMap);
 
         hashMap = new HashMap<>();
@@ -1512,7 +1513,7 @@ public class BlocksHandler {
         hashMap.put("code", "%s.setSpeed((float)%s);");
         hashMap.put("color", "#4A6CD4");
         hashMap.put("palette", "-1");
-        hashMap.put("spec", "%m.lottie setSpeed %d");
+        hashMap.put("spec", Helper.getResString(R.string.ui_spec_m_lottie_setspeed_d));
         arrayList.add(hashMap);
 
         hashMap = new HashMap<>();
@@ -1522,7 +1523,7 @@ public class BlocksHandler {
         hashMap.put("code", "if (_%1$s_upload_task != null) { _%1$s_upload_task.cancel(); }");
         hashMap.put("color", "#2CA5E2");
         hashMap.put("palette", "-1");
-        hashMap.put("spec", "%m.firebasestorage cancel upload");
+        hashMap.put("spec", Helper.getResString(R.string.ui_spec_m_firebasestorage_cancel_upload));
         arrayList.add(hashMap);
 
         hashMap = new HashMap<>();
@@ -1532,7 +1533,7 @@ public class BlocksHandler {
         hashMap.put("code", "// Start the upload\r\nUploadTask %2$s = %1$s.child(%4$s).putFile(Uri.fromFile(new File(%3$s)));\r\n\r\n// Set up listeners\r\n%2$s.addOnFailureListener(_%1$s_failure_listener)\r\n    .addOnProgressListener(_%1$s_upload_progress_listener)\r\n    .continueWithTask(new Continuation<UploadTask.TaskSnapshot, Task<Uri>>() {\r\n        @Override\r\n        public Task<Uri> then(Task<UploadTask.TaskSnapshot> task) throws Exception {\r\n            return %1$s.child(%4$s).getDownloadUrl();\r\n        }\r\n    })\r\n%5$s");
         hashMap.put("color", "#2CA5E2");
         hashMap.put("palette", "-1");
-        hashMap.put("spec", "%m.firebasestorage upload task %s path %s name as %s");
+        hashMap.put("spec", Helper.getResString(R.string.ui_spec_m_firebasestorage_upload_task_s_path_s_name_as_s));
         arrayList.add(hashMap);
 
         hashMap = new HashMap<>();
@@ -1542,8 +1543,8 @@ public class BlocksHandler {
         hashMap.put("code", ".addOnCompleteListener(task -> {\r\n    if (!task.isSuccessful()) {\r\n%1$s\r\n        Exception exception = task.getException();\r\n        Toast.makeText(getApplicationContext(), \"Upload failed: \" + (exception != null ? exception.getMessage() : \"\"), Toast.LENGTH_SHORT).show();\r\n    } else {\r\n%2$s\r\n    }\r\n});");
         hashMap.put("color", "#2CA5E2");
         hashMap.put("palette", "-1");
-        hashMap.put("spec", "if task failed");
-        hashMap.put("spec2", "else if task succeeded");
+        hashMap.put("spec", Helper.getResString(R.string.ui_spec_if_task_failed));
+        hashMap.put("spec2", Helper.getResString(R.string.ui_spec_else_if_task_succeeded));
         arrayList.add(hashMap);
 
         hashMap = new HashMap<>();
@@ -1553,7 +1554,7 @@ public class BlocksHandler {
         hashMap.put("code", "%1$s.cancel();");
         hashMap.put("color", "#2CA5E2");
         hashMap.put("palette", "-1");
-        hashMap.put("spec", "cancel upload task %s");
+        hashMap.put("spec", Helper.getResString(R.string.ui_spec_cancel_upload_task_s));
         arrayList.add(hashMap);
 
         hashMap = new HashMap<>();
@@ -1563,7 +1564,7 @@ public class BlocksHandler {
         hashMap.put("code", "Object result = task.getResult();\r\nif (result instanceof Uri) {\r\n    Uri downloadUri = (Uri) result;\r\n    %1$s = downloadUri.toString();\r\n%2$s\r\n}");
         hashMap.put("color", "#2CA5E2");
         hashMap.put("palette", "-1");
-        hashMap.put("spec", "get download url to %m.varStr");
+        hashMap.put("spec", Helper.getResString(R.string.ui_spec_get_download_url_to_m_varstr));
         arrayList.add(hashMap);
 
         hashMap = new HashMap<>();
@@ -1573,7 +1574,7 @@ public class BlocksHandler {
         hashMap.put("code", "if (Build.VERSION.SDK_INT >= 29) { %1$s.vibrate(VibrationEffect.createPredefined(VibrationEffect.%2$s)); } else { %1$s.vibrate(20); }");
         hashMap.put("color", "#2CA5E2");
         hashMap.put("palette", "-1");
-        hashMap.put("spec", "%m.vibrator perform haptic effect %m.hapticEffect");
+        hashMap.put("spec", Helper.getResString(R.string.ui_spec_m_vibrator_perform_haptic_effect_m_hapticeffect));
         arrayList.add(hashMap);
 
         hashMap = new HashMap<>();
@@ -1583,7 +1584,7 @@ public class BlocksHandler {
         hashMap.put("code", "if (Build.VERSION.SDK_INT >= 26) { %1$s.vibrate(VibrationEffect.createOneShot((long)%2$s, (int)%3$s)); } else { %1$s.vibrate((long)%2$s); }");
         hashMap.put("color", "#2CA5E2");
         hashMap.put("palette", "-1");
-        hashMap.put("spec", "%m.vibrator vibrate for %d ms with amplitude %d");
+        hashMap.put("spec", Helper.getResString(R.string.ui_spec_m_vibrator_vibrate_for_d_ms_with_amplitude_d));
         arrayList.add(hashMap);
 
         hashMap = new HashMap<>();
@@ -1593,7 +1594,7 @@ public class BlocksHandler {
         hashMap.put("code", "%1$s.cancel();");
         hashMap.put("color", "#2CA5E2");
         hashMap.put("palette", "-1");
-        hashMap.put("spec", "%m.vibrator cancel vibration");
+        hashMap.put("spec", Helper.getResString(R.string.ui_spec_m_vibrator_cancel_vibration));
         arrayList.add(hashMap);
 
         hashMap = new HashMap<>();
@@ -1603,7 +1604,7 @@ public class BlocksHandler {
         hashMap.put("code", "%1$s.performHapticFeedback(HapticFeedbackConstants.%2$s);");
         hashMap.put("color", "#4A6CD4");
         hashMap.put("palette", "-1");
-        hashMap.put("spec", "%m.view perform haptic feedback %m.hapticFeedback");
+        hashMap.put("spec", Helper.getResString(R.string.ui_spec_m_view_perform_haptic_feedback_m_hapticfeedback));
         arrayList.add(hashMap);
 
         hashMap = new HashMap<>();
@@ -1612,7 +1613,7 @@ public class BlocksHandler {
         hashMap.put("code", "");
         hashMap.put("color", "#4A6CD4");
         hashMap.put("palette", "-1");
-        hashMap.put("spec", "%m.recyclerview setRecyclerCustomViewData %m.listMap");
+        hashMap.put("spec", Helper.getResString(R.string.ui_spec_m_recyclerview_setrecyclercustomviewdata_m_listm));
         arrayList.add(hashMap);
 
         hashMap = new HashMap<>();
@@ -1621,7 +1622,7 @@ public class BlocksHandler {
         hashMap.put("code", "%s.setLayoutManager(new LinearLayoutManager(this));");
         hashMap.put("color", "#4A6CD4");
         hashMap.put("palette", "-1");
-        hashMap.put("spec", "%m.recyclerview setLayoutManager");
+        hashMap.put("spec", Helper.getResString(R.string.ui_spec_m_recyclerview_setlayoutmanager));
         arrayList.add(hashMap);
 
         hashMap = new HashMap<>();
@@ -1633,7 +1634,7 @@ public class BlocksHandler {
                         + " false));");
         hashMap.put("color", "#4A6CD4");
         hashMap.put("palette", "-1");
-        hashMap.put("spec", "%m.recyclerview set Horizontal LayoutManager");
+        hashMap.put("spec", Helper.getResString(R.string.ui_spec_m_recyclerview_set_horizontal_layoutmanager));
         arrayList.add(hashMap);
 
         hashMap = new HashMap<>();
@@ -1642,7 +1643,7 @@ public class BlocksHandler {
         hashMap.put("code", "%s.setHasFixedSize(%s);");
         hashMap.put("color", "#4A6CD4");
         hashMap.put("palette", "-1");
-        hashMap.put("spec", "%m.recyclerview setHasFixedSize %b");
+        hashMap.put("spec", Helper.getResString(R.string.ui_spec_m_recyclerview_sethasfixedsize_b));
         arrayList.add(hashMap);
 
         hashMap = new HashMap<>();
@@ -1651,7 +1652,7 @@ public class BlocksHandler {
         hashMap.put("code", "%s.smoothScrollToPosition((int)%s);");
         hashMap.put("color", "#4A6CD4");
         hashMap.put("palette", "-1");
-        hashMap.put("spec", "%m.recyclerview smoothScrollToPosition %d");
+        hashMap.put("spec", Helper.getResString(R.string.ui_spec_m_recyclerview_smoothscrolltoposition_d));
         arrayList.add(hashMap);
 
         hashMap = new HashMap<>();
@@ -1660,7 +1661,7 @@ public class BlocksHandler {
         hashMap.put("code", "%1$s.scrollToPosition((int)%2$s);");
         hashMap.put("color", "#4A6CD4");
         hashMap.put("palette", "-1");
-        hashMap.put("spec", "%m.recyclerview scrollToPosition %d");
+        hashMap.put("spec", Helper.getResString(R.string.ui_spec_m_recyclerview_scrolltoposition_d));
         arrayList.add(hashMap);
 
         hashMap = new HashMap<>();
@@ -1672,7 +1673,7 @@ public class BlocksHandler {
                         + " (int)%s);");
         hashMap.put("color", "#4A6CD4");
         hashMap.put("palette", "-1");
-        hashMap.put("spec", "%m.recyclerview scrollToPosition %d offset %d ");
+        hashMap.put("spec", Helper.getResString(R.string.ui_spec_m_recyclerview_scrolltoposition_d_offset_d));
         arrayList.add(hashMap);
 
         hashMap = new HashMap<>();
@@ -1681,7 +1682,7 @@ public class BlocksHandler {
         hashMap.put("code", "if (%1$s.getAdapter() != null) %1$s.getAdapter().notifyDataSetChanged();");
         hashMap.put("color", "#4A6CD4");
         hashMap.put("palette", "-1");
-        hashMap.put("spec", "%m.recyclerview refresh data");
+        hashMap.put("spec", Helper.getResString(R.string.ui_spec_m_recyclerview_refresh_data));
         arrayList.add(hashMap);
 
         hashMap = new HashMap<>();
@@ -1690,7 +1691,7 @@ public class BlocksHandler {
         hashMap.put("code", "if (%1$s.getAdapter() != null) %1$s.getAdapter().notifyItemChanged((int)%2$s);");
         hashMap.put("color", "#4A6CD4");
         hashMap.put("palette", "-1");
-        hashMap.put("spec", "%m.recyclerview notifyItemChanged at position %d");
+        hashMap.put("spec", Helper.getResString(R.string.ui_spec_m_recyclerview_notifyitemchanged_at_position_d));
         arrayList.add(hashMap);
 
         hashMap = new HashMap<>();
@@ -1699,7 +1700,7 @@ public class BlocksHandler {
         hashMap.put("code", "if (%1$s.getAdapter() != null) %1$s.getAdapter().notifyItemInserted((int)%2$s);");
         hashMap.put("color", "#4A6CD4");
         hashMap.put("palette", "-1");
-        hashMap.put("spec", "%m.recyclerview notifyItemInserted at position %d");
+        hashMap.put("spec", Helper.getResString(R.string.ui_spec_m_recyclerview_notifyiteminserted_at_position_d));
         arrayList.add(hashMap);
 
         hashMap = new HashMap<>();
@@ -1708,7 +1709,7 @@ public class BlocksHandler {
         hashMap.put("code", "if (%1$s.getAdapter() != null) %1$s.getAdapter().notifyItemRemoved((int)%2$s);");
         hashMap.put("color", "#4A6CD4");
         hashMap.put("palette", "-1");
-        hashMap.put("spec", "%m.recyclerview notifyItemRemoved at position %d");
+        hashMap.put("spec", Helper.getResString(R.string.ui_spec_m_recyclerview_notifyitemremoved_at_position_d));
         arrayList.add(hashMap);
 
         hashMap = new HashMap<>();
@@ -1744,7 +1745,7 @@ public class BlocksHandler {
         hashMap.put("code", "");
         hashMap.put("color", "#4A6CD4");
         hashMap.put("palette", "-1");
-        hashMap.put("spec", "%m.viewpager setPagerCustomViewData %m.listMap");
+        hashMap.put("spec", Helper.getResString(R.string.ui_spec_m_viewpager_setpagercustomviewdata_m_listmap));
         arrayList.add(hashMap);
 
         hashMap = new HashMap<>();
@@ -1753,7 +1754,7 @@ public class BlocksHandler {
         hashMap.put("code", "%2$s.setTabCount(%3$s);\r\n%1$s.setAdapter(%2$s);");
         hashMap.put("color", "#4A6CD4");
         hashMap.put("palette", "-1");
-        hashMap.put("spec", "%m.viewpager setFragmentAdapter %m.fragmentAdapter TabCount %d");
+        hashMap.put("spec", Helper.getResString(R.string.ui_spec_m_viewpager_setfragmentadapter_m_fragmentadapter));
         arrayList.add(hashMap);
 
         hashMap = new HashMap<>();
@@ -1762,7 +1763,7 @@ public class BlocksHandler {
         hashMap.put("code", "%s.getOffscreenPageLimit()");
         hashMap.put("color", "#4A6CD4");
         hashMap.put("palette", "-1");
-        hashMap.put("spec", "%m.viewpager getOffscreenPageLimit");
+        hashMap.put("spec", Helper.getResString(R.string.ui_spec_m_viewpager_getoffscreenpagelimit));
         arrayList.add(hashMap);
 
         hashMap = new HashMap<>();
@@ -1771,7 +1772,7 @@ public class BlocksHandler {
         hashMap.put("code", "%s.setOffscreenPageLimit((int)%s);");
         hashMap.put("color", "#4A6CD4");
         hashMap.put("palette", "-1");
-        hashMap.put("spec", "%m.viewpager setOffscreenPageLimit %d");
+        hashMap.put("spec", Helper.getResString(R.string.ui_spec_m_viewpager_setoffscreenpagelimit_d));
         arrayList.add(hashMap);
 
         hashMap = new HashMap<>();
@@ -1780,7 +1781,7 @@ public class BlocksHandler {
         hashMap.put("code", "%s.getCurrentItem()");
         hashMap.put("color", "#4A6CD4");
         hashMap.put("palette", "-1");
-        hashMap.put("spec", "%m.viewpager getCurrentItem");
+        hashMap.put("spec", Helper.getResString(R.string.ui_spec_m_viewpager_getcurrentitem));
         arrayList.add(hashMap);
 
         hashMap = new HashMap<>();
@@ -1789,7 +1790,7 @@ public class BlocksHandler {
         hashMap.put("code", "%s.setCurrentItem((int)%s);");
         hashMap.put("color", "#4A6CD4");
         hashMap.put("palette", "-1");
-        hashMap.put("spec", "%m.viewpager setCurrentItem %d");
+        hashMap.put("spec", Helper.getResString(R.string.ui_spec_m_viewpager_setcurrentitem_d));
         arrayList.add(hashMap);
 
         hashMap = new HashMap<>();
@@ -1805,7 +1806,7 @@ public class BlocksHandler {
                         + "});");
         hashMap.put("color", "#4A6CD4");
         hashMap.put("palette", "-1");
-        hashMap.put("spec", "When %m.swiperefreshlayout refreshed");
+        hashMap.put("spec", Helper.getResString(R.string.ui_spec_when_m_swiperefreshlayout_refreshed));
         arrayList.add(hashMap);
 
         hashMap = new HashMap<>();
@@ -1814,7 +1815,7 @@ public class BlocksHandler {
         hashMap.put("code", "%s.setRefreshing(%s);");
         hashMap.put("color", "#4A6CD4");
         hashMap.put("palette", "-1");
-        hashMap.put("spec", "%m.swiperefreshlayout setRefreshing %b");
+        hashMap.put("spec", Helper.getResString(R.string.ui_spec_m_swiperefreshlayout_setrefreshing_b));
         arrayList.add(hashMap);
 
         hashMap = new HashMap<>();
@@ -1831,7 +1832,7 @@ public class BlocksHandler {
                         + "});");
         hashMap.put("color", "#4A6CD4");
         hashMap.put("palette", "-1");
-        hashMap.put("spec", "When %m.view long clicked");
+        hashMap.put("spec", Helper.getResString(R.string.ui_spec_when_m_view_long_clicked));
         arrayList.add(hashMap);
 
         hashMap = new HashMap<>();
@@ -1848,7 +1849,7 @@ public class BlocksHandler {
                         + "});");
         hashMap.put("color", "#4A6CD4");
         hashMap.put("palette", "-1");
-        hashMap.put("spec", "When %m.view touched");
+        hashMap.put("spec", Helper.getResString(R.string.ui_spec_when_m_view_touched));
         arrayList.add(hashMap);
 
         hashMap = new HashMap<>();
@@ -1863,7 +1864,7 @@ public class BlocksHandler {
                         + "}});");
         hashMap.put("color", "#4A6CD4");
         hashMap.put("palette", "-1");
-        hashMap.put("spec", "When %m.checkbox checked");
+        hashMap.put("spec", Helper.getResString(R.string.ui_spec_when_m_checkbox_checked));
         arrayList.add(hashMap);
 
         hashMap = new HashMap<>();
@@ -1872,7 +1873,7 @@ public class BlocksHandler {
         hashMap.put("code", "isChecked");
         hashMap.put("color", "#4A6CD4");
         hashMap.put("palette", "-1");
-        hashMap.put("spec", "isChecked");
+        hashMap.put("spec", Helper.getResString(R.string.ui_spec_ischecked));
         arrayList.add(hashMap);
 
         hashMap = new HashMap<>();
@@ -1935,7 +1936,7 @@ public class BlocksHandler {
         hashMap.put("code", "%s.setCustomLetter(new String[]%s);");
         hashMap.put("color", "#4A6CD4");
         hashMap.put("palette", "-1");
-        hashMap.put("spec", "%m.sidebar setCustomLetter String[] %s.inputOnly");
+        hashMap.put("spec", Helper.getResString(R.string.ui_spec_m_sidebar_setcustomletter_string_s_inputonly));
         arrayList.add(hashMap);
 
         hashMap = new HashMap<>();
@@ -1944,7 +1945,7 @@ public class BlocksHandler {
         hashMap.put("code", "%s.setBubbleColor(%s);");
         hashMap.put("color", "#4A6CD4");
         hashMap.put("palette", "-1");
-        hashMap.put("spec", "BubbleLayout %m.view setBubbleColor %m.color");
+        hashMap.put("spec", Helper.getResString(R.string.ui_spec_bubblelayout_m_view_setbubblecolor_m_color));
         arrayList.add(hashMap);
 
         hashMap = new HashMap<>();
@@ -1953,7 +1954,7 @@ public class BlocksHandler {
         hashMap.put("code", "%s.setStrokeColor(%s);");
         hashMap.put("color", "#4A6CD4");
         hashMap.put("palette", "-1");
-        hashMap.put("spec", "BubbleLayout %m.view setStrokeColor %m.color");
+        hashMap.put("spec", Helper.getResString(R.string.ui_spec_bubblelayout_m_view_setstrokecolor_m_color));
         arrayList.add(hashMap);
 
         hashMap = new HashMap<>();
@@ -1962,7 +1963,7 @@ public class BlocksHandler {
         hashMap.put("code", "%s.setStrokeWidth((float)%s);");
         hashMap.put("color", "#4A6CD4");
         hashMap.put("palette", "-1");
-        hashMap.put("spec", "BubbleLayout %m.view setStrokeWidth %d");
+        hashMap.put("spec", Helper.getResString(R.string.ui_spec_bubblelayout_m_view_setstrokewidth_d));
         arrayList.add(hashMap);
 
         hashMap = new HashMap<>();
@@ -1971,7 +1972,7 @@ public class BlocksHandler {
         hashMap.put("code", "%s.setCornersRadius((float)%s);");
         hashMap.put("color", "#4A6CD4");
         hashMap.put("palette", "-1");
-        hashMap.put("spec", "BubbleLayout %m.view setCornerRadius %d");
+        hashMap.put("spec", Helper.getResString(R.string.ui_spec_bubblelayout_m_view_setcornerradius_d));
         arrayList.add(hashMap);
 
         hashMap = new HashMap<>();
@@ -1980,7 +1981,7 @@ public class BlocksHandler {
         hashMap.put("code", "%s.setArrowHeight((float)%s);");
         hashMap.put("color", "#4A6CD4");
         hashMap.put("palette", "-1");
-        hashMap.put("spec", "BubbleLayout %m.view setArrowHeight %d");
+        hashMap.put("spec", Helper.getResString(R.string.ui_spec_bubblelayout_m_view_setarrowheight_d));
         arrayList.add(hashMap);
 
         hashMap = new HashMap<>();
@@ -1989,7 +1990,7 @@ public class BlocksHandler {
         hashMap.put("code", "%s.setArrowWidth((float)%s);");
         hashMap.put("color", "#4A6CD4");
         hashMap.put("palette", "-1");
-        hashMap.put("spec", "BubbleLayout %m.view setArrowWidth %d");
+        hashMap.put("spec", Helper.getResString(R.string.ui_spec_bubblelayout_m_view_setarrowwidth_d));
         arrayList.add(hashMap);
 
         hashMap = new HashMap<>();
@@ -1998,7 +1999,7 @@ public class BlocksHandler {
         hashMap.put("code", "%s.setArrowPosition((float)%s);");
         hashMap.put("color", "#4A6CD4");
         hashMap.put("palette", "-1");
-        hashMap.put("spec", "BubbleLayout %m.view setArrowPosition %d");
+        hashMap.put("spec", Helper.getResString(R.string.ui_spec_bubblelayout_m_view_setarrowposition_d));
         arrayList.add(hashMap);
 
         hashMap = new HashMap<>();
@@ -2007,7 +2008,7 @@ public class BlocksHandler {
         hashMap.put("code", "PatternLockUtils.patternToString(%s, %s)");
         hashMap.put("color", "#4A6CD4");
         hashMap.put("palette", "-1");
-        hashMap.put("spec", "%m.patternview getPattern from %m.listStr to String ");
+        hashMap.put("spec", Helper.getResString(R.string.ui_spec_m_patternview_getpattern_from_m_liststr_to_strin));
         arrayList.add(hashMap);
 
         hashMap = new HashMap<>();
@@ -2016,7 +2017,7 @@ public class BlocksHandler {
         hashMap.put("code", "PatternLockUtils.patternToMD5(%s, %s)");
         hashMap.put("color", "#4A6CD4");
         hashMap.put("palette", "-1");
-        hashMap.put("spec", "%m.patternview getPattern from %m.listStr to MD5");
+        hashMap.put("spec", Helper.getResString(R.string.ui_spec_m_patternview_getpattern_from_m_liststr_to_md5));
         arrayList.add(hashMap);
 
         hashMap = new HashMap<>();
@@ -2025,7 +2026,7 @@ public class BlocksHandler {
         hashMap.put("code", "PatternLockUtils.patternToSha1(%s, %s)");
         hashMap.put("color", "#4A6CD4");
         hashMap.put("palette", "-1");
-        hashMap.put("spec", "%m.patternview getPattern from %m.listStr to SHA1");
+        hashMap.put("spec", Helper.getResString(R.string.ui_spec_m_patternview_getpattern_from_m_liststr_to_sha1));
         arrayList.add(hashMap);
 
         hashMap = new HashMap<>();
@@ -2034,7 +2035,7 @@ public class BlocksHandler {
         hashMap.put("code", "%s.setDotCount((int)%s);");
         hashMap.put("color", "#4A6CD4");
         hashMap.put("palette", "-1");
-        hashMap.put("spec", "%m.patternview setDotCount %d ");
+        hashMap.put("spec", Helper.getResString(R.string.ui_spec_m_patternview_setdotcount_d));
         arrayList.add(hashMap);
 
         hashMap = new HashMap<>();
@@ -2043,7 +2044,7 @@ public class BlocksHandler {
         hashMap.put("code", "%s.setNormalStateColor(%s);");
         hashMap.put("color", "#4A6CD4");
         hashMap.put("palette", "-1");
-        hashMap.put("spec", "%m.patternview setNormalStateColor %m.color");
+        hashMap.put("spec", Helper.getResString(R.string.ui_spec_m_patternview_setnormalstatecolor_m_color));
         arrayList.add(hashMap);
 
         hashMap = new HashMap<>();
@@ -2052,7 +2053,7 @@ public class BlocksHandler {
         hashMap.put("code", "%s.setCorrectStateColor(%s);");
         hashMap.put("color", "#4A6CD4");
         hashMap.put("palette", "-1");
-        hashMap.put("spec", "%m.patternview setCorrectStateColor %m.color");
+        hashMap.put("spec", Helper.getResString(R.string.ui_spec_m_patternview_setcorrectstatecolor_m_color));
         arrayList.add(hashMap);
 
         hashMap = new HashMap<>();
@@ -2061,7 +2062,7 @@ public class BlocksHandler {
         hashMap.put("code", "%s.setWrongStateColor(%s);");
         hashMap.put("color", "#4A6CD4");
         hashMap.put("palette", "-1");
-        hashMap.put("spec", "%m.patternview setWrongStateColor %m.color");
+        hashMap.put("spec", Helper.getResString(R.string.ui_spec_m_patternview_setwrongstatecolor_m_color));
         arrayList.add(hashMap);
 
         hashMap = new HashMap<>();
@@ -2070,7 +2071,7 @@ public class BlocksHandler {
         hashMap.put("code", "%s.setViewMode(PatternLockView.PatternViewMode.%s);");
         hashMap.put("color", "#4A6CD4");
         hashMap.put("palette", "-1");
-        hashMap.put("spec", "%m.patternview setViewMode %m.patternviewmode");
+        hashMap.put("spec", Helper.getResString(R.string.ui_spec_m_patternview_setviewmode_m_patternviewmode));
         arrayList.add(hashMap);
 
         hashMap = new HashMap<>();
@@ -2079,7 +2080,7 @@ public class BlocksHandler {
         hashMap.put("code", "%s.clearPattern();");
         hashMap.put("color", "#4A6CD4");
         hashMap.put("palette", "-1");
-        hashMap.put("spec", "%m.patternview clearPattern");
+        hashMap.put("spec", Helper.getResString(R.string.ui_spec_m_patternview_clearpattern));
         arrayList.add(hashMap);
 
         hashMap = new HashMap<>();
@@ -2088,7 +2089,7 @@ public class BlocksHandler {
         hashMap.put("code", "%s.setBoxBackgroundColor(%s);");
         hashMap.put("color", "#4A6CD4");
         hashMap.put("palette", "-1");
-        hashMap.put("spec", "%m.textinputlayout setBoxBackgroundColor %m.color");
+        hashMap.put("spec", Helper.getResString(R.string.ui_spec_m_textinputlayout_setboxbackgroundcolor_m_color));
         arrayList.add(hashMap);
 
         hashMap = new HashMap<>();
@@ -2097,7 +2098,7 @@ public class BlocksHandler {
         hashMap.put("code", "%s.setBoxStrokeColor(%s);");
         hashMap.put("color", "#4A6CD4");
         hashMap.put("palette", "-1");
-        hashMap.put("spec", "%m.textinputlayout setBoxStrokeColor %m.color");
+        hashMap.put("spec", Helper.getResString(R.string.ui_spec_m_textinputlayout_setboxstrokecolor_m_color));
         arrayList.add(hashMap);
 
         hashMap = new HashMap<>();
@@ -2106,7 +2107,7 @@ public class BlocksHandler {
         hashMap.put("code", "%s.setBoxBackgroundMode(TextInputLayout.BOX_BACKGROUND_%s);");
         hashMap.put("color", "#4A6CD4");
         hashMap.put("palette", "-1");
-        hashMap.put("spec", "%m.textinputlayout setBoxBackgroundMode %m.til_box_mode");
+        hashMap.put("spec", Helper.getResString(R.string.ui_spec_m_textinputlayout_setboxbackgroundmode_m_til_box));
         arrayList.add(hashMap);
 
         hashMap = new HashMap<>();
@@ -2115,7 +2116,7 @@ public class BlocksHandler {
         hashMap.put("code", "%s.setBoxCornerRadii((float)%s, (float)%s, (float)%s, (float)%s);");
         hashMap.put("color", "#4A6CD4");
         hashMap.put("palette", "-1");
-        hashMap.put("spec", "%m.textinputlayout setBoxCornerRadius TL %d TR %d BL %d BR %d ");
+        hashMap.put("spec", Helper.getResString(R.string.ui_spec_m_textinputlayout_setboxcornerradius_tl_d_tr_d_b));
         arrayList.add(hashMap);
 
         hashMap = new HashMap<>();
@@ -2124,7 +2125,7 @@ public class BlocksHandler {
         hashMap.put("code", "%s.setError(%s);");
         hashMap.put("color", "#4A6CD4");
         hashMap.put("palette", "-1");
-        hashMap.put("spec", "%m.textinputlayout setError %s ");
+        hashMap.put("spec", Helper.getResString(R.string.ui_spec_m_textinputlayout_seterror_s));
         arrayList.add(hashMap);
 
         hashMap = new HashMap<>();
@@ -2133,7 +2134,7 @@ public class BlocksHandler {
         hashMap.put("code", "%s.setErrorEnabled(%s);");
         hashMap.put("color", "#4A6CD4");
         hashMap.put("palette", "-1");
-        hashMap.put("spec", "%m.textinputlayout setErrorEnabled %b ");
+        hashMap.put("spec", Helper.getResString(R.string.ui_spec_m_textinputlayout_seterrorenabled_b));
         arrayList.add(hashMap);
 
         hashMap = new HashMap<>();
@@ -2142,7 +2143,7 @@ public class BlocksHandler {
         hashMap.put("code", "%s.setCounterEnabled(%s);");
         hashMap.put("color", "#4A6CD4");
         hashMap.put("palette", "-1");
-        hashMap.put("spec", "%m.textinputlayout setCounterEnabled %b ");
+        hashMap.put("spec", Helper.getResString(R.string.ui_spec_m_textinputlayout_setcounterenabled_b));
         arrayList.add(hashMap);
 
         hashMap = new HashMap<>();
@@ -2151,7 +2152,7 @@ public class BlocksHandler {
         hashMap.put("code", "%s.setCounterMaxLength(%s);");
         hashMap.put("color", "#4A6CD4");
         hashMap.put("palette", "-1");
-        hashMap.put("spec", "%m.textinputlayout setCounterMaxLength %d ");
+        hashMap.put("spec", Helper.getResString(R.string.ui_spec_m_textinputlayout_setcountermaxlength_d));
         arrayList.add(hashMap);
 
         hashMap = new HashMap<>();
@@ -2160,7 +2161,7 @@ public class BlocksHandler {
         hashMap.put("code", "%s.getCounterMaxLength()");
         hashMap.put("color", "#4A6CD4");
         hashMap.put("palette", "-1");
-        hashMap.put("spec", "%m.textinputlayout getCounterMaxLength");
+        hashMap.put("spec", Helper.getResString(R.string.ui_spec_m_textinputlayout_getcountermaxlength));
         arrayList.add(hashMap);
 
         hashMap = new HashMap<>();
@@ -2187,7 +2188,7 @@ public class BlocksHandler {
                         + "});");
         hashMap.put("color", "#4A6CD4");
         hashMap.put("palette", "-1");
-        hashMap.put("spec", "%m.youtubeview addYouTubePlayerListener VideoID %s");
+        hashMap.put("spec", Helper.getResString(R.string.ui_spec_m_youtubeview_addyoutubeplayerlistener_videoid_s));
         arrayList.add(hashMap);
 
         hashMap = new HashMap<>();
@@ -2196,7 +2197,7 @@ public class BlocksHandler {
         hashMap.put("code", "%s = getPackageManager().getLaunchIntentForPackage(%s);");
         hashMap.put("color", "#2CA5E2");
         hashMap.put("palette", "-1");
-        hashMap.put("spec", "%m.intent set app package %s");
+        hashMap.put("spec", Helper.getResString(R.string.ui_spec_m_intent_set_app_package_s));
         arrayList.add(hashMap);
 
         hashMap = new HashMap<>();
@@ -2212,7 +2213,7 @@ public class BlocksHandler {
                         + "}");
         hashMap.put("color", "#2CA5E2");
         hashMap.put("palette", "-1");
-        hashMap.put("spec", "%m.activity set statebar color %m.color");
+        hashMap.put("spec", Helper.getResString(R.string.ui_spec_m_activity_set_statebar_color_m_color));
         arrayList.add(hashMap);
 
         hashMap = new HashMap<>();
@@ -2221,7 +2222,7 @@ public class BlocksHandler {
         hashMap.put("code", "%s.setIcon(R.drawable.%s);");
         hashMap.put("color", "#2CA5E2");
         hashMap.put("palette", "-1");
-        hashMap.put("spec", "%m.dialog setIcon %m.resource_bg");
+        hashMap.put("spec", Helper.getResString(R.string.ui_spec_m_dialog_seticon_m_resource_bg));
         arrayList.add(hashMap);
 
         hashMap = new HashMap<>();
@@ -2280,7 +2281,7 @@ public class BlocksHandler {
         hashMap.put("code", "for (int %2$s = 0; %2$s < (int)(%1$s); %2$s++) {\r\n%3$s\r\n}");
         hashMap.put("color", "#e1a92a");
         hashMap.put("palette", "-1");
-        hashMap.put("spec", "repeat %d: %s.inputOnly ++");
+        hashMap.put("spec", Helper.getResString(R.string.ui_spec_repeat_d_s_inputonly));
         arrayList.add(hashMap);
 
         hashMap = new HashMap<>();
@@ -2290,7 +2291,7 @@ public class BlocksHandler {
         hashMap.put("code", "while(%s) {\r\n%s\r\n}");
         hashMap.put("color", "#e1a92a");
         hashMap.put("palette", "-1");
-        hashMap.put("spec", "while %b");
+        hashMap.put("spec", Helper.getResString(R.string.ui_spec_while_b));
         arrayList.add(hashMap);
 
         hashMap = new HashMap<>();
@@ -2311,7 +2312,7 @@ public class BlocksHandler {
         hashMap.put("code", "switch(%s) {\r\n%s\r\n}");
         hashMap.put("color", "#e1a92a");
         hashMap.put("palette", "-1");
-        hashMap.put("spec", "switch %s");
+        hashMap.put("spec", Helper.getResString(R.string.ui_spec_switch_s));
         arrayList.add(hashMap);
 
         hashMap = new HashMap<>();
@@ -2321,7 +2322,7 @@ public class BlocksHandler {
         hashMap.put("code", "switch((int)%s) {\r\n%s\r\n}");
         hashMap.put("color", "#e1a92a");
         hashMap.put("palette", "-1");
-        hashMap.put("spec", "switch %d");
+        hashMap.put("spec", Helper.getResString(R.string.ui_spec_switch_d));
         arrayList.add(hashMap);
 
         hashMap = new HashMap<>();
@@ -2331,7 +2332,7 @@ public class BlocksHandler {
         hashMap.put("code", "case %s: {\r\n%s\r\nbreak;\r\n}");
         hashMap.put("color", "#e1a92a");
         hashMap.put("palette", "-1");
-        hashMap.put("spec", "case %s");
+        hashMap.put("spec", Helper.getResString(R.string.ui_spec_case_s));
         arrayList.add(hashMap);
 
         hashMap = new HashMap<>();
@@ -2341,7 +2342,7 @@ public class BlocksHandler {
         hashMap.put("code", "case ((int)%s): {\r\n%s\r\nbreak;\r\n}");
         hashMap.put("color", "#e1a92a");
         hashMap.put("palette", "-1");
-        hashMap.put("spec", "case %d");
+        hashMap.put("spec", Helper.getResString(R.string.ui_spec_case_d));
         arrayList.add(hashMap);
 
         hashMap = new HashMap<>();
@@ -2391,7 +2392,7 @@ public class BlocksHandler {
         hashMap.put("code", "Collections.reverse(%s);");
         hashMap.put("color", "#cc5b22");
         hashMap.put("palette", "-1");
-        hashMap.put("spec", "reverse %m.list");
+        hashMap.put("spec", Helper.getResString(R.string.ui_spec_reverse_m_list));
         arrayList.add(hashMap);
 
         hashMap = new HashMap<>();
@@ -2401,7 +2402,7 @@ public class BlocksHandler {
         hashMap.put("code", "Collections.shuffle(%s);");
         hashMap.put("color", "#cc5b22");
         hashMap.put("palette", "-1");
-        hashMap.put("spec", "shuffle %m.list");
+        hashMap.put("spec", Helper.getResString(R.string.ui_spec_shuffle_m_list));
         arrayList.add(hashMap);
 
         hashMap = new HashMap<>();
@@ -2411,7 +2412,7 @@ public class BlocksHandler {
         hashMap.put("code", "Collections.sort(%s);");
         hashMap.put("color", "#cc5b22");
         hashMap.put("palette", "-1");
-        hashMap.put("spec", "sort %m.listStr");
+        hashMap.put("spec", Helper.getResString(R.string.ui_spec_sort_m_liststr));
         arrayList.add(hashMap);
 
         hashMap = new HashMap<>();
@@ -2421,7 +2422,7 @@ public class BlocksHandler {
         hashMap.put("code", "Collections.sort(%s);");
         hashMap.put("color", "#cc5b22");
         hashMap.put("palette", "-1");
-        hashMap.put("spec", "sort %m.listInt");
+        hashMap.put("spec", Helper.getResString(R.string.ui_spec_sort_m_listint));
         arrayList.add(hashMap);
 
         hashMap = new HashMap<>();
@@ -2431,7 +2432,7 @@ public class BlocksHandler {
         hashMap.put("code", "Collections.swap(%s, (int)(%s), (int)(%s));");
         hashMap.put("color", "#cc5b22");
         hashMap.put("palette", "-1");
-        hashMap.put("spec", "swap %m.list position %d with %d");
+        hashMap.put("spec", Helper.getResString(R.string.ui_spec_swap_m_list_position_d_with_d));
         arrayList.add(hashMap);
 
         hashMap = new HashMap<>();
@@ -2441,7 +2442,7 @@ public class BlocksHandler {
         hashMap.put("code", "%2$s.get((int)(%1$s))");
         hashMap.put("color", "#cc5b22");
         hashMap.put("palette", "-1");
-        hashMap.put("spec", "get Map at %d of %m.listMap");
+        hashMap.put("spec", Helper.getResString(R.string.ui_spec_get_map_at_d_of_m_listmap));
         arrayList.add(hashMap);
 
         hashMap = new HashMap<>();
@@ -2451,7 +2452,7 @@ public class BlocksHandler {
         hashMap.put("code", "%3$s.set((int)(%2$s), %1$s);");
         hashMap.put("color", "#cc5b22");
         hashMap.put("palette", "-1");
-        hashMap.put("spec", "set %m.varMap at %d of %m.listMap");
+        hashMap.put("spec", Helper.getResString(R.string.ui_spec_set_m_varmap_at_d_of_m_listmap));
         arrayList.add(hashMap);
 
         hashMap = new HashMap<>();
@@ -2461,7 +2462,7 @@ public class BlocksHandler {
         hashMap.put("code", "%3$s.set((int)%2$s, %1$s);");
         hashMap.put("color", "#cc5b22");
         hashMap.put("palette", "-1");
-        hashMap.put("spec", "set %s at %d of %m.listStr");
+        hashMap.put("spec", Helper.getResString(R.string.ui_spec_set_s_at_d_of_m_liststr));
         arrayList.add(hashMap);
 
         hashMap = new HashMap<>();
@@ -2471,7 +2472,7 @@ public class BlocksHandler {
         hashMap.put("code", "%3$s.set((int)%2$s, %1$s);");
         hashMap.put("color", "#cc5b22");
         hashMap.put("palette", "-1");
-        hashMap.put("spec", "set %d at %d of %m.listInt");
+        hashMap.put("spec", Helper.getResString(R.string.ui_spec_set_d_at_d_of_m_listint));
         arrayList.add(hashMap);
 
         hashMap = new HashMap<>();
@@ -2481,7 +2482,7 @@ public class BlocksHandler {
         hashMap.put("code", "new Gson().toJson(%s)");
         hashMap.put("color", "#5cb722");
         hashMap.put("palette", "-1");
-        hashMap.put("spec", "%m.list to JSON String");
+        hashMap.put("spec", Helper.getResString(R.string.ui_spec_m_list_to_json_string));
         arrayList.add(hashMap);
 
         hashMap = new HashMap<>();
@@ -2494,7 +2495,7 @@ public class BlocksHandler {
                         + " TypeToken<ArrayList<String>>(){}.getType());");
         hashMap.put("color", "#5cb722");
         hashMap.put("palette", "-1");
-        hashMap.put("spec", "JSON %s to %m.listStr");
+        hashMap.put("spec", Helper.getResString(R.string.ui_spec_json_s_to_m_liststr));
         arrayList.add(hashMap);
 
         hashMap = new HashMap<>();
@@ -2507,7 +2508,7 @@ public class BlocksHandler {
                         + " TypeToken<ArrayList<Double>>(){}.getType());");
         hashMap.put("color", "#5cb722");
         hashMap.put("palette", "-1");
-        hashMap.put("spec", "JSON %s to %m.listInt");
+        hashMap.put("spec", Helper.getResString(R.string.ui_spec_json_s_to_m_listint));
         arrayList.add(hashMap);
 
         hashMap = new HashMap<>();
@@ -2516,7 +2517,7 @@ public class BlocksHandler {
         hashMap.put("code", "(double)%s.get(%s)");
         hashMap.put("palette", "-1");
         hashMap.put("color", "#ee7d15");
-        hashMap.put("spec", "%m.varMap get number key %s");
+        hashMap.put("spec", Helper.getResString(R.string.ui_spec_m_varmap_get_number_key_s));
         arrayList.add(hashMap);
 
         hashMap = new HashMap<>();
@@ -2525,7 +2526,7 @@ public class BlocksHandler {
         hashMap.put("code", "%s.put(%s, (int)(%s));");
         hashMap.put("palette", "-1");
         hashMap.put("color", "#ee7d15");
-        hashMap.put("spec", "%m.varMap put key %s value int %d");
+        hashMap.put("spec", Helper.getResString(R.string.ui_spec_m_varmap_put_key_s_value_int_d));
         arrayList.add(hashMap);
 
         hashMap = new HashMap<>();
@@ -2534,7 +2535,7 @@ public class BlocksHandler {
         hashMap.put("code", "%s.put(%s, (double)(%s));");
         hashMap.put("palette", "-1");
         hashMap.put("color", "#ee7d15");
-        hashMap.put("spec", "%m.varMap put key %s value double %d");
+        hashMap.put("spec", Helper.getResString(R.string.ui_spec_m_varmap_put_key_s_value_double_d));
         arrayList.add(hashMap);
 
         hashMap = new HashMap<>();
@@ -2543,7 +2544,7 @@ public class BlocksHandler {
         hashMap.put("code", "(boolean)%s.get(%s)");
         hashMap.put("palette", "-1");
         hashMap.put("color", "#ee7d15");
-        hashMap.put("spec", "%m.varMap get boolean key %s");
+        hashMap.put("spec", Helper.getResString(R.string.ui_spec_m_varmap_get_boolean_key_s));
         arrayList.add(hashMap);
 
         hashMap = new HashMap<>();
@@ -2552,7 +2553,7 @@ public class BlocksHandler {
         hashMap.put("code", "%s.put(%s, %s);");
         hashMap.put("palette", "-1");
         hashMap.put("color", "#ee7d15");
-        hashMap.put("spec", "%m.varMap put key %s value %b");
+        hashMap.put("spec", Helper.getResString(R.string.ui_spec_m_varmap_put_key_s_value_b));
         arrayList.add(hashMap);
 
         hashMap = new HashMap<>();
@@ -2561,7 +2562,7 @@ public class BlocksHandler {
         hashMap.put("code", "(HashMap<String,Object>)%s.get(%s)");
         hashMap.put("palette", "-1");
         hashMap.put("color", "#ee7d15");
-        hashMap.put("spec", "%m.varMap get Map key %s");
+        hashMap.put("spec", Helper.getResString(R.string.ui_spec_m_varmap_get_map_key_s));
         arrayList.add(hashMap);
 
         hashMap = new HashMap<>();
@@ -2570,7 +2571,7 @@ public class BlocksHandler {
         hashMap.put("code", "%s.put(%s, %s);");
         hashMap.put("palette", "-1");
         hashMap.put("color", "#ee7d15");
-        hashMap.put("spec", "%m.varMap put key %s value %m.varMap");
+        hashMap.put("spec", Helper.getResString(R.string.ui_spec_m_varmap_put_key_s_value_m_varmap));
         arrayList.add(hashMap);
 
         hashMap = new HashMap<>();
@@ -2580,7 +2581,7 @@ public class BlocksHandler {
         hashMap.put("code", "(ArrayList<String>)%s.get(%s)");
         hashMap.put("palette", "-1");
         hashMap.put("color", "#ee7d15");
-        hashMap.put("spec", "%m.varMap get List String key %s");
+        hashMap.put("spec", Helper.getResString(R.string.ui_spec_m_varmap_get_list_string_key_s));
         arrayList.add(hashMap);
 
         hashMap = new HashMap<>();
@@ -2589,7 +2590,7 @@ public class BlocksHandler {
         hashMap.put("code", "%s.put(%s, %s);");
         hashMap.put("palette", "-1");
         hashMap.put("color", "#ee7d15");
-        hashMap.put("spec", "%m.varMap put key %s value %m.listStr");
+        hashMap.put("spec", Helper.getResString(R.string.ui_spec_m_varmap_put_key_s_value_m_liststr));
         arrayList.add(hashMap);
 
         hashMap = new HashMap<>();
@@ -2599,7 +2600,7 @@ public class BlocksHandler {
         hashMap.put("code", "(ArrayList<HashMap<String,Object>>)%s.get(%s)");
         hashMap.put("palette", "-1");
         hashMap.put("color", "#ee7d15");
-        hashMap.put("spec", "%m.varMap get List Map key %s");
+        hashMap.put("spec", Helper.getResString(R.string.ui_spec_m_varmap_get_list_map_key_s));
         arrayList.add(hashMap);
 
         hashMap = new HashMap<>();
@@ -2608,7 +2609,7 @@ public class BlocksHandler {
         hashMap.put("color", "#ee7d15");
         hashMap.put("code", "%s.put(%s, %s);");
         hashMap.put("palette", "-1");
-        hashMap.put("spec", "%m.varMap put key %s value %m.listMap");
+        hashMap.put("spec", Helper.getResString(R.string.ui_spec_m_varmap_put_key_s_value_m_listmap));
         arrayList.add(hashMap);
 
         hashMap = new HashMap<>();
@@ -2618,7 +2619,7 @@ public class BlocksHandler {
         hashMap.put("code", "%s");
         hashMap.put("color", "#5cb722");
         hashMap.put("palette", "-1");
-        hashMap.put("spec", "add source directly %s.inputOnly");
+        hashMap.put("spec", Helper.getResString(R.string.ui_spec_add_source_directly_s_inputonly));
         arrayList.add(hashMap);
 
         hashMap = new HashMap<>();
@@ -2628,7 +2629,7 @@ public class BlocksHandler {
         hashMap.put("code", "%s");
         hashMap.put("color", "#5cb722");
         hashMap.put("palette", "-1");
-        hashMap.put("spec", "boolean %s.inputOnly");
+        hashMap.put("spec", Helper.getResString(R.string.ui_spec_boolean_s_inputonly));
         arrayList.add(hashMap);
 
         hashMap = new HashMap<>();
@@ -2638,7 +2639,7 @@ public class BlocksHandler {
         hashMap.put("code", "%s");
         hashMap.put("color", "#5cb722");
         hashMap.put("palette", "-1");
-        hashMap.put("spec", "number %s.inputOnly");
+        hashMap.put("spec", Helper.getResString(R.string.ui_spec_number_s_inputonly));
         arrayList.add(hashMap);
 
         hashMap = new HashMap<>();
@@ -2648,7 +2649,7 @@ public class BlocksHandler {
         hashMap.put("code", "%s");
         hashMap.put("color", "#5cb722");
         hashMap.put("palette", "-1");
-        hashMap.put("spec", "string %s.inputOnly");
+        hashMap.put("spec", Helper.getResString(R.string.ui_spec_string_s_inputonly));
         arrayList.add(hashMap);
 
         hashMap = new HashMap<>();
@@ -2658,7 +2659,7 @@ public class BlocksHandler {
         hashMap.put("code", "for (int %2$s = ((int) %1$s - 1); %2$s > -1; %2$s--) {\r\n%3$s\r\n}");
         hashMap.put("color", "#e1a92a");
         hashMap.put("palette", "-1");
-        hashMap.put("spec", "repeat %d: %s.inputOnly --");
+        hashMap.put("spec", Helper.getResString(R.string.ui_spec_repeat_d_s_inputonly_2));
         arrayList.add(hashMap);
 
         hashMap = new HashMap<>();
@@ -2674,7 +2675,7 @@ public class BlocksHandler {
                         + "}");
         hashMap.put("color", "#2aa4e2");
         hashMap.put("palette", "-1");
-        hashMap.put("spec", "%m.interstitialad load in %m.activity");
+        hashMap.put("spec", Helper.getResString(R.string.ui_spec_m_interstitialad_load_in_m_activity));
         arrayList.add(hashMap);
 
         hashMap = new HashMap<>();
@@ -2691,7 +2692,7 @@ public class BlocksHandler {
                         + "}");
         hashMap.put("color", "#2aa4e2");
         hashMap.put("palette", "-1");
-        hashMap.put("spec", "%m.interstitialad show ad in %m.activity");
+        hashMap.put("spec", Helper.getResString(R.string.ui_spec_m_interstitialad_show_ad_in_m_activity));
         arrayList.add(hashMap);
 
         hashMap = new HashMap<>();
@@ -2701,7 +2702,7 @@ public class BlocksHandler {
         hashMap.put("code", "%1$s != null");
         hashMap.put("color", "#2aa4e2");
         hashMap.put("palette", "-1");
-        hashMap.put("spec", "%m.interstitialad is loaded");
+        hashMap.put("spec", Helper.getResString(R.string.ui_spec_m_interstitialad_is_loaded));
         arrayList.add(hashMap);
 
         hashMap = new HashMap<>();
@@ -2713,8 +2714,7 @@ public class BlocksHandler {
         hashMap.put("palette", "-1");
         hashMap.put(
                 "spec",
-                "%m.interstitialad register fullscreen content callbacks (This Block isn't needed"
-                        + " anymore, please remove it)");
+                Helper.getResString(R.string.ui_spec_ad_interstitial_callbacks));
         arrayList.add(hashMap);
 
         hashMap = new HashMap<>();
@@ -2726,8 +2726,7 @@ public class BlocksHandler {
         hashMap.put("palette", "-1");
         hashMap.put(
                 "spec",
-                "%m.videoad register fullscreen content callbacks (This Block isn't needed anymore,"
-                        + " please remove it)");
+                Helper.getResString(R.string.ui_spec_ad_video_callbacks));
         arrayList.add(hashMap);
 
         hashMap = new HashMap<>();
@@ -2736,7 +2735,7 @@ public class BlocksHandler {
         hashMap.put("code", "getString(%s)");
         hashMap.put("color", "#7c83db");
         hashMap.put("palette", "-1");
-        hashMap.put("spec", "get String from %m.ResString");
+        hashMap.put("spec", Helper.getResString(R.string.ui_spec_get_string_from_m_resstring));
         arrayList.add(hashMap);
     }
 
