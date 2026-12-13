@@ -944,6 +944,11 @@ public class DesignActivity extends BaseAppCompatActivity implements View.OnClic
                     sketchware.plus.ide.ProjectFilesActivity.class);
             filesIntent.putExtra(sketchware.plus.ide.ProjectFilesActivity.EXTRA_SC_ID, sc_id);
             startActivity(filesIntent);
+        } else if (itemId == R.id.design_option_menu_xml_import) {
+            android.content.Intent xmlIntent = new android.content.Intent(this,
+                    sketchware.plus.ide.XmlImportActivity.class);
+            xmlIntent.putExtra(sketchware.plus.ide.XmlImportActivity.EXTRA_SC_ID, sc_id);
+            startActivity(xmlIntent);
         }
 
         return super.onOptionsItemSelected(item);

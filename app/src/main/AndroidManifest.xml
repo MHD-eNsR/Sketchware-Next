@@ -91,6 +91,12 @@
             android:configChanges="orientation|screenSize"
             android:label="@string/project_files_title"
             android:theme="@style/Theme.SketchwarePro" />
+        <activity
+            android:name="sketchware.plus.ide.XmlImportActivity"
+            android:configChanges="orientation|screenSize"
+            android:label="@string/xml_import_title"
+            android:windowSoftInputMode="adjustResize"
+            android:theme="@style/Theme.SketchwarePro" />
         <activity android:name="com.besome.sketch.help.LicenseActivity" />
         <activity android:name="com.besome.sketch.help.ProgramInfoActivity" />
         <activity

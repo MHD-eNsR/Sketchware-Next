@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="xml_import_title">XML to blocks</string>
+    <string name="xml_import_intro">Paste an Android XML layout, pick the screen, preview it and apply. The result is ordinary Sketchware views you can edit and build like any other screen.</string>
+    <string name="xml_import_screen">Screen</string>
+    <string name="xml_import_xml">Layout XML</string>
+    <string name="xml_import_xml_hint">Paste the layout here</string>
+    <string name="xml_import_preview">Preview</string>
+    <string name="xml_import_apply">Apply to screen</string>
+    <string name="xml_import_preview_ready">Preview rendered below.</string>
+    <string name="xml_import_working">Applying…</string>
+    <string name="xml_import_applied">Applied to %1$s. Open the screen to see the views.</string>
+    <string name="xml_import_failed">Could not apply: %1$s</string>
+    <string name="xml_import_empty">Paste a layout and pick a screen first.</string>
+    <string name="xml_import_nothing">Nothing changed: the layout had no views to add.</string>
+    <string name="xml_import_target">Target screen: %1$s</string>
+    <string name="xml_import_no_project">This project could not be opened.</string>
+    <string name="xml_import_no_screens">This project has no screens yet. Create one first.</string>
+</resources>

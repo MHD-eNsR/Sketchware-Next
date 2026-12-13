@@ -16,6 +16,12 @@
         app:showAsAction="always" />
 
     <item
+        android:id="@+id/design_option_menu_xml_import"
+        android:orderInCategory="112"
+        android:title="@string/xml_import_title"
+        app:showAsAction="never" />
+
+    <item
         android:id="@+id/design_option_menu_files"
         android:orderInCategory="115"
         android:title="@string/project_files_title"

@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="xml_import_title">XML إلى بلوكات</string>
+    <string name="xml_import_intro">الصق تصميم XML واختار الشاشة، شوف المعاينة، وبعدين طبّق. النتيجة فيوهات سكتشوير عادية تقدر تعدّلها وتبنيها زي أي شاشة.</string>
+    <string name="xml_import_screen">الشاشة</string>
+    <string name="xml_import_xml">كود XML</string>
+    <string name="xml_import_xml_hint">الصق التصميم هنا</string>
+    <string name="xml_import_preview">معاينة</string>
+    <string name="xml_import_apply">طبّق على الشاشة</string>
+    <string name="xml_import_preview_ready">المعاينة ظاهرة تحت.</string>
+    <string name="xml_import_working">جارٍ التطبيق…</string>
+    <string name="xml_import_applied">اتطبّق على %1$s. افتح الشاشة عشان تشوف الفيوهات.</string>
+    <string name="xml_import_failed">مش قادر أطبّق: %1$s</string>
+    <string name="xml_import_empty">الصق تصميم واختار شاشة الأول.</string>
+    <string name="xml_import_nothing">مفيش تغيير: التصميم مافيهوش فيوهات تتضاف.</string>
+    <string name="xml_import_target">الشاشة الهدف: %1$s</string>
+    <string name="xml_import_no_project">المشروع ده مش قادر أفتحه.</string>
+    <string name="xml_import_no_screens">المشروع لسه مافيهوش شاشات. اعمل شاشة الأول.</string>
+</resources>
