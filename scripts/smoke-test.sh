@@ -239,8 +239,15 @@ if find_and_tap ui-new-project "مشروع جديد" "Create new project" "New p
     sleep 6
     shot "09-events"
     check_arabic "09-events"
+    # the tab strip does not always take the tap, so page across to the events list as well
+    if ! find_and_tap ui-event-item "لما الشاشة تتعمل" "onCreate" "On activity create"; then
+      say "the events tab did not take the tap, paging to it instead"
+      adb shell input swipe 280 350 40 350 250
+      sleep 5
+      shot "09b-events-paged"
+    fi
     # an event opens the block editor, which is where the palette lives
-    if find_and_tap ui-event-item "لما الشاشة تتعمل" "onCreate" "On activity create"; then
+    if find_and_tap ui-event-item2 "لما الشاشة تتعمل" "onCreate" "On activity create"; then
       sleep 8
       shot "10-logic"
       # the palette is behind the add button in the block editor
