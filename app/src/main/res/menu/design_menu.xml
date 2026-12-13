@@ -15,4 +15,10 @@
         android:title="@string/ui_design_drawer"
         app:showAsAction="always" />
 
+    <item
+        android:id="@+id/design_option_menu_sdk"
+        android:orderInCategory="120"
+        android:title="@string/components_platforms_title"
+        app:showAsAction="never" />
+
 </menu>

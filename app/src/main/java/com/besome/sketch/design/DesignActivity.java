@@ -937,6 +937,8 @@ public class DesignActivity extends BaseAppCompatActivity implements View.OnClic
         } else if (itemId == R.id.design_option_menu_title_save_project) {
             HapticManager.vibrateSave(null);
             saveProject();
+        } else if (itemId == R.id.design_option_menu_sdk) {
+            sketchware.plus.components.ComponentActivity.open(this, sc_id, null);
         }
 
         return super.onOptionsItemSelected(item);

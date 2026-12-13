@@ -33,10 +33,12 @@ import sketchware.next.R;
 public class ComponentActivity extends AppCompatActivity {
     private static final String TAG = "ComponentActivity";
     public static final String EXTRA_COMPONENT_IDS = "component_ids";
+    public static final String EXTRA_SC_ID = "sc_id";
 
     private LinearLayout content;
     private TextView status;
     private final List<String> preselected = new ArrayList<>();
+    private String scId;
 
     @Override
     protected void onCreate(@Nullable Bundle savedInstanceState) {
@@ -49,6 +51,7 @@ public class ComponentActivity extends AppCompatActivity {
         if (ids != null) {
             preselected.addAll(ids);
         }
+        scId = getIntent().getStringExtra(EXTRA_SC_ID);
 
         ScrollView scroll = new ScrollView(this);
         content = new LinearLayout(this);
@@ -89,6 +92,7 @@ public class ComponentActivity extends AppCompatActivity {
         if (manifest == null) {
             status.setText(R.string.components_manifest_missing);
             content.addView(button(R.string.components_refresh, view -> refreshManifest()));
+            renderPlatforms();
             return;
         }
 
@@ -116,6 +120,131 @@ public class ComponentActivity extends AppCompatActivity {
         for (ComponentManifest.Component component : manifest.getComponents()) {
             content.addView(row(component));
         }
+        renderPlatforms();
+    }
+
+    private void renderPlatforms() {
+        List<SdkRepository.SdkPackage> platforms = SdkRepository.load(this);
+
+        TextView header = new TextView(this);
+        header.setText(R.string.components_platforms_title);
+        header.setTypeface(Typeface.DEFAULT_BOLD);
+        header.setTextSize(TypedValue.COMPLEX_UNIT_SP, 17);
+        header.setPadding(0, dp(28), 0, dp(4));
+        content.addView(header);
+
+        TextView intro = new TextView(this);
+        intro.setText(R.string.components_platforms_intro);
+        intro.setTextSize(TypedValue.COMPLEX_UNIT_SP, 13);
+        content.addView(intro);
+
+        if (platforms.isEmpty()) {
+            content.addView(button(R.string.components_refresh_sdk, view -> refreshSdkIndex()));
+            return;
+        }
+
+        for (SdkRepository.SdkPackage platform : platforms) {
+            content.addView(platformRow(platform));
+        }
+    }
+
+    private View platformRow(SdkRepository.SdkPackage platform) {
+        LinearLayout row = new LinearLayout(this);
+        row.setOrientation(LinearLayout.VERTICAL);
+        row.setPadding(0, dp(12), 0, dp(12));
+
+        boolean installed = SdkRepository.isInstalled(this, platform);
+
+        TextView title = new TextView(this);
+        title.setText(platform.displayName);
+        title.setTypeface(Typeface.DEFAULT_BOLD);
+        title.setTextSize(TypedValue.COMPLEX_UNIT_SP, 15);
+        row.addView(title);
+
+        TextView details = new TextView(this);
+        details.setText("API " + platform.apiLevel + " - " + ComponentManifest.formatSize(platform.size)
+                + " - " + getString(installed ? R.string.components_installed : R.string.components_not_installed));
+        details.setTextSize(TypedValue.COMPLEX_UNIT_SP, 13);
+        row.addView(details);
+
+        LinearLayout actions = new LinearLayout(this);
+        actions.setOrientation(LinearLayout.HORIZONTAL);
+        actions.setPadding(0, dp(8), 0, 0);
+        row.addView(actions);
+
+        Button action = button(installed ? R.string.components_remove : R.string.components_install, view -> {
+            if (installed) {
+                SdkInstaller.remove(this, platform);
+                render();
+            } else {
+                installPlatform(platform);
+            }
+        });
+        actions.addView(action);
+
+        if (installed && scId != null) {
+            Button use = button(R.string.components_use_for_project, view -> usePlatformForProject(platform));
+            LinearLayout.LayoutParams params = new LinearLayout.LayoutParams(
+                    ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT);
+            params.leftMargin = dp(8);
+            actions.addView(use, params);
+        }
+
+        LinearLayout wrapper = new LinearLayout(this);
+        wrapper.setOrientation(LinearLayout.VERTICAL);
+        wrapper.addView(row);
+        View divider = new View(this);
+        divider.setBackgroundColor(0x22888888);
+        wrapper.addView(divider, new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, dp(1)));
+        return wrapper;
+    }
+
+    private void installPlatform(SdkRepository.SdkPackage platform) {
+        status.setText(R.string.components_downloading);
+        new Thread(() -> {
+            try {
+                SdkInstaller.install(this, platform, (message, percent) ->
+                        runOnUiThread(() -> status.setText(message + " (" + percent + "%)")));
+                runOnUiThread(() -> {
+                    Toast.makeText(this, platform.displayName + " installed", Toast.LENGTH_SHORT).show();
+                    render();
+                });
+            } catch (Exception e) {
+                LogUtil.e(TAG, "Platform install failed", e);
+                runOnUiThread(() -> {
+                    status.setText("Install failed: " + e.getMessage());
+                    render();
+                });
+            }
+        }, "sdk-install").start();
+    }
+
+    private void usePlatformForProject(SdkRepository.SdkPackage platform) {
+        if (scId == null) {
+            return;
+        }
+        try {
+            new mod.hey.studios.build.BuildSettings(scId).setValue(
+                    mod.hey.studios.build.BuildSettings.SETTING_ANDROID_JAR_PATH,
+                    SdkRepository.jarFile(this, platform).getAbsolutePath());
+            Toast.makeText(this, R.string.components_used_for_project, Toast.LENGTH_SHORT).show();
+        } catch (Exception e) {
+            LogUtil.e(TAG, "Could not set the project's android.jar", e);
+            Toast.makeText(this, "Could not set it: " + e.getMessage(), Toast.LENGTH_LONG).show();
+        }
+    }
+
+    private void refreshSdkIndex() {
+        status.setText(R.string.components_downloading);
+        new Thread(() -> {
+            try {
+                SdkRepository.fetch(this);
+                runOnUiThread(this::render);
+            } catch (Exception e) {
+                LogUtil.e(TAG, "Could not fetch the SDK index", e);
+                runOnUiThread(() -> status.setText("Could not get the SDK list: " + e.getMessage()));
+            }
+        }, "sdk-index").start();
     }
 
     private View row(ComponentManifest.Component component) {
@@ -208,7 +337,15 @@ public class ComponentActivity extends AppCompatActivity {
 
     /** Opens the screen with the given packs preselected. */
     public static void open(Activity activity, List<String> componentIds) {
+        open(activity, null, componentIds);
+    }
+
+    /** Opens the screen for a project, so an installed platform can be picked for it. */
+    public static void open(Activity activity, String scId, List<String> componentIds) {
         Intent intent = new Intent(activity, ComponentActivity.class);
+        if (scId != null && !scId.isEmpty()) {
+            intent.putExtra(EXTRA_SC_ID, scId);
+        }
         if (componentIds != null && !componentIds.isEmpty()) {
             intent.putStringArrayListExtra(EXTRA_COMPONENT_IDS, new ArrayList<>(componentIds));
         }

@@ -11,4 +11,9 @@
     <string name="components_refresh">Refresh list</string>
     <string name="components_manifest_missing">The component list has not been downloaded yet.</string>
     <string name="components_downloading">Downloading…</string>
+    <string name="components_platforms_title">SDK platforms</string>
+    <string name="components_platforms_intro">Platforms come from Google's own SDK repository. Only android.jar is kept, about 24 MB of the 63 MB download.</string>
+    <string name="components_use_for_project">Use for this project</string>
+    <string name="components_used_for_project">Saved. Rebuild the project to use it.</string>
+    <string name="components_refresh_sdk">Download the SDK list</string>
 </resources>
