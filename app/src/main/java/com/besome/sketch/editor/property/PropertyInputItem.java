@@ -305,14 +305,14 @@ public class PropertyInputItem extends RelativeLayout implements View.OnClickLis
                             binding.slider.setValue(inputValue);
                             binding.tiInput.setError(null);
                         } else {
-                            binding.tiInput.setError(String.format("Value must be between 0 and %.0f", maxLimit));
+                            binding.tiInput.setError(String.format(Helper.getResString(R.string.code_value_must_be_between_0), maxLimit));
                         }
                     } else {
                         if (inputValue >= minValue && inputValue <= maxValue) {
                             binding.slider.setValue(inputValue);
                             binding.tiInput.setError(null);
                         } else {
-                            binding.tiInput.setError(String.format("Value must be between %.1f and %.1f", minValue, maxValue));
+                            binding.tiInput.setError(String.format(Helper.getResString(R.string.code_value_must_be_between_1f), minValue, maxValue));
                         }
                     }
                 } catch (NumberFormatException e) {
@@ -475,7 +475,7 @@ public class PropertyInputItem extends RelativeLayout implements View.OnClickLis
 
         PropertyPopupInputTextBinding binding = PropertyPopupInputTextBinding.inflate(LayoutInflater.from(getContext()));
 
-        binding.tiInput.setHint(String.format(Helper.getResString(R.string.property_enter_value), "widget ID"));
+        binding.tiInput.setHint(String.format(Helper.getResString(R.string.property_enter_value), Helper.getResString(R.string.code_widget_id)));
 
         binding.edInput.setSingleLine();
         PropertyNameValidator validator = new PropertyNameValidator(context, binding.tiInput, uq.b, uq.a(), jC.a(sc_id).a(projectFileBean), value);
@@ -631,7 +631,7 @@ public class PropertyInputItem extends RelativeLayout implements View.OnClickLis
                 }
 
                 boolean isExactMatch = keysList.contains(text);
-                textAutoCompleteInput.setError(isExactMatch ? null : "Not found in strings.xml");
+                textAutoCompleteInput.setError(isExactMatch ? null : Helper.getResString(R.string.code_not_found_in_strings_xml));
             }
         });
     }

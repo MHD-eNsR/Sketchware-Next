@@ -181,7 +181,7 @@ public class ManageResourceActivity extends BaseAppCompatActivity {
 
         var dialog = new MaterialAlertDialogBuilder(this)
                 .setView(dialogBinding.getRoot())
-                .setTitle(isFolder ? "Create a new folder" : "Create a new file")
+                .setTitle(isFolder ? Helper.getResString(R.string.code_create_a_new_folder) : Helper.getResString(R.string.code_create_a_new_file))
                 .setMessage(getString(R.string.ui_enter_a_name_for_the_new) + (isFolder ? "folder" : "file"))
                 .setNegativeButton(getString(R.string.common_word_cancel),  (dialogInterface, i) -> dialogInterface.dismiss())
                 .setPositiveButton(getString(R.string.common_word_create),  null)
@@ -305,7 +305,7 @@ public class ManageResourceActivity extends BaseAppCompatActivity {
         new MaterialAlertDialogBuilder(this)
                 .setTitle(getString(R.string.common_word_delete) + Uri.fromFile(new File(adapter.getItem(position))).getLastPathSegment() + "?")
                 .setMessage(getString(R.string.ui_are_you_sure_you_want_to_delete_this) + (FileUtil.isDirectory(adapter.getItem(position)) ? "folder" : "file") + "? "
-                        + "This action cannot be undone.")
+                        + Helper.getResString(R.string.code_this_action_cannot_be_undone))
                 .setPositiveButton(R.string.common_word_delete, (dialog, which) -> {
                     FileUtil.deleteFile(frc.listFileResource.get(position));
                     handleAdapter(temp);

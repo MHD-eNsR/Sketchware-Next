@@ -446,7 +446,7 @@ public class SrcCodeEditor extends BaseAppCompatActivity implements SkAssistantD
                         currentIssues = issues;
                         String langLabel = languageId == 1 ? "Kotlin" : (languageId == 2 ? "XML" : "Java");
                         if (errorCount == 0 && warningCount == 0) {
-                            binding.diagnosticsText.setText(langLabel + " • No syntax errors");
+                            binding.diagnosticsText.setText(langLabel + Helper.getResString(R.string.code_no_syntax_errors));
                             binding.diagnosticsText.setTextColor(ThemeUtils.getColor(this, R.attr.colorPrimary));
                         } else {
                             StringBuilder sb = new StringBuilder(langLabel).append(" • ");
@@ -494,7 +494,7 @@ public class SrcCodeEditor extends BaseAppCompatActivity implements SkAssistantD
                         if (isFinishing() || isDestroyed()) return;
                         displayManifest(snapshot, saved.baseline, generated, saved.edited);
                         new MaterialAlertDialogBuilder(this).setTitle(getString(R.string.ui_review_saved_manifest_edits))
-                                .setMessage(conflict.getMessage() + "\n\nYou are viewing the last saved XML. Undo the conflicting edit and save to merge again.")
+                                .setMessage(conflict.getMessage() + Helper.getResString(R.string.code_n_nyou_are_viewing_the))
                                 .setPositiveButton(android.R.string.ok, null).show();
                     });
                     return;
@@ -856,7 +856,7 @@ public class SrcCodeEditor extends BaseAppCompatActivity implements SkAssistantD
                             new MaterialAlertDialogBuilder(this)
                                     .setIcon(R.drawable.ic_warning_96dp)
                                     .setTitle(getString(R.string.ui_reset_custom_code_2))
-                                    .setMessage(getString(R.string.ui_delete_custom_edits_for) + className + " and restore auto-generated class?")
+                                    .setMessage(getString(R.string.ui_delete_custom_edits_for) + className + Helper.getResString(R.string.code_and_restore_auto_generated_class))
                                     .setPositiveButton(getString(R.string.common_word_reset),  (d, w) -> {
                                         DirectJavaClassManager.clearCustomClass(scId, className);
                                         SketchwareUtil.toast(getString(R.string.ui_restored_auto_generated) + className);

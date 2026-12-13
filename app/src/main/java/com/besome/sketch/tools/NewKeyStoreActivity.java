@@ -72,7 +72,7 @@ public class NewKeyStoreActivity extends BaseAppCompatActivity implements OnClic
                         (android.content.ClipboardManager) getSystemService(CLIPBOARD_SERVICE);
                 if (clipboard != null) {
                     clipboard.setPrimaryClip(android.content.ClipData.newPlainText(
-                            "keystore error", reason + "\n" + buildFingerprint()));
+                            Helper.getResString(R.string.code_keystore_error), reason + "\n" + buildFingerprint()));
                 }
                 bB.b(getApplicationContext(),
                         Helper.getResString(R.string.myprojects_sign_apk_error_details_copied), 0).show();

@@ -229,7 +229,7 @@ public class ManageJavaCommandActivity extends BaseAppCompatActivity {
                     }
                 });
         dialog.show();
-        binding.title.setText(!edit ? "Add new command" : "Edit command");
+        binding.title.setText(!edit ? Helper.getResString(R.string.code_add_new_command) : Helper.getResString(R.string.code_edit_command));
         binding.xmlName.setHint(R.string.ui_java_name_with_java);
 
         if (edit) {
@@ -330,7 +330,7 @@ public class ManageJavaCommandActivity extends BaseAppCompatActivity {
                                         editor.setText(
                                                 !source.isEmpty()
                                                         ? source
-                                                        : "Failed to generate source.");
+                                                        : Helper.getResString(R.string.code_failed_to_generate_source));
                                         editor.getComponent(Magnifier.class)
                                                 .setWithinEditorForcibly(true);
 

@@ -1,5 +1,6 @@
 package sketchware.plus.activities.library.supabase;
 
+import mod.hey.studios.util.Helper;
 import sketchware.next.R;
 import android.os.Bundle;
 import android.text.InputType;
@@ -54,7 +55,7 @@ public class SupabaseSetupActivity extends BaseAppCompatActivity {
                 ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT));
 
         TextView hint = new TextView(this);
-        hint.setText(getString(R.string.ui_enter_the_project_url_and_anon_key_from_your_sup) + "They are saved with this project and used by the generated app.");
+        hint.setText(getString(R.string.ui_enter_the_project_url_and_anon_key_from_your_sup) + Helper.getResString(R.string.code_they_are_saved_with_this));
         hint.setPadding(0, pad / 2, 0, pad);
         root.addView(hint);
 

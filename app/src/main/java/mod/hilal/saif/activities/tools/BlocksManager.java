@@ -348,7 +348,7 @@ public class BlocksManager extends BaseAppCompatActivity {
             new MaterialAlertDialogBuilder(this)
                     .setTitle(R.string.ui_recycle_bin)
                     .setMessage(getString(R.string.ui_are_you_sure_you_want_to_empty_the_recycle_bin) +
-                            "Blocks inside will be deleted PERMANENTLY, you CANNOT recover them!")
+                            Helper.getResString(R.string.code_blocks_inside_will_be_deleted))
                     .setPositiveButton(getString(R.string.ui_empty),  (dialog, which) -> emptyRecyclebin())
                     .setNegativeButton(R.string.common_word_cancel, null)
                     .show();
@@ -435,7 +435,7 @@ public class BlocksManager extends BaseAppCompatActivity {
     private void showPaletteDialog(boolean isEditing, Integer oldPosition, String oldName, String oldColor, Integer insertAtPosition) {
         MaterialAlertDialogBuilder dialog = new MaterialAlertDialogBuilder(this);
         dialog.setIcon(R.drawable.icon_style_white_96);
-        dialog.setTitle(!isEditing ? "Create a new palette" : "Edit palette");
+        dialog.setTitle(!isEditing ? Helper.getResString(R.string.code_create_a_new_palette) : Helper.getResString(R.string.code_edit_palette));
 
         dialogBinding = DialogPaletteBinding.inflate(getLayoutInflater());
 

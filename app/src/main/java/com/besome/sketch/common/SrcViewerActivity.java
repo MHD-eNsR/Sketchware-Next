@@ -121,7 +121,7 @@ public class SrcViewerActivity extends BaseAppCompatActivity {
                         if (isFinishing() || isDestroyed()) return;
                         h();
                         new MaterialAlertDialogBuilder(this).setTitle(getString(R.string.ui_could_not_generate_source))
-                                .setMessage(error.getMessage() != null ? error.getMessage() : "Failed to generate source code")
+                                .setMessage(error.getMessage() != null ? error.getMessage() : Helper.getResString(R.string.code_failed_to_generate_source_code))
                                 .setPositiveButton(android.R.string.ok, null)
                                 .setOnDismissListener(d -> finish()).show();
                     });
