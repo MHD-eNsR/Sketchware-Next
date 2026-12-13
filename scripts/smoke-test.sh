@@ -73,7 +73,18 @@ dismiss() {
   adb shell uiautomator dump /sdcard/ui.xml >/dev/null 2>&1
   adb pull /sdcard/ui.xml "$OUT/ui-dismiss.xml" >/dev/null 2>&1
   local tap
-  tap=$(python3 scripts/smoke-find.py "$OUT/ui-dismiss.xml" "View changes" "شوف التغييرات" "Got it" "تمام" 2>/dev/null)
+  tap=$(python3 scripts/smoke-find.py "$OUT/ui-dismiss.xml" \
+        "View changes" "شوف التغييرات" "Got it" "تمام" \
+        "تخطي" "Skip" "Not now" "متظهرهاش تاني" "Don't show again" 2>/dev/null)
+  if [ -n "$tap" ]; then
+    adb shell input tap $tap
+    sleep 2
+  fi
+  # the storage permission sheet sits on top of the project list until it is dismissed
+  adb shell uiautomator dump /sdcard/ui.xml >/dev/null 2>&1
+  adb pull /sdcard/ui.xml "$OUT/ui-dismiss2.xml" >/dev/null 2>&1
+  tap=$(python3 scripts/smoke-find.py "$OUT/ui-dismiss2.xml" \
+        "تخطي" "Skip" "Not now" "متظهرهاش تاني" "Don't show again" 2>/dev/null)
   if [ -n "$tap" ]; then
     adb shell input tap $tap
     sleep 2
