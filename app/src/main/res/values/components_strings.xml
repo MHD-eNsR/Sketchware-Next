@@ -15,7 +15,7 @@
     <string name="components_section_libraries">Libraries</string>
     <string name="components_required_title">This project needs components</string>
     <string name="components_required_body">%1$d component(s), %2$s</string>
-    <string name="components_pack_details">%1$s · %2$d libraries</string>
+    <string name="components_pack_details">%1$s · %2$s · %3$d libraries</string>
     <string name="components_platform_details">API %1$d · %2$s</string>
     <string name="components_gradle_version">Gradle %1$s</string>
     <string name="components_installed_toast">Installed</string>
@@ -31,4 +31,9 @@
     <string name="project_files_title">Project files</string>
     <string name="project_files_note">Every file the build generates for this project. Files under app/src/main are written again on the next build, so edits there are temporary; assets and resources you add are kept.</string>
     <string name="project_files_missing">No files yet. Build the project once.</string>
+    <string name="components_pack_title_firebase">Firebase</string>
+    <string name="components_pack_title_playservices">Play Services</string>
+    <string name="components_pack_title_supabase">Supabase and Ktor</string>
+    <string name="components_pack_title_kotlin">Kotlin extras</string>
+    <string name="components_pack_title_extras">Media and UI extras</string>
 </resources>

@@ -15,7 +15,7 @@
     <string name="components_section_libraries">المكتبات</string>
     <string name="components_required_title">المشروع ده محتاج مكوّنات</string>
     <string name="components_required_body">%1$d مكوّن، %2$s</string>
-    <string name="components_pack_details">%1$s · %2$d مكتبة</string>
+    <string name="components_pack_details">%1$s · %2$s · %3$d مكتبة</string>
     <string name="components_platform_details">API %1$d · %2$s</string>
     <string name="components_gradle_version">Gradle %1$s</string>
     <string name="components_installed_toast">اتثبّت</string>
@@ -31,4 +31,9 @@
     <string name="project_files_title">ملفات المشروع</string>
     <string name="project_files_note">كل الملفات اللي البناء بيولّدها للمشروع. الملفات اللي جوه app/src/main بتتكتب تاني مع كل بناء، فأي تعديل فيها مؤقت؛ الأصول والموارد اللي بتضيفها بتفضل.</string>
     <string name="project_files_missing">لسه مفيش ملفات. ابني المشروع مرة.</string>
+    <string name="components_pack_title_firebase">فايربيز</string>
+    <string name="components_pack_title_playservices">خدمات Google Play</string>
+    <string name="components_pack_title_supabase">سوبابيز و Ktor</string>
+    <string name="components_pack_title_kotlin">إضافات Kotlin</string>
+    <string name="components_pack_title_extras">وسائط وواجهات</string>
 </resources>

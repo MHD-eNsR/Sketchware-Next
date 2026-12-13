@@ -5,8 +5,8 @@ import android.content.Intent;
 import android.content.res.ColorStateList;
 import android.graphics.Typeface;
 import android.os.Bundle;
+import android.text.TextUtils;
 import android.util.TypedValue;
-import android.view.Gravity;
 import android.view.View;
 import android.view.ViewGroup;
 import android.widget.LinearLayout;
@@ -160,18 +160,19 @@ public class ComponentActivity extends AppCompatActivity {
             return;
         }
         MaterialCardView card = card(com.google.android.material.R.attr.colorPrimaryContainer);
+        LinearLayout body = cardBody(card);
         TextView title = text(R.string.components_required_title, 16, true);
         title.setTextColor(color(com.google.android.material.R.attr.colorOnPrimaryContainer));
-        card.addView(title);
-        TextView body = new TextView(this);
-        body.setText(getString(R.string.components_required_body, toInstall.size(),
+        body.addView(title);
+        TextView requiredBody = new TextView(this);
+        requiredBody.setText(getString(R.string.components_required_body, toInstall.size(),
                 ComponentManifest.formatSize(bytes)));
-        body.setTextSize(TypedValue.COMPLEX_UNIT_SP, 14);
-        body.setTextColor(color(com.google.android.material.R.attr.colorOnPrimaryContainer));
-        body.setPadding(0, dp(4), 0, dp(12));
-        card.addView(body);
+        requiredBody.setTextSize(TypedValue.COMPLEX_UNIT_SP, 14);
+        requiredBody.setTextColor(color(com.google.android.material.R.attr.colorOnPrimaryContainer));
+        requiredBody.setPadding(0, dp(4), 0, dp(12));
+        body.addView(requiredBody);
         MaterialButton install = primaryButton(R.string.components_install_all, view -> installAll(toInstall));
-        card.addView(install, wrapParams(0));
+        body.addView(install, wrapParams(0));
         content.addView(card, cardParams());
     }
 
@@ -182,43 +183,55 @@ public class ComponentActivity extends AppCompatActivity {
         }
     }
 
+    /** The manifest names packs in English; a pack we know by id gets the name this language uses. */
+    private CharSequence packTitle(ComponentManifest.Component component) {
+        int resource = packTitleResource(component.id);
+        return resource != 0 ? getString(resource) : component.title;
+    }
+
+    private static int packTitleResource(String id) {
+        switch (id) {
+            case "libs-firebase":
+                return R.string.components_pack_title_firebase;
+            case "libs-playservices":
+                return R.string.components_pack_title_playservices;
+            case "libs-supabase":
+                return R.string.components_pack_title_supabase;
+            case "libs-kotlin":
+                return R.string.components_pack_title_kotlin;
+            case "libs-extras":
+                return R.string.components_pack_title_extras;
+            default:
+                return 0;
+        }
+    }
+
     private View packCard(ComponentManifest.Component component) {
         boolean installed = ComponentStore.isInstalled(this, component.id);
         MaterialCardView card = card(com.google.android.material.R.attr.colorSurfaceContainerLow);
+        LinearLayout body = cardBody(card);
 
-        LinearLayout header = new LinearLayout(this);
-        header.setOrientation(LinearLayout.HORIZONTAL);
-        header.setGravity(Gravity.CENTER_VERTICAL);
-        card.addView(header);
-
-        LinearLayout titles = new LinearLayout(this);
-        titles.setOrientation(LinearLayout.VERTICAL);
-        header.addView(titles, new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f));
-
-        TextView title = text(component.title, 16, true);
+        TextView title = text(packTitle(component).toString(), 16, true);
         title.setTextColor(color(com.google.android.material.R.attr.colorOnSurface));
-        titles.addView(title);
+        // One line, cut with an ellipsis: a long pack name must never reach the action below it.
+        title.setSingleLine(true);
+        title.setEllipsize(TextUtils.TruncateAt.END);
+        body.addView(title);
 
         TextView details = new TextView(this);
         details.setText(getString(R.string.components_pack_details,
+                getString(installed ? R.string.components_installed : R.string.components_not_installed),
                 ComponentManifest.formatSize(component.size), component.provides.size()));
         details.setTextSize(TypedValue.COMPLEX_UNIT_SP, 13);
-        details.setTextColor(color(com.google.android.material.R.attr.colorOnSurfaceVariant));
-        titles.addView(details);
-
-        TextView state = new TextView(this);
-        state.setText(installed ? R.string.components_installed : R.string.components_not_installed);
-        state.setTextSize(TypedValue.COMPLEX_UNIT_SP, 12);
-        state.setTypeface(Typeface.DEFAULT_BOLD);
-        state.setTextColor(installed
+        details.setTextColor(installed
                 ? color(androidx.appcompat.R.attr.colorPrimary)
                 : color(com.google.android.material.R.attr.colorOnSurfaceVariant));
-        header.addView(state);
+        body.addView(details);
 
         LinearLayout actions = new LinearLayout(this);
         actions.setOrientation(LinearLayout.HORIZONTAL);
         actions.setPadding(0, dp(12), 0, 0);
-        card.addView(actions);
+        body.addView(actions);
 
         if (installed) {
             actions.addView(secondaryButton(R.string.components_remove, view -> {
@@ -251,18 +264,22 @@ public class ComponentActivity extends AppCompatActivity {
     private View platformCard(SdkRepository.SdkPackage platform) {
         boolean installed = SdkRepository.isInstalled(this, platform);
         MaterialCardView card = card(com.google.android.material.R.attr.colorSurfaceContainerLow);
-        card.addView(text(platform.displayName, 16, true));
+        LinearLayout body = cardBody(card);
+        TextView platformTitle = text(platform.displayName, 16, true);
+        platformTitle.setSingleLine(true);
+        platformTitle.setEllipsize(TextUtils.TruncateAt.END);
+        body.addView(platformTitle);
         TextView details = new TextView(this);
         details.setText(getString(R.string.components_platform_details,
                 platform.apiLevel, ComponentManifest.formatSize(platform.size)));
         details.setTextSize(TypedValue.COMPLEX_UNIT_SP, 13);
         details.setTextColor(color(com.google.android.material.R.attr.colorOnSurfaceVariant));
-        card.addView(details);
+        body.addView(details);
 
         LinearLayout actions = new LinearLayout(this);
         actions.setOrientation(LinearLayout.HORIZONTAL);
         actions.setPadding(0, dp(12), 0, 0);
-        card.addView(actions);
+        body.addView(actions);
         if (installed) {
             actions.addView(secondaryButton(R.string.components_remove, view -> {
                 SdkInstaller.remove(this, platform);
@@ -298,18 +315,22 @@ public class ComponentActivity extends AppCompatActivity {
     private View gradleCard(GradleRepository.Distribution distribution) {
         boolean installed = GradleRepository.isInstalled(this, distribution);
         MaterialCardView card = card(com.google.android.material.R.attr.colorSurfaceContainerLow);
-        card.addView(text(getString(R.string.components_gradle_version, distribution.version), 16, true));
+        LinearLayout body = cardBody(card);
+        TextView gradleTitle = text(getString(R.string.components_gradle_version, distribution.version), 16, true);
+        gradleTitle.setSingleLine(true);
+        gradleTitle.setEllipsize(TextUtils.TruncateAt.END);
+        body.addView(gradleTitle);
         TextView details = new TextView(this);
         details.setText(ComponentManifest.formatSize(distribution.size) + " - "
                 + getString(installed ? R.string.components_installed : R.string.components_not_installed));
         details.setTextSize(TypedValue.COMPLEX_UNIT_SP, 13);
         details.setTextColor(color(com.google.android.material.R.attr.colorOnSurfaceVariant));
-        card.addView(details);
+        body.addView(details);
 
         LinearLayout actions = new LinearLayout(this);
         actions.setOrientation(LinearLayout.HORIZONTAL);
         actions.setPadding(0, dp(12), 0, 0);
-        card.addView(actions);
+        body.addView(actions);
         if (installed) {
             actions.addView(secondaryButton(R.string.components_remove, view -> {
                 GradleInstaller.remove(this, distribution);
@@ -470,6 +491,16 @@ public class ComponentActivity extends AppCompatActivity {
         header.setTextColor(color(com.google.android.material.R.attr.colorOnSurface));
         header.setPadding(0, dp(24), 0, dp(8));
         content.addView(header);
+    }
+
+    /** A card is a FrameLayout, so its children would stack on top of each other. Every card body
+     * goes in here instead. */
+    private LinearLayout cardBody(MaterialCardView card) {
+        LinearLayout body = new LinearLayout(this);
+        body.setOrientation(LinearLayout.VERTICAL);
+        card.addView(body, new LinearLayout.LayoutParams(
+                ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT));
+        return body;
     }
 
     private MaterialCardView card(int backgroundAttr) {
