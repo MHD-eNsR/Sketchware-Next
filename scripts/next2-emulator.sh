@@ -292,6 +292,17 @@ if grep -q 'View\|Event\|Component\|Run' "$OUT/ui-n2-design.xml" 2>/dev/null; th
 else
   fail "Next 2's design screen did not load"
 fi
+# the events screen is the other half of the design tab, and it has never been shot; take it here while
+# the device is still in English, then go back to the view tab so the later shots show the same screen
+say "opening the events tab"
+if tap_text n2-events "Event" "الأحداث"; then
+  sleep 5
+  shot "05-next2-events"
+  tap_text n2-events-back "View" "التصميم" || true
+  sleep 3
+else
+  advisory "the design screen had no events tab to tap, see 04-next2-design.png"
+fi
 adb shell am force-stop "$PKG2"
 sleep 3
 
