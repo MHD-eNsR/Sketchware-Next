@@ -1,0 +1,104 @@
+# Sketchware Next 2: the decisions this version is built on
+
+This is the second app built from this repository, worked on beside the current one. The current
+app, its release line and its branches are untouched: this version lives on its own branch, gets
+its own application id, and reads its own workspace.
+
+## Identity, so both versions can be installed at once
+
+| | Current app | This version |
+| --- | --- | --- |
+| applicationId | `sketchware.next` | `sketchware.next2` |
+| Label | Sketchware Next | Sketchware Next 2 |
+| Workspace root | `.sketchware` | `.sketchwareNext2` |
+
+Two APKs with the same application id cannot be installed together, so the second version needs
+its own id. The workspace root moves with it because both apps writing one project folder would
+corrupt projects for whoever has both installed.
+
+The cost of that split is that the new app opens with an empty project list. It is handled on
+first launch, not left to be discovered:
+
+* The first launch offers to import from Sketchware Next: it copies the whole `.sketchware`
+  folder into `.sketchwareNext2` with a progress dialog, and leaves the original exactly as it
+  was. Skipping is allowed and the offer stays reachable from Settings.
+* Projects imported this way are copies. Editing them in the new app does not touch the originals.
+
+## What ships inside, what is downloaded
+
+The rule for this version: the APK carries only what it needs to open and build a plain project
+with no network, and everything else is a component the user installs when they need it.
+
+Inside the APK:
+
+* the compile engine (javac, ECJ, D8/R8, the signer, AAPT2 for arm64-v8a and armeabi-v7a),
+* one Android platform, `android.jar` API 36, so the first build works offline,
+* the core AndroidX set: the libraries a fresh project links against, closed over the dependency
+  graph the app already declares in `BuiltInLibraries.KNOWN_BUILT_IN_LIBRARIES`,
+* icons, animations, and the API completion database.
+
+Downloaded on demand, as component packs:
+
+| pack | contents | size |
+| --- | --- | --- |
+| `libs-firebase` | 38 Firebase libraries | 14.0 MB |
+| `libs-supabase` | 43 Supabase and Ktor libraries | 10.8 MB |
+| `libs-playservices` | 22 Play Services libraries | 9.8 MB |
+| `libs-kotlin` | 10 Kotlin extras (reflect, serialization, datetime) | 8.7 MB |
+| `libs-extras` | 17 media and UI extras (Glide, Room, WorkManager, code view) | 4.7 MB |
+
+48.1 MB of packs, none of it in the APK. The packs are produced from the archives already tracked
+in the repository by `scripts/prepare_components.py`, so there is one source of truth for the
+library set and nothing binary is added to git.
+
+The core set is not a hand-written list. The script reads the declared dependency graph and closes
+the core over it, so a library a core library depends on cannot end up in a pack by accident. It
+currently pulls five libraries into core for exactly that reason (okio through Lottie, coroutines
+through activity and lifecycle, cardview through material, asynclayoutinflater through legacy
+support). Packs also declare which other packs they need, so installing Firebase also offers Play
+Services, Supabase and the extras it links against.
+
+## How a pack is found, downloaded and trusted
+
+* `components.json` is published next to `update.json` on the release. It lists each pack's id,
+  title, file name, byte size, SHA-256, the library names it provides, and the packs it requires.
+  The same manifest pattern the updater already uses, so there is one download story in the app.
+* Downloads go to the app's own storage, resumable, with the SHA-256 checked before anything is
+  extracted. Extraction goes to a temp directory, validates entries against path traversal, then
+  moves into place. A pack that fails verification is deleted, never installed.
+* Extracted libraries land in the same folders the bundled archives use, so the build pipeline
+  needs no knowledge of packs. The archive extraction deletes those folders when the app is
+  updated, so installed packs are re-applied from their cached pack file at that point.
+* Nothing phones home after install. Everything installed keeps working offline.
+
+## What a missing component looks like
+
+A project that uses Firebase on a phone where the Firebase pack is not installed must not fail with
+a compiler error about missing packages. Before a build starts, the app works out the libraries the
+project needs, closes over their dependencies, and compares that against what is on disk. If
+anything is missing, the build stops with a card naming the packs and their sizes and a single
+button that installs everything required. The same card is reachable from the Library Manager.
+
+## Size budget
+
+Measured, not estimated. Current APK: 185,053,911 bytes.
+
+| step | APK |
+| --- | --- |
+| today | 185.1 MB |
+| strip the 130 optional libraries and their dex copies from the shipped archives | 133.9 MB |
+| drop the x86 AAPT2 build (emulators use x86_64, which stays) | 132.0 MB |
+| new screens and features for this version | 136 to 142 MB |
+
+The release build fails if the APK lands outside 130 to 150 MB, so the band cannot drift silently.
+A fully lean build, with no libraries and no platform inside, measures about 85 to 95 MB, below the
+floor, so the floor and "ship lean" pull in opposite directions. Lean-ness applies to everything
+above the bootstrap minimum above.
+
+## Deliberately not in this version
+
+* Running real Gradle on the device. It needs a JDK, a daemon and a large download. The Gradle
+  files are real and editable and the app can download Gradle distributions for export, but the
+  build itself stays the javac/D8/AAPT2 pipeline.
+* R8 shrinking of the app's own code. `minifyEnabled` is false and the app's dex is mostly
+  compiler code reached by reflection, so this is a separate project with its own test plan.

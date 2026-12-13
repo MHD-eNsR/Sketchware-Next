@@ -193,3 +193,6 @@ release/
 /PHASE_1_QUICK_REFERENCE.md
 /PHASE_1_SUMMARY.md
 /PHASE_1_TEST_PLAN.md
+
+# Component packs produced by scripts/prepare_components.py
+dist/
