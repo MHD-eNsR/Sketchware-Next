@@ -245,14 +245,20 @@ if find_and_tap ui-new-project "مشروع جديد" "Create new project" "New p
       sleep 5
       shot "09b-events-paged"
     fi
-    # an existing event opens the block editor; a fresh project has none, so add one
+    # an existing event opens the block editor; a fresh project has none, so add one.
+    # The events tab is a navigation rail plus an empty list, and the list's add button is the
+    # floating button in the bottom-left corner of that pane.
     if ! find_and_tap ui-event-item2 "لما الشاشة تتعمل" "onCreate" "On activity create"; then
+      say "adding an event through the events pane button"
+      adb shell input tap 44 536
+      sleep 5
+      shot "09c-add-event"
       if find_and_tap ui-add-event "إضافة حدث" "Add event" "Add Event" "حدث جديد"; then
         sleep 5
-        shot "09c-add-event"
+        shot "09d-add-event-dialog"
         find_and_tap ui-pick-event "لما الشاشة تتعمل" "onCreate" "On activity create" || true
         sleep 6
-        shot "09d-event-added"
+        shot "09e-event-added"
       fi
     fi
     if find_and_tap ui-event-item3 "لما الشاشة تتعمل" "onCreate" "On activity create"; then
