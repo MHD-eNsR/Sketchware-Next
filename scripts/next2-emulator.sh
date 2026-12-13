@@ -188,7 +188,7 @@ if tap_id screen-name file_name; then
       shot "02b3-add-view-form"
       tap_id add-view-name ed_name || true
       sleep 1
-      adb shell input text "SecondScreen"
+      adb shell input text "second_screen"
       sleep 2
       # With the keyboard up, the name field and Save overlap (the window scrolls under the keyboard),
       # so a tap taken from that dump lands on the field and the save never happens. Close the
@@ -196,12 +196,12 @@ if tap_id screen-name file_name; then
       adb shell input keyevent 111
       sleep 2
       dump add-view-check
-      if grep -q 'text="SecondScreen"' "$OUT/ui-add-view-check.xml"; then
-        say "the name field holds SecondScreen"
+      if grep -q 'text="second_screen"' "$OUT/ui-add-view-check.xml"; then
+        say "the name field holds second_screen"
       else
         advisory "the name field did not keep the typed name, typing it again"
         tap_id add-view-name ed_name || true
-        adb shell input text "SecondScreen"
+        adb shell input text "second_screen"
         sleep 2
         adb shell input keyevent 111
         sleep 2
