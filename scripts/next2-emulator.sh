@@ -387,6 +387,66 @@ fi
 sleep 4
 shot "08-next2-drawer"
 
+# ---------------------------------------------------------------- the same screens in Arabic
+# Everything above taps English labels, so the device stays in English until here. This section
+# flips it to Arabic and re-shoots the same screens in RTL, tapping only by id, so no label has to
+# match in a language the pass was not written for. It runs last on purpose: flipping the locale
+# earlier would break every text tap above it.
+say "rebooting the emulator into Arabic"
+adb shell "setprop persist.sys.locale ar-EG" >/dev/null 2>&1
+adb reboot >/dev/null 2>&1 || true
+adb wait-for-device
+for _ in $(seq 1 90); do
+  if [ "$(adb shell getprop sys.boot_completed 2>/dev/null | tr -d '\r')" = "1" ]; then break; fi
+  sleep 2
+done
+sleep 10
+adb shell wm dismiss-keyguard >/dev/null 2>&1 || true
+sleep 3
+LOCALE=$(adb shell getprop persist.sys.locale 2>/dev/null | tr -d '\r')
+say "device locale is now $LOCALE"
+case "$LOCALE" in
+  ar*) ;;
+  *) advisory "the device did not come back in Arabic, the RTL shots will be English" ;;
+esac
+
+say "relaunching Next 2 in Arabic"
+adb shell am force-stop "$PKG2"
+adb shell monkey -p "$PKG2" -c android.intent.category.LAUNCHER 1 >/dev/null 2>&1
+sleep 18
+shot "09-next2-home-ar"
+
+say "opening the Components screen in Arabic"
+adb shell am force-stop "$PKG2"
+adb shell am start -W -n "$PKG2/sketchware.plus.components.ComponentActivity" >/dev/null 2>&1 \
+  || advisory "ComponentActivity did not start in Arabic"
+sleep 6
+shot "10-next2-components-ar"
+
+say "opening the throwaway project in Arabic"
+adb shell am force-stop "$PKG2"
+adb shell monkey -p "$PKG2" -c android.intent.category.LAUNCHER 1 >/dev/null 2>&1
+sleep 18
+if tap_id ar-open project_name; then
+  sleep 8
+  tap_id ar-recover button2 || true
+  sleep 6
+  shot "11-next2-design-ar"
+else
+  advisory "no project row to tap by id in Arabic, see 09-next2-home-ar.png"
+fi
+
+say "capturing the Arabic drawer"
+adb shell am force-stop "$PKG2"
+adb shell monkey -p "$PKG2" -c android.intent.category.LAUNCHER 1 >/dev/null 2>&1
+sleep 14
+W=$(adb shell wm size 2>/dev/null | sed -n 's/.*: \([0-9]\{3,\}\)x.*/\1/p' | head -1 | tr -d '\r')
+[ -n "$W" ] || W=1080
+say "swiping in from the right edge, the drawer sits on the right in RTL (width $W)"
+adb shell input swipe $((W-5)) 400 $((W-280)) 400 400
+sleep 4
+shot "12-next2-drawer-ar"
+
 say "next2 pass finished"
 ls -l "$OUT" | head -30
 if [ "$FAILED" -ne 0 ]; then
