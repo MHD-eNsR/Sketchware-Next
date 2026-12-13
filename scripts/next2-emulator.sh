@@ -45,13 +45,18 @@ tap_text() {
 # are expected to move. Anything else changing means Next 2 rewrote the workspace.
 hash_workspace() {
   local out="$1"
+  # ./bak is Sketchware's own backup of a project's logic and view files, written by the current
+  # app and by Next 2 alike when a project is opened (see a.a.a.wq.e), so it is churn, not a
+  # rewrite. It is hashed separately so a real change there is still visible.
   adb shell "cd /storage/emulated/0/.sketchware && find . -type f \
       -not -path './.sketchwareNext2Backup/*' \
+      -not -path './bak/*' \
       -not -path './data/*/bin/*' \
       -not -path './data/*/app/*' \
       -not -name 'compile_log' \
       -not -path './temp/*' \
       | sort | xargs -r sha256sum" > "$out" 2>/dev/null
+  adb shell "cd /storage/emulated/0/.sketchware && find ./bak -type f 2>/dev/null | sort" > "$out.bak-files" 2>/dev/null
   echo "$(wc -l < "$out") files hashed into $out"
 }
 
