@@ -21,7 +21,27 @@ fail() {
 shot() {
   local name="$1"
   adb exec-out screencap -p > "$OUT/$name.png" 2>/dev/null || fail "screenshot $name"
+  if [ ! -s "$OUT/$name.png" ]; then
+    fail "screenshot $name is empty"
+  fi
   say "captured $name"
+}
+
+# The screenshot is the evidence, but a PNG cannot be read by eye here: the accessibility dump is
+# the text layer of that same screen, so it is what proves the glyphs on it are Arabic.
+check_arabic() {
+  local name="$1"
+  adb shell uiautomator dump "/sdcard/ui-$name.xml" >/dev/null 2>&1
+  adb pull "/sdcard/ui-$name.xml" "$OUT/ui-$name.xml" >/dev/null 2>&1
+  if [ ! -s "$OUT/ui-$name.xml" ]; then
+    fail "$name: the screen could not be dumped"
+    return
+  fi
+  if python3 scripts/smoke-has-arabic.py "$OUT/ui-$name.xml"; then
+    say "$name: the screen shows Arabic"
+  else
+    fail "$name: the screen shows no Arabic text"
+  fi
 }
 
 wait_for_activity() {
@@ -66,6 +86,9 @@ adb shell monkey -p "$PKG" -c android.intent.category.LAUNCHER 1 >/dev/null 2>&1
 wait_for_activity 15
 dismiss
 shot "01-main-english"
+if python3 scripts/smoke-has-arabic.py "$OUT/ui-main.xml" 2>/dev/null; then
+  say "warning: the English screen already contains Arabic text, so the Arabic check proves less"
+fi
 
 # open the navigation drawer and capture it
 adb shell uiautomator dump /sdcard/ui.xml >/dev/null 2>&1
@@ -113,6 +136,11 @@ if ! python3 scripts/smoke-has-arabic.py "$OUT/ui-ar-check.xml"; then
   shot "03-main-arabic"
 fi
 
+# a re-render, not a cached frame: the Arabic screenshot must differ from the English one
+if cmp -s "$OUT/01-main-english.png" "$OUT/03-main-arabic.png"; then
+  fail "the Arabic screenshot is identical to the English one - the app did not re-render"
+fi
+
 # an English render is not an Arabic check: the captured screen must contain Arabic glyphs
 adb shell uiautomator dump /sdcard/ui-verify.xml >/dev/null 2>&1
 adb pull /sdcard/ui-verify.xml "$OUT/ui-verify.xml" >/dev/null 2>&1
@@ -131,11 +159,13 @@ say "opening App Settings"
 adb shell am start -W -n "$PKG/mod.hilal.saif.activities.tools.AppSettings" >/dev/null 2>&1 || fail "AppSettings did not start"
 wait_for_activity 6
 shot "04-app-settings-arabic"
+check_arabic "04-app-settings-arabic"
 
 say "opening the update screen"
 adb shell am start -W -n "$PKG/sketchware.plus.updater.UpdateActivity" >/dev/null 2>&1 || fail "UpdateActivity did not start"
 wait_for_activity 10
 shot "05-update-arabic"
+check_arabic "05-update-arabic"
 
 # ---------------------------------------------------------------- crash check
 adb logcat -d > "$OUT/logcat.txt" 2>/dev/null
