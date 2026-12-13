@@ -11,6 +11,15 @@
     <string name="components_refresh">تحديث القائمة</string>
     <string name="components_manifest_missing">لسه ما نزّلتش قائمة المكوّنات.</string>
     <string name="components_downloading">جارٍ التنزيل…</string>
+    <string name="components_subtitle">نزّل اللي مشروعك محتاجه</string>
+    <string name="components_section_libraries">المكتبات</string>
+    <string name="components_required_title">المشروع ده محتاج مكوّنات</string>
+    <string name="components_required_body">%1$d مكوّن، %2$s</string>
+    <string name="components_pack_details">%1$s · %2$d مكتبة</string>
+    <string name="components_platform_details">API %1$d · %2$s</string>
+    <string name="components_gradle_version">Gradle %1$s</string>
+    <string name="components_installed_toast">اتثبّت</string>
+    <string name="components_install_failed">حصلت مشكلة: %1$s</string>
     <string name="components_platforms_title">منصات SDK</string>
     <string name="components_platforms_intro">المنصات بتيجي من مستودع جوجل الرسمي، وبنحفظ android.jar بس، حوالي 24 ميجا من 63.</string>
     <string name="components_use_for_project">استخدمها للمشروع ده</string>

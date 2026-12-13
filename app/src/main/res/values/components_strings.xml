@@ -11,6 +11,15 @@
     <string name="components_refresh">Refresh list</string>
     <string name="components_manifest_missing">The component list has not been downloaded yet.</string>
     <string name="components_downloading">Downloading…</string>
+    <string name="components_subtitle">Download what your project needs</string>
+    <string name="components_section_libraries">Libraries</string>
+    <string name="components_required_title">This project needs components</string>
+    <string name="components_required_body">%1$d component(s), %2$s</string>
+    <string name="components_pack_details">%1$s · %2$d libraries</string>
+    <string name="components_platform_details">API %1$d · %2$s</string>
+    <string name="components_gradle_version">Gradle %1$s</string>
+    <string name="components_installed_toast">Installed</string>
+    <string name="components_install_failed">Something went wrong: %1$s</string>
     <string name="components_platforms_title">SDK platforms</string>
     <string name="components_platforms_intro">Platforms come from Google\'s own SDK repository. Only android.jar is kept, about 24 MB of the 63 MB download.</string>
     <string name="components_use_for_project">Use for this project</string>

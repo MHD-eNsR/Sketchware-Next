@@ -2,13 +2,13 @@ package sketchware.plus.components;
 
 import android.app.Activity;
 import android.content.Intent;
+import android.content.res.ColorStateList;
 import android.graphics.Typeface;
 import android.os.Bundle;
 import android.util.TypedValue;
 import android.view.Gravity;
 import android.view.View;
 import android.view.ViewGroup;
-import android.widget.Button;
 import android.widget.LinearLayout;
 import android.widget.ScrollView;
 import android.widget.TextView;
@@ -16,6 +16,11 @@ import android.widget.Toast;
 
 import androidx.annotation.Nullable;
 import androidx.appcompat.app.AppCompatActivity;
+
+import com.google.android.material.appbar.MaterialToolbar;
+import com.google.android.material.button.MaterialButton;
+import com.google.android.material.card.MaterialCardView;
+import com.google.android.material.color.MaterialColors;
 
 import java.util.ArrayList;
 import java.util.Collections;
@@ -25,10 +30,10 @@ import mod.jbk.util.LogUtil;
 import sketchware.next.R;
 
 /**
- * The components screen: what the app can download, what is installed, and one button per pack.
+ * The components screen: what this app can download, what is installed, and one button per pack.
  *
- * <p>It opens from the drawer, and it is also opened by a build that stopped because a project
- * needs a pack nobody installed, with those packs preselected and a single install button.
+ * <p>Opened from the drawer, and also opened by a build that stopped because a project needs a pack
+ * nobody installed, with those packs preselected and a single install button at the top.
  */
 public class ComponentActivity extends AppCompatActivity {
     private static final String TAG = "ComponentActivity";
@@ -44,34 +49,33 @@ public class ComponentActivity extends AppCompatActivity {
     @Override
     protected void onCreate(@Nullable Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
-        if (getSupportActionBar() != null) {
-            getSupportActionBar().setTitle(R.string.components_title);
-            getSupportActionBar().setDisplayHomeAsUpEnabled(true);
-        }
         ArrayList<String> ids = getIntent().getStringArrayListExtra(EXTRA_COMPONENT_IDS);
         if (ids != null) {
             preselected.addAll(ids);
         }
         scId = getIntent().getStringExtra(EXTRA_SC_ID);
 
+        LinearLayout root = new LinearLayout(this);
+        root.setOrientation(LinearLayout.VERTICAL);
+        root.setBackgroundColor(color(com.google.android.material.R.attr.colorSurface));
+
+        MaterialToolbar toolbar = new MaterialToolbar(this);
+        toolbar.setTitle(R.string.components_title);
+        toolbar.setSubtitle(R.string.components_subtitle);
+        toolbar.setNavigationIcon(androidx.appcompat.R.drawable.abc_ic_ab_back_material);
+        toolbar.setNavigationOnClickListener(view -> finish());
+        root.addView(toolbar, new LinearLayout.LayoutParams(
+                ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT));
+
         ScrollView scroll = new ScrollView(this);
         content = new LinearLayout(this);
         content.setOrientation(LinearLayout.VERTICAL);
-        content.setPadding(dp(20), dp(16), dp(20), dp(24));
+        content.setPadding(dp(16), dp(8), dp(16), dp(32));
         scroll.addView(content, new ViewGroup.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT,
                 ViewGroup.LayoutParams.WRAP_CONTENT));
-        setContentView(scroll);
+        root.addView(scroll, new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, 0, 1f));
 
-        TextView intro = new TextView(this);
-        intro.setText(R.string.components_intro);
-        intro.setTextSize(TypedValue.COMPLEX_UNIT_SP, 14);
-        content.addView(intro);
-
-        status = new TextView(this);
-        status.setPadding(0, dp(12), 0, dp(12));
-        status.setTextSize(TypedValue.COMPLEX_UNIT_SP, 14);
-        content.addView(status);
-
+        setContentView(root);
         render();
         refreshIndexesQuietly();
     }
@@ -116,257 +120,230 @@ public class ComponentActivity extends AppCompatActivity {
         }, "component-refresh").start();
     }
 
-    @Override
-    public boolean onSupportNavigateUp() {
-        finish();
-        return true;
-    }
-
     private void render() {
         if (content == null) {
             return;
         }
-        while (content.getChildCount() > 2) {
-            content.removeViewAt(2);
-        }
+        content.removeAllViews();
+
+        status = new TextView(this);
+        status.setTextSize(TypedValue.COMPLEX_UNIT_SP, 13);
+        status.setTextColor(color(com.google.android.material.R.attr.colorOnSurfaceVariant));
+        status.setPadding(0, dp(4), 0, dp(8));
+        content.addView(status);
 
         ComponentManifest manifest = ComponentManifest.load(this);
         if (manifest == null) {
             status.setText(R.string.components_manifest_missing);
-            content.addView(button(R.string.components_refresh, view -> refreshManifest()));
-            renderPlatforms();
-            renderGradle();
-            return;
-        }
-
-        List<ComponentManifest.Component> required = Collections.emptyList();
-        if (!preselected.isEmpty()) {
-            required = manifest.resolve(preselected);
-        }
-        List<ComponentManifest.Component> toInstall = new ArrayList<>();
-        long bytes = 0L;
-        for (ComponentManifest.Component component : required) {
-            if (!ComponentStore.isInstalled(this, component.id)) {
-                toInstall.add(component);
-                bytes += component.size;
-            }
-        }
-        if (!toInstall.isEmpty()) {
-            status.setText("Required for this project: " + toInstall.size() + " component(s), "
-                    + ComponentManifest.formatSize(bytes));
-            final List<ComponentManifest.Component> install = toInstall;
-            content.addView(button(R.string.components_install_all, view -> installAll(install)));
+            content.addView(secondaryButton(R.string.components_refresh, view -> refreshManifest()));
         } else {
-            status.setText("");
-        }
-
-        for (ComponentManifest.Component component : manifest.getComponents()) {
-            content.addView(row(component));
+            renderRequired(manifest);
+            renderPacks(manifest);
         }
         renderPlatforms();
         renderGradle();
     }
 
-    private void renderPlatforms() {
-        List<SdkRepository.SdkPackage> platforms = SdkRepository.load(this);
-
-        TextView header = new TextView(this);
-        header.setText(R.string.components_platforms_title);
-        header.setTypeface(Typeface.DEFAULT_BOLD);
-        header.setTextSize(TypedValue.COMPLEX_UNIT_SP, 17);
-        header.setPadding(0, dp(28), 0, dp(4));
-        content.addView(header);
-
-        TextView intro = new TextView(this);
-        intro.setText(R.string.components_platforms_intro);
-        intro.setTextSize(TypedValue.COMPLEX_UNIT_SP, 13);
-        content.addView(intro);
-
-        if (platforms.isEmpty()) {
-            content.addView(button(R.string.components_refresh_sdk, view -> refreshSdkIndex()));
+    private void renderRequired(ComponentManifest manifest) {
+        if (preselected.isEmpty()) {
             return;
         }
-
-        for (SdkRepository.SdkPackage platform : platforms) {
-            content.addView(platformRow(platform));
+        List<ComponentManifest.Component> toInstall = new ArrayList<>();
+        long bytes = 0L;
+        for (ComponentManifest.Component component : manifest.resolve(preselected)) {
+            if (!ComponentStore.isInstalled(this, component.id)) {
+                toInstall.add(component);
+                bytes += component.size;
+            }
         }
+        if (toInstall.isEmpty()) {
+            return;
+        }
+        MaterialCardView card = card(com.google.android.material.R.attr.colorPrimaryContainer);
+        TextView title = text(R.string.components_required_title, 16, true);
+        title.setTextColor(color(com.google.android.material.R.attr.colorOnPrimaryContainer));
+        card.addView(title);
+        TextView body = new TextView(this);
+        body.setText(getString(R.string.components_required_body, toInstall.size(),
+                ComponentManifest.formatSize(bytes)));
+        body.setTextSize(TypedValue.COMPLEX_UNIT_SP, 14);
+        body.setTextColor(color(com.google.android.material.R.attr.colorOnPrimaryContainer));
+        body.setPadding(0, dp(4), 0, dp(12));
+        card.addView(body);
+        MaterialButton install = primaryButton(R.string.components_install_all, view -> installAll(toInstall));
+        card.addView(install, wrapParams(0));
+        content.addView(card, cardParams());
+    }
+
+    private void renderPacks(ComponentManifest manifest) {
+        sectionHeader(R.string.components_section_libraries);
+        for (ComponentManifest.Component component : manifest.getComponents()) {
+            content.addView(packCard(component), cardParams());
+        }
+    }
+
+    private View packCard(ComponentManifest.Component component) {
+        boolean installed = ComponentStore.isInstalled(this, component.id);
+        MaterialCardView card = card(com.google.android.material.R.attr.colorSurfaceContainerLow);
+
+        LinearLayout header = new LinearLayout(this);
+        header.setOrientation(LinearLayout.HORIZONTAL);
+        header.setGravity(Gravity.CENTER_VERTICAL);
+        card.addView(header);
+
+        LinearLayout titles = new LinearLayout(this);
+        titles.setOrientation(LinearLayout.VERTICAL);
+        header.addView(titles, new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f));
+
+        TextView title = text(component.title, 16, true);
+        title.setTextColor(color(com.google.android.material.R.attr.colorOnSurface));
+        titles.addView(title);
+
+        TextView details = new TextView(this);
+        details.setText(getString(R.string.components_pack_details,
+                ComponentManifest.formatSize(component.size), component.provides.size()));
+        details.setTextSize(TypedValue.COMPLEX_UNIT_SP, 13);
+        details.setTextColor(color(com.google.android.material.R.attr.colorOnSurfaceVariant));
+        titles.addView(details);
+
+        TextView state = new TextView(this);
+        state.setText(installed ? R.string.components_installed : R.string.components_not_installed);
+        state.setTextSize(TypedValue.COMPLEX_UNIT_SP, 12);
+        state.setTypeface(Typeface.DEFAULT_BOLD);
+        state.setTextColor(installed
+                ? color(com.google.android.material.R.attr.colorPrimary)
+                : color(com.google.android.material.R.attr.colorOnSurfaceVariant));
+        header.addView(state);
+
+        LinearLayout actions = new LinearLayout(this);
+        actions.setOrientation(LinearLayout.HORIZONTAL);
+        actions.setPadding(0, dp(12), 0, 0);
+        card.addView(actions);
+
+        if (installed) {
+            actions.addView(secondaryButton(R.string.components_remove, view -> {
+                ComponentInstaller.remove(this, component);
+                render();
+            }), wrapParams(0));
+        } else {
+            actions.addView(primaryButton(R.string.components_install,
+                    view -> installAll(Collections.singletonList(component))), wrapParams(0));
+        }
+        return card;
+    }
+
+    private void renderPlatforms() {
+        List<SdkRepository.SdkPackage> platforms = SdkRepository.load(this);
+        sectionHeader(R.string.components_platforms_title);
+        if (platforms.isEmpty()) {
+            content.addView(secondaryButton(R.string.components_refresh_sdk, view -> refreshSdkIndex()));
+            return;
+        }
+        int shown = 0;
+        for (SdkRepository.SdkPackage platform : platforms) {
+            if (shown++ >= 6 && !SdkRepository.isInstalled(this, platform)) {
+                continue;
+            }
+            content.addView(platformCard(platform), cardParams());
+        }
+    }
+
+    private View platformCard(SdkRepository.SdkPackage platform) {
+        boolean installed = SdkRepository.isInstalled(this, platform);
+        MaterialCardView card = card(com.google.android.material.R.attr.colorSurfaceContainerLow);
+        card.addView(text(platform.displayName, 16, true));
+        TextView details = new TextView(this);
+        details.setText(getString(R.string.components_platform_details,
+                platform.apiLevel, ComponentManifest.formatSize(platform.size)));
+        details.setTextSize(TypedValue.COMPLEX_UNIT_SP, 13);
+        details.setTextColor(color(com.google.android.material.R.attr.colorOnSurfaceVariant));
+        card.addView(details);
+
+        LinearLayout actions = new LinearLayout(this);
+        actions.setOrientation(LinearLayout.HORIZONTAL);
+        actions.setPadding(0, dp(12), 0, 0);
+        card.addView(actions);
+        if (installed) {
+            actions.addView(secondaryButton(R.string.components_remove, view -> {
+                SdkInstaller.remove(this, platform);
+                render();
+            }), wrapParams(0));
+            if (scId != null) {
+                actions.addView(secondaryButton(R.string.components_use_for_project,
+                        view -> usePlatformForProject(platform)), wrapParams(dp(8)));
+            }
+        } else {
+            actions.addView(primaryButton(R.string.components_install, view -> installPlatform(platform)),
+                    wrapParams(0));
+        }
+        return card;
     }
 
     private void renderGradle() {
         List<GradleRepository.Distribution> distributions = GradleRepository.load(this);
-
-        TextView header = new TextView(this);
-        header.setText(R.string.components_gradle_title);
-        header.setTypeface(Typeface.DEFAULT_BOLD);
-        header.setTextSize(TypedValue.COMPLEX_UNIT_SP, 17);
-        header.setPadding(0, dp(28), 0, dp(4));
-        content.addView(header);
-
-        TextView intro = new TextView(this);
-        intro.setText(R.string.components_gradle_intro);
-        intro.setTextSize(TypedValue.COMPLEX_UNIT_SP, 13);
-        content.addView(intro);
-
+        sectionHeader(R.string.components_gradle_title);
         if (distributions.isEmpty()) {
-            content.addView(button(R.string.components_refresh_gradle, view -> refreshGradleIndex()));
+            content.addView(secondaryButton(R.string.components_refresh_gradle, view -> refreshGradleIndex()));
             return;
         }
-
         int shown = 0;
         for (GradleRepository.Distribution distribution : distributions) {
-            if (shown++ >= 8) {
+            if (shown++ >= 5) {
                 break;
             }
-            content.addView(gradleRow(distribution));
+            content.addView(gradleCard(distribution), cardParams());
         }
     }
 
-    private View gradleRow(GradleRepository.Distribution distribution) {
-        LinearLayout row = new LinearLayout(this);
-        row.setOrientation(LinearLayout.VERTICAL);
-        row.setPadding(0, dp(12), 0, dp(12));
-
+    private View gradleCard(GradleRepository.Distribution distribution) {
         boolean installed = GradleRepository.isInstalled(this, distribution);
-
-        TextView title = new TextView(this);
-        title.setText("Gradle " + distribution.version);
-        title.setTypeface(Typeface.DEFAULT_BOLD);
-        title.setTextSize(TypedValue.COMPLEX_UNIT_SP, 15);
-        row.addView(title);
-
+        MaterialCardView card = card(com.google.android.material.R.attr.colorSurfaceContainerLow);
+        card.addView(text(getString(R.string.components_gradle_version, distribution.version), 16, true));
         TextView details = new TextView(this);
-        details.setText(ComponentManifest.formatSize(distribution.size)
-                + " - " + getString(installed ? R.string.components_installed : R.string.components_not_installed));
+        details.setText(ComponentManifest.formatSize(distribution.size) + " - "
+                + getString(installed ? R.string.components_installed : R.string.components_not_installed));
         details.setTextSize(TypedValue.COMPLEX_UNIT_SP, 13);
-        row.addView(details);
+        details.setTextColor(color(com.google.android.material.R.attr.colorOnSurfaceVariant));
+        card.addView(details);
 
         LinearLayout actions = new LinearLayout(this);
         actions.setOrientation(LinearLayout.HORIZONTAL);
-        actions.setPadding(0, dp(8), 0, 0);
-        row.addView(actions);
-
-        Button action = button(installed ? R.string.components_remove : R.string.components_install, view -> {
-            if (installed) {
+        actions.setPadding(0, dp(12), 0, 0);
+        card.addView(actions);
+        if (installed) {
+            actions.addView(secondaryButton(R.string.components_remove, view -> {
                 GradleInstaller.remove(this, distribution);
                 render();
-            } else {
-                installGradle(distribution);
-            }
-        });
-        actions.addView(action);
-
-        if (scId != null) {
-            Button use = button(R.string.components_use_for_project, view -> useGradleForProject(distribution));
-            LinearLayout.LayoutParams params = new LinearLayout.LayoutParams(
-                    ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT);
-            params.leftMargin = dp(8);
-            actions.addView(use, params);
+            }), wrapParams(0));
+        } else {
+            actions.addView(primaryButton(R.string.components_install, view -> installGradle(distribution)),
+                    wrapParams(0));
         }
-
-        LinearLayout wrapper = new LinearLayout(this);
-        wrapper.setOrientation(LinearLayout.VERTICAL);
-        wrapper.addView(row);
-        View divider = new View(this);
-        divider.setBackgroundColor(0x22888888);
-        wrapper.addView(divider, new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, dp(1)));
-        return wrapper;
+        if (scId != null) {
+            actions.addView(secondaryButton(R.string.components_use_for_project,
+                    view -> useGradleForProject(distribution)), wrapParams(dp(8)));
+        }
+        return card;
     }
 
-    private void installGradle(GradleRepository.Distribution distribution) {
+    private void installAll(List<ComponentManifest.Component> components) {
         status.setText(R.string.components_downloading);
         new Thread(() -> {
             try {
-                GradleInstaller.install(this, distribution, (message, percent) ->
+                ComponentInstaller.installAll(this, components, (message, percent) ->
                         runOnUiThread(() -> status.setText(message + " (" + percent + "%)")));
                 runOnUiThread(() -> {
-                    Toast.makeText(this, "Gradle " + distribution.version + " downloaded", Toast.LENGTH_SHORT).show();
+                    Toast.makeText(this, R.string.components_installed_toast, Toast.LENGTH_SHORT).show();
                     render();
                 });
             } catch (Exception e) {
-                LogUtil.e(TAG, "Gradle download failed", e);
+                LogUtil.e(TAG, "Component install failed", e);
                 runOnUiThread(() -> {
-                    status.setText("Download failed: " + e.getMessage());
+                    status.setText(getString(R.string.components_install_failed, String.valueOf(e.getMessage())));
                     render();
                 });
             }
-        }, "gradle-install").start();
-    }
-
-    private void useGradleForProject(GradleRepository.Distribution distribution) {
-        if (scId == null) {
-            return;
-        }
-        try {
-            GradleInstaller.useForProject(scId, distribution);
-            Toast.makeText(this, R.string.components_used_for_project, Toast.LENGTH_SHORT).show();
-        } catch (Exception e) {
-            LogUtil.e(TAG, "Could not pin Gradle to the project", e);
-            Toast.makeText(this, "Could not pin it: " + e.getMessage(), Toast.LENGTH_LONG).show();
-        }
-    }
-
-    private void refreshGradleIndex() {
-        status.setText(R.string.components_downloading);
-        new Thread(() -> {
-            try {
-                GradleRepository.fetch(this);
-                runOnUiThread(this::render);
-            } catch (Exception e) {
-                LogUtil.e(TAG, "Could not fetch the Gradle index", e);
-                runOnUiThread(() -> status.setText("Could not get the Gradle list: " + e.getMessage()));
-            }
-        }, "gradle-index").start();
-    }
-
-    private View platformRow(SdkRepository.SdkPackage platform) {
-        LinearLayout row = new LinearLayout(this);
-        row.setOrientation(LinearLayout.VERTICAL);
-        row.setPadding(0, dp(12), 0, dp(12));
-
-        boolean installed = SdkRepository.isInstalled(this, platform);
-
-        TextView title = new TextView(this);
-        title.setText(platform.displayName);
-        title.setTypeface(Typeface.DEFAULT_BOLD);
-        title.setTextSize(TypedValue.COMPLEX_UNIT_SP, 15);
-        row.addView(title);
-
-        TextView details = new TextView(this);
-        details.setText("API " + platform.apiLevel + " - " + ComponentManifest.formatSize(platform.size)
-                + " - " + getString(installed ? R.string.components_installed : R.string.components_not_installed));
-        details.setTextSize(TypedValue.COMPLEX_UNIT_SP, 13);
-        row.addView(details);
-
-        LinearLayout actions = new LinearLayout(this);
-        actions.setOrientation(LinearLayout.HORIZONTAL);
-        actions.setPadding(0, dp(8), 0, 0);
-        row.addView(actions);
-
-        Button action = button(installed ? R.string.components_remove : R.string.components_install, view -> {
-            if (installed) {
-                SdkInstaller.remove(this, platform);
-                render();
-            } else {
-                installPlatform(platform);
-            }
-        });
-        actions.addView(action);
-
-        if (installed && scId != null) {
-            Button use = button(R.string.components_use_for_project, view -> usePlatformForProject(platform));
-            LinearLayout.LayoutParams params = new LinearLayout.LayoutParams(
-                    ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT);
-            params.leftMargin = dp(8);
-            actions.addView(use, params);
-        }
-
-        LinearLayout wrapper = new LinearLayout(this);
-        wrapper.setOrientation(LinearLayout.VERTICAL);
-        wrapper.addView(row);
-        View divider = new View(this);
-        divider.setBackgroundColor(0x22888888);
-        wrapper.addView(divider, new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, dp(1)));
-        return wrapper;
+        }, "component-install").start();
     }
 
     private void installPlatform(SdkRepository.SdkPackage platform) {
@@ -376,17 +353,37 @@ public class ComponentActivity extends AppCompatActivity {
                 SdkInstaller.install(this, platform, (message, percent) ->
                         runOnUiThread(() -> status.setText(message + " (" + percent + "%)")));
                 runOnUiThread(() -> {
-                    Toast.makeText(this, platform.displayName + " installed", Toast.LENGTH_SHORT).show();
+                    Toast.makeText(this, R.string.components_installed_toast, Toast.LENGTH_SHORT).show();
                     render();
                 });
             } catch (Exception e) {
                 LogUtil.e(TAG, "Platform install failed", e);
                 runOnUiThread(() -> {
-                    status.setText("Install failed: " + e.getMessage());
+                    status.setText(getString(R.string.components_install_failed, String.valueOf(e.getMessage())));
                     render();
                 });
             }
         }, "sdk-install").start();
+    }
+
+    private void installGradle(GradleRepository.Distribution distribution) {
+        status.setText(R.string.components_downloading);
+        new Thread(() -> {
+            try {
+                GradleInstaller.install(this, distribution, (message, percent) ->
+                        runOnUiThread(() -> status.setText(message + " (" + percent + "%)")));
+                runOnUiThread(() -> {
+                    Toast.makeText(this, R.string.components_installed_toast, Toast.LENGTH_SHORT).show();
+                    render();
+                });
+            } catch (Exception e) {
+                LogUtil.e(TAG, "Gradle download failed", e);
+                runOnUiThread(() -> {
+                    status.setText(getString(R.string.components_install_failed, String.valueOf(e.getMessage())));
+                    render();
+                });
+            }
+        }, "gradle-install").start();
     }
 
     private void usePlatformForProject(SdkRepository.SdkPackage platform) {
@@ -400,92 +397,23 @@ public class ComponentActivity extends AppCompatActivity {
             Toast.makeText(this, R.string.components_used_for_project, Toast.LENGTH_SHORT).show();
         } catch (Exception e) {
             LogUtil.e(TAG, "Could not set the project's android.jar", e);
-            Toast.makeText(this, "Could not set it: " + e.getMessage(), Toast.LENGTH_LONG).show();
+            Toast.makeText(this, getString(R.string.components_install_failed, String.valueOf(e.getMessage())),
+                    Toast.LENGTH_LONG).show();
         }
     }
 
-    private void refreshSdkIndex() {
-        status.setText(R.string.components_downloading);
-        new Thread(() -> {
-            try {
-                SdkRepository.fetch(this);
-                runOnUiThread(this::render);
-            } catch (Exception e) {
-                LogUtil.e(TAG, "Could not fetch the SDK index", e);
-                runOnUiThread(() -> status.setText("Could not get the SDK list: " + e.getMessage()));
-            }
-        }, "sdk-index").start();
-    }
-
-    private View row(ComponentManifest.Component component) {
-        LinearLayout row = new LinearLayout(this);
-        row.setOrientation(LinearLayout.VERTICAL);
-        row.setPadding(0, dp(14), 0, dp(14));
-
-        boolean installed = ComponentStore.isInstalled(this, component.id);
-
-        TextView title = new TextView(this);
-        title.setText(component.title);
-        title.setTypeface(Typeface.DEFAULT_BOLD);
-        title.setTextSize(TypedValue.COMPLEX_UNIT_SP, 16);
-        row.addView(title);
-
-        TextView details = new TextView(this);
-        details.setText(ComponentManifest.formatSize(component.size)
-                + " - " + component.provides.size() + " libraries - "
-                + getString(installed ? R.string.components_installed : R.string.components_not_installed));
-        details.setTextSize(TypedValue.COMPLEX_UNIT_SP, 13);
-        row.addView(details);
-
-        Button action = button(installed ? R.string.components_remove : R.string.components_install,
-                view -> {
-                    if (installed) {
-                        ComponentInstaller.remove(this, component);
-                        render();
-                    } else {
-                        installAll(Collections.singletonList(component));
-                    }
-                });
-        LinearLayout.LayoutParams params = new LinearLayout.LayoutParams(
-                ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT);
-        params.gravity = Gravity.START;
-        params.topMargin = dp(8);
-        row.addView(action, params);
-
-        View divider = new View(this);
-        divider.setBackgroundColor(0x22888888);
-        LinearLayout wrapper = new LinearLayout(this);
-        wrapper.setOrientation(LinearLayout.VERTICAL);
-        wrapper.addView(row);
-        wrapper.addView(divider, new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, dp(1)));
-        return wrapper;
-    }
-
-    private Button button(int text, View.OnClickListener listener) {
-        Button button = new Button(this);
-        button.setText(text);
-        button.setOnClickListener(listener);
-        return button;
-    }
-
-    private void installAll(List<ComponentManifest.Component> components) {
-        status.setText(R.string.components_downloading);
-        new Thread(() -> {
-            try {
-                ComponentInstaller.installAll(this, components, (message, percent) ->
-                        runOnUiThread(() -> status.setText(message + " (" + percent + "%)")));
-                runOnUiThread(() -> {
-                    Toast.makeText(this, "Components installed", Toast.LENGTH_SHORT).show();
-                    render();
-                });
-            } catch (Exception e) {
-                LogUtil.e(TAG, "Component install failed", e);
-                runOnUiThread(() -> {
-                    status.setText("Install failed: " + e.getMessage());
-                    render();
-                });
-            }
-        }, "component-install").start();
+    private void useGradleForProject(GradleRepository.Distribution distribution) {
+        if (scId == null) {
+            return;
+        }
+        try {
+            GradleInstaller.useForProject(scId, distribution);
+            Toast.makeText(this, R.string.components_used_for_project, Toast.LENGTH_SHORT).show();
+        } catch (Exception e) {
+            LogUtil.e(TAG, "Could not pin Gradle to the project", e);
+            Toast.makeText(this, getString(R.string.components_install_failed, String.valueOf(e.getMessage())),
+                    Toast.LENGTH_LONG).show();
+        }
     }
 
     private void refreshManifest() {
@@ -496,9 +424,129 @@ public class ComponentActivity extends AppCompatActivity {
                 runOnUiThread(this::render);
             } catch (Exception e) {
                 LogUtil.e(TAG, "Could not fetch the component manifest", e);
-                runOnUiThread(() -> status.setText("Could not get the list: " + e.getMessage()));
+                runOnUiThread(() -> status.setText(
+                        getString(R.string.components_install_failed, String.valueOf(e.getMessage()))));
             }
         }, "component-manifest").start();
+    }
+
+    private void refreshSdkIndex() {
+        status.setText(R.string.components_downloading);
+        new Thread(() -> {
+            try {
+                SdkRepository.fetch(this);
+                runOnUiThread(this::render);
+            } catch (Exception e) {
+                LogUtil.e(TAG, "Could not fetch the SDK index", e);
+                runOnUiThread(() -> status.setText(
+                        getString(R.string.components_install_failed, String.valueOf(e.getMessage()))));
+            }
+        }, "sdk-index").start();
+    }
+
+    private void refreshGradleIndex() {
+        status.setText(R.string.components_downloading);
+        new Thread(() -> {
+            try {
+                GradleRepository.fetch(this);
+                runOnUiThread(this::render);
+            } catch (Exception e) {
+                LogUtil.e(TAG, "Could not fetch the Gradle index", e);
+                runOnUiThread(() -> status.setText(
+                        getString(R.string.components_install_failed, String.valueOf(e.getMessage()))));
+            }
+        }, "gradle-index").start();
+    }
+
+    // ---------------------------------------------------------------------------------------------
+    // Small view helpers, so every card and button in this screen looks like the same screen.
+    // ---------------------------------------------------------------------------------------------
+
+    private void sectionHeader(int text) {
+        TextView header = new TextView(this);
+        header.setText(text);
+        header.setTextSize(TypedValue.COMPLEX_UNIT_SP, 20);
+        header.setTypeface(Typeface.DEFAULT_BOLD);
+        header.setTextColor(color(com.google.android.material.R.attr.colorOnSurface));
+        header.setPadding(0, dp(24), 0, dp(8));
+        content.addView(header);
+    }
+
+    private MaterialCardView card(int backgroundAttr) {
+        MaterialCardView card = new MaterialCardView(this);
+        card.setRadius(dp(20));
+        card.setCardElevation(0f);
+        card.setStrokeWidth(dp(1));
+        card.setStrokeColor(color(com.google.android.material.R.attr.colorOutlineVariant));
+        card.setCardBackgroundColor(color(backgroundAttr));
+        card.setContentPadding(dp(16), dp(14), dp(16), dp(14));
+        return card;
+    }
+
+    private TextView text(int text, int sizeSp, boolean bold) {
+        TextView view = new TextView(this);
+        view.setText(text);
+        view.setTextSize(TypedValue.COMPLEX_UNIT_SP, sizeSp);
+        if (bold) {
+            view.setTypeface(Typeface.DEFAULT_BOLD);
+        }
+        view.setTextColor(color(com.google.android.material.R.attr.colorOnSurface));
+        return view;
+    }
+
+    private TextView text(String text, int sizeSp, boolean bold) {
+        TextView view = new TextView(this);
+        view.setText(text);
+        view.setTextSize(TypedValue.COMPLEX_UNIT_SP, sizeSp);
+        if (bold) {
+            view.setTypeface(Typeface.DEFAULT_BOLD);
+        }
+        view.setTextColor(color(com.google.android.material.R.attr.colorOnSurface));
+        return view;
+    }
+
+    private MaterialButton primaryButton(int text, View.OnClickListener listener) {
+        MaterialButton button = new MaterialButton(this);
+        button.setText(text);
+        button.setCornerRadius(dp(14));
+        button.setInsetTop(0);
+        button.setInsetBottom(0);
+        button.setBackgroundTintList(ColorStateList.valueOf(
+                color(com.google.android.material.R.attr.colorPrimary)));
+        button.setTextColor(color(com.google.android.material.R.attr.colorOnPrimary));
+        button.setOnClickListener(listener);
+        return button;
+    }
+
+    private MaterialButton secondaryButton(int text, View.OnClickListener listener) {
+        MaterialButton button = new MaterialButton(this);
+        button.setText(text);
+        button.setCornerRadius(dp(14));
+        button.setInsetTop(0);
+        button.setInsetBottom(0);
+        button.setBackgroundTintList(ColorStateList.valueOf(
+                color(com.google.android.material.R.attr.colorSurfaceContainerHigh)));
+        button.setTextColor(color(com.google.android.material.R.attr.colorOnSurface));
+        button.setOnClickListener(listener);
+        return button;
+    }
+
+    private int color(int attr) {
+        return MaterialColors.getColor(this, attr, 0);
+    }
+
+    private LinearLayout.LayoutParams wrapParams(int leftMargin) {
+        LinearLayout.LayoutParams params = new LinearLayout.LayoutParams(
+                ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT);
+        params.leftMargin = leftMargin;
+        return params;
+    }
+
+    private LinearLayout.LayoutParams cardParams() {
+        LinearLayout.LayoutParams params = new LinearLayout.LayoutParams(
+                ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT);
+        params.bottomMargin = dp(10);
+        return params;
     }
 
     private int dp(int value) {
