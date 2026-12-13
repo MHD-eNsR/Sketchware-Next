@@ -402,7 +402,7 @@ public class ExtraPaletteBlock {
                 StringsEditorManager stringsEditorManager = new StringsEditorManager();
                 stringsEditorManager.convertXmlStringsToListMap(FileUtil.readFileIfExist(filePath), StringsListMap);
 
-                logicEditor.b("Open Resources editor", "openResourcesEditor");
+                logicEditor.b(logicEditor.getString(R.string.palette_open_resources_editor), "openResourcesEditor");
 
                 logicEditor.a("s", "getResString");
                 logicEditor.a("Saved Res Strings :", getTitleBgColor());
@@ -416,16 +416,16 @@ public class ExtraPaletteBlock {
                 }
                 return;
             case 0:
-                logicEditor.b("Add variable", "variableAdd");
-                logicEditor.b("Add custom variable", "variableAddNew", clickListener);
-                logicEditor.b("Remove variable", "variableRemove", clickListener);
+                logicEditor.b(logicEditor.getString(R.string.palette_add_variable), "variableAdd");
+                logicEditor.b(logicEditor.getString(R.string.palette_add_custom_variable), "variableAddNew", clickListener);
+                logicEditor.b(logicEditor.getString(R.string.palette_remove_variable), "variableRemove", clickListener);
                 variables();
                 return;
 
             case 1:
-                logicEditor.b("Add list", "listAdd");
-                logicEditor.b("Add custom List", "listAddCustom", clickListener);
-                logicEditor.b("Remove list", "listRemove", clickListener);
+                logicEditor.b(logicEditor.getString(R.string.palette_add_list), "listAdd");
+                logicEditor.b(logicEditor.getString(R.string.palette_add_custom_list), "listAddCustom", clickListener);
+                logicEditor.b(logicEditor.getString(R.string.palette_remove_list), "listRemove", clickListener);
                 list();
                 return;
 
@@ -945,7 +945,7 @@ public class ExtraPaletteBlock {
             return;
 
             case 7:
-                logicEditor.b("Add component", "componentAdd");
+                logicEditor.b(logicEditor.getString(R.string.palette_add_component), "componentAdd");
                 logicEditor.a(" ", "changeStatebarColour");
                 logicEditor.a(" ", "LightStatusBar");
                 logicEditor.a(" ", "showKeyboard");
@@ -1188,8 +1188,8 @@ public class ExtraPaletteBlock {
                 return;
 
             case 8:
-                logicEditor.b("Create", "blockAdd");
-                logicEditor.b("Import From Collection", "blockImport");
+                logicEditor.b(logicEditor.getString(R.string.palette_create), "blockAdd");
+                logicEditor.b(logicEditor.getString(R.string.palette_import_from_collection), "blockImport");
                 if (ConfigActivity.isSettingEnabled(ConfigActivity.SETTING_SHOW_BUILT_IN_BLOCKS)) {
                     logicEditor.a(" ", "customToast");
                     logicEditor.a(" ", "customToastWithIcon");

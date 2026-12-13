@@ -1,6 +1,25 @@
 <resources>
     <string name="app_name">Sketchware-Next</string>
     <string name="appbar_scrolling_view_behavior">com.google.android.material.appbar.AppBarLayout$ScrollingViewBehavior</string>
+    <string name="palette_add_component">Add component</string>
+    <string name="palette_add_custom_list">Add custom List</string>
+    <string name="palette_add_custom_variable">Add custom variable</string>
+    <string name="palette_add_list">Add list</string>
+    <string name="palette_add_variable">Add variable</string>
+    <string name="palette_create">Create</string>
+    <string name="palette_import_from_collection">Import From Collection</string>
+    <string name="palette_open_resources_editor">Open Resources editor</string>
+    <string name="palette_remove_list">Remove list</string>
+    <string name="palette_remove_variable">Remove variable</string>
+    <string name="palette_section_add_source">add source directly</string>
+    <string name="palette_section_blocks">Blocks</string>
+    <string name="palette_section_general">General</string>
+    <string name="palette_section_list_map">List Map</string>
+    <string name="palette_section_list_number">List Number</string>
+    <string name="palette_section_list_string">List String</string>
+    <string name="palette_section_map_general">Map general</string>
+    <string name="palette_section_map_get">Map get values</string>
+    <string name="palette_section_map_put">Map put values</string>
     <string name="system_settings_title_ai_error_explanation_temp">SK Error Explanation Temperature</string>
     <string name="system_settings_description_ai_error_explanation_temp">Control the focus of SK error explanations</string>
     <string name="system_settings_title_ai_code_generation_temp">SK Code Generation Temperature</string>

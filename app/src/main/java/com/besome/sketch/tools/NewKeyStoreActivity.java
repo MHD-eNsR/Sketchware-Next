@@ -14,11 +14,16 @@ import com.besome.sketch.lib.base.BaseAppCompatActivity;
 import com.google.android.material.dialog.MaterialAlertDialogBuilder;
 import com.google.android.material.textfield.TextInputLayout;
 
+import java.io.File;
+import java.io.IOException;
+
+import kellinwood.security.zipsigner.optional.CertCreator;
+import kellinwood.security.zipsigner.optional.DistinguishedNameValues;
+
 import a.a.a.CertificateFieldValidator;
 import a.a.a.SB;
 import a.a.a.VB;
 import a.a.a.bB;
-import a.a.a.iI;
 import a.a.a.mB;
 import a.a.a.wq;
 import mod.hey.studios.util.Helper;
@@ -36,7 +41,6 @@ public class NewKeyStoreActivity extends BaseAppCompatActivity implements OnClic
     private CertificateFieldValidator countryValidator;
     private CertificateFieldValidator commonNameValidator;
     private CertificateFieldValidator organizationalUnitValidator;
-    private iI E;
     private EditText alias;
     private EditText password;
     private EditText passwordConfirm;
@@ -138,22 +142,32 @@ public class NewKeyStoreActivity extends BaseAppCompatActivity implements OnClic
 
             if (!countryValidator.b()) return;
 
-            StringBuilder stringBuilder = new StringBuilder();
-            stringBuilder.append("CN=");
-            stringBuilder.append(Helper.getText(commonName));
-            stringBuilder.append("OU=");
-            stringBuilder.append(Helper.getText(organizationalUnit));
-            stringBuilder.append("O=");
-            stringBuilder.append(Helper.getText(organization));
-            stringBuilder.append("L=");
-            stringBuilder.append(Helper.getText(locality));
-            stringBuilder.append("ST=");
-            stringBuilder.append(Helper.getText(state));
-            stringBuilder.append("C=");
-            stringBuilder.append(Helper.getText(country));
-
             try {
-                E.a(wq.j(), stringBuilder.toString(), validityInYears, Helper.getText(alias), text);
+                // a.a.a.iI used to build the certificate here, and it corrupted the date it gave
+                // the certificate: every digit came out shifted by thirty, so the generator threw
+                // "invalid date string" and no certificate could ever be created. The signer's own
+                // CertCreator does the same job with real Date objects, so it is used instead.
+                File target = new File(wq.j());
+                File folder = target.getParentFile();
+                if (folder != null && !folder.exists() && !folder.mkdirs()) {
+                    throw new IOException("could not create the folder " + folder.getAbsolutePath());
+                }
+                if (target.exists()) {
+                    // an existing signing key is not thrown away silently
+                    File backup = new File(folder, target.getName() + ".before-" + System.currentTimeMillis());
+                    if (!target.renameTo(backup)) {
+                        throw new IOException("could not move the old keystore aside: " + target.getAbsolutePath());
+                    }
+                }
+                DistinguishedNameValues name = new DistinguishedNameValues();
+                name.setCommonName(Helper.getText(commonName));
+                name.setOrganizationalUnit(Helper.getText(organizationalUnit));
+                name.setOrganization(Helper.getText(organization));
+                name.setLocality(Helper.getText(locality));
+                name.setState(Helper.getText(state));
+                name.setCountry(Helper.getText(country));
+                CertCreator.createKeystoreAndKey(target.getAbsolutePath(), text.toCharArray(), "RSA", 2048,
+                        Helper.getText(alias), text.toCharArray(), "SHA1withRSA", validityInYears, name);
                 showDoneDialog(true, text, null);
             } catch (Throwable e) {
                 // the generator throws everything from file errors to missing crypto classes, and
@@ -193,8 +207,6 @@ public class NewKeyStoreActivity extends BaseAppCompatActivity implements OnClic
         getSupportActionBar().setDisplayHomeAsUpEnabled(true);
         getSupportActionBar().setDisplayShowTitleEnabled(true);
         toolbar.setNavigationOnClickListener(Helper.getBackPressedClickListener(this));
-        E = new iI();
-
 
         Button var2 = findViewById(R.id.btn_keystore_save);
         var2.setOnClickListener(this);
