@@ -119,13 +119,13 @@
                     android:id="@+id/file_name_container"
                     android:layout_width="0dp"
                     android:layout_height="wrap_content"
-                    android:layout_marginStart="12dp"
-                    android:layout_marginEnd="8dp"
+                    android:layout_marginStart="8dp"
+                    android:layout_marginEnd="4dp"
                     android:layout_weight="1"
                     android:clickable="true"
                     app:cardBackgroundColor="?attr/colorSurfaceContainerLowest"
                     app:cardCornerRadius="14dp"
-                    app:contentPadding="8dp"
+                    app:contentPadding="6dp"
                     app:strokeColor="?attr/colorOutlineVariant"
                     app:strokeWidth="1dp">
 
@@ -137,10 +137,10 @@
 
                         <ImageView
                             android:id="@+id/img_orientation"
-                            android:layout_width="20dp"
-                            android:layout_height="20dp"
-                            android:layout_marginStart="4dp"
-                            android:layout_marginEnd="8dp"
+                            android:layout_width="18dp"
+                            android:layout_height="18dp"
+                            android:layout_marginStart="2dp"
+                            android:layout_marginEnd="6dp"
                             android:src="@drawable/ic_mtrl_screen"
                             app:tint="?attr/colorPrimary" />
 
@@ -148,17 +148,18 @@
                             android:id="@+id/file_name"
                             android:layout_width="0dp"
                             android:layout_height="wrap_content"
-                            android:layout_marginHorizontal="8dp"
+                            android:layout_marginHorizontal="6dp"
                             android:layout_weight="1"
+                            android:ellipsize="middle"
                             android:singleLine="true"
                             android:text="main"
                             android:textAppearance="?attr/textAppearanceTitleSmall"
                             android:textColor="?attr/colorOnSurface" />
 
                         <ImageView
-                            android:layout_width="20dp"
-                            android:layout_height="20dp"
-                            android:layout_marginEnd="4dp"
+                            android:layout_width="18dp"
+                            android:layout_height="18dp"
+                            android:layout_marginEnd="2dp"
                             android:src="@drawable/ic_arrow_drop_down_24px"
                             app:tint="?attr/colorOnSurfaceVariant" />
 
