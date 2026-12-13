@@ -26,6 +26,21 @@ dump() {
   adb pull "/sdcard/ui-$1.xml" "$OUT/ui-$1.xml" >/dev/null 2>&1
 }
 
+
+tap_id() {
+  local name="$1" id="$2"
+  dump "$name"
+  local at
+  at=$(python3 scripts/smoke-ui.py byid "$OUT/ui-$name.xml" "$id" 2>/dev/null | head -1)
+  if [ -n "$at" ]; then
+    say "tapping $at for id $id"
+    adb shell input tap $at
+    return 0
+  fi
+  say "no element with id $id"
+  return 1
+}
+
 tap_text() {
   local name="$1"; shift
   dump "$name"
@@ -102,7 +117,7 @@ done
 if [ -z "$FOUND" ]; then
   advisory "could not find the project list, see 01-next1-home.png and ui-home.xml"
 fi
-tap_text newproject "مشروع جديد" "Create new project" "New project" "New Project" "Create a new project" \
+tap_id newproject create_new_project \
     || tap_text newproject2 "مشروع جديد" "Create new project" "New project" "New Project" \
     || fail "no new project entry"
 sleep 3
@@ -113,6 +128,25 @@ sleep 1
 tap_text create "Create" "إنشاء" || true
 sleep 15
 shot "02-next1-design"
+
+say "adding a second screen"
+if tap_id screen-name file_name; then
+  sleep 4
+  shot "02b-screen-list"
+  if tap_text add-screen "إضافة شاشة" "Add screen" "Add Activity" "شاشة جديدة"; then
+    sleep 3
+    tap_text add-screen-name "Enter screen name" "اسم الشاشة" "Screen name" || true
+    adb shell input text "SecondScreen"
+    sleep 1
+    tap_text add-screen-create "Create" "إنشاء" "Add" "إضافة" || true
+    sleep 8
+    shot "02c-second-screen"
+  else
+    advisory "the screen list had no add-screen entry, the project keeps one screen"
+  fi
+else
+  advisory "the design screen name was not tappable, the project keeps one screen"
+fi
 say "projects on disk:"
 adb shell "ls /storage/emulated/0/.sketchware/data | tr '\n' ' '" > "$OUT/projects-before.txt" 2>&1
 cat "$OUT/projects-before.txt"
@@ -138,8 +172,16 @@ sleep 2
 tap_text n2-dismiss2 "Skip" "تخطي" "Not now" "Got it" "تمام" || true
 shot "03-next2-home"
 tap_text n2-open "Next2Pass" || advisory "the project list did not show the throwaway project by name"
-sleep 15
+sleep 8
+tap_text n2-recover "No" "لا" "لأ" || true
+sleep 6
 shot "04-next2-design"
+dump n2-design
+if grep -q 'View\|Event\|Component\|Run' "$OUT/ui-n2-design.xml" 2>/dev/null; then
+  say "Next 2's design screen loaded past the recovery dialog"
+else
+  fail "Next 2's design screen did not load"
+fi
 adb shell am force-stop "$PKG2"
 sleep 3
 
@@ -157,8 +199,10 @@ say "reopening the project in the current app"
 adb shell am force-stop "$PKG1"
 adb shell monkey -p "$PKG1" -c android.intent.category.LAUNCHER 1 >/dev/null 2>&1
 sleep 15
-tap_text n1-reopen "Next2Pass" || advisory "the current app did not list the project by name"
-sleep 12
+tap_id n1-reopen name || tap_text n1-reopen2 "Next2Pass" || advisory "the current app did not list the project"
+sleep 8
+tap_text n1-recover "No" "لا" "لأ" || true
+sleep 6
 shot "05-next1-after-next2"
 if grep -q "حصلت مشكلة\|cannot be opened\|corrupt" "$OUT/ui-n1-reopen.xml" 2>/dev/null; then
   fail "the current app could not open a project that Next 2 had opened"
@@ -190,8 +234,11 @@ say "capturing the drawer"
 adb shell am force-stop "$PKG2"
 adb shell monkey -p "$PKG2" -c android.intent.category.LAUNCHER 1 >/dev/null 2>&1
 sleep 12
-tap_text n2-drawer "Navigate up" "Open navigation" "Menu" || advisory "no drawer handle found"
-sleep 3
+if ! tap_text n2-drawer "Navigate up" "Open navigation" "Menu" "Show navigation"; then
+  say "swiping from the left edge to open the drawer"
+  adb shell input swipe 5 300 260 300 400
+fi
+sleep 4
 shot "08-next2-drawer"
 
 say "next2 pass finished"
