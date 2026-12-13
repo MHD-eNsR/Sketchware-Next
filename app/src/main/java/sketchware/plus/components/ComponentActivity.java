@@ -211,7 +211,7 @@ public class ComponentActivity extends AppCompatActivity {
         state.setTextSize(TypedValue.COMPLEX_UNIT_SP, 12);
         state.setTypeface(Typeface.DEFAULT_BOLD);
         state.setTextColor(installed
-                ? color(com.google.android.material.R.attr.colorPrimary)
+                ? color(androidx.appcompat.R.attr.colorPrimary)
                 : color(com.google.android.material.R.attr.colorOnSurfaceVariant));
         header.addView(state);
 
@@ -512,7 +512,7 @@ public class ComponentActivity extends AppCompatActivity {
         button.setInsetTop(0);
         button.setInsetBottom(0);
         button.setBackgroundTintList(ColorStateList.valueOf(
-                color(com.google.android.material.R.attr.colorPrimary)));
+                color(androidx.appcompat.R.attr.colorPrimary)));
         button.setTextColor(color(com.google.android.material.R.attr.colorOnPrimary));
         button.setOnClickListener(listener);
         return button;
