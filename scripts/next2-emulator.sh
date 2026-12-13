@@ -237,20 +237,25 @@ say "throwaway project id $SC"
 # The project's screens are not loose files under a path worth guessing: the app keeps them in its own
 # project store. So the proof is the app's own list of screens - the selector behind the file name in
 # the top bar - which showed only main.xml before the screen was added.
-say "asking the app for the project's screens again:"
-if tap_id add-view-list file_name; then
-  sleep 4
-  dump add-view-list
-  shot "02d-screen-list-after"
-  grep -o 'text="[^"]\{2,\}"' "$OUT/ui-add-view-list.xml" 2>/dev/null | sort -u > "$OUT/screens-after-add.txt"
-  cat "$OUT/screens-after-add.txt"
-  if grep -qi "second_screen" "$OUT/screens-after-add.txt"; then
-    say "the app lists the second screen in the project"
+say "reading the app's own list of screens:"
+# Saving comes back to the design screen with the selector still open, so the list is normally already
+# on screen; it is only reopened when the screen behind it is showing instead.
+dump add-view-list
+if ! grep -q "main.xml" "$OUT/ui-add-view-list.xml" 2>/dev/null; then
+  if tap_id add-view-list-open file_name; then
+    sleep 4
+    dump add-view-list
   else
-    fail "the app's screen list has no second screen (${ADDED_SCREEN:-the add-screen entry was never reached}), see 02b-screen-list.png, 02b3-add-view-form.png, 02b4-add-view-after-save.png, 02d-screen-list-after.png"
+    advisory "the screen selector was not on screen and the file name was not tappable"
   fi
+fi
+shot "02d-screen-list-after"
+grep -o 'text="[^"]\{2,\}"' "$OUT/ui-add-view-list.xml" 2>/dev/null | sort -u > "$OUT/screens-after-add.txt"
+cat "$OUT/screens-after-add.txt"
+if grep -qi "second_screen" "$OUT/screens-after-add.txt"; then
+  say "the app lists the second screen in the project"
 else
-  fail "could not reopen the screen selector to check for the second screen"
+  fail "the app's screen list has no second screen (${ADDED_SCREEN:-the add-screen entry was never reached}), see 02b-screen-list.png, 02b3-add-view-form.png, 02b4-add-view-after-save.png, 02d-screen-list-after.png"
 fi
 
 hash_workspace "$OUT/hash-before.txt"
