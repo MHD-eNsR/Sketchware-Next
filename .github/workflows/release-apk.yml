@@ -22,6 +22,10 @@ on:
         description: 'Caption for the Telegram post, used verbatim. Leave empty to build one from the commits.'
         type: string
         default: ''
+      caption_en:
+        description: 'English changelog for the in-app update panel: a title line, then one bullet per item. The same items as the Arabic caption, worded in English. Never commit subjects.'
+        type: string
+        default: ''
       preview:
         description: 'Preview build: publish the APK to its own preview-<sha> prerelease and skip the apk-latest release and the Telegram post'
         type: boolean
@@ -134,6 +138,7 @@ jobs:
           VERSION: ${{ steps.apk.outputs.version }}
           SHORT_SHA: ${{ steps.apk.outputs.short_sha }}
           MANUAL_CAPTION: ${{ inputs.caption }}
+          CAPTION_EN: ${{ inputs.caption_en }}
         run: |
           set -euo pipefail
           if [ -n "${MANUAL_CAPTION:-}" ]; then
@@ -195,6 +200,7 @@ jobs:
               caption = caption[:LIMIT]
           notes = caption.replace(f"Download: {url}", "") + f"\n\nAPK: {url}\n\nCommit: {os.environ.get('GITHUB_SHA', '')}\n\n<!-- build-marker:{os.environ.get('GITHUB_SHA','')} -->"
           open("/tmp/caption.txt", "w", encoding="utf-8").write(caption)
+          open("/tmp/caption_en.txt", "w", encoding="utf-8").write(os.environ.get("CAPTION_EN", ""))
           open("/tmp/notes.md", "w", encoding="utf-8").write(notes)
           print("--- caption ---"); print(caption); print("--- chars:", len(caption))
           has_changes = "true" if subjects or not prev or manual.strip() else "false"
@@ -266,30 +272,35 @@ jobs:
             PREV_VERSION="$(python3 -c "import json;print(json.load(open('prev/update.json'))['versionCode'])")"
           fi
           python3 - <<'PY' > /tmp/changelog.json
-          import json, os, re
-          ar_title, ar_items = "", []
-          try:
-              caption = open('/tmp/caption.txt', encoding='utf-8').read().splitlines()
-              for line in caption:
+          import json, os, re, sys
+
+          def parse(path):
+              title, items = "", []
+              try:
+                  lines = open(path, encoding='utf-8').read().splitlines()
+              except FileNotFoundError:
+                  return title, items
+              for line in lines:
                   line = line.strip()
                   if not line:
                       continue
                   if line.startswith('•') or line.startswith('-'):
-                      ar_items.append(line.lstrip('•- ').strip())
-                  elif not ar_title and not line.lower().startswith('download') and 'http' not in line:
-                      ar_title = line
-          except FileNotFoundError:
-              pass
-          en_items = []
-          try:
-              en_items = [l.strip() for l in open('/tmp/subjects.txt', encoding='utf-8') if l.strip()]
-          except FileNotFoundError:
-              pass
-          # commit subjects never reach the app: the changelog is the hand-written caption, or
-          # nothing at all. en_items is deliberately unused here.
+                      items.append(line.lstrip('•- ').strip())
+                  elif not title and not line.lower().startswith('download') and 'http' not in line:
+                      title = line
+              return title, items
+
+          # commit subjects never reach the app. Both languages come from hand-written text, and an
+          # empty panel in either one stops the release here instead of reaching a user.
+          ar_title, ar_items = parse('/tmp/caption.txt')
+          en_title, en_items = parse('/tmp/caption_en.txt')
+          if not ar_title or not ar_items:
+              sys.exit("the Arabic changelog is empty: give a caption with a title and at least one bullet")
+          if not en_title or not en_items:
+              sys.exit("the English changelog is empty: give caption_en with a title and at least one bullet")
           print(json.dumps({
-              "ar": {"title": ar_title or "تحديث جديد", "items": ar_items[:12]},
-              "en": {"title": "", "items": []},
+              "ar": {"title": ar_title, "items": ar_items[:12]},
+              "en": {"title": en_title, "items": en_items[:12]},
           }, ensure_ascii=False))
           PY
           cat /tmp/changelog.json
