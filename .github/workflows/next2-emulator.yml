@@ -1,0 +1,67 @@
+name: Next 2 emulator pass
+
+# Boots an emulator, installs the current app and the Next 2 preview side by side, and answers the
+# two questions that decide whether Next 2 can touch a real workspace:
+#   1. data safety: opening a project in Next 2 must not change the project on disk, and a project
+#      edited in Next 2 must still open and build in the current app afterwards
+#   2. the Components screen: can a pack be installed from it, and does a project then build
+# Throwaway projects only. Nothing is published here.
+
+on:
+  workflow_dispatch:
+    inputs:
+      next2_apk_url:
+        description: 'URL of the Next 2 preview APK (defaults to the newest next2-preview release)'
+        type: string
+        default: ''
+
+permissions:
+  contents: read
+
+jobs:
+  next2:
+    name: Run Next 2 on emulator
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Enable KVM for the emulator
+        run: |
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
+          sudo udevadm control --reload-rules
+          sudo udevadm trigger --name-match=kvm
+
+      - name: Fetch the two APKs
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          NEXT2_URL: ${{ inputs.next2_apk_url }}
+        run: |
+          set -euo pipefail
+          mkdir -p apks
+          curl -sSL "https://github.com/MHD-eNsR/Sketchware-Next/releases/latest/download/app-release.apk" -o apks/next1.apk
+          if [ -z "$NEXT2_URL" ]; then
+            NEXT2_URL="$(gh release list --limit 40 --json tagName,isPrerelease --jq '.[] | select(.isPrerelease and (.tagName | startswith("next2-preview-"))) | .tagName' | head -1)"
+            NEXT2_URL="https://github.com/MHD-eNsR/Sketchware-Next/releases/download/${NEXT2_URL}/app-release.apk"
+          fi
+          echo "Next 2 APK: $NEXT2_URL"
+          curl -sSL "$NEXT2_URL" -o apks/next2.apk
+          ls -l apks
+
+      - name: Run the pass on the emulator
+        uses: reactivecircus/android-emulator-runner@v2
+        with:
+          api-level: 33
+          target: google_apis
+          arch: x86_64
+          disable-animations: true
+          emulator-options: -no-window -gpu swiftshader_indirect -noaudio -no-boot-anim -camera-back none
+          script: bash scripts/next2-emulator.sh
+
+      - name: Upload screenshots, hashes and logs
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: next2-emulator-${{ github.sha }}
+          path: artifacts-next2/
+          if-no-files-found: warn

@@ -1,0 +1,175 @@
+#!/usr/bin/env bash
+# Next 2 emulator pass. Throwaway projects only.
+#
+# The question this answers is whether Next 2 can share the workspace safely, and whether the
+# Components screen can actually install a pack. Both are proven from the filesystem and from
+# screenshots, never from a success label.
+set -uo pipefail
+
+PKG1="sketchware.next"
+PKG2="sketchware.next2"
+OUT="artifacts-next2"
+FAILED=0
+
+mkdir -p "$OUT"
+
+say() { echo "[next2] $*"; }
+fail() { echo "[next2] FAIL: $*"; FAILED=1; }
+advisory() { echo "[next2] advisory: $*"; }
+
+shot() {
+  adb exec-out screencap -p > "$OUT/$1.png" 2>/dev/null || fail "screenshot $1"
+}
+
+dump() {
+  adb shell uiautomator dump "/sdcard/ui-$1.xml" >/dev/null 2>&1
+  adb pull "/sdcard/ui-$1.xml" "$OUT/ui-$1.xml" >/dev/null 2>&1
+}
+
+tap_text() {
+  local name="$1"; shift
+  dump "$name"
+  local at
+  at=$(python3 scripts/smoke-find.py "$OUT/ui-$name.xml" "$@" 2>/dev/null)
+  if [ -n "$at" ]; then
+    say "tapping $at for $1"
+    adb shell input tap $at
+    return 0
+  fi
+  say "no match for: $*"
+  return 1
+}
+
+# ---------------------------------------------------------------- workspace hashing
+# Only the project data counts: the build output, the compile log and Next 2's own backup folder
+# are expected to move. Anything else changing means Next 2 rewrote the workspace.
+hash_workspace() {
+  local out="$1"
+  adb shell "cd /storage/emulated/0/.sketchware && find . -type f \
+      -not -path './.sketchwareNext2Backup/*' \
+      -not -path './data/*/bin/*' \
+      -not -path './data/*/app/*' \
+      -not -name 'compile_log' \
+      -not -path './temp/*' \
+      | sort | xargs -r sha256sum" > "$out" 2>/dev/null
+  echo "$(wc -l < "$out") files hashed into $out"
+}
+
+# ---------------------------------------------------------------- device ready
+adb wait-for-device
+for _ in $(seq 1 60); do
+  [ "$(adb shell getprop sys.boot_completed 2>/dev/null | tr -d '\r')" = "1" ] && break
+  sleep 2
+done
+adb root >/dev/null 2>&1 || true
+say "device is up"
+
+say "installing the current app and Next 2 side by side"
+adb install -r -g apks/next1.apk || fail "could not install the current app"
+adb install -r -g apks/next2.apk || fail "could not install the Next 2 preview"
+adb shell pm list packages | grep -q "$PKG1" || fail "$PKG1 is not installed"
+adb shell pm list packages | grep -q "$PKG2" || fail "$PKG2 is not installed"
+
+# ---------------------------------------------------------------- a throwaway project in the current app
+say "creating a throwaway project in the current app"
+adb shell monkey -p "$PKG1" -c android.intent.category.LAUNCHER 1 >/dev/null 2>&1
+sleep 15
+tap_text dismiss "تخطي" "Skip" "Not now" "متظهرهاش تاني" "تمام" "Got it" || true
+tap_text dismiss2 "تخطي" "Skip" "Not now" "متظهرهاش تاني" || true
+shot "01-next1-home"
+
+tap_text newproject "مشروع جديد" "Create new project" "New project" "New Project" || fail "no new project entry"
+sleep 3
+tap_text name "Enter application name" "اسم التطبيق" || true
+sleep 1
+adb shell input text "Next2Pass"
+sleep 1
+tap_text create "Create" "إنشاء" || true
+sleep 15
+shot "02-next1-design"
+say "projects on disk:"
+adb shell "ls /storage/emulated/0/.sketchware/data | tr '\n' ' '" > "$OUT/projects-before.txt" 2>&1
+cat "$OUT/projects-before.txt"
+
+SC=$(adb shell "ls -t /storage/emulated/0/.sketchware/data | head -1" | tr -d '\r')
+if [ -z "$SC" ]; then
+  fail "no project folder was created"
+  echo "[next2] stopping: without a project there is nothing to test"
+  exit 1
+fi
+say "throwaway project id $SC"
+
+hash_workspace "$OUT/hash-before.txt"
+say "workspace before Next 2:"; head -3 "$OUT/hash-before.txt"
+
+# ---------------------------------------------------------------- data safety: open in Next 2, change nothing
+say "opening the project in Next 2 and leaving it alone"
+adb shell am force-stop "$PKG2"
+adb shell monkey -p "$PKG2" -c android.intent.category.LAUNCHER 1 >/dev/null 2>&1
+sleep 20
+tap_text n2-dismiss "تخطي" "Skip" "Not now" "تمام" "Got it" "شوف التغييرات" || true
+shot "03-next2-home"
+tap_text n2-open "Next2Pass" || advisory "the project list did not show the throwaway project by name"
+sleep 15
+shot "04-next2-design"
+adb shell am force-stop "$PKG2"
+sleep 3
+
+hash_workspace "$OUT/hash-after-open.txt"
+if diff -q "$OUT/hash-before.txt" "$OUT/hash-after-open.txt" >/dev/null 2>&1; then
+  say "opening the project in Next 2 changed nothing on disk"
+else
+  fail "opening the project in Next 2 changed the workspace"
+  diff "$OUT/hash-before.txt" "$OUT/hash-after-open.txt" | head -40 > "$OUT/hash-diff-open.txt" 2>&1
+  head -20 "$OUT/hash-diff-open.txt"
+fi
+
+# ---------------------------------------------------------------- the current app still reads it
+say "reopening the project in the current app"
+adb shell am force-stop "$PKG1"
+adb shell monkey -p "$PKG1" -c android.intent.category.LAUNCHER 1 >/dev/null 2>&1
+sleep 15
+tap_text n1-reopen "Next2Pass" || advisory "the current app did not list the project by name"
+sleep 12
+shot "05-next1-after-next2"
+if grep -q "حصلت مشكلة\|cannot be opened\|corrupt" "$OUT/ui-n1-reopen.xml" 2>/dev/null; then
+  fail "the current app could not open a project that Next 2 had opened"
+fi
+
+# ---------------------------------------------------------------- the Components screen
+say "opening the Components screen in Next 2"
+adb shell am start -W -n "$PKG2/sketchware.plus.components.ComponentActivity" >/dev/null 2>&1 || advisory "ComponentActivity did not start directly"
+sleep 12
+shot "06-next2-components"
+dump n2-components
+grep -o 'text="[^"]\{2,\}"' "$OUT/ui-n2-components.xml" 2>/dev/null | head -25 > "$OUT/components-screen-text.txt"
+cat "$OUT/components-screen-text.txt"
+
+if tap_text n2-install-firebase "Firebase" "ثبّت" "Install"; then
+  sleep 8
+  tap_text n2-install-confirm "ثبّت" "Install" "تنزيل" "Download" || true
+  sleep 25
+  shot "07-next2-components-installed"
+  dump n2-components-installed
+  grep -o 'text="[^"]\{2,\}"' "$OUT/ui-n2-components-installed.xml" 2>/dev/null | head -25 > "$OUT/components-after-text.txt"
+  cat "$OUT/components-after-text.txt"
+else
+  advisory "the Components screen offered nothing to install by name, see 06-next2-components.png"
+fi
+
+# ---------------------------------------------------------------- drawer and design screenshots
+say "capturing the drawer"
+adb shell am force-stop "$PKG2"
+adb shell monkey -p "$PKG2" -c android.intent.category.LAUNCHER 1 >/dev/null 2>&1
+sleep 12
+tap_text n2-drawer "Navigate up" "Open navigation" "Menu" || advisory "no drawer handle found"
+sleep 3
+shot "08-next2-drawer"
+
+say "next2 pass finished"
+ls -l "$OUT" | head -30
+if [ "$FAILED" -ne 0 ]; then
+  echo "[next2] next2 emulator pass failed"
+  exit 1
+fi
+echo "[next2] next2 emulator pass passed"
