@@ -133,7 +133,7 @@ public class GitPullRequestDialog {
             @Override
             public void onError(String errorMessage) {
                 progressBar.setVisibility(View.GONE);
-                Toast.makeText(context, "Failed to load PRs: " + errorMessage, Toast.LENGTH_LONG).show();
+                Toast.makeText(context, Helper.getResString(R.string.ui_failed_to_load_prs) + errorMessage, Toast.LENGTH_LONG).show();
             }
         });
     }
@@ -199,7 +199,7 @@ public class GitPullRequestDialog {
                     Intent intent = new Intent(Intent.ACTION_VIEW, Uri.parse(pr.htmlUrl));
                     context.startActivity(intent);
                 } catch (Exception e) {
-                    Toast.makeText(context, "Could not open browser: " + e.getMessage(), Toast.LENGTH_SHORT).show();
+                    Toast.makeText(context, Helper.getResString(R.string.ui_could_not_open_browser) + e.getMessage(), Toast.LENGTH_SHORT).show();
                 }
             }
         });
@@ -210,7 +210,7 @@ public class GitPullRequestDialog {
                 ClipData clip = ClipData.newPlainText("PR Link", pr.htmlUrl);
                 if (clipboard != null) {
                     clipboard.setPrimaryClip(clip);
-                    Toast.makeText(context, "PR Link copied to clipboard!", Toast.LENGTH_SHORT).show();
+                    Toast.makeText(context, Helper.getResString(R.string.ui_pr_link_copied_to_clipboard), Toast.LENGTH_SHORT).show();
                 }
             }
         });

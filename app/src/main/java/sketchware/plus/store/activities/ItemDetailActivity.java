@@ -149,7 +149,7 @@ public class ItemDetailActivity extends AppCompatActivity {
         btnReport.setOnClickListener(v -> {
             if (itemId != null) {
                 ReportDialog.show(this, itemId, () -> {
-                    Snackbar.make(btnReport, "Report recorded", Snackbar.LENGTH_SHORT).show();
+                    Snackbar.make(btnReport, getString(R.string.ui_report_recorded), Snackbar.LENGTH_SHORT).show();
                 });
             }
         });
@@ -212,18 +212,18 @@ public class ItemDetailActivity extends AppCompatActivity {
         if (jsonStr == null) return false;
         // Size limit check (max 5MB)
         if (jsonStr.getBytes().length > 5 * 1024 * 1024) {
-            Toast.makeText(this, "Import failed: File exceeds size limit", Toast.LENGTH_SHORT).show();
+            Toast.makeText(this, getString(R.string.ui_import_failed_file_exceeds_size_limit), Toast.LENGTH_SHORT).show();
             return false;
         }
         try {
             JsonObject obj = SupabaseClient.getInstance().getGson().fromJson(jsonStr, JsonObject.class);
             if (obj == null) {
-                Toast.makeText(this, "Import failed: Invalid JSON structure", Toast.LENGTH_SHORT).show();
+                Toast.makeText(this, getString(R.string.ui_import_failed_invalid_json_structure), Toast.LENGTH_SHORT).show();
                 return false;
             }
             return true;
         } catch (Exception e) {
-            Toast.makeText(this, "Import failed: " + e.getMessage(), Toast.LENGTH_SHORT).show();
+            Toast.makeText(this, getString(R.string.ui_import_failed) + e.getMessage(), Toast.LENGTH_SHORT).show();
             return false;
         }
     }
@@ -252,7 +252,7 @@ public class ItemDetailActivity extends AppCompatActivity {
                         showRenameDialog(json);
                         break;
                     case SKIP:
-                        Toast.makeText(this, "Installation skipped", Toast.LENGTH_SHORT).show();
+                        Toast.makeText(this, getString(R.string.ui_installation_skipped), Toast.LENGTH_SHORT).show();
                         break;
                 }
             });
@@ -448,6 +448,6 @@ public class ItemDetailActivity extends AppCompatActivity {
         }
         btnInstall.setText(getString(R.string.ui_installed));
         btnInstall.setEnabled(false);
-        Snackbar.make(btnInstall, "Pack " + statusMessage + " successfully!", Snackbar.LENGTH_LONG).show();
+        Snackbar.make(btnInstall, getString(R.string.ui_pack_status, statusMessage), Snackbar.LENGTH_LONG).show();
     }
 }

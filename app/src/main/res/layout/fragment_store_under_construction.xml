@@ -78,7 +78,7 @@
                 android:gravity="center"
                 android:lineSpacingExtra="4dp"
                 android:maxWidth="320dp"
-                android:text="We're actively building the Store so you can browse, download, and share custom block and component packs. Stay tuned for future releases!"
+                android:text="@string/ui_we_re_actively_building_the_store_so_you_can_bro"
                 android:textAppearance="?attr/textAppearanceBodyMedium"
                 android:textColor="?attr/colorOnSurfaceVariant" />
 

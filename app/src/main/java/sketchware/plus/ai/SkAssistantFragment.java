@@ -1908,7 +1908,7 @@ public class SkAssistantFragment extends Fragment {
         } catch (Exception e) {
             SketchwareUtil.toastError(getString(R.string.ui_action_dispatch_failed) + e.getMessage());
             if (getView() != null) {
-                Snackbar.make(getView(), "Action dispatch failed: " + e.getMessage(), Snackbar.LENGTH_LONG).show();
+                Snackbar.make(getView(), getString(R.string.ui_action_dispatch_failed) + e.getMessage(), Snackbar.LENGTH_LONG).show();
             }
         }
     }

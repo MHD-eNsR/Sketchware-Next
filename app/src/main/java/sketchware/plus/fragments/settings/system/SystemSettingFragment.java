@@ -190,9 +190,9 @@ public class SystemSettingFragment extends qA {
         String currentProvider = getPrefs().getString("P12_PROVIDER", "custom");
 
         String[] items = new String[]{
-                "Groq (Recommended)",
-                "Google AI (Gemini)",
-                "Custom (OpenAI Compatible)"
+                Helper.getResString(R.string.ui_groq_recommended),
+                Helper.getResString(R.string.ui_google_ai_gemini),
+                Helper.getResString(R.string.ui_custom_openai_compatible)
         };
         String[] values = new String[]{"groq", "google", "custom"};
 
@@ -248,7 +248,7 @@ public class SystemSettingFragment extends qA {
         if ("google".equalsIgnoreCase(provider) || apiKey.startsWith("AIzaSy")) {
             new MaterialAlertDialogBuilder(requireContext())
                     .setTitle(Helper.getResString(R.string.ui_ai_model_selection))
-                    .setItems(new String[]{"Fetch Available Models from Google AI", "Type Custom Model Name"}, (dialog, which) -> {
+                    .setItems(new String[]{Helper.getResString(R.string.ui_fetch_available_models_from_google_ai), Helper.getResString(R.string.ui_type_custom_model_name)}, (dialog, which) -> {
                         if (which == 0) {
                             fetchAiModels();
                         } else {
@@ -372,7 +372,7 @@ public class SystemSettingFragment extends qA {
         String provider = prefs.getString("P12_PROVIDER", "custom");
 
         if (apiKey.isEmpty()) {
-            Toast.makeText(requireContext(), "Please set your AI API Key first", Toast.LENGTH_SHORT).show();
+            Toast.makeText(requireContext(), Helper.getResString(R.string.ui_please_set_your_ai_api_key_first), Toast.LENGTH_SHORT).show();
             return;
         }
 
@@ -467,7 +467,7 @@ public class SystemSettingFragment extends qA {
                 if (isAdded()) {
                     requireActivity().runOnUiThread(() -> {
                         progressDialog.dismiss();
-                        Toast.makeText(requireContext(), "Failed to fetch models: " + e.getMessage(), Toast.LENGTH_LONG).show();
+                        Toast.makeText(requireContext(), Helper.getResString(R.string.ui_failed_to_fetch_models) + e.getMessage(), Toast.LENGTH_LONG).show();
                     });
                 }
             }
@@ -479,7 +479,7 @@ public class SystemSettingFragment extends qA {
                         if (isAdded()) {
                             requireActivity().runOnUiThread(() -> {
                                 progressDialog.dismiss();
-                                Toast.makeText(requireContext(), "Empty response from server", Toast.LENGTH_SHORT).show();
+                                Toast.makeText(requireContext(), Helper.getResString(R.string.ui_empty_response_from_server), Toast.LENGTH_SHORT).show();
                             });
                         }
                         return;
@@ -539,7 +539,7 @@ public class SystemSettingFragment extends qA {
                         requireActivity().runOnUiThread(() -> {
                             progressDialog.dismiss();
                             if (models.isEmpty()) {
-                                Toast.makeText(requireContext(), "No compatible Gemini models found", Toast.LENGTH_SHORT).show();
+                                Toast.makeText(requireContext(), Helper.getResString(R.string.ui_no_compatible_gemini_models_found), Toast.LENGTH_SHORT).show();
                             } else {
                                 showModelPickerDialog(models);
                             }
@@ -549,7 +549,7 @@ public class SystemSettingFragment extends qA {
                     if (isAdded()) {
                         requireActivity().runOnUiThread(() -> {
                             progressDialog.dismiss();
-                            Toast.makeText(requireContext(), "Error parsing models: " + e.getMessage(), Toast.LENGTH_SHORT).show();
+                            Toast.makeText(requireContext(), Helper.getResString(R.string.ui_error_parsing_models) + e.getMessage(), Toast.LENGTH_SHORT).show();
                         });
                     }
                 }
@@ -559,7 +559,7 @@ public class SystemSettingFragment extends qA {
 
     private void fetchCustomOpenAiModels(String apiKey, String endpoint) {
         if (endpoint.isEmpty()) {
-            Toast.makeText(requireContext(), "Please set your AI Endpoint URL first", Toast.LENGTH_SHORT).show();
+            Toast.makeText(requireContext(), Helper.getResString(R.string.ui_please_set_your_ai_endpoint_url_first), Toast.LENGTH_SHORT).show();
             return;
         }
 
@@ -592,7 +592,7 @@ public class SystemSettingFragment extends qA {
                 if (isAdded()) {
                     requireActivity().runOnUiThread(() -> {
                         progressDialog.dismiss();
-                        Toast.makeText(requireContext(), "Failed to fetch models: " + e.getMessage(), Toast.LENGTH_LONG).show();
+                        Toast.makeText(requireContext(), Helper.getResString(R.string.ui_failed_to_fetch_models) + e.getMessage(), Toast.LENGTH_LONG).show();
                     });
                 }
             }
@@ -604,7 +604,7 @@ public class SystemSettingFragment extends qA {
                         if (isAdded()) {
                             requireActivity().runOnUiThread(() -> {
                                 progressDialog.dismiss();
-                                Toast.makeText(requireContext(), "Empty response from server", Toast.LENGTH_SHORT).show();
+                                Toast.makeText(requireContext(), Helper.getResString(R.string.ui_empty_response_from_server), Toast.LENGTH_SHORT).show();
                             });
                         }
                         return;
@@ -614,7 +614,7 @@ public class SystemSettingFragment extends qA {
                         if (isAdded()) {
                             requireActivity().runOnUiThread(() -> {
                                 progressDialog.dismiss();
-                                Toast.makeText(requireContext(), "Failed to fetch models: HTTP " + response.code(), Toast.LENGTH_SHORT).show();
+                                Toast.makeText(requireContext(), Helper.getResString(R.string.ui_failed_to_fetch_models_http) + response.code(), Toast.LENGTH_SHORT).show();
                             });
                         }
                         return;
@@ -640,7 +640,7 @@ public class SystemSettingFragment extends qA {
                         requireActivity().runOnUiThread(() -> {
                             progressDialog.dismiss();
                             if (finalModels.isEmpty()) {
-                                Toast.makeText(requireContext(), "No models returned by server", Toast.LENGTH_SHORT).show();
+                                Toast.makeText(requireContext(), Helper.getResString(R.string.ui_no_models_returned_by_server), Toast.LENGTH_SHORT).show();
                             } else {
                                 showModelPickerDialog(finalModels);
                             }
@@ -650,7 +650,7 @@ public class SystemSettingFragment extends qA {
                     if (isAdded()) {
                         requireActivity().runOnUiThread(() -> {
                             progressDialog.dismiss();
-                            Toast.makeText(requireContext(), "Error parsing response: " + e.getMessage(), Toast.LENGTH_SHORT).show();
+                            Toast.makeText(requireContext(), Helper.getResString(R.string.ui_error_parsing_response) + e.getMessage(), Toast.LENGTH_SHORT).show();
                         });
                     }
                 }

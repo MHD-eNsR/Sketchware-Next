@@ -77,7 +77,7 @@ public class GitLogDialog {
             } catch (Exception e) {
                 mainHandler.post(() -> {
                     progressBar.setVisibility(View.GONE);
-                    Toast.makeText(context, "Error reading commit log: " + e.getMessage(), Toast.LENGTH_SHORT).show();
+                    Toast.makeText(context, Helper.getResString(R.string.ui_error_reading_commit_log) + e.getMessage(), Toast.LENGTH_SHORT).show();
                 });
             }
         });

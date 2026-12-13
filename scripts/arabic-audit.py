@@ -33,6 +33,25 @@ NON_TEXT_LITERALS = {
     '0', '0%', '0:00', '0 / 0', '0 / 0 (0%)', '0% Used', '0 / 32,768 tokens used',
     '********', 'dp', ':', '.', ' / ', 'fab', 'main', 'Your', 'TextView', 'android', 'name',
     'res', 'attr', 'value', '#FFFFFF', '\\#', '%m.view change background colour %m.color',
+    # Numbers, glyphs and separators that are laid out, not read as words.
+    '1', '1.2K', '100%', '00 : 00', '2131165298', '\U0001F4A1', '•  ', '   ', '+ ', ': ', '@id/', '.xml',
+    # Android type names and layout values: a developer reads these as code, and the More Block
+    # type list writes the same token into the block. Translating them would be wrong.
+    'Void', 'String', 'Number', 'Boolean', 'Map', 'List String', 'List Map', 'View',
+    'Fragment', 'DialogFragment', 'BottomSheetDialogFragment', 'DayNight', 'match_parent',
+    'wrap_content', 'Dexer', 'WebView', 'ViewPager', 'Spinner', 'MapView',
+    # Component and product names.
+    'GitHub',
+    # Colour sentinels the picker compares against, and the attribute key prefix.
+    'NONE', 'TRANSPARENT', 'item',
+    # Ad-size constants and crypto algorithm names handed to the SDK.
+    'BANNER', 'MEDIUM_RECTANGLE', 'LARGE_BANNER', 'SMART_BANNER',
+    'Blowfish', 'Blowfish/CBC/PKCS5Padding',
+    # The AI tool schema is sent to the model, never drawn.
+    'list string', 'list map',
+    # Report reasons travel to the server as these exact words; the list the user reads comes
+    # from the ui_malicious/ui_spam/... resources instead (see ReportDialog).
+    'Malicious', 'Spam', 'Broken', 'Stolen', 'Other',
 }
 
 EXEMPT_KEYS = {'app_name', 'title_sketchware', 'appbar_scrolling_view_behavior', 'strings_xml',
@@ -124,8 +143,9 @@ def scan_menu(path):
             rows.append({'where': '%s title' % path.name, 'key': key,
                          'text': EN.get(key, ('', True))[0], 'state': status_of(key)})
         elif not value.startswith('@'):
+            state = 'exempt' if value in NON_TEXT_LITERALS else 'hardcoded'
             rows.append({'where': '%s title' % path.name, 'key': '', 'text': value,
-                         'state': 'hardcoded'})
+                         'state': state})
     return rows
 
 
@@ -136,6 +156,10 @@ UI_CALL = re.compile(
     r'"([^"\\]{2,})"')
 PREF_CALL = re.compile(r'createPreference\(\s*[^,]+,\s*"([^"\\]{2,})"\s*,\s*"([^"\\]{2,})"')
 MENU_ADD = re.compile(r'menu\w*\.add\([^)]*?,\s*"([^"\\]{2,})"\s*\)', re.I)
+# Toasts and snackbars are user-visible too, and they are the surface the older checkers missed
+# entirely: Toast.makeText(context, "text", ...) never matched a UI_CALL method name.
+TOAST_CALL = re.compile(r'Toast\.makeText\([^;]*?,\s*"([^"\\]{2,})')
+SNACKBAR_CALL = re.compile(r'Snackbar\.make\([^,]+,\s*"([^"\\]{2,})')
 CHOICE = re.compile(r'new\s+String\[\]\s*\{([^}]*)\}')
 CHOICE_ITEM = re.compile(r'"([^"\\]{2,})"')
 
@@ -152,7 +176,7 @@ def scan_source(path):
                 rows.append({'where': where, 'key': key, 'text': EN.get(key, ('', True))[0],
                              'state': status_of(key)})
             continue
-        for pattern in (UI_CALL, PREF_CALL, MENU_ADD):
+        for pattern in (UI_CALL, PREF_CALL, MENU_ADD, TOAST_CALL, SNACKBAR_CALL):
             for match in pattern.finditer(line):
                 for group in match.groups():
                     if not group or group.startswith(('http', 'sketchware/', 'android.', 'com.', 'mod.')):
@@ -164,7 +188,9 @@ def scan_source(path):
                     rows.append({'where': where, 'key': '', 'text': group, 'state': 'hardcoded'})
         for match in CHOICE.finditer(line):
             for group in CHOICE_ITEM.findall(match.group(1)):
-                if len(group) > 2 and (group[0].isupper() or ' ' in group):
+                if group.strip() in NON_TEXT_LITERALS or group in NON_TEXT_LITERALS:
+                    continue
+                if len(group.strip()) > 2 and (group[0].isupper() or ' ' in group):
                     rows.append({'where': where, 'key': '', 'text': group, 'state': 'hardcoded'})
     return rows
 

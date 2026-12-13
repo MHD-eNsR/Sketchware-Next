@@ -169,7 +169,7 @@ public class GitBranchDialog {
                             listView.setOnItemClickListener((parent, view, position, id) -> {
                                 BranchItem item = items.get(position);
                                 if (item.isCurrent) {
-                                    Toast.makeText(context, "Already on branch: " + item.name, Toast.LENGTH_SHORT).show();
+                                    Toast.makeText(context, Helper.getResString(R.string.ui_already_on_branch) + item.name, Toast.LENGTH_SHORT).show();
                                     return;
                                 }
 
@@ -177,12 +177,12 @@ public class GitBranchDialog {
                                     try {
                                         JGitEngine.checkoutBranch(repoDir, item.name);
                                         mainHandler.post(() -> {
-                                            Toast.makeText(context, "Switched to branch: " + item.name, Toast.LENGTH_SHORT).show();
+                                            Toast.makeText(context, Helper.getResString(R.string.ui_switched_to_branch) + item.name, Toast.LENGTH_SHORT).show();
                                             if (callback != null) callback.onBranchChanged(item.name);
                                             run(); // Reload list
                                         });
                                     } catch (Exception e) {
-                                        mainHandler.post(() -> Toast.makeText(context, "Failed to switch branch: " + e.getMessage(), Toast.LENGTH_SHORT).show());
+                                        mainHandler.post(() -> Toast.makeText(context, Helper.getResString(R.string.ui_failed_to_switch_branch) + e.getMessage(), Toast.LENGTH_SHORT).show());
                                     }
                                 });
                             });
@@ -190,7 +190,7 @@ public class GitBranchDialog {
                     } catch (Exception e) {
                         mainHandler.post(() -> {
                             progressBar.setVisibility(View.GONE);
-                            Toast.makeText(context, "Error listing branches: " + e.getMessage(), Toast.LENGTH_SHORT).show();
+                            Toast.makeText(context, Helper.getResString(R.string.ui_error_listing_branches) + e.getMessage(), Toast.LENGTH_SHORT).show();
                         });
                     }
                 });
@@ -202,7 +202,7 @@ public class GitBranchDialog {
         btnCreateBranch.setOnClickListener(v -> {
             String newBranch = etNewBranch.getText().toString().trim();
             if (TextUtils.isEmpty(newBranch)) {
-                Toast.makeText(context, "Please enter a valid branch name", Toast.LENGTH_SHORT).show();
+                Toast.makeText(context, Helper.getResString(R.string.ui_please_enter_a_valid_branch_name), Toast.LENGTH_SHORT).show();
                 return;
             }
 
@@ -211,12 +211,12 @@ public class GitBranchDialog {
                     JGitEngine.createBranch(repoDir, newBranch, true);
                     mainHandler.post(() -> {
                         etNewBranch.setText("");
-                        Toast.makeText(context, "Created & switched to branch: " + newBranch, Toast.LENGTH_SHORT).show();
+                        Toast.makeText(context, Helper.getResString(R.string.ui_created_switched_to_branch) + newBranch, Toast.LENGTH_SHORT).show();
                         if (callback != null) callback.onBranchChanged(newBranch);
                         loadBranches.run();
                     });
                 } catch (Exception e) {
-                    mainHandler.post(() -> Toast.makeText(context, "Error creating branch: " + e.getMessage(), Toast.LENGTH_SHORT).show());
+                    mainHandler.post(() -> Toast.makeText(context, Helper.getResString(R.string.ui_error_creating_branch) + e.getMessage(), Toast.LENGTH_SHORT).show());
                 }
             });
         });

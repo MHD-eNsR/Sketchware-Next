@@ -60,7 +60,7 @@ public class ModelFetchManager {
         final String finalApiKey = apiKey;
 
         if (finalApiKey.isEmpty()) {
-            Toast.makeText(context, "Please set your AI API Key in System Settings first", Toast.LENGTH_SHORT).show();
+            Toast.makeText(context, Helper.getResString(R.string.ui_please_set_your_ai_api_key_in_system_settings_fi), Toast.LENGTH_SHORT).show();
             return;
         }
 
@@ -70,7 +70,7 @@ public class ModelFetchManager {
 
         new MaterialAlertDialogBuilder(fragment.requireContext())
                 .setTitle(title)
-                .setItems(new String[]{"Fetch Available Models", "Type Custom Model Name"}, (dialog, which) -> {
+                .setItems(new String[]{Helper.getResString(R.string.ui_fetch_available_models), Helper.getResString(R.string.ui_type_custom_model_name)}, (dialog, which) -> {
                     if (which == 0) {
                         if (isGoogle) {
                             fetchAndPickGoogleModels(finalApiKey);
@@ -196,7 +196,7 @@ public class ModelFetchManager {
                 if (fragment.isAdded()) {
                     fragment.requireActivity().runOnUiThread(() -> {
                         progressDialog.dismiss();
-                        Toast.makeText(fragment.requireContext(), "Failed to fetch models: " + e.getMessage(), Toast.LENGTH_LONG).show();
+                        Toast.makeText(fragment.requireContext(), Helper.getResString(R.string.ui_failed_to_fetch_models) + e.getMessage(), Toast.LENGTH_LONG).show();
                     });
                 }
             }
@@ -208,7 +208,7 @@ public class ModelFetchManager {
                         if (fragment.isAdded()) {
                             fragment.requireActivity().runOnUiThread(() -> {
                                 progressDialog.dismiss();
-                                Toast.makeText(fragment.requireContext(), "Empty response from server", Toast.LENGTH_SHORT).show();
+                                Toast.makeText(fragment.requireContext(), Helper.getResString(R.string.ui_empty_response_from_server), Toast.LENGTH_SHORT).show();
                             });
                         }
                         return;
@@ -267,7 +267,7 @@ public class ModelFetchManager {
                         fragment.requireActivity().runOnUiThread(() -> {
                             progressDialog.dismiss();
                             if (models.isEmpty()) {
-                                Toast.makeText(fragment.requireContext(), "No compatible Gemini models found", Toast.LENGTH_SHORT).show();
+                                Toast.makeText(fragment.requireContext(), Helper.getResString(R.string.ui_no_compatible_gemini_models_found), Toast.LENGTH_SHORT).show();
                             } else {
                                 showModelPickerDialog(models);
                             }
@@ -277,7 +277,7 @@ public class ModelFetchManager {
                     if (fragment.isAdded()) {
                         fragment.requireActivity().runOnUiThread(() -> {
                             progressDialog.dismiss();
-                            Toast.makeText(fragment.requireContext(), "Error parsing models: " + e.getMessage(), Toast.LENGTH_SHORT).show();
+                            Toast.makeText(fragment.requireContext(), Helper.getResString(R.string.ui_error_parsing_models) + e.getMessage(), Toast.LENGTH_SHORT).show();
                         });
                     }
                 }
@@ -287,7 +287,7 @@ public class ModelFetchManager {
 
     public void fetchAndPickCustomModels(String apiKey, String endpoint) {
         if (endpoint.isEmpty()) {
-            Toast.makeText(fragment.requireContext(), "Please set your AI Endpoint URL in System Settings first", Toast.LENGTH_SHORT).show();
+            Toast.makeText(fragment.requireContext(), Helper.getResString(R.string.ui_please_set_your_ai_endpoint_url_in_system_settin), Toast.LENGTH_SHORT).show();
             return;
         }
 
@@ -320,7 +320,7 @@ public class ModelFetchManager {
                 if (fragment.isAdded()) {
                     fragment.requireActivity().runOnUiThread(() -> {
                         progressDialog.dismiss();
-                        Toast.makeText(fragment.requireContext(), "Failed to fetch models: " + e.getMessage(), Toast.LENGTH_LONG).show();
+                        Toast.makeText(fragment.requireContext(), Helper.getResString(R.string.ui_failed_to_fetch_models) + e.getMessage(), Toast.LENGTH_LONG).show();
                     });
                 }
             }
@@ -332,7 +332,7 @@ public class ModelFetchManager {
                         if (fragment.isAdded()) {
                             fragment.requireActivity().runOnUiThread(() -> {
                                 progressDialog.dismiss();
-                                Toast.makeText(fragment.requireContext(), "Empty response from server", Toast.LENGTH_SHORT).show();
+                                Toast.makeText(fragment.requireContext(), Helper.getResString(R.string.ui_empty_response_from_server), Toast.LENGTH_SHORT).show();
                             });
                         }
                         return;
@@ -343,7 +343,7 @@ public class ModelFetchManager {
                         if (fragment.isAdded()) {
                             fragment.requireActivity().runOnUiThread(() -> {
                                 progressDialog.dismiss();
-                                Toast.makeText(fragment.requireContext(), "Failed to fetch models: HTTP " + response.code(), Toast.LENGTH_SHORT).show();
+                                Toast.makeText(fragment.requireContext(), Helper.getResString(R.string.ui_failed_to_fetch_models_http) + response.code(), Toast.LENGTH_SHORT).show();
                             });
                         }
                         return;
@@ -368,7 +368,7 @@ public class ModelFetchManager {
                         fragment.requireActivity().runOnUiThread(() -> {
                             progressDialog.dismiss();
                             if (models.isEmpty()) {
-                                Toast.makeText(fragment.requireContext(), "No models returned by server", Toast.LENGTH_SHORT).show();
+                                Toast.makeText(fragment.requireContext(), Helper.getResString(R.string.ui_no_models_returned_by_server), Toast.LENGTH_SHORT).show();
                             } else {
                                 showModelPickerDialog(models);
                             }
@@ -378,7 +378,7 @@ public class ModelFetchManager {
                     if (fragment.isAdded()) {
                         fragment.requireActivity().runOnUiThread(() -> {
                             progressDialog.dismiss();
-                            Toast.makeText(fragment.requireContext(), "Error parsing response: " + e.getMessage(), Toast.LENGTH_SHORT).show();
+                            Toast.makeText(fragment.requireContext(), Helper.getResString(R.string.ui_error_parsing_response) + e.getMessage(), Toast.LENGTH_SHORT).show();
                         });
                     }
                 }

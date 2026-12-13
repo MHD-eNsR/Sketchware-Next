@@ -140,6 +140,8 @@ def main():
                              '%s(getString(R.string.%s) +' % (method, key)))
         patterns.append((re.compile(r'(Toast\.makeText\([^,]+,\s*)"%s"' % quoted),
                          lambda m, k=key: m.group(1) + 'getString(R.string.' + k + ')'))
+        patterns.append((re.compile(r'(Snackbar\.make\([^,]+,\s*)"%s"' % quoted),
+                         lambda m, k=key: m.group(1) + 'getString(R.string.' + k + ')'))
         patterns.append((re.compile(r'(\.add\(\s*Menu\.NONE\s*,\s*[^,]+,\s*Menu\.NONE\s*,\s*)"%s"(\s*\))' % quoted),
                          lambda m, k=key: m.group(1) + 'getString(R.string.' + k + ')' + m.group(2)))
         for helper in ('toast', 'toastError'):
@@ -162,6 +164,8 @@ def main():
             hp.append((re.compile(r'\b%s\s*\(\s*"%s"\s*\+' % (method, quoted)),
                        '%s(Helper.getResString(R.string.%s) +' % (method, key)))
         hp.append((re.compile(r'(Toast\.makeText\([^,]+,\s*)"%s"' % quoted),
+                   lambda m, k=key: m.group(1) + 'Helper.getResString(R.string.' + k + ')'))
+        hp.append((re.compile(r'(Snackbar\.make\([^,]+,\s*)"%s"' % quoted),
                    lambda m, k=key: m.group(1) + 'Helper.getResString(R.string.' + k + ')'))
         for helper in ('toast', 'toastError'):
             hp.append((re.compile(r'\b%s\(\s*"%s"\s*\)' % (helper, quoted)),
@@ -188,6 +192,17 @@ def main():
                 continue
             for pattern, replacement in patterns:
                 source = pattern.sub(replacement, source)
+        # new String[]{"A", "B"} argument lists (dialog setItems, adapters): every element that is
+        # a mapped literal becomes a resource lookup, the rest are left alone.
+        def swap_array(match):
+            def one(item):
+                key = key_for.get(item.group(1))
+                if not key:
+                    return item.group(0)
+                fmt = 'getString(R.string.%s)' if is_ui else 'Helper.getResString(R.string.%s)'
+                return fmt % key
+            return 'new String[]{' + re.sub(r'"([^"\\\n]{2,})"', one, match.group(1)) + '}'
+        source = re.sub(r'new\s+String\[\]\s*\{([^}]*)\}', swap_array, source)
         if source != original and 'R.string.' in source and 'import sketchware.next.R;' not in source:
             lines = source.split('\n')
             for i, line in enumerate(lines):

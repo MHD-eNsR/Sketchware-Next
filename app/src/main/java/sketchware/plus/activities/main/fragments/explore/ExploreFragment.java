@@ -221,7 +221,7 @@ public class ExploreFragment extends Fragment {
 
     private void handleUploadPackClick() {
         if (!isLoggedIn()) {
-            Toast.makeText(requireContext(), "Please log in to upload packs", Toast.LENGTH_SHORT).show();
+            Toast.makeText(requireContext(), getString(R.string.ui_please_log_in_to_upload_packs), Toast.LENGTH_SHORT).show();
             LoginActivity.start(requireContext());
             return;
         }
@@ -234,10 +234,10 @@ public class ExploreFragment extends Fragment {
             @Override
             public void onSuccess(StoreUser user) {
                 if (user == null) {
-                    Toast.makeText(requireContext(), "Please log in to upload packs", Toast.LENGTH_SHORT).show();
+                    Toast.makeText(requireContext(), getString(R.string.ui_please_log_in_to_upload_packs), Toast.LENGTH_SHORT).show();
                     LoginActivity.start(requireContext());
                 } else if (user.isBanned()) {
-                    Toast.makeText(requireContext(), "Your account has been suspended by an administrator.", Toast.LENGTH_LONG).show();
+                    Toast.makeText(requireContext(), getString(R.string.ui_your_account_has_been_suspended_by_an_administra), Toast.LENGTH_LONG).show();
                 } else {
                     UploadActivity.start(requireContext());
                 }
@@ -245,7 +245,7 @@ public class ExploreFragment extends Fragment {
 
             @Override
             public void onError(String error) {
-                Toast.makeText(requireContext(), "Something went wrong, please try again", Toast.LENGTH_SHORT).show();
+                Toast.makeText(requireContext(), getString(R.string.ui_something_went_wrong_please_try_again), Toast.LENGTH_SHORT).show();
             }
         });
     }

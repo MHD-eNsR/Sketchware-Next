@@ -135,7 +135,7 @@ public class LoginActivity extends AppCompatActivity {
                 @Override
                 public void onSuccess(StoreUser user) {
                     setLoading(false);
-                    Toast.makeText(LoginActivity.this, "Welcome " + user.getUsername() + "!", Toast.LENGTH_SHORT).show();
+                    Toast.makeText(LoginActivity.this, getString(R.string.ui_welcome_user, user.getUsername()), Toast.LENGTH_SHORT).show();
                     ProfileActivity.start(LoginActivity.this);
                     finish();
                 }
@@ -143,7 +143,7 @@ public class LoginActivity extends AppCompatActivity {
                 @Override
                 public void onError(String error) {
                     setLoading(false);
-                    Toast.makeText(LoginActivity.this, "Google auth failed: " + error, Toast.LENGTH_LONG).show();
+                    Toast.makeText(LoginActivity.this, getString(R.string.ui_google_auth_failed) + error, Toast.LENGTH_LONG).show();
                 }
             });
         } catch (ApiException e) {
@@ -151,7 +151,7 @@ public class LoginActivity extends AppCompatActivity {
             if (e.getStatusCode() == 10 || e.getStatusCode() == 8) { // Developer Error or Internal Error in debug mode
                 fallbackGoogleSignIn();
             } else if (e.getStatusCode() != 12501) { // 12501 = user cancelled
-                Toast.makeText(this, "Google Sign-In failed (" + e.getStatusCode() + ")", Toast.LENGTH_SHORT).show();
+                Toast.makeText(this, getString(R.string.ui_google_sign_in_failed) + e.getStatusCode() + ")", Toast.LENGTH_SHORT).show();
             }
         }
     }
@@ -180,7 +180,7 @@ public class LoginActivity extends AppCompatActivity {
             @Override
             public void onSuccess(StoreUser user) {
                 setLoading(false);
-                Toast.makeText(LoginActivity.this, "Welcome " + user.getUsername() + "!", Toast.LENGTH_SHORT).show();
+                Toast.makeText(LoginActivity.this, getString(R.string.ui_welcome_user, user.getUsername()), Toast.LENGTH_SHORT).show();
                 ProfileActivity.start(LoginActivity.this);
                 finish();
             }
@@ -188,7 +188,7 @@ public class LoginActivity extends AppCompatActivity {
             @Override
             public void onError(String error) {
                 setLoading(false);
-                Toast.makeText(LoginActivity.this, "Sign-in error: " + error, Toast.LENGTH_SHORT).show();
+                Toast.makeText(LoginActivity.this, getString(R.string.ui_sign_in_error) + error, Toast.LENGTH_SHORT).show();
             }
         });
     }

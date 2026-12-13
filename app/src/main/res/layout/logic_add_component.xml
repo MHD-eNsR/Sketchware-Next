@@ -31,7 +31,7 @@
         app:boxCornerRadiusTopStart="12dp"
         app:startIconDrawable="@drawable/ic_mtrl_search"
         app:boxStrokeWidth="1dp"
-        android:hint="Search components">
+        android:hint="@string/ui_search_components">
 
         <com.google.android.material.textfield.TextInputEditText
             android:id="@+id/search_edit_text"
@@ -75,7 +75,7 @@
             android:layout_height="match_parent"
             android:gravity="center"
             android:padding="32dp"
-            android:text="No component matches"
+            android:text="@string/ui_no_component_matches"
             android:visibility="gone" />
 
     </FrameLayout>

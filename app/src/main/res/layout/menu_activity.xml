@@ -145,7 +145,7 @@
                     android:paddingLeft="8dp"
                     android:paddingTop="8dp"
                     android:paddingRight="8dp"
-                    android:text="New menu: "
+                    android:text="@string/ui_new_menu"
                     android:textColor="#ff616161"
                     android:textSize="16sp" />
 
@@ -209,7 +209,7 @@
                             android:background="#ff008dcd"
                             android:gravity="center"
                             android:padding="8dp"
-                            android:text="cancel"
+                            android:text="@string/common_word_cancel"
                             android:textAppearance="@style/TextAppearance.MaterialComponents.Button"
                             android:textColor="#ffffffff"
                             android:textSize="11sp" />
@@ -223,7 +223,7 @@
                             android:background="#ff008dcd"
                             android:gravity="center"
                             android:padding="8dp"
-                            android:text="save"
+                            android:text="@string/common_word_save"
                             android:textAppearance="@style/TextAppearance.MaterialComponents.Button"
                             android:textColor="#ffffffff"
                             android:textSize="11sp" />
@@ -278,7 +278,7 @@
                         android:layout_weight="1"
                         android:background="#fffafafa"
                         android:gravity="center|left"
-                        android:hint="Value"
+                        android:hint="@string/ui_value"
                         android:padding="8dp"
                         android:singleLine="true"
                         android:textColor="#ff000000"

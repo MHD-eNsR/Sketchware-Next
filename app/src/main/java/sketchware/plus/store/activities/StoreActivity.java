@@ -113,7 +113,7 @@ public class StoreActivity extends AppCompatActivity {
         if (isLoggedIn()) {
             UploadActivity.start(this);
         } else {
-            Toast.makeText(this, "Please log in or sign up to upload packs", Toast.LENGTH_SHORT).show();
+            Toast.makeText(this, getString(R.string.ui_please_log_in_or_sign_up_to_upload_packs), Toast.LENGTH_SHORT).show();
             LoginActivity.start(this);
         }
     }

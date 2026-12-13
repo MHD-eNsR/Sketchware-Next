@@ -95,7 +95,7 @@ public class CollectErrorActivity extends BaseAppCompatActivity {
     private void sendCrashReport(String error) {
         final String hash = hashStackTrace(error);
         if (isAlreadySent(hash)) {
-            Toast.makeText(this, "Already reported", Toast.LENGTH_SHORT).show();
+            Toast.makeText(this, getString(R.string.ui_already_reported), Toast.LENGTH_SHORT).show();
             finish();
             return;
         }
@@ -123,15 +123,15 @@ public class CollectErrorActivity extends BaseAppCompatActivity {
                 runOnUiThread(() -> {
                     if (response.isSuccessful()) {
                         markSent(hash);
-                        Toast.makeText(CollectErrorActivity.this, "Crash report sent successfully", Toast.LENGTH_SHORT).show();
+                        Toast.makeText(CollectErrorActivity.this, getString(R.string.ui_crash_report_sent_successfully), Toast.LENGTH_SHORT).show();
                     } else {
-                        Toast.makeText(CollectErrorActivity.this, "Failed to send crash report", Toast.LENGTH_SHORT).show();
+                        Toast.makeText(CollectErrorActivity.this, getString(R.string.ui_failed_to_send_crash_report), Toast.LENGTH_SHORT).show();
                     }
                     finish();
                 });
             } catch (IOException e) {
                 runOnUiThread(() -> {
-                    Toast.makeText(CollectErrorActivity.this, "Error sending cloud crash report: " + e.getMessage(), Toast.LENGTH_SHORT).show();
+                    Toast.makeText(CollectErrorActivity.this, getString(R.string.ui_error_sending_cloud_crash_report) + e.getMessage(), Toast.LENGTH_SHORT).show();
                     finish();
                 });
             }

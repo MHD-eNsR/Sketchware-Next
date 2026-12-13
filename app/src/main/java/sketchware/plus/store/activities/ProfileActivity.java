@@ -123,7 +123,7 @@ public class ProfileActivity extends AppCompatActivity {
             @Override
             public void onSuccess(StoreUser user) {
                 if (user == null) {
-                    Toast.makeText(ProfileActivity.this, "Please log in to view profile", Toast.LENGTH_SHORT).show();
+                    Toast.makeText(ProfileActivity.this, getString(R.string.ui_please_log_in_to_view_profile), Toast.LENGTH_SHORT).show();
                     LoginActivity.start(ProfileActivity.this);
                     finish();
                     return;
@@ -165,14 +165,14 @@ public class ProfileActivity extends AppCompatActivity {
                     AuthApi.signOut(this, new ApiCallback<Void>() {
                         @Override
                         public void onSuccess(Void result) {
-                            Toast.makeText(ProfileActivity.this, "Logged out successfully", Toast.LENGTH_SHORT).show();
+                            Toast.makeText(ProfileActivity.this, getString(R.string.ui_logged_out_successfully), Toast.LENGTH_SHORT).show();
                             finish();
                         }
 
                         @Override
                         public void onError(StoreError error) {
                             SessionManager.getInstance(ProfileActivity.this).clearSession();
-                            Toast.makeText(ProfileActivity.this, "Logged out", Toast.LENGTH_SHORT).show();
+                            Toast.makeText(ProfileActivity.this, getString(R.string.ui_logged_out), Toast.LENGTH_SHORT).show();
                             finish();
                         }
                     });
@@ -206,12 +206,12 @@ public class ProfileActivity extends AppCompatActivity {
                             @Override
                             public void onSuccess(Boolean result) {
                                 tvProfileUsername.setText(newUsername);
-                                Snackbar.make(rvMyUploads, "Username updated!", Snackbar.LENGTH_SHORT).show();
+                                Snackbar.make(rvMyUploads, getString(R.string.ui_username_updated), Snackbar.LENGTH_SHORT).show();
                             }
 
                             @Override
                             public void onError(String error) {
-                                Toast.makeText(ProfileActivity.this, "Failed to update username: " + error, Toast.LENGTH_SHORT).show();
+                                Toast.makeText(ProfileActivity.this, getString(R.string.ui_failed_to_update_username) + error, Toast.LENGTH_SHORT).show();
                             }
                         });
                     }
@@ -267,12 +267,12 @@ public class ProfileActivity extends AppCompatActivity {
                             @Override
                             public void onSuccess(Boolean result) {
                                 uploadsAdapter.notifyDataSetChanged();
-                                Snackbar.make(rvMyUploads, "Description updated! Pack is now pending review.", Snackbar.LENGTH_LONG).show();
+                                Snackbar.make(rvMyUploads, getString(R.string.ui_description_updated_pack_is_now_pending_review), Snackbar.LENGTH_LONG).show();
                             }
 
                             @Override
                             public void onError(String error) {
-                                Toast.makeText(ProfileActivity.this, "Failed to update: " + error, Toast.LENGTH_SHORT).show();
+                                Toast.makeText(ProfileActivity.this, getString(R.string.ui_failed_to_update) + error, Toast.LENGTH_SHORT).show();
                             }
                         });
                     }
@@ -290,12 +290,12 @@ public class ProfileActivity extends AppCompatActivity {
                         @Override
                         public void onSuccess(Boolean result) {
                             uploadsAdapter.removeItem(position);
-                            Snackbar.make(rvMyUploads, "Pack deleted", Snackbar.LENGTH_SHORT).show();
+                            Snackbar.make(rvMyUploads, getString(R.string.ui_pack_deleted), Snackbar.LENGTH_SHORT).show();
                         }
 
                         @Override
                         public void onError(String error) {
-                            Toast.makeText(ProfileActivity.this, "Failed to delete: " + error, Toast.LENGTH_SHORT).show();
+                            Toast.makeText(ProfileActivity.this, getString(R.string.ui_failed_to_delete) + error, Toast.LENGTH_SHORT).show();
                         }
                     });
                 })

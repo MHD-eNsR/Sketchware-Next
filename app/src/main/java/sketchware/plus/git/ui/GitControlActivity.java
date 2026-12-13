@@ -111,7 +111,7 @@ public class GitControlActivity extends AppCompatActivity {
         }
 
         if (TextUtils.isEmpty(scId)) {
-            Toast.makeText(this, "Error: Invalid project ID", Toast.LENGTH_SHORT).show();
+            Toast.makeText(this, getString(R.string.ui_error_invalid_project_id), Toast.LENGTH_SHORT).show();
             finish();
             return;
         }
@@ -413,7 +413,7 @@ public class GitControlActivity extends AppCompatActivity {
         btnRollbackSelected.setOnClickListener(v -> doRollbackSelected());
         btnReset.setOnClickListener(v -> doResetHard());
         btnRefresh.setOnClickListener(v -> {
-            Toast.makeText(GitControlActivity.this, "Refreshing Git workspace...", Toast.LENGTH_SHORT).show();
+            Toast.makeText(GitControlActivity.this, getString(R.string.ui_refreshing_git_workspace), Toast.LENGTH_SHORT).show();
             triggerPreCommitSyncAndLoadStatus();
         });
         btnBranches.setOnClickListener(v -> GitBranchDialog.show(GitControlActivity.this, scId, branch -> loadGitRepoState()));
@@ -426,7 +426,7 @@ public class GitControlActivity extends AppCompatActivity {
 
     @Override
     public boolean onCreateOptionsMenu(android.view.Menu menu) {
-        android.view.MenuItem refreshItem = menu.add(android.view.Menu.NONE, 1001, android.view.Menu.NONE, "Refresh");
+        android.view.MenuItem refreshItem = menu.add(android.view.Menu.NONE, 1001, android.view.Menu.NONE, getString(R.string.ui_refresh));
         refreshItem.setIcon(R.drawable.ic_mtrl_refresh);
         refreshItem.setShowAsAction(android.view.MenuItem.SHOW_AS_ACTION_ALWAYS);
         return true;
@@ -435,7 +435,7 @@ public class GitControlActivity extends AppCompatActivity {
     @Override
     public boolean onOptionsItemSelected(@NonNull android.view.MenuItem item) {
         if (item.getItemId() == 1001) {
-            Toast.makeText(this, "Refreshing Git workspace...", Toast.LENGTH_SHORT).show();
+            Toast.makeText(this, getString(R.string.ui_refreshing_git_workspace), Toast.LENGTH_SHORT).show();
             triggerPreCommitSyncAndLoadStatus();
             return true;
         }
@@ -524,7 +524,7 @@ public class GitControlActivity extends AppCompatActivity {
                     }
                 });
             } catch (Exception e) {
-                mainHandler.post(() -> Toast.makeText(GitControlActivity.this, "Error reading status: " + e.getMessage(), Toast.LENGTH_SHORT).show());
+                mainHandler.post(() -> Toast.makeText(GitControlActivity.this, getString(R.string.ui_error_reading_status) + e.getMessage(), Toast.LENGTH_SHORT).show());
             }
         });
     }
@@ -550,7 +550,7 @@ public class GitControlActivity extends AppCompatActivity {
             @Override
             public void onSuccess(String remoteUrl) {
                 saveRemoteUrl(remoteUrl);
-                Toast.makeText(GitControlActivity.this, "Git repository initialized!", Toast.LENGTH_SHORT).show();
+                Toast.makeText(GitControlActivity.this, getString(R.string.ui_git_repository_initialized), Toast.LENGTH_SHORT).show();
                 triggerPreCommitSyncAndLoadStatus();
             }
 
@@ -574,7 +574,7 @@ public class GitControlActivity extends AppCompatActivity {
 
         String remoteUrl = getSavedRemoteUrl();
         if (TextUtils.isEmpty(remoteUrl)) {
-            Toast.makeText(GitControlActivity.this, "No remote URL set. Please tap 'Enable / Initialize Git' to set a GitHub remote.", Toast.LENGTH_LONG).show();
+            Toast.makeText(GitControlActivity.this, getString(R.string.ui_no_remote_url_set_please_tap_enable_initialize_g), Toast.LENGTH_LONG).show();
             return;
         }
 
@@ -586,13 +586,13 @@ public class GitControlActivity extends AppCompatActivity {
         }
 
         if (selectedPaths.isEmpty()) {
-            Toast.makeText(GitControlActivity.this, "Please select at least one file to commit.", Toast.LENGTH_SHORT).show();
+            Toast.makeText(GitControlActivity.this, getString(R.string.ui_please_select_at_least_one_file_to_commit), Toast.LENGTH_SHORT).show();
             return;
         }
 
         String message = etCommitMessage.getText().toString().trim();
         if (TextUtils.isEmpty(message)) {
-            Toast.makeText(GitControlActivity.this, "Please enter a commit message", Toast.LENGTH_SHORT).show();
+            Toast.makeText(GitControlActivity.this, getString(R.string.ui_please_enter_a_commit_message), Toast.LENGTH_SHORT).show();
             return;
         }
 
@@ -611,7 +611,7 @@ public class GitControlActivity extends AppCompatActivity {
                     mainHandler.post(() -> {
                         setLoading(false, null);
                         etCommitMessage.setText("");
-                        Toast.makeText(GitControlActivity.this, "Successfully Committed & Pushed! (" + (commitHash != null && commitHash.length() >= 7 ? commitHash.substring(0, 7) : commitHash) + ")", Toast.LENGTH_LONG).show();
+                        Toast.makeText(GitControlActivity.this, getString(R.string.ui_successfully_committed_pushed) + (commitHash != null && commitHash.length() >= 7 ? commitHash.substring(0, 7) : commitHash) + ")", Toast.LENGTH_LONG).show();
                         loadGitRepoState();
                     });
                 } catch (Exception pushEx) {
@@ -629,7 +629,7 @@ public class GitControlActivity extends AppCompatActivity {
             } catch (Exception e) {
                 mainHandler.post(() -> {
                     setLoading(false, null);
-                    Toast.makeText(GitControlActivity.this, "Commit error: " + e.getMessage(), Toast.LENGTH_LONG).show();
+                    Toast.makeText(GitControlActivity.this, getString(R.string.ui_commit_error) + e.getMessage(), Toast.LENGTH_LONG).show();
                 });
             }
         });
@@ -648,7 +648,7 @@ public class GitControlActivity extends AppCompatActivity {
 
         String remoteUrl = getSavedRemoteUrl();
         if (TextUtils.isEmpty(remoteUrl)) {
-            Toast.makeText(GitControlActivity.this, "No remote URL set.", Toast.LENGTH_SHORT).show();
+            Toast.makeText(GitControlActivity.this, getString(R.string.ui_no_remote_url_set), Toast.LENGTH_SHORT).show();
             return;
         }
 
@@ -661,13 +661,13 @@ public class GitControlActivity extends AppCompatActivity {
                 JGitEngine.push(repoDir, remoteUrl, token, "main", monitor);
                 mainHandler.post(() -> {
                     setLoading(false, null);
-                    Toast.makeText(GitControlActivity.this, "Unpushed commits successfully pushed!", Toast.LENGTH_LONG).show();
+                    Toast.makeText(GitControlActivity.this, getString(R.string.ui_unpushed_commits_successfully_pushed), Toast.LENGTH_LONG).show();
                     loadGitRepoState();
                 });
             } catch (Exception e) {
                 mainHandler.post(() -> {
                     setLoading(false, null);
-                    Toast.makeText(GitControlActivity.this, "Push error: " + e.getMessage(), Toast.LENGTH_LONG).show();
+                    Toast.makeText(GitControlActivity.this, getString(R.string.ui_push_error) + e.getMessage(), Toast.LENGTH_LONG).show();
                 });
             }
         });
@@ -686,7 +686,7 @@ public class GitControlActivity extends AppCompatActivity {
 
         String remoteUrl = getSavedRemoteUrl();
         if (TextUtils.isEmpty(remoteUrl)) {
-            Toast.makeText(GitControlActivity.this, "Remote URL missing. Please configure remote repository.", Toast.LENGTH_SHORT).show();
+            Toast.makeText(GitControlActivity.this, getString(R.string.ui_remote_url_missing_please_configure_remote_repos), Toast.LENGTH_SHORT).show();
             return;
         }
 
@@ -702,13 +702,13 @@ public class GitControlActivity extends AppCompatActivity {
 
                 mainHandler.post(() -> {
                     setLoading(false, null);
-                    Toast.makeText(GitControlActivity.this, "Project updated successfully from remote!", Toast.LENGTH_LONG).show();
+                    Toast.makeText(GitControlActivity.this, getString(R.string.ui_project_updated_successfully_from_remote), Toast.LENGTH_LONG).show();
                     loadGitRepoState();
                 });
             } catch (Exception e) {
                 mainHandler.post(() -> {
                     setLoading(false, null);
-                    Toast.makeText(GitControlActivity.this, "Update Project error: " + e.getMessage(), Toast.LENGTH_LONG).show();
+                    Toast.makeText(GitControlActivity.this, getString(R.string.ui_update_project_error) + e.getMessage(), Toast.LENGTH_LONG).show();
                 });
             }
         });
@@ -727,7 +727,7 @@ public class GitControlActivity extends AppCompatActivity {
 
         String remoteUrl = getSavedRemoteUrl();
         if (TextUtils.isEmpty(remoteUrl)) {
-            Toast.makeText(GitControlActivity.this, "Remote URL missing. Please configure remote repository.", Toast.LENGTH_SHORT).show();
+            Toast.makeText(GitControlActivity.this, getString(R.string.ui_remote_url_missing_please_configure_remote_repos), Toast.LENGTH_SHORT).show();
             return;
         }
 
@@ -742,13 +742,13 @@ public class GitControlActivity extends AppCompatActivity {
 
                 mainHandler.post(() -> {
                     setLoading(false, null);
-                    Toast.makeText(GitControlActivity.this, "Successfully pulled and updated project!", Toast.LENGTH_LONG).show();
+                    Toast.makeText(GitControlActivity.this, getString(R.string.ui_successfully_pulled_and_updated_project), Toast.LENGTH_LONG).show();
                     loadGitRepoState();
                 });
             } catch (Exception e) {
                 mainHandler.post(() -> {
                     setLoading(false, null);
-                    Toast.makeText(GitControlActivity.this, "Pull error: " + e.getMessage(), Toast.LENGTH_LONG).show();
+                    Toast.makeText(GitControlActivity.this, getString(R.string.ui_pull_error) + e.getMessage(), Toast.LENGTH_LONG).show();
                 });
             }
         });
@@ -759,7 +759,7 @@ public class GitControlActivity extends AppCompatActivity {
         String token = GitHubApiClient.getStoredToken(GitControlActivity.this);
 
         if (TextUtils.isEmpty(remoteUrl)) {
-            Toast.makeText(GitControlActivity.this, "Remote URL missing. Please configure remote repository.", Toast.LENGTH_LONG).show();
+            Toast.makeText(GitControlActivity.this, getString(R.string.ui_remote_url_missing_please_configure_remote_repos), Toast.LENGTH_LONG).show();
             return;
         }
 
@@ -770,13 +770,13 @@ public class GitControlActivity extends AppCompatActivity {
                 JGitEngine.fetch(repoDir, remoteUrl, token, monitor);
                 mainHandler.post(() -> {
                     setLoading(false, null);
-                    Toast.makeText(GitControlActivity.this, "Fetch completed successfully!", Toast.LENGTH_SHORT).show();
+                    Toast.makeText(GitControlActivity.this, getString(R.string.ui_fetch_completed_successfully), Toast.LENGTH_SHORT).show();
                     loadGitRepoState();
                 });
             } catch (Exception e) {
                 mainHandler.post(() -> {
                     setLoading(false, null);
-                    Toast.makeText(GitControlActivity.this, "Fetch error: " + e.getMessage(), Toast.LENGTH_LONG).show();
+                    Toast.makeText(GitControlActivity.this, getString(R.string.ui_fetch_error) + e.getMessage(), Toast.LENGTH_LONG).show();
                 });
             }
         });
@@ -801,7 +801,7 @@ public class GitControlActivity extends AppCompatActivity {
         }
 
         if (selectedPaths.isEmpty()) {
-            Toast.makeText(GitControlActivity.this, "No files selected for rollback.", Toast.LENGTH_SHORT).show();
+            Toast.makeText(GitControlActivity.this, getString(R.string.ui_no_files_selected_for_rollback), Toast.LENGTH_SHORT).show();
             return;
         }
 
@@ -846,7 +846,7 @@ public class GitControlActivity extends AppCompatActivity {
 
                             mainHandler.post(() -> {
                                 if (progressDialog.isShowing()) progressDialog.dismiss();
-                                Toast.makeText(GitControlActivity.this, "Selected files rolled back successfully!", Toast.LENGTH_SHORT).show();
+                                Toast.makeText(GitControlActivity.this, getString(R.string.ui_selected_files_rolled_back_successfully), Toast.LENGTH_SHORT).show();
                                 loadGitRepoState();
                             });
                         } catch (Exception e) {
@@ -903,7 +903,7 @@ public class GitControlActivity extends AppCompatActivity {
 
                             mainHandler.post(() -> {
                                 if (progressDialog.isShowing()) progressDialog.dismiss();
-                                Toast.makeText(GitControlActivity.this, "Working directory reset successfully!", Toast.LENGTH_SHORT).show();
+                                Toast.makeText(GitControlActivity.this, getString(R.string.ui_working_directory_reset_successfully), Toast.LENGTH_SHORT).show();
                                 loadGitRepoState();
                             });
                         } catch (Exception e) {

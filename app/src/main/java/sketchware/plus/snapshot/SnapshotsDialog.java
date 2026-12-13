@@ -129,7 +129,7 @@ public class SnapshotsDialog {
         manager.createManualSnapshot(scId, "Manual Snapshot", new SnapshotManager.SnapshotCallback() {
             @Override
             public void onSuccess() {
-                Toast.makeText(context, "Snapshot created successfully", Toast.LENGTH_SHORT).show();
+                Toast.makeText(context, Helper.getResString(R.string.ui_snapshot_created_successfully), Toast.LENGTH_SHORT).show();
                 loadSnapshots();
                 updateStorageSize();
             }
@@ -151,7 +151,7 @@ public class SnapshotsDialog {
                     manager.clearSnapshots(scId, new SnapshotManager.SnapshotCallback() {
                         @Override
                         public void onSuccess() {
-                            Toast.makeText(context, "All snapshots cleared", Toast.LENGTH_SHORT).show();
+                            Toast.makeText(context, Helper.getResString(R.string.ui_all_snapshots_cleared), Toast.LENGTH_SHORT).show();
                             loadSnapshots();
                             updateStorageSize();
                         }
@@ -182,7 +182,7 @@ public class SnapshotsDialog {
             @Override
             public void onSuccess() {
                 progressLoading.setVisibility(View.GONE);
-                Toast.makeText(context, "Project restored successfully!", Toast.LENGTH_LONG).show();
+                Toast.makeText(context, Helper.getResString(R.string.ui_project_restored_successfully), Toast.LENGTH_LONG).show();
                 if (context instanceof Activity) {
                     Activity act = (Activity) context;
                     if (act.getClass().getSimpleName().contains("DesignActivity")) {
@@ -210,7 +210,7 @@ public class SnapshotsDialog {
         manager.deleteSnapshot(scId, entry.getId(), new SnapshotManager.SnapshotCallback() {
             @Override
             public void onSuccess() {
-                Toast.makeText(context, "Snapshot deleted", Toast.LENGTH_SHORT).show();
+                Toast.makeText(context, Helper.getResString(R.string.ui_snapshot_deleted), Toast.LENGTH_SHORT).show();
                 loadSnapshots();
                 updateStorageSize();
             }
@@ -218,7 +218,7 @@ public class SnapshotsDialog {
             @Override
             public void onError(String message) {
                 progressLoading.setVisibility(View.GONE);
-                Toast.makeText(context, "Failed to delete snapshot", Toast.LENGTH_SHORT).show();
+                Toast.makeText(context, Helper.getResString(R.string.ui_failed_to_delete_snapshot), Toast.LENGTH_SHORT).show();
             }
         });
     }

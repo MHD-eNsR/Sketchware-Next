@@ -27,7 +27,7 @@
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginBottom="4dp"
-                android:text="Font preview"
+                android:text="@string/ui_font_preview"
                 android:textColor="#ff7d7d7d"
                 android:textSize="14sp" />
 
@@ -35,7 +35,7 @@
                 android:id="@+id/font_preview_txt"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:text="This is how your font looks like."
+                android:text="@string/ui_this_is_how_your_font_looks_like"
                 android:textSize="18sp" />
         </LinearLayout>
     </com.google.android.material.card.MaterialCardView>
@@ -59,7 +59,7 @@
                 android:id="@+id/ed_input"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:hint="Font name"
+                android:hint="@string/ui_font_name"
                 android:imeOptions="actionDone"
                 android:inputType="text"
                 android:digits="abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ1234567890_"

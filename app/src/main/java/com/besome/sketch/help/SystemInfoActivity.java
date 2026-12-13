@@ -265,7 +265,7 @@ public class SystemInfoActivity extends BaseAppCompatActivity {
                 if (sketchwareDir.exists()) {
                     // 1. Clean .sketchware/temp/
                     runOnUiThread(() -> {
-                        if (sketchwareStats != null) sketchwareStats.setText(".sketchware Folder: Cleaning temporary files (temp/)...");
+                        if (sketchwareStats != null) sketchwareStats.setText(getString(R.string.ui_sketchware_folder_cleaning_temporary_files_temp_2));
                     });
                     File tempDir = new File(sketchwareDir, "temp");
                     deleteRecursive(tempDir);
@@ -286,7 +286,7 @@ public class SystemInfoActivity extends BaseAppCompatActivity {
                                 if (proj.isDirectory()) {
                                     final String projName = proj.getName();
                                     runOnUiThread(() -> {
-                                        if (sketchwareStats != null) sketchwareStats.setText(".sketchware Folder: Cleaning build cache for project #" + projName + "...");
+                                        if (sketchwareStats != null) sketchwareStats.setText(getString(R.string.ui_sketchware_folder_cleaning_build_cache_for_proje) + projName + "...");
                                     });
                                     File binDir = new File(proj, "bin");
                                     deleteRecursive(binDir);
@@ -302,7 +302,7 @@ public class SystemInfoActivity extends BaseAppCompatActivity {
             }
 
             runOnUiThread(() -> {
-                Toast.makeText(this, "Sketchware cache cleared successfully!", Toast.LENGTH_SHORT).show();
+                Toast.makeText(this, getString(R.string.ui_sketchware_cache_cleared_successfully), Toast.LENGTH_SHORT).show();
                 loadStorageInfo(); // Recalculate and update UI automatically
             });
         }).start();

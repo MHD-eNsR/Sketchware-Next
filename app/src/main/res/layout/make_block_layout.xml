@@ -47,7 +47,7 @@
                 android:layout_marginTop="8dp"
                 android:layout_marginRight="8dp"
                 android:padding="4dp"
-                android:text="use (moreblockName[type|typeName] or\nmoreblockName[type|typeName|typeCode]) for custom moreblock type(S)"
+                android:text="@string/ui_use_moreblockname_type_typename_or_nmoreblocknam"
                 android:textSize="12sp"
                 android:textStyle="bold" />
 
@@ -78,7 +78,7 @@
                     android:id="@+id/ed_name"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:hint="Block name"
+                    android:hint="@string/ui_block_name"
                     android:imeOptions="actionNext"
                     android:inputType="text"
                     android:lines="1" />
@@ -91,7 +91,7 @@
                 android:layout_marginLeft="8dp"
                 android:layout_marginTop="8dp"
                 android:layout_marginRight="8dp"
-                android:text="Select Moreblock type"
+                android:text="@string/ui_select_moreblock_type"
                 android:textColor="?attr/colorPrimary"
                 android:textSize="14sp"
                 android:textStyle="bold" />
@@ -201,7 +201,7 @@
                 android:layout_marginLeft="8dp"
                 android:layout_marginTop="8dp"
                 android:layout_marginRight="8dp"
-                android:text="Add Variable"
+                android:text="@string/ui_add_variable"
                 android:textColor="?attr/colorPrimary"
                 android:textSize="14sp"
                 android:textStyle="bold" />
@@ -273,7 +273,7 @@
                 android:layout_marginLeft="8dp"
                 android:layout_marginTop="8dp"
                 android:layout_marginRight="8dp"
-                android:text="Label text"
+                android:text="@string/ui_label_text"
                 android:textColor="?attr/colorPrimary"
                 android:textSize="12sp"
                 android:textStyle="bold" />
@@ -320,7 +320,7 @@
                 android:layout_marginLeft="8dp"
                 android:layout_marginTop="8dp"
                 android:layout_marginRight="8dp"
-                android:text="Custom Parameter"
+                android:text="@string/ui_custom_parameter"
                 android:textColor="?attr/colorPrimary"
                 android:textSize="14sp"
                 android:textStyle="bold" />
@@ -338,7 +338,7 @@
                     android:id="@+id/ti_parameter"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:hint="Parameter"
+                    android:hint="@string/ui_parameter"
                     app:placeholderText="m.name (without % sign)"
                     app:counterEnabled="true"
                     app:counterMaxLength="100"

@@ -123,7 +123,7 @@ public class ManageSecurityGuardFragment extends BottomSheetDialogFragment {
             ApkSignatures apkSignatures = new ApkSignatures(requireContext(), apkPath);
             apkSignatures.showSignaturesDialog();
         } else {
-            Toast.makeText(getContext(), "Please build the project once first to view signatures!", Toast.LENGTH_LONG).show();
+            Toast.makeText(getContext(), getString(R.string.ui_please_build_the_project_once_first_to_view_sign), Toast.LENGTH_LONG).show();
         }
     }
 }

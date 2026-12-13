@@ -498,7 +498,7 @@ public class DesignActivity extends BaseAppCompatActivity implements View.OnClic
             currentSnackbar.dismiss();
         }
         new CompileErrorSaver(sc_id).writeLogsToFile(error);
-        currentSnackbar = Snackbar.make(coordinatorLayout, "Show compile log", Snackbar.LENGTH_INDEFINITE);
+        currentSnackbar = Snackbar.make(coordinatorLayout, getString(R.string.ui_show_compile_log), Snackbar.LENGTH_INDEFINITE);
         currentSnackbar.setAction(Helper.getResString(R.string.common_word_show), v -> {
             if (!mB.a()) {
                 currentSnackbar.dismiss();
@@ -554,7 +554,7 @@ public class DesignActivity extends BaseAppCompatActivity implements View.OnClic
         if (currentSnackbar != null) {
             currentSnackbar.dismiss();
         }
-        currentSnackbar = Snackbar.make(coordinatorLayout, "App built successfully", Snackbar.LENGTH_INDEFINITE);
+        currentSnackbar = Snackbar.make(coordinatorLayout, getString(R.string.ui_app_built_successfully), Snackbar.LENGTH_INDEFINITE);
         currentSnackbar.setAction("OPEN", v -> {
             currentSnackbar.dismiss();
             Intent launcher = getPackageManager().getLaunchIntentForPackage(q.packageName);

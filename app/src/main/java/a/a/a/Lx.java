@@ -1,5 +1,6 @@
 package a.a.a;
 
+import sketchware.next.R;
 import sketchware.plus.util.library.SupabaseLibraryHandler;
 import android.text.TextUtils;
 
@@ -2911,7 +2912,7 @@ public class Lx {
                             _intent.putExtra("return-data", false);
                             _activity.startActivityForResult(_intent, _requestCode);
                         } catch (ActivityNotFoundException _e) {
-                            Toast.makeText(_activity, "Your device doesn't support the crop action!", Toast.LENGTH_SHORT).show();
+                            Toast.makeText(_activity, Helper.getResString(R.string.ui_your_device_doesn_t_support_the_crop_action), Toast.LENGTH_SHORT).show();
                         }
                     }
                 

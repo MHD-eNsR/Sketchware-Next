@@ -157,7 +157,7 @@ public class GitHubAuthActivity extends AppCompatActivity {
         btnClear.setOnClickListener(v -> {
             GitHubApiClient.clearCredentials(this);
             loadCurrentStatus();
-            Toast.makeText(this, "Signed out of GitHub", Toast.LENGTH_SHORT).show();
+            Toast.makeText(this, getString(R.string.ui_signed_out_of_github), Toast.LENGTH_SHORT).show();
         });
     }
 
@@ -176,7 +176,7 @@ public class GitHubAuthActivity extends AppCompatActivity {
                     String clipText = item.getText().toString().trim();
                     if ((clipText.startsWith("ghp_") || clipText.startsWith("github_pat_")) && etToken.getText().toString().isEmpty()) {
                         etToken.setText(clipText);
-                        Toast.makeText(this, "Detected GitHub Token on clipboard! Auto-pasted.", Toast.LENGTH_SHORT).show();
+                        Toast.makeText(this, getString(R.string.ui_detected_github_token_on_clipboard_auto_pasted), Toast.LENGTH_SHORT).show();
                     }
                 }
             }
@@ -219,7 +219,7 @@ public class GitHubAuthActivity extends AppCompatActivity {
         String email = etEmail.getText().toString().trim();
 
         if (token.isEmpty()) {
-            Toast.makeText(this, "Please enter a valid GitHub token", Toast.LENGTH_SHORT).show();
+            Toast.makeText(this, getString(R.string.ui_please_enter_a_valid_github_token), Toast.LENGTH_SHORT).show();
             return;
         }
 
@@ -238,7 +238,7 @@ public class GitHubAuthActivity extends AppCompatActivity {
 
                     GitHubApiClient.saveCredentials(GitHubAuthActivity.this, token, finalUsername, finalEmail);
                     loadCurrentStatus();
-                    Toast.makeText(GitHubAuthActivity.this, "Successfully verified as " + user.login, Toast.LENGTH_SHORT).show();
+                    Toast.makeText(GitHubAuthActivity.this, getString(R.string.ui_successfully_verified_as) + user.login, Toast.LENGTH_SHORT).show();
                 });
             }
 

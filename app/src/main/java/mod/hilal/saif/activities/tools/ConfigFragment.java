@@ -124,7 +124,7 @@ public class ConfigFragment extends qA {
                 Shell.getShell(shell -> {
                     if (!shell.isRoot()) {
                         if (snackbarView != null) {
-                            Snackbar.make(snackbarView, "Couldn't acquire root access", BaseTransientBottomBar.LENGTH_SHORT).show();
+                            Snackbar.make(snackbarView, Helper.getResString(R.string.ui_couldn_t_acquire_root_access), BaseTransientBottomBar.LENGTH_SHORT).show();
                         }
                         binding.switchRootAutoInstall.setChecked(false);
                     }
@@ -160,7 +160,7 @@ public class ConfigFragment extends qA {
                                         Uri.parse("package:" + requireContext().getPackageName()));
                                 startActivity(intent);
                             } catch (Exception e) {
-                                Toast.makeText(requireContext(), "Unable to open overlay permission settings", Toast.LENGTH_SHORT).show();
+                                Toast.makeText(requireContext(), Helper.getResString(R.string.ui_unable_to_open_overlay_permission_settings), Toast.LENGTH_SHORT).show();
                             }
                         })
                         .setNegativeButton(android.R.string.cancel, (dialog, which) -> {
@@ -249,7 +249,7 @@ public class ConfigFragment extends qA {
                     ConfigActivity.DataStore.getInstance().putString(ConfigActivity.SETTING_BACKUP_FILENAME, null);
                     updateBackupFilenameSummary();
                     if (snackbarView != null) {
-                        Snackbar.make(snackbarView, "Reset to default complete.", BaseTransientBottomBar.LENGTH_SHORT).show();
+                        Snackbar.make(snackbarView, Helper.getResString(R.string.ui_reset_to_default_complete), BaseTransientBottomBar.LENGTH_SHORT).show();
                     }
                 })
                 .create();

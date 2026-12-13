@@ -83,7 +83,7 @@
                         android:layout_height="wrap_content"
                         android:layout_marginTop="8dp"
                         android:alpha="0.7"
-                        android:text="Encrypts all text strings in your code during build. Makes it difficult to find API keys or private URLs." />
+                        android:text="@string/ui_encrypts_all_text_strings_in_your_code_during_bu" />
                 </LinearLayout>
             </com.google.android.material.card.MaterialCardView>
 
@@ -139,7 +139,7 @@
                             android:layout_height="wrap_content"
                             android:layout_marginTop="8dp"
                             android:alpha="0.7"
-                            android:text="Ensures the app only runs if the SHA-256 hash matches your original signing key." />
+                            android:text="@string/ui_ensures_the_app_only_runs_if_the_sha_256_hash_ma" />
 
                     <LinearLayout
                         android:id="@+id/layout_testkey_warning"
@@ -162,7 +162,7 @@
                             android:layout_width="match_parent"
                             android:layout_height="wrap_content"
                             android:layout_marginStart="8dp"
-                            android:text="WARNING: Using default Testkey. Anti-Cloning is easily bypassed. Use a Custom Keystore for real security."
+                            android:text="@string/ui_warning_using_default_testkey_anti_cloning_is_ea"
                             android:textColor="?attr/colorOnErrorContainer" />
                     </LinearLayout>
 
