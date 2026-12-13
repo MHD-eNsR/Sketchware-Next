@@ -294,9 +294,28 @@ jobs:
           PY
           cat /tmp/changelog.json
           python3 .github/scripts/make_delta.py prev/app-release.apk "$ASSET_NAME" out "${PREV_VERSION:-0}" "$NEW_VERSION" "$VERSION_NAME" /tmp/changelog.json
+          # the patch is only worth publishing if it really rebuilds the new APK from the old one
+          for patch in out/patch-*.bin; do
+            if [ -e "$patch" ]; then
+              python3 .github/scripts/verify_patch.py "$patch" prev/app-release.apk "$ASSET_NAME"
+            fi
+          done
           gh release upload "$RELEASE_TAG" out/update.json --clobber
           for patch in out/patch-*.bin; do
             [ -e "$patch" ] && gh release upload "$RELEASE_TAG" "$patch" --clobber
+          done
+          # only the patch the manifest names is useful; older ones piled up as dead weight
+          KEEP="$(python3 -c "import json;print(json.load(open('out/update.json')).get('patch',{}).get('name',''))")"
+          echo "keeping patch asset: ${KEEP:-none}"
+          gh release view "$RELEASE_TAG" --json assets --jq '.assets[].name' | while read -r asset; do
+            case "$asset" in
+              patch-*.bin)
+                if [ "$asset" != "$KEEP" ]; then
+                  echo "removing stale patch asset $asset"
+                  gh release delete-asset "$RELEASE_TAG" "$asset" --yes || true
+                fi
+                ;;
+            esac
           done
           echo "Manifest: https://github.com/${{ github.repository }}/releases/latest/download/update.json"
 
