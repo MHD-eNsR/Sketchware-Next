@@ -1,5 +1,6 @@
 package sketchware.plus.activities.main.fragments.projects;
 
+import mod.hey.studios.util.Helper;
 import android.app.Activity;
 import android.content.Context;
 import android.content.Intent;
@@ -179,7 +180,7 @@ public class ProjectsFragment extends DA {
         if (activity == null || !isAdded()) return;
         ExtendedFloatingActionButton fab = activity.findViewById(R.id.create_new_project);
         if (fab != null) {
-            fab.setText("New project");
+            fab.setText(Helper.getResString(R.string.ui_new_project));
             fab.setIconResource(R.drawable.ic_mtrl_add);
             fab.setOnClickListener((v) -> {
                 v.performHapticFeedback(HapticFeedbackConstants.KEYBOARD_TAP);
@@ -358,7 +359,7 @@ public class ProjectsFragment extends DA {
         if (activity == null || !isAdded()) return;
 
         MaterialAlertDialogBuilder dialog = new MaterialAlertDialogBuilder(activity);
-        dialog.setTitle("Sort options");
+        dialog.setTitle(Helper.getResString(R.string.ui_sort_options));
 
         SortProjectDialogBinding dialogBinding = SortProjectDialogBinding.inflate(LayoutInflater.from(activity));
         RadioButton sortByName = dialogBinding.sortByName;
@@ -379,7 +380,7 @@ public class ProjectsFragment extends DA {
         }
 
         dialog.setView(dialogBinding.getRoot());
-        dialog.setPositiveButton("Save", (v, which) -> {
+        dialog.setPositiveButton(Helper.getResString(R.string.common_word_save),  (v, which) -> {
             int sortValue = 0;
             if (sortByName.isChecked()) {
                 sortValue |= ProjectComparator.SORT_BY_NAME;
@@ -397,7 +398,7 @@ public class ProjectsFragment extends DA {
             v.dismiss();
             refreshProjectsList();
         });
-        dialog.setNegativeButton("Cancel", null);
+        dialog.setNegativeButton(Helper.getResString(R.string.common_word_cancel),  null);
         dialog.show();
     }
 

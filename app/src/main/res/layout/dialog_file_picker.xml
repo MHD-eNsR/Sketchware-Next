@@ -15,7 +15,7 @@
         android:layout_height="wrap_content"
         android:paddingHorizontal="24dp"
         android:paddingBottom="12dp"
-        android:text="Select file"
+        android:text="@string/ui_select_file"
         android:textAppearance="?attr/textAppearanceHeadlineSmall"
         android:textColor="?attr/colorOnSurface" />
 
@@ -42,7 +42,7 @@
                 style="@style/Widget.Material3.Button.IconButton.Filled.Tonal"
                 android:layout_width="48dp"
                 android:layout_height="48dp"
-                android:contentDescription="Go up"
+                android:contentDescription="@string/ui_go_up"
                 app:icon="@drawable/ic_mtrl_arrow_up" />
 
             <TextView
@@ -62,7 +62,7 @@
                 android:layout_width="48dp"
                 android:layout_height="48dp"
                 android:layout_marginStart="8dp"
-                android:contentDescription="Sort files"
+                android:contentDescription="@string/ui_sort_files"
                 app:icon="@drawable/ic_mtrl_filter" />
         </LinearLayout>
     </com.google.android.material.card.MaterialCardView>
@@ -106,7 +106,7 @@
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="8dp"
-                android:text="This folder is empty"
+                android:text="@string/ui_this_folder_is_empty"
                 android:textAppearance="?attr/textAppearanceBodyLarge"
                 android:textColor="?attr/colorOnSurfaceVariant" />
         </LinearLayout>
@@ -129,7 +129,7 @@
             android:layout_width="0dp"
             android:layout_height="wrap_content"
             android:layout_weight="1"
-            android:text="Nothing selected"
+            android:text="@string/ui_nothing_selected"
             android:textAppearance="?attr/textAppearanceLabelLarge"
             android:textColor="?attr/colorOnSurfaceVariant" />
 
@@ -146,7 +146,7 @@
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:enabled="false"
-            android:text="Select" />
+            android:text="@string/common_word_select" />
     </LinearLayout>
 
 </LinearLayout>

@@ -66,7 +66,7 @@ public class BackupRestoreManager {
 
         MaterialAlertDialogBuilder dialog = new MaterialAlertDialogBuilder(act);
         dialog.setIcon(R.drawable.ic_backup);
-        dialog.setTitle("Backup Options");
+        dialog.setTitle(Helper.getResString(R.string.ui_backup_options));
 
         LinearLayout checkboxContainer = new LinearLayout(act);
         checkboxContainer.setOrientation(LinearLayout.VERTICAL);
@@ -98,7 +98,7 @@ public class BackupRestoreManager {
 
         CheckBox includeLocalLibraries = new CheckBox(act);
         includeLocalLibraries.setTag(localLibrariesTag);
-        includeLocalLibraries.setText("Include used Local libraries");
+        includeLocalLibraries.setText(Helper.getResString(R.string.ui_include_used_local_libraries));
         includeLocalLibraries.setLayoutParams(new LinearLayout.LayoutParams(
                 LinearLayout.LayoutParams.MATCH_PARENT,
                 LinearLayout.LayoutParams.WRAP_CONTENT));
@@ -107,7 +107,7 @@ public class BackupRestoreManager {
 
         CheckBox includeUsedCustomBlocks = new CheckBox(act);
         includeUsedCustomBlocks.setTag(customBlocksTag);
-        includeUsedCustomBlocks.setText("Include used Custom Blocks");
+        includeUsedCustomBlocks.setText(Helper.getResString(R.string.ui_include_used_custom_blocks));
         includeUsedCustomBlocks.setLayoutParams(new LinearLayout.LayoutParams(
                 LinearLayout.LayoutParams.MATCH_PARENT,
                 LinearLayout.LayoutParams.WRAP_CONTENT));
@@ -115,7 +115,7 @@ public class BackupRestoreManager {
         checkboxContainer.addView(includeUsedCustomBlocks);
 
         dialog.setView(checkboxContainer);
-        dialog.setPositiveButton("Back up", (v, which) -> {
+        dialog.setPositiveButton(Helper.getResString(R.string.ui_back_up),  (v, which) -> {
             v.dismiss();
             doBackup(sc_id, project_name);
         });
@@ -134,7 +134,7 @@ public class BackupRestoreManager {
         FilePickerOptions options = new FilePickerOptions();
         options.setMultipleSelection(false);
         options.setExtensions(new String[]{BackupFactory.EXTENSION});
-        options.setTitle("Select backup to restore (" + BackupFactory.EXTENSION + ")");
+        options.setTitle(Helper.getResString(R.string.ui_select_backup_to_restore) + BackupFactory.EXTENSION + ")");
 
         FilePickerCallback callback = new FilePickerCallback() {
             @Override
@@ -146,11 +146,11 @@ public class BackupRestoreManager {
                         boolean restoringMultipleBackups = files.size() > 1;
 
                         new MaterialAlertDialogBuilder(act)
-                                .setTitle("Warning")
+                                .setTitle(Helper.getResString(R.string.common_word_warning))
                                 .setMessage(getRestoreIntegratedLocalLibrariesMessage(restoringMultipleBackups, i, files.size(),
                                         FileUtil.getFileNameNoExtension(backupFilePath)))
-                                .setPositiveButton("Copy", (dialog, which) -> doRestore(backupFilePath, true))
-                                .setNegativeButton("Don't copy", (dialog, which) -> doRestore(backupFilePath, false))
+                                .setPositiveButton(Helper.getResString(R.string.common_word_copy),  (dialog, which) -> doRestore(backupFilePath, true))
+                                .setNegativeButton(Helper.getResString(R.string.ui_don_t_copy),  (dialog, which) -> doRestore(backupFilePath, false))
                                 .setNeutralButton(R.string.common_word_cancel, null)
                                 .show();
 
@@ -207,7 +207,7 @@ public class BackupRestoreManager {
         @Override
         protected void onPreExecute() {
             loadingDialogBinding = ProgressMsgBoxBinding.inflate(LayoutInflater.from(activityWeakReference.get()));
-            loadingDialogBinding.tvProgress.setText("Initializing backup...");
+            loadingDialogBinding.tvProgress.setText(Helper.getResString(R.string.ui_initializing_backup));
             if (loadingDialogBinding.tvPercent != null) {
                 loadingDialogBinding.tvPercent.setText("0%");
             }
@@ -222,7 +222,7 @@ public class BackupRestoreManager {
                 loadingDialogBinding.progressBar.setProgress(0);
             }
             dlg = new MaterialAlertDialogBuilder(activityWeakReference.get())
-                    .setTitle("Backing up Project")
+                    .setTitle(Helper.getResString(R.string.ui_backing_up_project))
                     .setCancelable(false)
                     .setView(loadingDialogBinding.getRoot())
                     .create();
@@ -268,9 +268,9 @@ public class BackupRestoreManager {
             }
 
             if (bm.getOutFile() != null) {
-                SketchwareUtil.toast("Successfully created backup to: " + bm.getOutFile().getAbsolutePath());
+                SketchwareUtil.toast(Helper.getResString(R.string.ui_successfully_created_backup_to) + bm.getOutFile().getAbsolutePath());
             } else {
-                SketchwareUtil.toastError("Error: " + bm.error, Toast.LENGTH_LONG);
+                SketchwareUtil.toastError(Helper.getResString(R.string.ui_error) + bm.error, Toast.LENGTH_LONG);
             }
         }
     }
@@ -381,16 +381,16 @@ public class BackupRestoreManager {
 
                 if (!forceRestore) {
                     new MaterialAlertDialogBuilder(activity)
-                            .setTitle("Restore Failed")
+                            .setTitle(Helper.getResString(R.string.ui_restore_failed))
                             .setMessage("Failed to restore project.\n\nReason: " + failureReason
                                     + "\n\nWould you like to force restore? Note: The restored project could be corrupted or missing data.")
-                            .setPositiveButton("Force restore", (dialog, which) ->
+                            .setPositiveButton(Helper.getResString(R.string.ui_force_restore),  (dialog, which) ->
                                     new RestoreAsyncTask(activityWeakReference, file, restoreLocalLibs, true, projectsFragment).execute(""))
                             .setNegativeButton(Helper.getResString(R.string.common_word_cancel), null)
                             .show();
                 } else {
                     new MaterialAlertDialogBuilder(activity)
-                            .setTitle("Force Restore Failed")
+                            .setTitle(Helper.getResString(R.string.ui_force_restore_failed))
                             .setMessage("Force restore failed as well.\n\nReason: " + failureReason)
                             .setPositiveButton(Helper.getResString(R.string.common_word_ok), null)
                             .show();
@@ -402,7 +402,7 @@ public class BackupRestoreManager {
                 if (forceRestore) {
                     if (bm.getError() != null && !bm.getError().isEmpty()) {
                         new MaterialAlertDialogBuilder(activity)
-                                .setTitle("Project Restored with Warnings")
+                                .setTitle(Helper.getResString(R.string.ui_project_restored_with_warnings))
                                 .setMessage("Project was force-restored, but some warnings were reported:\n\n"
                                         + bm.getError()
                                         + "\n\nNote: The restored project could be corrupted or incomplete.")
@@ -410,16 +410,16 @@ public class BackupRestoreManager {
                                 .show();
                     } else {
                         new MaterialAlertDialogBuilder(activity)
-                                .setTitle("Project Force Restored")
+                                .setTitle(Helper.getResString(R.string.ui_project_force_restored))
                                 .setMessage("Project was force restored successfully.\n\nNote: The project could be corrupted or missing some original data.")
                                 .setPositiveButton(Helper.getResString(R.string.common_word_ok), null)
                                 .show();
                     }
                 } else {
                     if (projectsFragment != null) {
-                        SketchwareUtil.toast("Restored successfully");
+                        SketchwareUtil.toast(Helper.getResString(R.string.ui_restored_successfully));
                     } else {
-                        SketchwareUtil.toast("Restored successfully. Refresh to see the project", Toast.LENGTH_LONG);
+                        SketchwareUtil.toast(Helper.getResString(R.string.ui_restored_successfully_refresh_to_see_the_project),  Toast.LENGTH_LONG);
                     }
                 }
             }

@@ -83,7 +83,7 @@ public class StorePageFragment extends Fragment {
         adapter.setOnInstallClickListener((item, position) -> {
             item.setDownloads(item.getDownloads() + 1);
             adapter.notifyItemChanged(position);
-            Snackbar.make(recyclerView, "Installed " + item.getName() + " successfully!", Snackbar.LENGTH_LONG).show();
+            Snackbar.make(recyclerView, getString(R.string.ui_installed_pack, item.getName()), Snackbar.LENGTH_LONG).show();
         });
     }
 

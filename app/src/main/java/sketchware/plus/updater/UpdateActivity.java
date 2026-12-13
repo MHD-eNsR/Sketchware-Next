@@ -1,168 +1,307 @@
 package sketchware.plus.updater;
 
-import android.graphics.Typeface;
+import android.content.pm.PackageInfo;
 import android.os.Bundle;
-import android.view.Gravity;
+import android.util.Log;
+import android.view.LayoutInflater;
 import android.view.View;
-import android.view.ViewGroup;
-import android.widget.Button;
 import android.widget.LinearLayout;
-import android.widget.ScrollView;
+import android.widget.ProgressBar;
 import android.widget.TextView;
 
 import com.besome.sketch.lib.base.BaseAppCompatActivity;
+import com.google.android.material.button.MaterialButton;
+import com.google.android.material.progressindicator.LinearProgressIndicator;
 
 import java.util.List;
 import java.util.Locale;
 
 import sketchware.next.R;
-import sketchware.plus.utility.LanguageManager;
 
 /**
- * "Check for updates": shows the published build, its bilingual changelog, the sizes, and runs the
- * patch-first / full-APK-fallback flow. The system installer confirmation comes after this screen.
+ * "Check for updates": shows the published build, its bilingual changelog, the patch and full
+ * sizes, and runs the patch-first / full-APK-fallback flow. The system installer confirmation comes
+ * after this screen.
+ *
+ * Every sentence comes from resources in the app's language, and a check that fails is described in
+ * plain words: the HTTP code or exception behind it goes to the log, never on screen.
  */
 public class UpdateActivity extends BaseAppCompatActivity {
 
+    private enum State { CHECKING, LATEST, NO_MANIFEST, ERROR, AVAILABLE, WORKING, READY }
+
     private UpdateManager.UpdateInfo info;
-    private boolean showingArabic;
-    private TextView status;
-    private TextView changelog;
-    private Button action;
-    private Button language;
-    private Button close;
+
+    private LinearLayout header;
+    private TextView headerLabel;
+    private TextView versionBig;
+    private TextView versionCurrent;
+
+    private LinearLayout stateBlock;
+    private ProgressBar stateSpinner;
+    private TextView stateTitle;
+    private TextView stateMessage;
+    private MaterialButton stateAction;
+
+    private LinearLayout updateBlock;
+    private LinearLayout statPatchCard;
+    private TextView statPatchValue;
+    private TextView statFullValue;
+    private LinearLayout changes;
+    private LinearLayout progressBlock;
+    private LinearProgressIndicator progress;
+    private TextView progressText;
+
+    private LinearLayout ctaBar;
+    private MaterialButton action;
+    private TextView actionHint;
 
     @Override
     public void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
-        showingArabic = "ar".equals(LanguageManager.currentUiLanguage(this));
+        setContentView(R.layout.activity_update);
 
-        LinearLayout root = new LinearLayout(this);
-        root.setOrientation(LinearLayout.VERTICAL);
-        int pad = (int) (20 * getResources().getDisplayMetrics().density);
-        root.setPadding(pad, pad, pad, pad);
+        header = findViewById(R.id.header);
+        headerLabel = findViewById(R.id.header_label);
+        versionBig = findViewById(R.id.version_big);
+        versionCurrent = findViewById(R.id.version_current);
 
-        TextView heading = new TextView(this);
-        heading.setTextSize(20f);
-        heading.setTypeface(Typeface.DEFAULT_BOLD);
-        heading.setText(showingArabic ? "تحديث التطبيق" : "App update");
-        root.addView(heading);
+        stateBlock = findViewById(R.id.state_block);
+        stateSpinner = findViewById(R.id.state_spinner);
+        stateTitle = findViewById(R.id.state_title);
+        stateMessage = findViewById(R.id.state_message);
+        stateAction = findViewById(R.id.state_action);
 
-        status = new TextView(this);
-        status.setTextSize(14f);
-        status.setPadding(0, pad / 2, 0, pad / 2);
-        status.setText(showingArabic ? "بنتحقق من التحديثات…" : "Checking for updates…");
-        root.addView(status);
+        updateBlock = findViewById(R.id.update_block);
+        statPatchCard = findViewById(R.id.stat_patch_card);
+        statPatchValue = findViewById(R.id.stat_patch_value);
+        statFullValue = findViewById(R.id.stat_full_value);
+        changes = findViewById(R.id.changes);
+        progressBlock = findViewById(R.id.progress_block);
+        progress = findViewById(R.id.progress);
+        progressText = findViewById(R.id.progress_text);
 
-        changelog = new TextView(this);
-        changelog.setTextSize(15f);
-        changelog.setPadding(0, pad / 2, 0, pad);
-        root.addView(changelog, new LinearLayout.LayoutParams(
-                ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT));
+        ctaBar = findViewById(R.id.cta_bar);
+        action = findViewById(R.id.action);
+        actionHint = findViewById(R.id.action_hint);
 
-        action = new Button(this);
-        action.setVisibility(View.GONE);
-        root.addView(action, new LinearLayout.LayoutParams(
-                ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT));
+        versionBig.setText(installedVersionName());
+        versionCurrent.setText(installedVersionText());
+        action.setOnClickListener(v -> startUpdate());
+        stateAction.setOnClickListener(v -> load());
 
-        language = new Button(this);
-        language.setVisibility(View.GONE);
-        language.setText(R.string.update_language_toggle);
-        root.addView(language, new LinearLayout.LayoutParams(
-                ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT));
-
-        close = new Button(this);
-        close.setText(showingArabic ? "إغلاق" : "Close");
-        close.setOnClickListener(v -> finish());
-        root.addView(close, new LinearLayout.LayoutParams(
-                ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT));
-
-        ScrollView scroll = new ScrollView(this);
-        scroll.addView(root);
-        setContentView(scroll);
-
-        language.setOnClickListener(v -> {
-            showingArabic = !showingArabic;
-            render();
-        });
-
+        show(State.CHECKING);
         load();
     }
 
+    // ------------------------------------------------------------------ states
+
+    private void show(State state) {
+        stateBlock.setVisibility(View.GONE);
+        updateBlock.setVisibility(View.GONE);
+        ctaBar.setVisibility(View.GONE);
+        stateSpinner.setVisibility(View.GONE);
+        stateAction.setVisibility(View.GONE);
+
+        switch (state) {
+            case CHECKING:
+                headerLabel.setText(R.string.update_header_checking);
+                stateBlock.setVisibility(View.VISIBLE);
+                stateSpinner.setVisibility(View.VISIBLE);
+                stateTitle.setText(R.string.update_checking_title);
+                stateMessage.setText(R.string.update_checking_message);
+                break;
+            case LATEST:
+                headerLabel.setText(R.string.update_header_current);
+                stateBlock.setVisibility(View.VISIBLE);
+                stateTitle.setText(R.string.update_status_latest);
+                stateMessage.setText(R.string.update_state_latest_message);
+                break;
+            case NO_MANIFEST:
+                headerLabel.setText(R.string.update_header_current);
+                stateBlock.setVisibility(View.VISIBLE);
+                stateTitle.setText(R.string.update_status_latest);
+                stateMessage.setText(R.string.update_state_no_manifest_message);
+                break;
+            case ERROR:
+                headerLabel.setText(R.string.update_header_failed);
+                stateBlock.setVisibility(View.VISIBLE);
+                stateTitle.setText(R.string.update_state_failed_title);
+                stateAction.setVisibility(View.VISIBLE);
+                break;
+            case READY:
+                headerLabel.setText(R.string.update_header_ready);
+                stateBlock.setVisibility(View.VISIBLE);
+                stateTitle.setText(R.string.update_state_ready_title);
+                stateMessage.setText(R.string.update_state_ready_message);
+                break;
+            case AVAILABLE:
+                headerLabel.setText(R.string.update_header_new);
+                updateBlock.setVisibility(View.VISIBLE);
+                ctaBar.setVisibility(View.VISIBLE);
+                progressBlock.setVisibility(View.GONE);
+                action.setEnabled(true);
+                action.setText(R.string.update_action_install);
+                actionHint.setVisibility(View.VISIBLE);
+                break;
+            case WORKING:
+                headerLabel.setText(R.string.update_header_new);
+                updateBlock.setVisibility(View.VISIBLE);
+                ctaBar.setVisibility(View.VISIBLE);
+                progressBlock.setVisibility(View.VISIBLE);
+                action.setEnabled(false);
+                actionHint.setVisibility(View.GONE);
+                break;
+        }
+    }
+
+    private void showError(int messageId) {
+        show(State.ERROR);
+        versionBig.setText(installedVersionName());
+        stateMessage.setText(messageId);
+    }
+
+    // ------------------------------------------------------------------ work
+
     private void load() {
-        UpdateManager.check(this, (update, error) -> runOnUiThread(() -> {
-            if (error != null) {
-                status.setText(showingArabic
-                        ? "مش قادرين نوصل للتحديثات دلوقتي\n" + error
-                        : "Could not reach the update server\n" + error);
+        show(State.CHECKING);
+        UpdateManager.check(this, (update, failure) -> runOnUiThread(() -> {
+            if (failure == UpdateManager.Failure.NO_MANIFEST) {
+                show(State.NO_MANIFEST);
+                versionBig.setText(installedVersionName());
+                return;
+            }
+            if (failure != UpdateManager.Failure.NONE) {
+                showError(failureMessage(failure));
                 return;
             }
             if (update == null) {
-                status.setText(showingArabic
-                        ? "إنت على آخر نسخة"
-                        : "You are on the latest version");
+                show(State.LATEST);
+                versionBig.setText(installedVersionName());
                 return;
             }
             info = update;
-            render();
+            render(update);
         }));
     }
 
-    private void render() {
-        if (info == null) return;
-        String title = info.titleFor(showingArabic ? "ar" : "en");
-        if (title == null || title.isEmpty()) {
-            title = showingArabic ? "اللي جديد في النسخة " : "What is new in ";
-            title += info.versionName;
+    /** Plain words for a failed check. The technical reason stays in the log. */
+    private int failureMessage(UpdateManager.Failure failure) {
+        switch (failure) {
+            case NETWORK:
+                return R.string.update_status_offline;
+            case BAD_DATA:
+                return R.string.update_status_bad_data;
+            case SERVER:
+            default:
+                return R.string.update_status_server;
         }
-        StringBuilder body = new StringBuilder(title).append('\n');
-        List<String> items = info.itemsFor(showingArabic ? "ar" : "en");
-        for (String item : items) body.append("\n• ").append(item);
-        changelog.setText(body.toString());
+    }
 
-        String sizes;
-        if (info.canPatch(UpdateManager.installedVersionCode(this))) {
-            sizes = showingArabic
-                    ? String.format(Locale.US, "التحديث الصغير: %s\nالملف الكامل: %s", mb(info.patchSize), mb(info.size))
-                    : String.format(Locale.US, "Patch: %s\nFull download: %s", mb(info.patchSize), mb(info.size));
-        } else {
-            sizes = (showingArabic ? "حجم التنزيل: " : "Download size: ") + mb(info.size);
+    private void render(UpdateManager.UpdateInfo update) {
+        versionBig.setText(update.versionName);
+
+        boolean canPatch = update.canPatch(UpdateManager.installedVersionCode(this));
+        statPatchCard.setVisibility(canPatch ? View.VISIBLE : View.GONE);
+        if (canPatch) statPatchValue.setText(mb(update.patchSize));
+        statFullValue.setText(mb(update.size));
+
+        boolean arabic = isArabicUi();
+        List<String> primary = arabic ? update.arabicItems : update.englishItems;
+        List<String> secondary = arabic ? update.englishItems : update.arabicItems;
+
+        changes.removeAllViews();
+        LayoutInflater inflater = LayoutInflater.from(this);
+        int count = Math.max(primary.size(), secondary.size());
+        for (int i = 0; i < count; i++) {
+            View row = inflater.inflate(R.layout.item_update_change, changes, false);
+            TextView number = row.findViewById(R.id.number);
+            TextView first = row.findViewById(R.id.text_primary);
+            TextView second = row.findViewById(R.id.text_secondary);
+            number.setText(String.format(Locale.US, "%d", i + 1));
+            first.setText(i < primary.size() ? primary.get(i) : "");
+            String other = i < secondary.size() ? secondary.get(i) : "";
+            second.setText(other);
+            second.setVisibility(other.isEmpty() ? View.GONE : View.VISIBLE);
+            if (!arabic) {
+                first.setTextDirection(View.TEXT_DIRECTION_LOCALE);
+                second.setTextDirection(View.TEXT_DIRECTION_RTL);
+                second.setTextAlignment(View.TEXT_ALIGNMENT_VIEW_START);
+            }
+            changes.addView(row);
         }
-        status.setText(sizes);
 
-        action.setVisibility(View.VISIBLE);
-        language.setVisibility(View.VISIBLE);
-        action.setText(showingArabic ? "نزّل وثبّت" : "Download and install");
-        action.setOnClickListener(v -> startUpdate());
+        show(State.AVAILABLE);
     }
 
     private void startUpdate() {
-        action.setEnabled(false);
-        close.setEnabled(false);
+        if (info == null) return;
+        show(State.WORKING);
+        progress.setProgress(0);
+        progressText.setText(R.string.update_stage_working);
+
         new Thread(() -> {
             try {
-                UpdateManager.downloadAndInstall(this, info, (stage, percent) ->
-                        runOnUiThread(() -> status.setText(stage + "… " + percent + "%")));
-                runOnUiThread(() -> {
-                    status.setText(showingArabic
-                            ? "جهزنا الملف\nكمّل التثبيت من شاشة النظام"
-                            : "The update is ready\nFinish installing from the system prompt");
-                    action.setVisibility(View.GONE);
-                });
+                UpdateManager.downloadAndInstall(this, info, (stage, percent) -> runOnUiThread(() -> {
+                    progress.setProgress(percent);
+                    progressText.setText(String.format(getString(R.string.update_progress),
+                            stageText(stage), percent));
+                }));
+                runOnUiThread(() -> show(State.READY));
             } catch (Exception e) {
+                Log.w("UpdateActivity", "Update did not finish", e);
                 runOnUiThread(() -> {
-                    status.setText(showingArabic
-                            ? "التحديث مشي صح\nجرّب تاني أو نزّل الملف الكامل من صفحة الإصدارات"
-                            : "The update did not work\nTry again, or download the full APK from the releases page");
-                    action.setEnabled(true);
-                    close.setEnabled(true);
+                    show(State.ERROR);
+                    stateMessage.setText(R.string.update_failed);
+                    stateAction.setVisibility(View.VISIBLE);
                 });
             }
         }, "update-install").start();
     }
 
+    private String stageText(String stage) {
+        switch (stage) {
+            case "patch":
+                return getString(R.string.update_stage_patch);
+            case "full":
+                return getString(R.string.update_stage_full);
+            case "apply":
+                return getString(R.string.update_stage_apply);
+            case "verify":
+                return getString(R.string.update_stage_verify);
+            case "install":
+                return getString(R.string.update_stage_install);
+            default:
+                return getString(R.string.update_stage_working);
+        }
+    }
+
+    // ------------------------------------------------------------------ helpers
+
+    private boolean isArabicUi() {
+        return "ar".equals(getResources().getConfiguration().getLocales().get(0).getLanguage());
+    }
+
+    private String installedVersionName() {
+        try {
+            return getPackageManager().getPackageInfo(getPackageName(), 0).versionName;
+        } catch (Exception e) {
+            return "";
+        }
+    }
+
+    private String installedVersionText() {
+        try {
+            PackageInfo packageInfo = getPackageManager().getPackageInfo(getPackageName(), 0);
+            return getString(R.string.update_current,
+                    packageInfo.versionName + " (" + packageInfo.getLongVersionCode() + ")");
+        } catch (Exception e) {
+            return "";
+        }
+    }
+
     private String mb(long bytes) {
-        if (bytes <= 0) return "—";
+        if (bytes <= 0) return getString(R.string.update_size_unknown);
         return String.format(Locale.US, "%.1f MB", bytes / (1024.0 * 1024.0));
     }
 }

@@ -98,8 +98,8 @@ public class ManageAppCompatActivity extends BaseAppCompatActivity {
         adapter.setOnItemClickListener(
                 item -> {
                     PopupMenu popupMenu = new PopupMenu(this, item.first);
-                    popupMenu.getMenu().add(Menu.NONE, 0, Menu.NONE, "Edit");
-                    popupMenu.getMenu().add(Menu.NONE, 1, Menu.NONE, "Delete");
+                    popupMenu.getMenu().add(Menu.NONE, 0, Menu.NONE, getString(R.string.ui_edit));
+                    popupMenu.getMenu().add(Menu.NONE, 1, Menu.NONE, getString(R.string.common_word_delete));
                     popupMenu.setOnMenuItemClickListener(
                             itemMenu -> {
                                 int position = adapter.getCurrentList().indexOf(item.second);
@@ -281,13 +281,13 @@ public class ManageAppCompatActivity extends BaseAppCompatActivity {
                         map.put("value", newValue);
                         if (type.equals("create")) {
                             activityInjections.add(map);
-                            SketchwareUtil.toast("Added");
+                            SketchwareUtil.toast(getString(R.string.ui_added_2));
                         } else if (type.equals("edit")) {
                             if (position != -1) {
                                 activityInjections.remove(position);
                                 activityInjections.add(position, map);
                             }
-                            SketchwareUtil.toast("Saved");
+                            SketchwareUtil.toast(getString(R.string.ui_saved));
                         }
                         dialog1.dismiss();
                         FileUtil.writeFile(path, new Gson().toJson(activityInjections));

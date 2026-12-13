@@ -1,5 +1,6 @@
 package a.a.a;
 
+import mod.hey.studios.util.Helper;
 import android.app.Activity;
 import android.content.Intent;
 import android.content.res.Resources;
@@ -319,7 +320,7 @@ public class Fw extends qA {
 
                 binding.viewItem.setOnLongClickListener(view -> {
                     if (getLayoutPosition() == 0) {
-                        Toast.makeText(getContext(), "Main activity cannot be deleted", Toast.LENGTH_SHORT).show();
+                        Toast.makeText(getContext(), Helper.getResString(R.string.ui_main_activity_cannot_be_deleted), Toast.LENGTH_SHORT).show();
                         return true;
                     }
                     ((ManageViewActivity) getActivity()).a(true);

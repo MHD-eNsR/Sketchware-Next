@@ -1,5 +1,7 @@
 package sketchware.plus.ai.specialists;
 
+import sketchware.next.R;
+import mod.hey.studios.util.Helper;
 import android.app.Activity;
 import android.content.Context;
 import android.graphics.Typeface;
@@ -604,7 +606,7 @@ public class CodeSpecialist extends BaseSpecialist {
             layout.setPadding(32, 32, 32, 32);
 
             TextView header = new TextView(context);
-            header.setText("Target: " + javaName + " (" + eventKey + ")\nProposed Blocks: " + validation.blockCount);
+            header.setText(Helper.getResString(R.string.ui_target) + javaName + " (" + eventKey + ")\nProposed Blocks: " + validation.blockCount);
             header.setTextSize(14);
             header.setTypeface(null, Typeface.BOLD);
 
@@ -634,9 +636,9 @@ public class CodeSpecialist extends BaseSpecialist {
             scrollView.addView(layout);
 
             new MaterialAlertDialogBuilder(context)
-                    .setTitle("AI Logic Change Confirmation")
+                    .setTitle(Helper.getResString(R.string.ui_ai_logic_change_confirmation))
                     .setView(scrollView)
-                    .setPositiveButton("Apply Logic", (dialog, which) -> {
+                    .setPositiveButton(Helper.getResString(R.string.ui_apply_logic),  (dialog, which) -> {
                         log("[CodeSpecialist.applyLogicIrWithGuardrails] Step 4: User APPROVED logic change dialog.");
                         fragment.undoSnapshot = new ProjectSnapshot(getScId(), getProjectFile() != null ? getProjectFile().getXmlName() : "main.xml");
                         fragment.setUndoVisible(true);
@@ -663,7 +665,7 @@ public class CodeSpecialist extends BaseSpecialist {
                             }
                         }
                     })
-                    .setNegativeButton("Reject", (dialog, which) -> {
+                    .setNegativeButton(Helper.getResString(R.string.ui_reject),  (dialog, which) -> {
                         log("[CodeSpecialist.applyLogicIrWithGuardrails] User REJECTED logic change dialog.");
                         fragment.addSystemMessage(" Logic modification rejected by user.");
                     })

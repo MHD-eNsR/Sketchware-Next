@@ -50,7 +50,7 @@
                         <TextView
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
-                            android:text="Search for projects..."
+                            android:text="@string/ui_search_for_projects"
                             android:textColor="?attr/colorOnSurfaceVariant" />
                     </com.google.android.material.appbar.MaterialToolbar>
                 </com.google.android.material.card.MaterialCardView>
@@ -69,7 +69,7 @@
                     android:id="@+id/explore_toolbar"
                     android:layout_width="match_parent"
                     android:layout_height="?attr/actionBarSize"
-                    app:title="Blocks &amp; Components Store"
+                    app:title="@string/ui_blocks_components_store"
                     app:titleTextAppearance="?attr/textAppearanceTitleLarge" />
 
                 <LinearLayout
@@ -97,17 +97,17 @@
                         <com.google.android.material.tabs.TabItem
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
-                            android:text="All" />
+                            android:text="@string/ui_all" />
 
                         <com.google.android.material.tabs.TabItem
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
-                            android:text="Blocks" />
+                            android:text="@string/ui_blocks" />
 
                         <com.google.android.material.tabs.TabItem
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
-                            android:text="Components" />
+                            android:text="@string/ui_components" />
 
                     </com.google.android.material.tabs.TabLayout>
 
@@ -135,7 +135,7 @@
             android:layout_gravity="end|bottom"
             android:layout_marginEnd="16dp"
             android:layout_marginBottom="96dp"
-            android:text="New project"
+            android:text="@string/ui_new_project"
             app:icon="@drawable/ic_mtrl_add"
             app:layout_behavior="com.google.android.material.behavior.HideViewOnScrollBehavior"
             tools:ignore="ContentDescription" />

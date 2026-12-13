@@ -1481,7 +1481,7 @@ public class LogicEditorActivity extends BaseAppCompatActivity implements View.O
         linearLayout.addView(name);
         TextView preview = new TextView(this);
         preview.setLayoutParams(layoutParams);
-        preview.setText("Preview");
+        preview.setText(R.string.ui_preview);
 
         Typeface typeface;
         if (fontName.equalsIgnoreCase("default_font")) {
@@ -1495,7 +1495,7 @@ public class LogicEditorActivity extends BaseAppCompatActivity implements View.O
                     crashlytics.recordException(e);
                 }
                 typeface = Typeface.DEFAULT;
-                preview.setText("Couldn't load font");
+                preview.setText(getString(R.string.ui_couldn_t_load_font));
             }
         }
 
@@ -1688,7 +1688,7 @@ public class LogicEditorActivity extends BaseAppCompatActivity implements View.O
         }
 
         dialog.setView(customView);
-        dialog.setNeutralButton("Code Editor", (v, which) -> {
+        dialog.setNeutralButton(getString(R.string.ui_code_editor),  (v, which) -> {
             startAsdCodeEditor(ss, ss.getArgValue().toString());
             v.dismiss();
         });
@@ -2126,7 +2126,7 @@ public class LogicEditorActivity extends BaseAppCompatActivity implements View.O
             if (directJavaEnabled) {
                 openDirectJavaEditor();
             } else {
-                SketchwareUtil.toast("Direct Java code editing is disabled in Settings");
+                SketchwareUtil.toast(getString(R.string.ui_direct_java_code_editing_is_disabled_in_settings));
             }
         }
 
@@ -2708,7 +2708,7 @@ public class LogicEditorActivity extends BaseAppCompatActivity implements View.O
         pendingDirectEditSegments = null;
         if (!createdMoreBlocks.isEmpty()) {
             a(8, 0xff8a55d7);
-            SketchwareUtil.toast("Created custom block(s): " + String.join(", ", createdMoreBlocks));
+            SketchwareUtil.toast(getString(R.string.ui_created_custom_block_s) + String.join(", ", createdMoreBlocks));
         }
 
         if (!mergedBlocks.isEmpty()) {
@@ -2768,7 +2768,7 @@ public class LogicEditorActivity extends BaseAppCompatActivity implements View.O
         o.getRoot().k();
         o.b();
         E();
-        SketchwareUtil.toast("Applied direct Java edits to blocks");
+        SketchwareUtil.toast(getString(R.string.ui_applied_direct_java_edits_to_blocks));
     }
 
     public void openDirectClassEditor() {
@@ -2776,7 +2776,7 @@ public class LogicEditorActivity extends BaseAppCompatActivity implements View.O
         String javaName = M.getJavaName();
 
         ProgressDialog progressDialog = new ProgressDialog(this);
-        progressDialog.setMessage("Preparing source code...");
+        progressDialog.setMessage(getString(R.string.ui_preparing_source_code));
         progressDialog.setCancelable(false);
         progressDialog.show();
 

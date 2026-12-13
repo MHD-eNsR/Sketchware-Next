@@ -1,5 +1,7 @@
 package sketchware.plus.git.ui;
 
+import sketchware.next.R;
+import mod.hey.studios.util.Helper;
 import android.content.Context;
 import android.content.Intent;
 import android.text.TextUtils;
@@ -33,17 +35,17 @@ public class InitGitRepoDialog {
 
         RadioGroup radioGroup = new RadioGroup(context);
         RadioButton rbAuto = new RadioButton(context);
-        rbAuto.setText("Automatic: Create new GitHub Repository");
+        rbAuto.setText(Helper.getResString(R.string.ui_automatic_create_new_github_repository));
         rbAuto.setChecked(true);
         RadioButton rbManual = new RadioButton(context);
-        rbManual.setText("Manual: Link existing GitHub Repository URL");
+        rbManual.setText(Helper.getResString(R.string.ui_manual_link_existing_github_repository_url));
 
         radioGroup.addView(rbAuto);
         radioGroup.addView(rbManual);
         layout.addView(radioGroup);
 
         TextInputLayout tilRepoName = new TextInputLayout(context, null, com.google.android.material.R.attr.textInputStyle);
-        tilRepoName.setHint("Repository Name");
+        tilRepoName.setHint(Helper.getResString(R.string.ui_repository_name));
         tilRepoName.setBoxBackgroundMode(TextInputLayout.BOX_BACKGROUND_OUTLINE);
         EditText etRepoName = new EditText(context);
         etRepoName.setText(defaultRepoName != null ? defaultRepoName.replaceAll("[^a-zA-Z0-9_-]", "_") : "MySketchwareApp");
@@ -51,12 +53,12 @@ public class InitGitRepoDialog {
         layout.addView(tilRepoName);
 
         CheckBox cbPrivate = new MaterialCheckBox(context);
-        cbPrivate.setText("Private Repository");
+        cbPrivate.setText(Helper.getResString(R.string.ui_private_repository));
         cbPrivate.setChecked(true);
         layout.addView(cbPrivate);
 
         TextInputLayout tilRemoteUrl = new TextInputLayout(context, null, com.google.android.material.R.attr.textInputStyle);
-        tilRemoteUrl.setHint("Existing Remote Git URL (https://github.com/user/repo.git)");
+        tilRemoteUrl.setHint(Helper.getResString(R.string.ui_existing_remote_git_url_https_github_com_user_re));
         tilRemoteUrl.setBoxBackgroundMode(TextInputLayout.BOX_BACKGROUND_OUTLINE);
         EditText etRemoteUrl = new EditText(context);
         tilRemoteUrl.addView(etRemoteUrl);
@@ -76,16 +78,16 @@ public class InitGitRepoDialog {
         });
 
         new MaterialAlertDialogBuilder(context)
-                .setTitle("Initialize Git Repository")
+                .setTitle(Helper.getResString(R.string.ui_initialize_git_repository))
                 .setView(layout)
-                .setPositiveButton("Initialize", (dialog, which) -> {
+                .setPositiveButton(Helper.getResString(R.string.ui_initialize),  (dialog, which) -> {
                     if (rbAuto.isChecked()) {
                         if (!GitHubApiClient.isLoggedIn(context)) {
                             new MaterialAlertDialogBuilder(context)
-                                    .setTitle("Authentication Required")
-                                    .setMessage("You must be logged in to GitHub to create a repository automatically.")
-                                    .setPositiveButton("Sign In to GitHub", (d, w) -> context.startActivity(new Intent(context, GitHubAuthActivity.class)))
-                                    .setNegativeButton("Cancel", null)
+                                    .setTitle(Helper.getResString(R.string.ui_authentication_required))
+                                    .setMessage(Helper.getResString(R.string.ui_you_must_be_logged_in_to_github_to_create_a_repo))
+                                    .setPositiveButton(Helper.getResString(R.string.ui_sign_in_to_github),  (d, w) -> context.startActivity(new Intent(context, GitHubAuthActivity.class)))
+                                    .setNegativeButton(Helper.getResString(R.string.common_word_cancel),  null)
                                     .show();
                             if (callback != null) callback.onError("Authentication required. Please sign in to GitHub first.");
                             return;
@@ -132,7 +134,7 @@ public class InitGitRepoDialog {
                         }
                     }
                 })
-                .setNegativeButton("Cancel", null)
+                .setNegativeButton(Helper.getResString(R.string.common_word_cancel),  null)
                 .show();
     }
 }

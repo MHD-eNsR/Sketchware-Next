@@ -35,14 +35,14 @@
             <TextView
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:text="Connect to Google Gemini"
+                android:text="@string/ui_connect_to_google_gemini"
                 android:textAppearance="?attr/textAppearanceTitleLarge"
                 android:textColor="?attr/colorOnSurface" />
 
             <TextView
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:text="Streamable HTTP • OAuth 2.1 Ready"
+                android:text="@string/ui_streamable_http_oauth_2_1_ready"
                 android:textAppearance="?attr/textAppearanceBodySmall"
                 android:textColor="?attr/colorOnSurfaceVariant" />
         </LinearLayout>
@@ -52,7 +52,7 @@
             style="?attr/materialIconButtonStyle"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:contentDescription="Close"
+            android:contentDescription="@string/common_word_close"
             app:icon="@drawable/ic_mtrl_close" />
     </LinearLayout>
 
@@ -89,7 +89,7 @@
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:padding="12dp"
-                    android:text="Bridge is offline. Tap 'Start AI Bridge' first to generate your public HTTPS URL for Gemini."
+                    android:text="@string/ui_bridge_is_offline_tap_start_ai_bridge_first_to_g"
                     android:textAppearance="?attr/textAppearanceBodySmall"
                     android:textColor="?attr/colorOnErrorContainer" />
             </com.google.android.material.card.MaterialCardView>
@@ -127,7 +127,7 @@
                             android:layout_height="wrap_content"
                             android:layout_marginStart="8dp"
                             android:layout_weight="1"
-                            android:text="MCP Server URL"
+                            android:text="@string/ui_mcp_server_url"
                             android:textAppearance="?attr/textAppearanceLabelLarge"
                             android:textColor="?attr/colorOnSurface" />
 
@@ -140,7 +140,7 @@
                             android:insetBottom="0dp"
                             android:minWidth="0dp"
                             android:paddingHorizontal="12dp"
-                            android:text="Copy"
+                            android:text="@string/common_word_copy"
                             android:textSize="12sp"
                             app:icon="@drawable/ic_mtrl_copy"
                             app:iconSize="16dp" />
@@ -187,14 +187,14 @@
                             <TextView
                                 android:layout_width="wrap_content"
                                 android:layout_height="wrap_content"
-                                android:text="OAuth Client ID"
+                                android:text="@string/ui_oauth_client_id"
                                 android:textAppearance="?attr/textAppearanceLabelLarge"
                                 android:textColor="?attr/colorOnSurface" />
 
                             <TextView
                                 android:layout_width="wrap_content"
                                 android:layout_height="wrap_content"
-                                android:text="Optional • for Advanced / Enterprise"
+                                android:text="@string/ui_optional_for_advanced_enterprise"
                                 android:textAppearance="?attr/textAppearanceLabelSmall"
                                 android:textColor="?attr/colorOnSurfaceVariant" />
                         </LinearLayout>
@@ -208,7 +208,7 @@
                             android:insetBottom="0dp"
                             android:minWidth="0dp"
                             android:paddingHorizontal="12dp"
-                            android:text="Copy ID"
+                            android:text="@string/ui_copy_id"
                             android:textSize="12sp"
                             app:icon="@drawable/ic_mtrl_copy"
                             app:iconSize="16dp" />
@@ -255,14 +255,14 @@
                             <TextView
                                 android:layout_width="wrap_content"
                                 android:layout_height="wrap_content"
-                                android:text="Access Token (Client Secret)"
+                                android:text="@string/ui_access_token_client_secret"
                                 android:textAppearance="?attr/textAppearanceLabelLarge"
                                 android:textColor="?attr/colorOnSurface" />
 
                             <TextView
                                 android:layout_width="wrap_content"
                                 android:layout_height="wrap_content"
-                                android:text="Used on OAuth consent screen &amp; CLI"
+                                android:text="@string/ui_used_on_oauth_consent_screen_cli"
                                 android:textAppearance="?attr/textAppearanceLabelSmall"
                                 android:textColor="?attr/colorOnSurfaceVariant" />
                         </LinearLayout>
@@ -276,7 +276,7 @@
                             android:insetBottom="0dp"
                             android:minWidth="0dp"
                             android:paddingHorizontal="12dp"
-                            android:text="Copy"
+                            android:text="@string/common_word_copy"
                             android:textSize="12sp"
                             app:icon="@drawable/ic_mtrl_copy"
                             app:iconSize="16dp" />
@@ -327,7 +327,7 @@
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
                             android:layout_marginStart="8dp"
-                            android:text="Gemini Web &amp; Mobile App Setup"
+                            android:text="@string/ui_gemini_web_mobile_app_setup"
                             android:textAppearance="?attr/textAppearanceTitleSmall"
                             android:textColor="?attr/colorOnSecondaryContainer" />
                     </LinearLayout>
@@ -337,7 +337,7 @@
                         android:layout_height="wrap_content"
                         android:layout_marginTop="8dp"
                         android:lineSpacingExtra="3dp"
-                        android:text="1. Open gemini.google.com → Settings → Connected Apps → Custom apps → Add a custom app (or gemini.google.com/devmode → Create new).\n2. Paste the MCP Server URL and click Next. OAuth 2.1 registers automatically — or expand Advanced features and paste the Client ID &amp; Access Token.\n3. On the Sketchware-Next consent screen, paste your Access Token and tap Allow &amp; Connect.\n4. In any Gemini chat (web or mobile), type @ and select Sketchware-Next."
+                        android:text="@string/ui_1_open_gemini_google_com_settings_connected_apps"
                         android:textAppearance="?attr/textAppearanceBodySmall"
                         android:textColor="?attr/colorOnSecondaryContainer"
                         android:textIsSelectable="true" />
@@ -376,7 +376,7 @@
                             android:layout_height="wrap_content"
                             android:layout_marginStart="8dp"
                             android:layout_weight="1"
-                            android:text="Gemini CLI Command"
+                            android:text="@string/ui_gemini_cli_command"
                             android:textAppearance="?attr/textAppearanceLabelLarge"
                             android:textColor="?attr/colorOnSurface" />
 
@@ -389,7 +389,7 @@
                             android:insetBottom="0dp"
                             android:minWidth="0dp"
                             android:paddingHorizontal="12dp"
-                            android:text="Copy"
+                            android:text="@string/common_word_copy"
                             android:textSize="12sp"
                             app:icon="@drawable/ic_mtrl_copy"
                             app:iconSize="16dp" />
@@ -413,7 +413,7 @@
                 android:id="@+id/btn_gemini_done"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:text="Done" />
+                android:text="@string/ui_done" />
         </LinearLayout>
     </androidx.core.widget.NestedScrollView>
 </LinearLayout>

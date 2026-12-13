@@ -1,5 +1,7 @@
 package sketchware.plus.git.ui;
 
+import sketchware.next.R;
+import mod.hey.studios.util.Helper;
 import android.content.Context;
 import android.graphics.Typeface;
 import android.widget.LinearLayout;
@@ -33,7 +35,7 @@ public class GitDiffViewerDialog {
         layout.setPadding(32, 24, 32, 24);
 
         TextView tvHeader = new TextView(context);
-        tvHeader.setText("File: " + filePath + "\nStatus: " + statusType + "\n");
+        tvHeader.setText(Helper.getResString(R.string.ui_file) + filePath + "\nStatus: " + statusType + "\n");
         tvHeader.setTextSize(14);
         layout.addView(tvHeader);
 
@@ -52,9 +54,9 @@ public class GitDiffViewerDialog {
         scrollView.addView(layout);
 
         new MaterialAlertDialogBuilder(context)
-                .setTitle("Inspect File Content")
+                .setTitle(Helper.getResString(R.string.ui_inspect_file_content))
                 .setView(scrollView)
-                .setPositiveButton("Close", null)
+                .setPositiveButton(Helper.getResString(R.string.common_word_close),  null)
                 .show();
     }
 }

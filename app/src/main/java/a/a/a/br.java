@@ -1,5 +1,6 @@
 package a.a.a;
 
+import mod.hey.studios.util.Helper;
 import android.content.Context;
 import android.content.Intent;
 import android.graphics.ColorMatrix;
@@ -183,7 +184,7 @@ public class br extends qA implements View.OnClickListener {
             layout.setPadding(padding, padding, padding, padding);
 
             EditText editText = new EditText(requireContext());
-            editText.setHint("Enter imports (one per line, e.g., java.util.List)");
+            editText.setHint(Helper.getResString(R.string.ui_enter_imports_one_per_line_e_g_java_util_list));
             editText.setText(existingImports.toString());
             editText.setInputType(InputType.TYPE_CLASS_TEXT | InputType.TYPE_TEXT_FLAG_MULTI_LINE);
             editText.setMinLines(5);
@@ -197,9 +198,9 @@ public class br extends qA implements View.OnClickListener {
             final ArrayList<BlockBean> currentBlocks = blocks;
 
             new MaterialAlertDialogBuilder(requireContext())
-                    .setTitle("Custom Activity Imports")
+                    .setTitle(Helper.getResString(R.string.ui_custom_activity_imports))
                     .setView(layout)
-                    .setPositiveButton("Save", (dialog, which) -> {
+                    .setPositiveButton(Helper.getResString(R.string.common_word_save),  (dialog, which) -> {
                         currentBlocks.removeIf(b -> "customImport".equals(b.opCode) || "customImport2".equals(b.opCode) || "createImport".equals(b.opCode));
 
                         String text = editText.getText().toString();
@@ -237,7 +238,7 @@ public class br extends qA implements View.OnClickListener {
                         }
                         bB.a(requireContext(), "Custom imports saved successfully!", 0).show();
                     })
-                    .setNegativeButton("Cancel", null)
+                    .setNegativeButton(Helper.getResString(R.string.common_word_cancel),  null)
                     .show();
         }
     }

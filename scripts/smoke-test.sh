@@ -1,0 +1,302 @@
+#!/usr/bin/env bash
+# Device smoke test: installs the debug APK on a running emulator, launches the app, switches it to
+# Arabic through the app's own language preference, and captures the screens a person would look at.
+# Fails the job when the process crashes or logcat shows a FATAL EXCEPTION from our package.
+set -uo pipefail
+
+PKG="sketchware.next"
+OUT="artifacts"
+APK="$(ls -1 app/build/outputs/apk/debug/*.apk 2>/dev/null | head -1)"
+FAILED=0
+
+mkdir -p "$OUT"
+
+say() { echo "[smoke] $*"; }
+
+fail() {
+  echo "[smoke] FAIL: $*"
+  FAILED=1
+}
+
+shot() {
+  local name="$1"
+  adb exec-out screencap -p > "$OUT/$name.png" 2>/dev/null || fail "screenshot $name"
+  if [ ! -s "$OUT/$name.png" ]; then
+    fail "screenshot $name is empty"
+  fi
+  say "captured $name"
+}
+
+# The screenshot is the evidence, but a PNG cannot be read by eye here: the accessibility dump is
+# the text layer of that same screen, so it is what proves the glyphs on it are Arabic.
+check_arabic() {
+  local name="$1"
+  adb shell uiautomator dump "/sdcard/ui-$name.xml" >/dev/null 2>&1
+  adb pull "/sdcard/ui-$name.xml" "$OUT/ui-$name.xml" >/dev/null 2>&1
+  if [ ! -s "$OUT/ui-$name.xml" ]; then
+    fail "$name: the screen could not be dumped"
+    return
+  fi
+  if python3 scripts/smoke-has-arabic.py "$OUT/ui-$name.xml"; then
+    say "$name: the screen shows Arabic"
+  else
+    fail "$name: the screen shows no Arabic text"
+  fi
+}
+
+wait_for_activity() {
+  local seconds="$1"
+  sleep "$seconds"
+}
+
+# ---------------------------------------------------------------- device ready
+say "waiting for the device"
+adb wait-for-device
+for _ in $(seq 1 60); do
+  if [ "$(adb shell getprop sys.boot_completed 2>/dev/null | tr -d '\r')" = "1" ]; then break; fi
+  sleep 2
+done
+say "device is up: $(adb shell getprop ro.build.version.release | tr -d '\r')"
+
+adb root >/dev/null 2>&1 || say "adb root unavailable; falling back to shell user"
+adb wait-for-device
+
+if [ -z "$APK" ]; then
+  fail "no debug APK was built"
+  exit 1
+fi
+say "installing $APK"
+adb install -r -g "$APK" || { fail "install"; exit 1; }
+
+# dismiss() closes the "what is new" sheet the first launch shows
+dismiss() {
+  adb shell uiautomator dump /sdcard/ui.xml >/dev/null 2>&1
+  adb pull /sdcard/ui.xml "$OUT/ui-dismiss.xml" >/dev/null 2>&1
+  local tap
+  tap=$(python3 scripts/smoke-find.py "$OUT/ui-dismiss.xml" \
+        "View changes" "شوف التغييرات" "Got it" "تمام" \
+        "تخطي" "Skip" "Not now" "متظهرهاش تاني" "Don't show again" 2>/dev/null)
+  if [ -n "$tap" ]; then
+    adb shell input tap $tap
+    sleep 2
+  fi
+  # the storage permission sheet sits on top of the project list until it is dismissed
+  adb shell uiautomator dump /sdcard/ui.xml >/dev/null 2>&1
+  adb pull /sdcard/ui.xml "$OUT/ui-dismiss2.xml" >/dev/null 2>&1
+  tap=$(python3 scripts/smoke-find.py "$OUT/ui-dismiss2.xml" \
+        "تخطي" "Skip" "Not now" "متظهرهاش تاني" "Don't show again" 2>/dev/null)
+  if [ -n "$tap" ]; then
+    adb shell input tap $tap
+    sleep 2
+  fi
+}
+
+find_and_tap() {
+  local dump="$1"
+  shift
+  adb shell uiautomator dump "/sdcard/$dump.xml" >/dev/null 2>&1
+  adb pull "/sdcard/$dump.xml" "$OUT/$dump.xml" >/dev/null 2>&1
+  local tap
+  tap=$(python3 scripts/smoke-find.py "$OUT/$dump.xml" "$@" 2>/dev/null)
+  if [ -n "$tap" ]; then
+    say "tapping $tap"
+    adb shell input tap $tap
+    return 0
+  fi
+  say "no match for: $*"
+  return 1
+}
+
+# the mirror of check_arabic: a screen we expect to be English must not carry Arabic already
+check_no_arabic() {
+  local name="$1"
+  adb shell uiautomator dump "/sdcard/ui-$name.xml" >/dev/null 2>&1
+  adb pull "/sdcard/ui-$name.xml" "$OUT/ui-$name.xml" >/dev/null 2>&1
+  if python3 scripts/smoke-has-arabic.py "$OUT/ui-$name.xml" 2>/dev/null; then
+    fail "$name: the screen is still Arabic"
+  else
+    say "$name: the screen is English"
+  fi
+}
+
+# ---------------------------------------------------------------- English launch
+adb logcat -c
+adb shell monkey -p "$PKG" -c android.intent.category.LAUNCHER 1 >/dev/null 2>&1
+wait_for_activity 15
+dismiss
+shot "01-main-english"
+if python3 scripts/smoke-has-arabic.py "$OUT/ui-main.xml" 2>/dev/null; then
+  say "warning: the English screen already contains Arabic text, so the Arabic check proves less"
+fi
+
+# open the navigation drawer and capture it
+adb shell uiautomator dump /sdcard/ui.xml >/dev/null 2>&1
+adb pull /sdcard/ui.xml "$OUT/ui-main.xml" >/dev/null 2>&1
+TAP=$(python3 scripts/smoke-find.py "$OUT/ui-main.xml" "Navigate up" "Open navigation" "Menu" "Show navigation" 2>/dev/null)
+if [ -n "$TAP" ]; then
+  say "tapping the drawer handle at $TAP"
+  adb shell input tap $TAP
+  wait_for_activity 3
+  shot "02-drawer"
+else
+  say "no drawer handle found in the UI dump"
+fi
+
+# ---------------------------------------------------------------- Arabic, through the app's own setting
+# The switch has to work the way he would use it: App Settings, the Language row, then Arabic.
+say "switching the app to Arabic through its own setting"
+adb shell am force-stop "$PKG"
+sleep 2
+# start from the system language so the switch has something to change
+adb shell "run-as $PKG rm -f shared_prefs/app_language.xml" >/dev/null 2>&1
+adb shell "run-as $PKG rm -f shared_prefs/androidx.appcompat.app.AppCompatDelegate.xml" >/dev/null 2>&1
+
+say "opening App Settings in English"
+adb shell am start -W -n "$PKG/mod.hilal.saif.activities.tools.AppSettings" >/dev/null 2>&1 || fail "AppSettings did not start"
+wait_for_activity 6
+dismiss
+shot "02-settings-english"
+check_no_arabic "02-settings-english"
+
+# the Language row sits below the managers list, so scroll it into view first
+adb shell input swipe 160 520 160 160 300
+sleep 1
+adb shell input swipe 160 520 160 160 300
+sleep 2
+
+if find_and_tap ui-language-row "Language" "اللغة"; then
+  sleep 3
+  shot "02b-language-dialog"
+  if find_and_tap ui-language-choice "العربية" "Arabic"; then
+    sleep 6
+    shot "03-settings-arabic"
+    check_arabic "03-settings-arabic"
+  else
+    fail "the language dialog had no Arabic choice"
+  fi
+else
+  fail "App Settings had no Language row"
+fi
+
+# the choice has to survive a restart, not only redraw the screen it was made on
+say "restarting to check the choice survived"
+adb shell am force-stop "$PKG"
+sleep 2
+adb shell monkey -p "$PKG" -c android.intent.category.LAUNCHER 1 >/dev/null 2>&1
+wait_for_activity 12
+dismiss
+shot "04-main-arabic"
+check_arabic "04-main-arabic"
+
+# an English render is not an Arabic check: the captured screen must contain Arabic glyphs
+adb shell uiautomator dump /sdcard/ui-verify.xml >/dev/null 2>&1
+adb pull /sdcard/ui-verify.xml "$OUT/ui-verify.xml" >/dev/null 2>&1
+if python3 scripts/smoke-has-arabic.py "$OUT/ui-verify.xml"; then
+  say "the screen is in Arabic"
+else
+  fail "the screen shows no Arabic text - the language switch did not take effect"
+fi
+
+
+adb shell uiautomator dump /sdcard/ui.xml >/dev/null 2>&1
+adb pull /sdcard/ui.xml "$OUT/ui-arabic.xml" >/dev/null 2>&1
+
+# ---------------------------------------------------------------- settings and update screens
+say "opening App Settings"
+adb shell am start -W -n "$PKG/mod.hilal.saif.activities.tools.AppSettings" >/dev/null 2>&1 || fail "AppSettings did not start"
+wait_for_activity 6
+shot "05-app-settings-arabic"
+check_arabic "05-app-settings-arabic"
+
+say "opening the update screen"
+adb shell am start -W -n "$PKG/sketchware.plus.updater.UpdateActivity" >/dev/null 2>&1 || fail "UpdateActivity did not start"
+wait_for_activity 10
+shot "06-update-arabic"
+check_arabic "06-update-arabic"
+
+# ---------------------------------------------------------------- block editor palette
+# The block editor is the heart of the app, and its text comes from block specs rather than from
+# resources, so it gets its own proof: create a project, open its logic editor and capture the
+# palette. Every step dumps the screen first, so a wrong label shows up as a saved screenshot.
+say "opening the block editor to capture the palette"
+adb shell am force-stop "$PKG"
+sleep 1
+adb shell monkey -p "$PKG" -c android.intent.category.LAUNCHER 1 >/dev/null 2>&1
+wait_for_activity 12
+dismiss
+
+if find_and_tap ui-new-project "مشروع جديد" "Create new project" "New project" "New Project"; then
+  sleep 3
+  shot "07-new-project-dialog"
+  find_and_tap ui-project-name "Enter application name" "اسم التطبيق" || true
+  sleep 1
+  adb shell input text "SmokeTest"
+  sleep 1
+  find_and_tap ui-create-project "Create" "إنشاء" || true
+  sleep 15
+  shot "08-design"
+  if find_and_tap ui-design-tabs "الأحداث" "Event"; then
+    sleep 6
+    shot "09-events"
+    check_arabic "09-events"
+    # the tab strip does not always take the tap, so page across to the events list as well
+    if ! find_and_tap ui-event-item "لما الشاشة تتعمل" "onCreate" "On activity create"; then
+      # the tab strip moves the indicator but not always the pager, so drag one page across
+      say "the events tab did not take the tap, dragging one page across"
+      adb shell input swipe 220 350 140 350 800
+      sleep 5
+      shot "09b-events-paged"
+      if ! find_and_tap ui-event-item0 "لما الشاشة تتعمل" "onCreate" "On activity create"; then
+        adb shell input swipe 220 350 140 350 800
+        sleep 5
+        shot "09c-events-paged2"
+      fi
+    fi
+    # an event opens the block editor, which is where the palette lives
+    if find_and_tap ui-event-item2 "لما الشاشة تتعمل" "onCreate" "On activity create"; then
+      sleep 8
+      shot "10-logic"
+      check_arabic "10-logic"
+      # the palette is either already on screen or behind the add button; either way it is the
+      # screen that has to show Arabic block text
+      if ! grep -q "متغير" "$OUT/ui-10-logic.xml" 2>/dev/null; then
+        find_and_tap ui-palette-open "إضافة بلوك" "Add block" "البلوكات" "Blocks" "Add" || true
+        sleep 5
+      fi
+      shot "11-palette"
+      check_arabic "11-palette"
+      if ! grep -q "متغير" "$OUT/ui-11-palette.xml" 2>/dev/null; then
+        fail "the palette did not open - no block categories on screen"
+      fi
+    else
+      fail "the events tab listed no event to open"
+    fi
+  else
+    fail "the design screen showed no way into the logic editor"
+  fi
+else
+  fail "no way to create a project from the main screen"
+fi
+
+# ---------------------------------------------------------------- crash check
+adb logcat -d > "$OUT/logcat.txt" 2>/dev/null
+adb shell pidof "$PKG" > "$OUT/pid.txt" 2>/dev/null
+if [ ! -s "$OUT/pid.txt" ]; then
+  fail "the app process is not running at the end of the run"
+fi
+if grep -n "FATAL EXCEPTION" "$OUT/logcat.txt" > "$OUT/fatal.txt" 2>/dev/null; then
+  if grep -n "$PKG" "$OUT/fatal.txt" >/dev/null 2>&1 || \
+     awk '/FATAL EXCEPTION/{flag=1} flag&&NR<100000{print}' "$OUT/logcat.txt" | grep -q "$PKG"; then
+    fail "logcat shows a FATAL EXCEPTION for $PKG"
+    cat "$OUT/fatal.txt"
+  fi
+fi
+
+say "screenshots:"
+ls -l "$OUT"/*.png 2>/dev/null || true
+
+if [ "$FAILED" -ne 0 ]; then
+  echo "[smoke] smoke test failed"
+  exit 1
+fi
+echo "[smoke] smoke test passed"

@@ -1,5 +1,6 @@
 package mod.hilal.saif.activities.tools;
 
+import sketchware.next.R;
 import android.app.Activity;
 import android.content.res.Resources;
 import android.view.LayoutInflater;
@@ -53,9 +54,9 @@ public class IconSelectorDialog {
         }
 
         builder = new MaterialAlertDialogBuilder(activity)
-                .setTitle("Select an icon")
+                .setTitle(Helper.getResString(R.string.ui_select_an_icon))
                 .setView(dialogBinding.getRoot())
-                .setNegativeButton("Cancel", (dialog, which) -> dialog.dismiss())
+                .setNegativeButton(Helper.getResString(R.string.common_word_cancel),  (dialog, which) -> dialog.dismiss())
                 .create();
         builder.show();
     }

@@ -1,5 +1,6 @@
 package sketchware.plus.activities.library.supabase;
 
+import sketchware.next.R;
 import android.os.Bundle;
 import android.text.InputType;
 import android.view.Gravity;
@@ -47,19 +48,18 @@ public class SupabaseSetupActivity extends BaseAppCompatActivity {
         root.setPadding(pad, pad, pad, pad);
 
         Toolbar toolbar = new Toolbar(this);
-        toolbar.setTitle("Supabase");
+        toolbar.setTitle(getString(R.string.ui_supabase));
         toolbar.setNavigationOnClickListener(v -> finish());
         root.addView(toolbar, new LinearLayout.LayoutParams(
                 ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT));
 
         TextView hint = new TextView(this);
-        hint.setText("Enter the project URL and anon key from your Supabase dashboard. "
-                + "They are saved with this project and used by the generated app.");
+        hint.setText(getString(R.string.ui_enter_the_project_url_and_anon_key_from_your_sup) + "They are saved with this project and used by the generated app.");
         hint.setPadding(0, pad / 2, 0, pad);
         root.addView(hint);
 
         TextInputLayout urlLayout = new TextInputLayout(this);
-        urlLayout.setHint("Project URL");
+        urlLayout.setHint(getString(R.string.ui_project_url));
         urlInput = new TextInputEditText(this);
         urlInput.setInputType(InputType.TYPE_TEXT_VARIATION_URI);
         urlInput.setText(handler.getUrl());
@@ -68,7 +68,7 @@ public class SupabaseSetupActivity extends BaseAppCompatActivity {
         root.addView(urlLayout);
 
         TextInputLayout keyLayout = new TextInputLayout(this);
-        keyLayout.setHint("Anon key");
+        keyLayout.setHint(getString(R.string.ui_anon_key));
         keyInput = new TextInputEditText(this);
         keyInput.setInputType(InputType.TYPE_CLASS_TEXT | InputType.TYPE_TEXT_FLAG_NO_SUGGESTIONS);
         keyInput.setText(handler.getAnonKey());
@@ -76,13 +76,13 @@ public class SupabaseSetupActivity extends BaseAppCompatActivity {
         root.addView(keyLayout);
 
         enableSwitch = new MaterialSwitch(this);
-        enableSwitch.setText("Enable Supabase for this project");
+        enableSwitch.setText(getString(R.string.ui_enable_supabase_for_this_project));
         enableSwitch.setChecked(handler.isEnabled());
         enableSwitch.setPadding(0, pad, 0, pad);
         root.addView(enableSwitch);
 
         MaterialButton save = new MaterialButton(this);
-        save.setText("Save");
+        save.setText(R.string.common_word_save);
         save.setOnClickListener(v -> save());
         LinearLayout.LayoutParams saveParams = new LinearLayout.LayoutParams(
                 ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT);
@@ -99,21 +99,21 @@ public class SupabaseSetupActivity extends BaseAppCompatActivity {
         String key = keyInput.getText() != null ? keyInput.getText().toString().trim() : "";
 
         if (!url.isEmpty() && !SupabaseLibraryHandler.isValidUrl(url)) {
-            SketchwareUtil.toastError("Project URL must look like https://your-project.supabase.co");
+            SketchwareUtil.toastError(getString(R.string.ui_project_url_must_look_like_https_your_project_su));
             return;
         }
         if (!key.isEmpty() && !SupabaseLibraryHandler.isValidAnonKey(key)) {
-            SketchwareUtil.toastError("That does not look like a Supabase anon key");
+            SketchwareUtil.toastError(getString(R.string.ui_that_does_not_look_like_a_supabase_anon_key));
             return;
         }
         if (enableSwitch.isChecked() && (url.isEmpty() || key.isEmpty())) {
-            SketchwareUtil.toastError("Add the URL and anon key before enabling Supabase");
+            SketchwareUtil.toastError(getString(R.string.ui_add_the_url_and_anon_key_before_enabling_supabas));
             return;
         }
 
         handler.setCredentials(url, key);
         handler.setEnabled(enableSwitch.isChecked());
-        SketchwareUtil.toast("Saved");
+        SketchwareUtil.toast(getString(R.string.ui_saved));
         setResult(RESULT_OK);
         finish();
     }

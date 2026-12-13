@@ -1,5 +1,6 @@
 package dev.aldi.sayuti.block;
 
+import mod.hey.studios.util.Helper;
 import static sketchware.plus.utility.ThemeUtils.getColor;
 import static sketchware.plus.utility.ThemeUtils.isDarkThemeEnabled;
 
@@ -193,7 +194,7 @@ public class ExtraPaletteBlock {
             if (split.length > 1) {
                 logicEditor.a(split[1], "v", split[0], "getVar").setTag(customVariables.get(i));
             } else {
-                SketchwareUtil.toastError("Found invalid data of Custom Variable #" + (i + 1) + ": \"" + customVariables.get(i) + "\"");
+                SketchwareUtil.toastError(Helper.getResString(R.string.ui_found_invalid_data_of_custom_variable) + (i + 1) + ": \"" + customVariables.get(i) + "\"");
             }
         }
 
@@ -1229,7 +1230,7 @@ public class ExtraPaletteBlock {
                                     if (spec instanceof String specString) {
                                         logicEditor.a(specString, getTitleBgColor());
                                     } else {
-                                        SketchwareUtil.toastError("Custom Block #" + paletteBlocks +
+                                        SketchwareUtil.toastError(Helper.getResString(R.string.ui_custom_block) + paletteBlocks +
                                                 " of current palette has an invalid spec data type");
                                     }
                                 } else {
@@ -1244,17 +1245,17 @@ public class ExtraPaletteBlock {
                                             logicEditor.a("", typeString, "", nameString);
                                         }
                                     } else {
-                                        SketchwareUtil.toastError("Custom Block #" + paletteBlocks +
+                                        SketchwareUtil.toastError(Helper.getResString(R.string.ui_custom_block) + paletteBlocks +
                                                 " of current palette has an invalid name data type");
                                     }
                                 }
                             } else {
-                                SketchwareUtil.toastError("Custom Block #" + paletteBlocks +
+                                SketchwareUtil.toastError(Helper.getResString(R.string.ui_custom_block) + paletteBlocks +
                                         " of current palette has an invalid block type data type");
                             }
                         }
                     } else {
-                        SketchwareUtil.toastError("Custom Block #" + paletteBlocks +
+                        SketchwareUtil.toastError(Helper.getResString(R.string.ui_custom_block) + paletteBlocks +
                                 " of current palette has an invalid block palette data type");
                     }
                 }

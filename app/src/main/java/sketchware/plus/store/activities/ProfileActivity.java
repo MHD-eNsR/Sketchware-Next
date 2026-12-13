@@ -123,7 +123,7 @@ public class ProfileActivity extends AppCompatActivity {
             @Override
             public void onSuccess(StoreUser user) {
                 if (user == null) {
-                    Toast.makeText(ProfileActivity.this, "Please log in to view profile", Toast.LENGTH_SHORT).show();
+                    Toast.makeText(ProfileActivity.this, getString(R.string.ui_please_log_in_to_view_profile), Toast.LENGTH_SHORT).show();
                     LoginActivity.start(ProfileActivity.this);
                     finish();
                     return;
@@ -159,25 +159,25 @@ public class ProfileActivity extends AppCompatActivity {
 
     private void showLogoutConfirmationDialog() {
         new MaterialAlertDialogBuilder(this)
-                .setTitle("Log Out")
-                .setMessage("Are you sure you want to log out of your account?")
-                .setPositiveButton("Log Out", (dialog, which) -> {
+                .setTitle(getString(R.string.ui_log_out))
+                .setMessage(getString(R.string.ui_are_you_sure_you_want_to_log_out_of_your_account))
+                .setPositiveButton(getString(R.string.ui_log_out),  (dialog, which) -> {
                     AuthApi.signOut(this, new ApiCallback<Void>() {
                         @Override
                         public void onSuccess(Void result) {
-                            Toast.makeText(ProfileActivity.this, "Logged out successfully", Toast.LENGTH_SHORT).show();
+                            Toast.makeText(ProfileActivity.this, getString(R.string.ui_logged_out_successfully), Toast.LENGTH_SHORT).show();
                             finish();
                         }
 
                         @Override
                         public void onError(StoreError error) {
                             SessionManager.getInstance(ProfileActivity.this).clearSession();
-                            Toast.makeText(ProfileActivity.this, "Logged out", Toast.LENGTH_SHORT).show();
+                            Toast.makeText(ProfileActivity.this, getString(R.string.ui_logged_out), Toast.LENGTH_SHORT).show();
                             finish();
                         }
                     });
                 })
-                .setNegativeButton("Cancel", null)
+                .setNegativeButton(getString(R.string.common_word_cancel),  null)
                 .show();
     }
 
@@ -197,26 +197,26 @@ public class ProfileActivity extends AppCompatActivity {
         input.setText(user.getUsername());
 
         new MaterialAlertDialogBuilder(this)
-                .setTitle("Change Username")
+                .setTitle(getString(R.string.ui_change_username))
                 .setView(input)
-                .setPositiveButton("Save", (dialog, which) -> {
+                .setPositiveButton(getString(R.string.common_word_save),  (dialog, which) -> {
                     String newUsername = input.getText() != null ? input.getText().toString().trim() : "";
                     if (!newUsername.isEmpty()) {
                         repository.updateUsername(newUsername, new RepositoryCallback<Boolean>() {
                             @Override
                             public void onSuccess(Boolean result) {
                                 tvProfileUsername.setText(newUsername);
-                                Snackbar.make(rvMyUploads, "Username updated!", Snackbar.LENGTH_SHORT).show();
+                                Snackbar.make(rvMyUploads, getString(R.string.ui_username_updated), Snackbar.LENGTH_SHORT).show();
                             }
 
                             @Override
                             public void onError(String error) {
-                                Toast.makeText(ProfileActivity.this, "Failed to update username: " + error, Toast.LENGTH_SHORT).show();
+                                Toast.makeText(ProfileActivity.this, getString(R.string.ui_failed_to_update_username) + error, Toast.LENGTH_SHORT).show();
                             }
                         });
                     }
                 })
-                .setNegativeButton("Cancel", null)
+                .setNegativeButton(getString(R.string.common_word_cancel),  null)
                 .show();
     }
 
@@ -257,9 +257,9 @@ public class ProfileActivity extends AppCompatActivity {
         input.setText(item.getDescription());
 
         new MaterialAlertDialogBuilder(this)
-                .setTitle("Edit Pack Description")
+                .setTitle(getString(R.string.ui_edit_pack_description))
                 .setView(input)
-                .setPositiveButton("Save", (dialog, which) -> {
+                .setPositiveButton(getString(R.string.common_word_save),  (dialog, which) -> {
                     String newDesc = input.getText() != null ? input.getText().toString().trim() : "";
                     if (!newDesc.isEmpty()) {
                         item.setDescription(newDesc);
@@ -267,39 +267,39 @@ public class ProfileActivity extends AppCompatActivity {
                             @Override
                             public void onSuccess(Boolean result) {
                                 uploadsAdapter.notifyDataSetChanged();
-                                Snackbar.make(rvMyUploads, "Description updated! Pack is now pending review.", Snackbar.LENGTH_LONG).show();
+                                Snackbar.make(rvMyUploads, getString(R.string.ui_description_updated_pack_is_now_pending_review), Snackbar.LENGTH_LONG).show();
                             }
 
                             @Override
                             public void onError(String error) {
-                                Toast.makeText(ProfileActivity.this, "Failed to update: " + error, Toast.LENGTH_SHORT).show();
+                                Toast.makeText(ProfileActivity.this, getString(R.string.ui_failed_to_update) + error, Toast.LENGTH_SHORT).show();
                             }
                         });
                     }
                 })
-                .setNegativeButton("Cancel", null)
+                .setNegativeButton(getString(R.string.common_word_cancel),  null)
                 .show();
     }
 
     private void confirmDelete(StoreItem item, int position) {
         new MaterialAlertDialogBuilder(this)
-                .setTitle("Delete Pack?")
-                .setMessage("Are you sure you want to delete '" + item.getName() + "'? This action cannot be undone.")
-                .setPositiveButton("Delete", (dialog, which) -> {
+                .setTitle(getString(R.string.ui_delete_pack))
+                .setMessage(getString(R.string.ui_are_you_sure_you_want_to_delete_2) + item.getName() + "'? This action cannot be undone.")
+                .setPositiveButton(getString(R.string.common_word_delete),  (dialog, which) -> {
                     repository.deleteItem(item.getId(), new RepositoryCallback<Boolean>() {
                         @Override
                         public void onSuccess(Boolean result) {
                             uploadsAdapter.removeItem(position);
-                            Snackbar.make(rvMyUploads, "Pack deleted", Snackbar.LENGTH_SHORT).show();
+                            Snackbar.make(rvMyUploads, getString(R.string.ui_pack_deleted), Snackbar.LENGTH_SHORT).show();
                         }
 
                         @Override
                         public void onError(String error) {
-                            Toast.makeText(ProfileActivity.this, "Failed to delete: " + error, Toast.LENGTH_SHORT).show();
+                            Toast.makeText(ProfileActivity.this, getString(R.string.ui_failed_to_delete) + error, Toast.LENGTH_SHORT).show();
                         }
                     });
                 })
-                .setNegativeButton("Cancel", null)
+                .setNegativeButton(getString(R.string.common_word_cancel),  null)
                 .show();
     }
 }

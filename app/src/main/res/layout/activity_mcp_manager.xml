@@ -62,7 +62,7 @@
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
                             android:layout_marginStart="12dp"
-                            android:text="What is AI Remote Bridge?"
+                            android:text="@string/ui_what_is_ai_remote_bridge"
                             android:textAppearance="?attr/textAppearanceTitleMedium"
                             android:textColor="?attr/colorOnSecondaryContainer" />
                     </LinearLayout>
@@ -71,7 +71,7 @@
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
                         android:layout_marginTop="8dp"
-                        android:text="The Model Context Protocol (MCP) connects external AI assistants (Gemini, Claude, Cursor, Windsurf, AI agents) directly to your active Sketchware project over secure HTTPS with built-in OAuth 2.1 &amp; token auth. Your AI assistant can inspect source code, modify UI layouts, run builds, and manage project files in real time."
+                        android:text="@string/ui_the_model_context_protocol_mcp_connects_external"
                         android:textAppearance="?attr/textAppearanceBodySmall"
                         android:textColor="?attr/colorOnSecondaryContainer" />
 
@@ -84,7 +84,7 @@
                     <TextView
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
-                        android:text="3-Step Setup Guide:"
+                        android:text="@string/ui_3_step_setup_guide"
                         android:textAppearance="?attr/textAppearanceLabelLarge"
                         android:textColor="?attr/colorOnSecondaryContainer" />
 
@@ -92,7 +92,7 @@
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
                         android:layout_marginTop="4dp"
-                        android:text="1. Tap 'Start AI Bridge' below to generate your secure HTTPS MCP URL.\n2. For Gemini App: tap 'Connect Gemini', paste the URL in gemini.google.com → Connected Apps → Custom apps (or Developer Mode), and approve with your Access Token.\n3. For Claude, Cursor, Windsurf, or Gemini CLI: tap 'Copy JSON' or 'Connect Gemini' to copy your ready-to-use config."
+                        android:text="@string/ui_1_tap_start_ai_bridge_below_to_generate_your_sec"
                         android:textAppearance="?attr/textAppearanceBodySmall"
                         android:textColor="?attr/colorOnSecondaryContainer" />
                 </LinearLayout>
@@ -129,7 +129,7 @@
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
                             android:layout_marginStart="12dp"
-                            android:text="Server Connection"
+                            android:text="@string/ui_server_connection"
                             android:textAppearance="?attr/textAppearanceTitleMedium" />
                     </LinearLayout>
 
@@ -138,7 +138,7 @@
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
                         android:layout_marginTop="8dp"
-                        android:text="OFFLINE • Bridge Disconnected"
+                        android:text="@string/ui_offline_bridge_disconnected"
                         android:textAppearance="?attr/textAppearanceBodyMediumEmphasized"
                         android:textColor="?attr/colorPrimary" />
 
@@ -163,7 +163,7 @@
                             android:layout_height="wrap_content"
                             android:layout_marginEnd="6dp"
                             android:layout_weight="1"
-                            android:text="New URL"
+                            android:text="@string/ui_new_url"
                             app:icon="@drawable/ic_mtrl_refresh" />
 
                         <com.google.android.material.button.MaterialButton
@@ -172,7 +172,7 @@
                             android:layout_width="0dp"
                             android:layout_height="wrap_content"
                             android:layout_weight="1"
-                            android:text="Token Settings"
+                            android:text="@string/ui_token_settings"
                             app:icon="@drawable/ic_mtrl_key" />
                     </LinearLayout>
                 </LinearLayout>
@@ -196,7 +196,7 @@
                     <TextView
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
-                        android:text="Quick AI Integration"
+                        android:text="@string/ui_quick_ai_integration"
                         android:textAppearance="?attr/textAppearanceTitleSmall"
                         android:textColor="?attr/colorOnSurfaceVariant" />
 
@@ -204,7 +204,7 @@
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
                         android:layout_marginTop="2dp"
-                        android:text="One-tap setup for Gemini App, Gemini CLI, Claude, Cursor, &amp; Windsurf"
+                        android:text="@string/ui_one_tap_setup_for_gemini_app_gemini_cli_claude_c"
                         android:textAppearance="?attr/textAppearanceBodySmall"
                         android:textColor="?attr/colorOnSurfaceVariant" />
 
@@ -223,7 +223,7 @@
                             android:layout_weight="1"
                             android:paddingHorizontal="4dp"
                             android:singleLine="true"
-                            android:text="Copy URL" />
+                            android:text="@string/ui_copy_url" />
 
                         <com.google.android.material.button.MaterialButton
                             android:id="@+id/btn_copy_key"
@@ -234,7 +234,7 @@
                             android:layout_weight="1"
                             android:paddingHorizontal="4dp"
                             android:singleLine="true"
-                            android:text="Copy Token" />
+                            android:text="@string/ui_copy_token" />
 
                         <com.google.android.material.button.MaterialButton
                             android:id="@+id/btn_copy_config"
@@ -244,7 +244,7 @@
                             android:layout_weight="1"
                             android:paddingHorizontal="4dp"
                             android:singleLine="true"
-                            android:text="Copy JSON"
+                            android:text="@string/ui_copy_json"
                             app:icon="@drawable/ic_mtrl_copy" />
                     </LinearLayout>
 
@@ -254,7 +254,7 @@
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
                         android:layout_marginTop="8dp"
-                        android:text="Connect Gemini (App / CLI)"
+                        android:text="@string/ui_connect_gemini_app_cli"
                         app:icon="@drawable/ic_mcp_server" />
                 </LinearLayout>
             </com.google.android.material.card.MaterialCardView>
@@ -291,7 +291,7 @@
                             android:layout_height="wrap_content"
                             android:layout_marginStart="12dp"
                             android:layout_weight="1"
-                            android:text="AI Action History &amp; Undo"
+                            android:text="@string/ui_ai_action_history_undo"
                             android:textAppearance="?attr/textAppearanceTitleMedium" />
 
                         <com.google.android.material.button.MaterialButton
@@ -299,14 +299,14 @@
                             style="@style/Widget.Material3.Button.TextButton"
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
-                            android:text="Clear Log" />
+                            android:text="@string/ui_clear_log" />
                     </LinearLayout>
 
                     <TextView
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
                         android:layout_marginTop="2dp"
-                        android:text="Every edit made by remote AI agents is recorded with full snapshots. You can undo any file change at any time."
+                        android:text="@string/ui_every_edit_made_by_remote_ai_agents_is_recorded_"
                         android:textAppearance="?attr/textAppearanceBodySmall"
                         android:textColor="?attr/colorOnSurfaceVariant" />
 

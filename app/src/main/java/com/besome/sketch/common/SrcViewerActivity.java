@@ -120,7 +120,7 @@ public class SrcViewerActivity extends BaseAppCompatActivity {
                     runOnUiThread(() -> {
                         if (isFinishing() || isDestroyed()) return;
                         h();
-                        new MaterialAlertDialogBuilder(this).setTitle("Could not generate source")
+                        new MaterialAlertDialogBuilder(this).setTitle(getString(R.string.ui_could_not_generate_source))
                                 .setMessage(error.getMessage() != null ? error.getMessage() : "Failed to generate source code")
                                 .setPositiveButton(android.R.string.ok, null)
                                 .setOnDismissListener(d -> finish()).show();
@@ -196,10 +196,10 @@ public class SrcViewerActivity extends BaseAppCompatActivity {
                 Gravity.CENTER));
 
         new MaterialAlertDialogBuilder(this)
-                .setTitle("Select font size")
+                .setTitle(getString(R.string.ui_select_font_size))
                 .setIcon(R.drawable.ic_mtrl_formattext)
                 .setView(layout)
-                .setPositiveButton("Apply", (dialog, which) -> {
+                .setPositiveButton(getString(R.string.ui_apply),  (dialog, which) -> {
                     editorFontSize = picker.getValue();
                     binding.editor.setTextSize(editorFontSize);
                 })

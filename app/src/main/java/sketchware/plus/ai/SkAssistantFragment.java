@@ -535,7 +535,7 @@ public class SkAssistantFragment extends Fragment {
         HapticManager.vibrateRun(btnEffortSetting);
         SharedPreferences aiPref = getContext().getSharedPreferences("P12", Context.MODE_PRIVATE);
         String currentVal = aiPref.getString("P12I9", "20");
-        String[] entries = new String[]{"Max Focus", "Medium Focus", "Low Focus"};
+        String[] entries = new String[]{getString(R.string.ui_max_focus), getString(R.string.ui_medium_focus), getString(R.string.ui_low_focus)};
         String[] values = new String[]{"0", "20", "50"};
 
         int selectedIndex = 1;
@@ -547,14 +547,14 @@ public class SkAssistantFragment extends Fragment {
         }
 
         new MaterialAlertDialogBuilder(getContext())
-                .setTitle("Model Effort")
+                .setTitle(getString(R.string.ui_model_effort))
                 .setSingleChoiceItems(entries, selectedIndex, (dialog, which) -> {
                     HapticManager.vibrateSwitch(btnEffortSetting, true);
                     aiPref.edit().putString("P12I9", values[which]).apply();
                     updateEffortButtonText();
                     dialog.dismiss();
                 })
-                .setNegativeButton("Cancel", null)
+                .setNegativeButton(getString(R.string.common_word_cancel),  null)
                 .show();
     }
 
@@ -1116,9 +1116,9 @@ public class SkAssistantFragment extends Fragment {
         }
 
         new MaterialAlertDialogBuilder(getContext())
-                .setTitle("Token Usage Details")
+                .setTitle(R.string.ui_token_usage_details)
                 .setView(dialogView)
-                .setPositiveButton("Close", null)
+                .setPositiveButton(getString(R.string.common_word_close),  null)
                 .show();
     }
 
@@ -1842,9 +1842,9 @@ public class SkAssistantFragment extends Fragment {
 
     private void clearChat() {
         new MaterialAlertDialogBuilder(getContext())
-                .setTitle("Clear Chat")
-                .setMessage("Are you sure you want to clear the chat history?")
-                .setPositiveButton("Clear", (dialog, which) -> {
+                .setTitle(R.string.ui_clear_chat)
+                .setMessage(R.string.ui_are_you_sure_you_want_to_clear_the_chat_history)
+                .setPositiveButton(getString(R.string.ui_clear),  (dialog, which) -> {
                     messages.clear();
                     fullHistoryList.clear();
                     historyStartIndex = 0;
@@ -1854,7 +1854,7 @@ public class SkAssistantFragment extends Fragment {
                     undoSnapshot = null;
                     if (btnUndo != null) btnUndo.setVisibility(View.GONE);
                 })
-                .setNegativeButton("Cancel", null)
+                .setNegativeButton(getString(R.string.common_word_cancel),  null)
                 .show();
     }
 
@@ -1906,9 +1906,9 @@ public class SkAssistantFragment extends Fragment {
             }
             refreshDesigner();
         } catch (Exception e) {
-            SketchwareUtil.toastError("Action dispatch failed: " + e.getMessage());
+            SketchwareUtil.toastError(getString(R.string.ui_action_dispatch_failed) + e.getMessage());
             if (getView() != null) {
-                Snackbar.make(getView(), "Action dispatch failed: " + e.getMessage(), Snackbar.LENGTH_LONG).show();
+                Snackbar.make(getView(), getString(R.string.ui_action_dispatch_failed) + e.getMessage(), Snackbar.LENGTH_LONG).show();
             }
         }
     }
@@ -1994,7 +1994,7 @@ public class SkAssistantFragment extends Fragment {
         }
 
         new MaterialAlertDialogBuilder(getContext())
-                .setTitle("Select XML Block")
+                .setTitle(R.string.ui_select_xml_block)
                 .setItems(items, (d, which) -> layoutSpecialist.applyXml(blocks.get(which), targetXmlName))
                 .show();
     }
@@ -2431,7 +2431,7 @@ public class SkAssistantFragment extends Fragment {
                     String verb = VERBS[Math.abs(msg.hashCode()) % VERBS.length];
                     logHolder.tvElapsed.setText(verb + " for " + elapsed + "s");
                 } else {
-                    logHolder.tvElapsed.setText("Working for " + elapsed + "s");
+                    logHolder.tvElapsed.setText(Helper.getResString(R.string.ui_working_for) + elapsed + "s");
                 }
 
                 if (payloads.contains("payload_steps")) {
@@ -2471,7 +2471,7 @@ public class SkAssistantFragment extends Fragment {
                     String verb = VERBS[Math.abs(msg.hashCode()) % VERBS.length];
                     logHolder.tvElapsed.setText(verb + " for " + elapsed + "s");
                 } else {
-                    logHolder.tvElapsed.setText("Working for " + elapsed + "s");
+                    logHolder.tvElapsed.setText(Helper.getResString(R.string.ui_working_for) + elapsed + "s");
                 }
 
                 OrbState state = getOrbStateForMessage(msg);
@@ -2568,7 +2568,7 @@ public class SkAssistantFragment extends Fragment {
                     if (clipboard != null) {
                         ClipData clip = ClipData.newPlainText("Message", contentText);
                         clipboard.setPrimaryClip(clip);
-                        Toast.makeText(v.getContext(), "Copied to clipboard", Toast.LENGTH_SHORT).show();
+                        Toast.makeText(v.getContext(), Helper.getResString(R.string.ui_copied_to_clipboard), Toast.LENGTH_SHORT).show();
                     }
                     popupWindow.dismiss();
                 });
@@ -2607,11 +2607,11 @@ public class SkAssistantFragment extends Fragment {
                     if (msg.isMessageExpanded) {
                         msgHolder.tvContentRight.setMaxLines(Integer.MAX_VALUE);
                         msgHolder.tvContentRight.setEllipsize(null);
-                        msgHolder.btnToggleRight.setText("Show less ▴");
+                        msgHolder.btnToggleRight.setText(R.string.ui_show_less);
                     } else {
                         msgHolder.tvContentRight.setMaxLines(5);
                         msgHolder.tvContentRight.setEllipsize(TextUtils.TruncateAt.END);
-                        msgHolder.btnToggleRight.setText("Show more ▾");
+                        msgHolder.btnToggleRight.setText(R.string.ui_show_more);
                     }
                     msgHolder.btnToggleRight.setOnClickListener(v -> {
                         HapticManager.vibrateRun(v);
@@ -2680,11 +2680,11 @@ public class SkAssistantFragment extends Fragment {
                     if (msg.isMessageExpanded) {
                         msgHolder.tvContentLeft.setMaxLines(Integer.MAX_VALUE);
                         msgHolder.tvContentLeft.setEllipsize(null);
-                        msgHolder.btnToggleLeft.setText("Show less ▴");
+                        msgHolder.btnToggleLeft.setText(R.string.ui_show_less);
                     } else {
                         msgHolder.tvContentLeft.setMaxLines(7);
                         msgHolder.tvContentLeft.setEllipsize(TextUtils.TruncateAt.END);
-                        msgHolder.btnToggleLeft.setText("Show more ▾");
+                        msgHolder.btnToggleLeft.setText(R.string.ui_show_more);
                     }
                     msgHolder.btnToggleLeft.setOnClickListener(v -> {
                         HapticManager.vibrateRun(v);
@@ -2750,7 +2750,7 @@ public class SkAssistantFragment extends Fragment {
                         hasActions = true;
                         msgHolder.btnApply.setVisibility(View.VISIBLE);
                         Message.Action action = msg.actions.get(0);
-                        msgHolder.btnApply.setText("Run: " + action.type);
+                        msgHolder.btnApply.setText(Helper.getResString(R.string.ui_run) + action.type);
                         msgHolder.btnApply.setOnClickListener(v -> {
                             HapticManager.vibrateRun(v);
                             switch(action.type) {

@@ -1,5 +1,7 @@
 package sketchware.plus.ai.specialists;
 
+import sketchware.next.R;
+import mod.hey.studios.util.Helper;
 import android.app.Activity;
 import android.content.Context;
 import android.content.SharedPreferences;
@@ -203,7 +205,7 @@ public class LayoutSpecialist extends BaseSpecialist {
         View previewView = LayoutPreviewer.createPreview(getContext(), getScId(), xml, finalXmlName);
 
         if (previewView == null) {
-            SketchwareUtil.toastError("Failed to render preview. Falling back to code editor.");
+            SketchwareUtil.toastError(Helper.getResString(R.string.ui_failed_to_render_preview_falling_back_to_code_ed));
             showCodeEditorDialog(title, xml, finalXmlName);
             return;
         }
@@ -211,7 +213,7 @@ public class LayoutSpecialist extends BaseSpecialist {
         new MaterialAlertDialogBuilder(getContext())
                 .setTitle(title)
                 .setView(previewView)
-                .setPositiveButton("Apply", (dialog, which) -> {
+                .setPositiveButton(Helper.getResString(R.string.ui_apply),  (dialog, which) -> {
                     try {
                         fragment.undoSnapshot = new ProjectSnapshot(getScId(), finalXmlName);
                         SketchwareXmlBridge.applyAiXmlToSketchware(getContext(), getScId(), finalXmlName, xml);
@@ -222,10 +224,10 @@ public class LayoutSpecialist extends BaseSpecialist {
                         fragment.handleXmlError(xml, e.getMessage(), finalXmlName);
                     }
                 })
-                .setNeutralButton("Edit Code", (dialog, which) -> {
+                .setNeutralButton(Helper.getResString(R.string.ui_edit_code),  (dialog, which) -> {
                     showCodeEditorDialog(title, xml, finalXmlName);
                 })
-                .setNegativeButton("Cancel", null)
+                .setNegativeButton(Helper.getResString(R.string.common_word_cancel),  null)
                 .show();
     }
 
@@ -239,7 +241,7 @@ public class LayoutSpecialist extends BaseSpecialist {
         new MaterialAlertDialogBuilder(getContext())
                 .setTitle(title)
                 .setView(codeInput)
-                .setPositiveButton("Apply", (dialog, which) -> {
+                .setPositiveButton(Helper.getResString(R.string.ui_apply),  (dialog, which) -> {
                     String editedXml = codeInput.getText().toString();
                     try {
                         fragment.undoSnapshot = new ProjectSnapshot(getScId(), finalXmlName);
@@ -251,10 +253,10 @@ public class LayoutSpecialist extends BaseSpecialist {
                         fragment.handleXmlError(editedXml, e.getMessage(), finalXmlName);
                     }
                 })
-                .setNeutralButton("Preview", (dialog, which) -> {
+                .setNeutralButton(Helper.getResString(R.string.ui_preview),  (dialog, which) -> {
                     showPreviewDialog(title, codeInput.getText().toString(), finalXmlName);
                 })
-                .setNegativeButton("Cancel", null)
+                .setNegativeButton(Helper.getResString(R.string.common_word_cancel),  null)
                 .show();
     }
 
@@ -327,9 +329,9 @@ public class LayoutSpecialist extends BaseSpecialist {
             String summary = "Modify '" + viewId + "': set " + cleanField + " = " + finalValue;
             String finalActionKey = finalKey;
             new MaterialAlertDialogBuilder(getContext())
-                    .setTitle("Apply Modification")
+                    .setTitle(Helper.getResString(R.string.ui_apply_modification))
                     .setMessage(summary)
-                    .setPositiveButton("Apply", (dialog, which) -> {
+                    .setPositiveButton(Helper.getResString(R.string.ui_apply),  (dialog, which) -> {
                         fragment.undoSnapshot = new ProjectSnapshot(getScId(), getProjectFile().getXmlName());
                         if ("root".equals(viewId)) {
                             InjectRootLayoutManager.Root currentRoot = rootManager.getLayoutByFileName(getProjectFile().getXmlName());
@@ -349,7 +351,7 @@ public class LayoutSpecialist extends BaseSpecialist {
                         fragment.setUndoVisible(true);
                         fragment.refreshDesigner();
                     })
-                    .setNegativeButton("Cancel", null)
+                    .setNegativeButton(Helper.getResString(R.string.common_word_cancel),  null)
                     .show();
         } catch (Exception e) {
             fragment.addSystemMessage("Error: " + e.getMessage());
@@ -440,9 +442,9 @@ public class LayoutSpecialist extends BaseSpecialist {
             }
 
             new MaterialAlertDialogBuilder(getContext())
-                    .setTitle("Add View")
-                    .setMessage("Add " + type + " '" + newId + "' to " + actualParentId + "?")
-                    .setPositiveButton("Add", (dialog, which) -> {
+                    .setTitle(Helper.getResString(R.string.ui_add_view))
+                    .setMessage(Helper.getResString(R.string.ui_add) + type + " '" + newId + "' to " + actualParentId + "?")
+                    .setPositiveButton(Helper.getResString(R.string.ui_add),  (dialog, which) -> {
                         fragment.undoSnapshot = new ProjectSnapshot(getScId(), getProjectFile().getXmlName());
                         dataManager.a(getProjectFile().getXmlName(), bean);
                         dataManager.n(new yq(getContext(), getScId()).projectMyscPath + "view");
@@ -450,7 +452,7 @@ public class LayoutSpecialist extends BaseSpecialist {
                         fragment.setUndoVisible(true);
                         fragment.refreshDesigner();
                     })
-                    .setNegativeButton("Cancel", null)
+                    .setNegativeButton(Helper.getResString(R.string.common_word_cancel),  null)
                     .show();
         } catch (Exception e) {
             fragment.addSystemMessage("Error: " + e.getMessage());
@@ -486,9 +488,9 @@ public class LayoutSpecialist extends BaseSpecialist {
             }
 
             new MaterialAlertDialogBuilder(getContext())
-                    .setTitle("Delete View")
-                    .setMessage("Delete view '" + viewId + "' and all its children?")
-                    .setPositiveButton("Delete", (dialog, which) -> {
+                    .setTitle(Helper.getResString(R.string.ui_delete_view))
+                    .setMessage(Helper.getResString(R.string.ui_delete_view_2) + viewId + "' and all its children?")
+                    .setPositiveButton(Helper.getResString(R.string.common_word_delete),  (dialog, which) -> {
                         fragment.undoSnapshot = new ProjectSnapshot(getScId(), getProjectFile().getXmlName());
                         ArrayList<ViewBean> affected = dataManager.b(getProjectFile().getXmlName(), finalTarget);
                         for (int i = affected.size() - 1; i >= 0; i--) {
@@ -499,7 +501,7 @@ public class LayoutSpecialist extends BaseSpecialist {
                         fragment.setUndoVisible(true);
                         fragment.refreshDesigner();
                     })
-                    .setNegativeButton("Cancel", null)
+                    .setNegativeButton(Helper.getResString(R.string.common_word_cancel),  null)
                     .show();
         } catch (Exception e) {
             fragment.addSystemMessage("Error: " + e.getMessage());
@@ -525,7 +527,7 @@ public class LayoutSpecialist extends BaseSpecialist {
 
             // Check cycle (moving view into itself or descendants)
             if (isDescendantOrSelf(viewId, newParentId, views)) {
-                SketchwareUtil.toastError("Error: Cannot move view '" + viewId + "' into itself or its descendants.");
+                SketchwareUtil.toastError(Helper.getResString(R.string.ui_error_cannot_move_view) + viewId + "' into itself or its descendants.");
                 return;
             }
 
@@ -538,7 +540,7 @@ public class LayoutSpecialist extends BaseSpecialist {
                     }
                 }
                 if (!parentExists) {
-                    SketchwareUtil.toastError("Error: New parent '" + newParentId + "' not found");
+                    SketchwareUtil.toastError(Helper.getResString(R.string.ui_error_new_parent) + newParentId + "' not found");
                     return;
                 }
             }
@@ -595,10 +597,10 @@ public class LayoutSpecialist extends BaseSpecialist {
             }
 
             new MaterialAlertDialogBuilder(getContext())
-                    .setTitle("Move View")
-                    .setMessage("Move '" + viewId + "' to parent '" + newParentId + "' at index " + newIndex + "?")
-                    .setPositiveButton("Move", (dialog, which) -> moveAction.run())
-                    .setNegativeButton("Cancel", null)
+                    .setTitle(Helper.getResString(R.string.ui_move_view))
+                    .setMessage(Helper.getResString(R.string.ui_move_2) + viewId + "' to parent '" + newParentId + "' at index " + newIndex + "?")
+                    .setPositiveButton(Helper.getResString(R.string.ui_move),  (dialog, which) -> moveAction.run())
+                    .setNegativeButton(Helper.getResString(R.string.common_word_cancel),  null)
                     .show();
         } catch (Exception e) {
             fragment.addSystemMessage("Error moving view: " + e.getMessage());
@@ -625,9 +627,9 @@ public class LayoutSpecialist extends BaseSpecialist {
 
     public void applyCustomView(String name, String initialXml) {
         new MaterialAlertDialogBuilder(getContext())
-                .setTitle("Create Custom View")
-                .setMessage("Create '" + name + "'?" + (initialXml != null ? " with initial layout?" : ""))
-                .setPositiveButton("Create", (dialog, which) -> {
+                .setTitle(Helper.getResString(R.string.ui_create_custom_view))
+                .setMessage(Helper.getResString(R.string.ui_create) + name + "'?" + (initialXml != null ? " with initial layout?" : ""))
+                .setPositiveButton(Helper.getResString(R.string.common_word_create),  (dialog, which) -> {
                     String xmlName = getProjectFile().getXmlName();
                     fragment.undoSnapshot = new ProjectSnapshot(getScId(), xmlName);
                     hC fileManager = jC.b(getScId());
@@ -652,10 +654,10 @@ public class LayoutSpecialist extends BaseSpecialist {
                         fragment.setUndoVisible(true);
                         fragment.refreshDesigner();
                     } catch (Exception e) {
-                        SketchwareUtil.toastError("Failed to create Custom View: " + e.getMessage());
+                        SketchwareUtil.toastError(Helper.getResString(R.string.ui_failed_to_create_custom_view) + e.getMessage());
                     }
                 })
-                .setNegativeButton("Cancel", null)
+                .setNegativeButton(Helper.getResString(R.string.common_word_cancel),  null)
                 .show();
     }
 

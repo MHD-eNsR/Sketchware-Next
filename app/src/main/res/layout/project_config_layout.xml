@@ -17,7 +17,7 @@
         android:layout_marginHorizontal="24dp"
         android:layout_marginBottom="16dp"
         android:gravity="center"
-        android:text="Build Settings" />
+        android:text="@string/ui_build_settings" />
 
     <androidx.core.widget.NestedScrollView
         android:layout_width="match_parent"
@@ -35,7 +35,7 @@
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginHorizontal="24dp"
-                android:hint="Custom android.jar">
+                android:hint="@string/ui_custom_android_jar">
 
                 <com.google.android.material.textfield.TextInputEditText
                     android:layout_width="match_parent"
@@ -49,7 +49,7 @@
                 android:layout_height="wrap_content"
                 android:layout_marginHorizontal="24dp"
                 android:layout_marginTop="16dp"
-                android:hint="Classpath 'separated by :'">
+                android:hint="@string/ui_classpath_separated_by">
 
                 <com.google.android.material.textfield.TextInputEditText
                     android:layout_width="match_parent"
@@ -80,7 +80,7 @@
                 android:layout_marginHorizontal="24dp"
                 android:layout_marginTop="16dp"
                 android:layout_marginBottom="16dp"
-                android:text="Java version"
+                android:text="@string/ui_java_version"
                 android:textAppearance="?attr/textAppearanceBodyLargeEmphasized" />
 
             <RadioGroup
@@ -108,7 +108,7 @@
                     android:layout_height="wrap_content"
                     android:layout_marginTop="2dp"
                     android:layout_weight="1"
-                    android:text="Hide warnings in error log"
+                    android:text="@string/ui_hide_warnings_in_error_log"
                     android:textAppearance="?attr/textAppearanceBodyMedium" />
 
                 <CheckBox
@@ -139,7 +139,7 @@
                     android:layout_height="wrap_content"
                     android:layout_marginTop="2dp"
                     android:layout_weight="1"
-                    android:text="Don't include http-legacy-28.dex"
+                    android:text="@string/ui_don_t_include_http_legacy_28_dex"
                     android:textAppearance="?attr/textAppearanceBodyMedium" />
 
                 <CheckBox
@@ -170,7 +170,7 @@
                     android:layout_height="wrap_content"
                     android:layout_marginTop="2dp"
                     android:layout_weight="1"
-                    android:text="Enable debug logcat logs viewable in Logcat Reader. Not enabled in exported AABs/APKs."
+                    android:text="@string/ui_enable_debug_logcat_logs_viewable_in_logcat_read"
                     android:textAppearance="?attr/textAppearanceBodyMedium" />
 
                 <CheckBox
@@ -196,7 +196,7 @@
                 android:layout_marginHorizontal="24dp"
                 android:layout_marginTop="8dp"
                 android:layout_marginBottom="8dp"
-                android:text="Test Run Signing Key"
+                android:text="@string/ui_test_run_signing_key"
                 android:textAppearance="?attr/textAppearanceBodyLargeEmphasized" />
 
             <RadioGroup
@@ -212,13 +212,13 @@
                     android:layout_height="wrap_content"
                     android:layout_marginEnd="16dp"
                     android:checked="true"
-                    android:text="Default (Testkey)" />
+                    android:text="@string/ui_default_testkey" />
 
                 <com.google.android.material.radiobutton.MaterialRadioButton
                     android:id="@+id/rb_test_run_custom"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:text="Custom Keystore" />
+                    android:text="@string/ui_custom_keystore" />
             </RadioGroup>
 
             <com.google.android.material.card.MaterialCardView
@@ -249,7 +249,7 @@
                             android:layout_width="0dp"
                             android:layout_height="wrap_content"
                             android:layout_weight="1"
-                            android:hint="Keystore File Path">
+                            android:hint="@string/ui_keystore_file_path">
 
                             <com.google.android.material.textfield.TextInputEditText
                                 android:id="@+id/et_test_run_keystore_path"
@@ -264,7 +264,7 @@
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
                             android:layout_marginStart="8dp"
-                            android:text="Select" />
+                            android:text="@string/common_word_select" />
                     </LinearLayout>
 
                     <com.google.android.material.textfield.TextInputLayout
@@ -274,7 +274,7 @@
                         android:layout_height="wrap_content"
                         android:layout_marginTop="12dp"
                         app:endIconMode="password_toggle"
-                        android:hint="Keystore Password">
+                        android:hint="@string/ui_keystore_password">
 
                         <com.google.android.material.textfield.TextInputEditText
                             android:id="@+id/et_test_run_keystore_password"
@@ -289,7 +289,7 @@
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
                         android:layout_marginTop="12dp"
-                        android:hint="Key Alias">
+                        android:hint="@string/ui_key_alias">
 
                         <com.google.android.material.textfield.TextInputEditText
                             android:id="@+id/et_test_run_keystore_alias"
@@ -305,7 +305,7 @@
                         android:layout_height="wrap_content"
                         android:layout_marginTop="12dp"
                         app:endIconMode="password_toggle"
-                        android:hint="Alias Password (Optional)">
+                        android:hint="@string/ui_alias_password_optional">
 
                         <com.google.android.material.textfield.TextInputEditText
                             android:id="@+id/et_test_run_alias_password"
@@ -321,7 +321,7 @@
                         android:layout_height="wrap_content"
                         android:layout_marginTop="12dp"
                         app:helperText="Preset or custom (e.g. SHA256withRSA)"
-                        android:hint="Signing Algorithm">
+                        android:hint="@string/ui_signing_algorithm_2">
 
                         <com.google.android.material.textfield.MaterialAutoCompleteTextView
                             android:id="@+id/act_test_run_signing_algorithm"
@@ -334,7 +334,7 @@
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
                         android:layout_marginTop="16dp"
-                        android:text="Signature Schemes"
+                        android:text="@string/ui_signature_schemes"
                         android:textAppearance="?attr/textAppearanceLabelLarge"
                         android:textColor="?attr/colorOnSurface" />
 
@@ -343,21 +343,21 @@
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
                         android:checked="true"
-                        android:text="V1 Scheme (JAR signing - legacy Android)" />
+                        android:text="@string/ui_v1_scheme_jar_signing_legacy_android" />
 
                     <com.google.android.material.checkbox.MaterialCheckBox
                         android:id="@+id/cb_test_run_v2"
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
                         android:checked="true"
-                        android:text="V2 Scheme (Full APK Payload - Android 7.0+)" />
+                        android:text="@string/ui_v2_scheme_full_apk_payload_android_7_0" />
 
                     <com.google.android.material.checkbox.MaterialCheckBox
                         android:id="@+id/cb_test_run_v3"
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
                         android:checked="true"
-                        android:text="V3 Scheme (Key Rotation - Android 9.0+)" />
+                        android:text="@string/ui_v3_scheme_key_rotation_android_9_0" />
 
                 </LinearLayout>
             </com.google.android.material.card.MaterialCardView>

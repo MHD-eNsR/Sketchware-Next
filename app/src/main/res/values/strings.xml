@@ -2456,9 +2456,8 @@ Switch to one of the tabs or clear the log</string>
     <string name="main_whats_new_description">Meet Sketchware-Next %1$s
 AI Remote Bridge (MCP) integration and stability improvements</string>
     <string name="main_whats_new_view_changes">View changes</string>
-    <string name="main_storage_title">Android 11 storage access</string>
-    <string name="main_storage_message">Starting with Android 11 Sketchware-Next needs one more permission so builds do not take forever
-We still only touch storage the way the permission you already granted allows</string>
+    <string name="main_storage_title">Storage access on Android 11</string>
+    <string name="main_storage_message">From Android 11 on, Sketchware-Next needs one more permission so builds do not take forever\nWe only touch storage the way the permission you already granted allows</string>
     <string name="main_storage_skip">Skip</string>
     <string name="main_storage_dont_show">Don\'t show again</string>
     <string name="design_launch_failed">Failed to launch app: %1$s</string>
@@ -2527,4 +2526,1538 @@ Update the URL in Gemini, Claude, Cursor or Windsurf</string>
     <string name="library_supabase_enabled">Supabase enabled</string>
     <string name="library_supabase_disabled">Supabase disabled</string>
     <string name="update_language_toggle">English / العربية</string>
+
+    <!-- in-app update screen -->
+    <string name="update_title">App update</string>
+    <string name="update_checking">Checking for updates…</string>
+    <string name="update_status_latest">You are on the latest version</string>
+    <string name="update_status_no_manifest">No updates yet\nYou are on the newest published build</string>
+    <string name="update_status_offline">Could not reach the server\nCheck your internet connection and try again</string>
+    <string name="update_status_server">The update server is not answering right now\nTry again in a little while</string>
+    <string name="update_status_bad_data">We could not read the update information\nTry again later</string>
+    <string name="update_stage_patch">Downloading the small update…</string>
+    <string name="update_stage_full">Downloading the full file…</string>
+    <string name="update_stage_apply">Applying the update…</string>
+    <string name="update_stage_verify">Checking the downloaded file…</string>
+    <string name="update_stage_install">Getting ready to install…</string>
+    <string name="update_stage_working">Working…</string>
+    <string name="update_progress">%1$s %2$d%%</string>
+    <string name="update_new_title">What is new in %1$s</string>
+    <string name="update_bullet">•</string>
+    <string name="update_sizes_patch">Small update: %1$s\nFull file: %2$s</string>
+    <string name="update_sizes_full">Download size: %1$s</string>
+    <string name="update_action_install">Download and install</string>
+    <string name="update_action_close">Close</string>
+    <string name="update_done_ready">The update is ready\nFinish installing from the system prompt</string>
+    <string name="update_failed">The update did not work\nTry again, or download the full APK from the releases page</string>
+    <string name="update_size_unknown">—</string>
+
+    <string name="update_header_new">New version ready</string>
+    <string name="update_current">You are on %1$s</string>
+    <string name="update_stat_patch">Small update</string>
+    <string name="update_stat_full">Full file</string>
+    <string name="update_section_title">What is new in this version</string>
+    <string name="update_hint_install">After the download the system asks you to confirm the install</string>
+    <string name="update_checking_title">Checking for updates…</string>
+    <string name="update_checking_message">This takes a moment</string>
+    <string name="update_state_latest_message">There is nothing newer to install right now</string>
+    <string name="update_state_no_manifest_message">No updates are published yet</string>
+    <string name="update_state_failed_title">We could not finish the update</string>
+    <string name="update_state_ready_title">The file is ready</string>
+    <string name="update_state_ready_message">Finish installing from the system screen</string>
+    <string name="update_action_retry">Try again</string>
+    <string name="ui_saved">Saved</string>
+    <string name="ui_edit">Edit</string>
+    <string name="ui_rename">Rename</string>
+    <string name="ui_are_you_sure_you_want_to_delete">Are you sure you want to delete </string>
+    <string name="ui_undo">Undo</string>
+    <string name="ui_redo">Redo</string>
+    <string name="ui_not_set">Not set</string>
+    <string name="ui_please_fill_in_all_fields">Please fill in all fields</string>
+    <string name="ui_all">All</string>
+    <string name="ui_components">Components</string>
+    <string name="ui_settings">Settings</string>
+    <string name="ui_apply">Apply</string>
+    <string name="ui_custom_block">Custom Block #</string>
+    <string name="ui_the_selected_file_is_empty">The selected file is empty!</string>
+    <string name="ui_name">Name</string>
+    <string name="ui_color">Color</string>
+    <string name="ui_blocks">Blocks</string>
+    <string name="ui_code_editor">Code Editor</string>
+    <string name="ui_activity">Activity</string>
+    <string name="ui_default">Default</string>
+    <string name="ui_show_more">Show more ▾</string>
+    <string name="ui_renamed_successfully">Renamed successfully</string>
+    <string name="ui_github_sign_in_required">GitHub Sign-In Required</string>
+    <string name="ui_sign_in_now">Sign In Now</string>
+    <string name="ui_recycle_bin">Recycle bin</string>
+    <string name="ui_imported_successfully">Imported successfully</string>
+    <string name="ui_block">BLOCK</string>
+    <string name="ui_blocks_components_store">Blocks &amp; Components Store</string>
+    <string name="ui_submit_pack_for_approval">Submit Pack for Approval</string>
+    <string name="ui_search_for_libraries">Search for libraries</string>
+    <string name="ui_important_note">Important note</string>
+    <string name="ui_create_view">Create view</string>
+    <string name="ui_title">Title</string>
+    <string name="ui_clear">Clear</string>
+    <string name="ui_rewarded_ad">Rewarded Ad</string>
+    <string name="ui_word_wrap">Word wrap</string>
+    <string name="ui_pretty_print">Pretty print</string>
+    <string name="ui_find_replace">Find &amp; Replace</string>
+    <string name="ui_auto_complete">Auto complete</string>
+    <string name="ui_auto_complete_symbol_pair">Auto complete symbol pair</string>
+    <string name="ui_create_new">Create new</string>
+    <string name="ui_deleted_successfully">Deleted successfully</string>
+    <string name="ui_exported_in">Exported in </string>
+    <string name="ui_actions">Actions</string>
+    <string name="ui_are_you_sure_you_want_to_delete_this_item">Are you sure you want to delete this item?</string>
+    <string name="ui_layout_preview">Layout Preview</string>
+    <string name="ui_blocks_2">Blocks: </string>
+    <string name="ui_your_code_contains_incorrectly_nested_parenthese">Your code contains incorrectly nested parentheses</string>
+    <string name="ui_only_xml_files_can_be_edited">Only XML files can be edited</string>
+    <string name="ui_invalid_id_entry_for_custom_component">Invalid ID entry for Custom Component #</string>
+    <string name="ui_found_invalid_name_data_type_in_custom_event">Found invalid name data type in Custom Event #</string>
+    <string name="ui_found_invalid_var_data_type_in_custom_event">Found invalid var data type in Custom Event #</string>
+    <string name="ui_found_invalid_null_custom_event_at_position">Found invalid (null) Custom Event at position </string>
+    <string name="ui_invalid_null_custom_component_at_position">Invalid (null) Custom Component at position </string>
+    <string name="ui_invalid_androidmanifest_attribute_injection_name">Invalid AndroidManifest attribute injection name in attribute #</string>
+    <string name="ui_invalid_androidmanifest_attribute_injection_valu">Invalid AndroidManifest attribute injection value in attribute #</string>
+    <string name="ui_edit_2">EDIT</string>
+    <string name="ui_new_event">New Event</string>
+    <string name="ui_light">Light</string>
+    <string name="ui_dark">Dark</string>
+    <string name="ui_comments">Comments</string>
+    <string name="ui_activated">Activated</string>
+    <string name="ui_groq_recommended">Groq (Recommended)</string>
+    <string name="ui_resend">Resend</string>
+    <string name="ui_medium_focus">Medium Focus</string>
+    <string name="ui_send">Send</string>
+    <string name="ui_working_for">Working for</string>
+    <string name="ui_show_less">Show less ▴</string>
+    <string name="ui_approved">APPROVED</string>
+    <string name="ui_empty">Empty</string>
+    <string name="ui_preview">Preview</string>
+    <string name="ui_preparing_source_code">Preparing source code...</string>
+    <string name="ui_new_project">New project</string>
+    <string name="ui_variable_name">Variable name</string>
+    <string name="ui_select_json_selector_file">Select .json selector file</string>
+    <string name="ui_add_to_my_collection">Add to my collection</string>
+    <string name="ui_java_name_with_java">Java name(with .java)</string>
+    <string name="ui_reference">Reference</string>
+    <string name="ui_select_command">Select command</string>
+    <string name="ui_distance">Distance</string>
+    <string name="ui_frontend">Frontend</string>
+    <string name="ui_backend">Backend</string>
+    <string name="ui_input_code">Input code</string>
+    <string name="ui_exclude_built_in_libraries">Exclude built-in libraries</string>
+    <string name="ui_projects">Projects</string>
+    <string name="ui_search">Search</string>
+    <string name="ui_git_version_control">Git Version Control -</string>
+    <string name="ui_you_have_local_commits_that_have_not_been_pushed"> You have local commits that have not been pushed to remote.</string>
+    <string name="ui_push_pending_commits_now">Push Pending Commits Now</string>
+    <string name="ui_enable_initialize_git">Enable / Initialize Git</string>
+    <string name="ui_remote_collaboration">Remote Collaboration:</string>
+    <string name="ui_commit_push">Commit &amp; Push</string>
+    <string name="ui_update_project">Update Project</string>
+    <string name="ui_pull">Pull</string>
+    <string name="ui_fetch">Fetch</string>
+    <string name="ui_pull_requests">Pull Requests</string>
+    <string name="ui_commit_message_e_g_added_login_screen">Commit Message (e.g. Added login screen)</string>
+    <string name="ui_modified_files_select_files_to_commit">Modified Files (Select files to commit):</string>
+    <string name="ui_select_all">Select All</string>
+    <string name="ui_deselect_all">Deselect All</string>
+    <string name="ui_rollback_selected">Rollback Selected</string>
+    <string name="ui_discard_all_reset">Discard All (Reset)</string>
+    <string name="ui_refresh">Refresh</string>
+    <string name="ui_branch_manager">Branch Manager</string>
+    <string name="ui_commit_history">Commit History</string>
+    <string name="ui_github_account_settings">GitHub Account Settings</string>
+    <string name="ui_git_is_not_initialized_for_this_project">Git is not initialized for this project.</string>
+    <string name="ui_remote">Remote:</string>
+    <string name="ui_modified_files">Modified Files (</string>
+    <string name="ui_you_must_be_logged_in_to_github_to_push_your_com">You must be logged in to GitHub to push your commits.</string>
+    <string name="ui_push_failed">Push Failed</string>
+    <string name="ui_committed_locally">Committed locally (</string>
+    <string name="ui_check_account">Check Account</string>
+    <string name="ui_you_must_be_logged_in_to_github_to_update_projec">You must be logged in to GitHub to update project from remote repository.</string>
+    <string name="ui_you_must_be_logged_in_to_github_to_pull_from_the">You must be logged in to GitHub to pull from the remote repository.</string>
+    <string name="ui_rollback_selected_files">Rollback Selected Files?</string>
+    <string name="ui_this_will_discard_all_uncommitted_modifications_">This will discard all uncommitted modifications for the </string>
+    <string name="ui_stage_1_3_checking_out_clean_files_from_git_comm">Stage 1/3: Checking out clean files from Git commit history...</string>
+    <string name="ui_rolling_back_commit_changes">Rolling Back Commit Changes</string>
+    <string name="ui_stage_2_3_re_encrypting_metadata_restoring_proje">Stage 2/3: Re-encrypting metadata &amp; restoring project files...</string>
+    <string name="ui_stage_3_3_refreshing_project_data_canvas">Stage 3/3: Refreshing project data &amp; canvas...</string>
+    <string name="ui_discard_all_uncommitted_changes">Discard All Uncommitted Changes?</string>
+    <string name="ui_this_will_reset_all_modified_project_files_back_">This will reset all modified project files back to the last commit. All </string>
+    <string name="ui_discard_changes">Discard Changes</string>
+    <string name="ui_stage_1_3_resetting_git_working_tree_to_head">Stage 1/3: Resetting Git working tree to HEAD...</string>
+    <string name="ui_resetting_working_directory">Resetting Working Directory</string>
+    <string name="ui_added">[ADDED]</string>
+    <string name="ui_deleted">[DELETED]</string>
+    <string name="ui_untracked">[UNTRACKED]</string>
+    <string name="ui_modified">[MODIFIED]</string>
+    <string name="ui_file">File:</string>
+    <string name="ui_inspect_file_content">Inspect File Content</string>
+    <string name="ui_1_tap_generate_token_on_github">1-Tap Generate Token on GitHub</string>
+    <string name="ui_personal_access_token_ghp_or_github_pat">Personal Access Token (ghp_... or github_pat_...)</string>
+    <string name="ui_git_user_name_optional">Git User Name (Optional)</string>
+    <string name="ui_git_commit_email_optional">Git Commit Email (Optional)</string>
+    <string name="ui_save_verify_token">Save &amp; Verify Token</string>
+    <string name="ui_sign_out">Sign Out</string>
+    <string name="ui_status_signed_in_as">Status: Signed in as</string>
+    <string name="ui_status_not_signed_in">Status: Not signed in</string>
+    <string name="ui_generate_personal_access_token">Generate Personal Access Token</string>
+    <string name="ui_open_github">Open GitHub</string>
+    <string name="ui_status_verifying_token_with_github">Status: Verifying token with GitHub...</string>
+    <string name="ui_verification_failed">Verification failed:</string>
+    <string name="ui_git_commit_log">Git Commit Log</string>
+    <string name="ui_what_is_a_pull_request">ℹ️ What is a Pull Request?</string>
+    <string name="ui_a_pull_request_pr_proposed_code_changes_from_a_b">A Pull Request (PR) proposed code changes from a branch to the main project.</string>
+    <string name="ui_no_github_repository_linked_please_initialize_gi">No GitHub repository linked. Please initialize Git and connect a remote repository first.</string>
+    <string name="ui_pull_request_information">Pull Request Information</string>
+    <string name="ui_repository">Repository:</string>
+    <string name="ui_pull_requests_2">Pull Requests (</string>
+    <string name="ui_author">Author: @</string>
+    <string name="ui_open_in_github">Open in GitHub</string>
+    <string name="ui_copy_link">Copy Link</string>
+    <string name="ui_pull_request_details">Pull Request Details</string>
+    <string name="ui_automatic_create_new_github_repository">Automatic: Create new GitHub Repository</string>
+    <string name="ui_manual_link_existing_github_repository_url">Manual: Link existing GitHub Repository URL</string>
+    <string name="ui_repository_name">Repository Name</string>
+    <string name="ui_private_repository">Private Repository</string>
+    <string name="ui_existing_remote_git_url_https_github_com_user_re">Existing Remote Git URL (https://github.com/user/repo.git)</string>
+    <string name="ui_initialize_git_repository">Initialize Git Repository</string>
+    <string name="ui_initialize">Initialize</string>
+    <string name="ui_authentication_required">Authentication Required</string>
+    <string name="ui_you_must_be_logged_in_to_github_to_create_a_repo">You must be logged in to GitHub to create a repository automatically.</string>
+    <string name="ui_sign_in_to_github">Sign In to GitHub</string>
+    <string name="ui_current_active_branch">Current Active Branch:</string>
+    <string name="ui_loading">Loading...</string>
+    <string name="ui_available_branches_tap_to_checkout">Available Branches (Tap to checkout):</string>
+    <string name="ui_new_branch_name">New Branch Name</string>
+    <string name="ui_create_checkout_branch">Create &amp; Checkout Branch</string>
+    <string name="ui_current">● CURRENT</string>
+    <string name="ui_tap_to_switch">Tap to Switch</string>
+    <string name="ui_done">Done</string>
+    <string name="ui_model">Model</string>
+    <string name="ui_ask_something">Ask something...</string>
+    <string name="ui_clear_chat">Clear Chat</string>
+    <string name="ui_are_you_sure_you_want_to_clear_the_chat_history">Are you sure you want to clear the chat history?</string>
+    <string name="ui_apply_changes">Apply Changes</string>
+    <string name="ui_revert">Revert</string>
+    <string name="ui_edit_code">Edit Code</string>
+    <string name="ui_add">Add</string>
+    <string name="ui_move">Move</string>
+    <string name="ui_delete_view">Delete View</string>
+    <string name="ui_add_view">Add View</string>
+    <string name="ui_move_view">Move View</string>
+    <string name="ui_create_custom_view">Create Custom View</string>
+    <string name="ui_token_usage_details">Token Usage Details</string>
+    <string name="ui_context_window">Context Window</string>
+    <string name="ui_prompt_in">Prompt (In)</string>
+    <string name="ui_output">Output</string>
+    <string name="ui_total_tokens">Total Tokens</string>
+    <string name="ui_rate_limits">Rate Limits</string>
+    <string name="ui_bypass_rate_limits_paid_api">Bypass Rate Limits (Paid API)</string>
+    <string name="ui_select_xml_block">Select XML Block</string>
+    <string name="ui_fetch_available_models">Fetch Available Models</string>
+    <string name="ui_type_custom_model_name">Type Custom Model Name</string>
+    <string name="ui_ai_model_name">AI Model Name</string>
+    <string name="ui_enter_ai_model_name">Enter AI Model Name</string>
+    <string name="ui_fetching_available_models">Fetching available models...</string>
+    <string name="ui_fetching_available_gemini_models">Fetching available Gemini models...</string>
+    <string name="ui_parse_error">Parse Error</string>
+    <string name="ui_fix">Fix</string>
+    <string name="ui_reject">Reject</string>
+    <string name="ui_apply_logic">Apply Logic</string>
+    <string name="ui_block_manager">Block Manager</string>
+    <string name="ui_palettes">Palettes</string>
+    <string name="ui_application">Application</string>
+    <string name="ui_invalid_color_of_palette">Invalid color of palette #</string>
+    <string name="ui_select_a_json_file">Select a JSON file</string>
+    <string name="ui_invalid_json_file">Invalid JSON file</string>
+    <string name="ui_swap">Swap</string>
+    <string name="ui_invalid_name_of_palette">Invalid name of palette #</string>
+    <string name="ui_recycle_bin_2">Recycle Bin</string>
+    <string name="ui_manage_block">Manage Block</string>
+    <string name="ui_invalid_palette_entry_in_block">Invalid palette entry in block #</string>
+    <string name="ui_delete_block">Delete block?</string>
+    <string name="ui_are_you_sure_you_want_to_delete_this_block">Are you sure you want to delete this block?</string>
+    <string name="ui_delete_permanently">Delete permanently</string>
+    <string name="ui_invalid_name_of_custom_block_palette">Invalid name of Custom Block palette #</string>
+    <string name="ui_restore_to">Restore to</string>
+    <string name="ui_move_to">Move to</string>
+    <string name="ui_invalid_name_entry_of_custom_block">Invalid name entry of Custom Block #</string>
+    <string name="ui_import_blocks">Import blocks</string>
+    <string name="ui_reverse">Reverse</string>
+    <string name="ui_an_error_occurred">An error occurred! [</string>
+    <string name="ui_invalid_block_name_entry">(Invalid block name entry)</string>
+    <string name="ui_invalid_block_spec_entry">(Invalid block spec entry)</string>
+    <string name="ui_invalid_color_entry_in_block">Invalid color entry in block #</string>
+    <string name="ui_invalid_color_in_custom_block_palette">Invalid color in Custom Block palette #</string>
+    <string name="ui_my_profile">My Profile</string>
+    <string name="ui_avatar">Avatar</string>
+    <string name="ui_store_admin">STORE ADMIN</string>
+    <string name="ui_packs_uploaded">Packs Uploaded</string>
+    <string name="ui_total_downloads">Total Downloads</string>
+    <string name="ui_my_uploads">My Uploads</string>
+    <string name="ui_logout">Logout</string>
+    <string name="ui_log_out">Log Out</string>
+    <string name="ui_are_you_sure_you_want_to_log_out_of_your_account">Are you sure you want to log out of your account?</string>
+    <string name="ui_change_username">Change Username</string>
+    <string name="ui_edit_pack_description">Edit Pack Description</string>
+    <string name="ui_delete_pack">Delete Pack?</string>
+    <string name="ui_are_you_sure_you_want_to_delete_2">Are you sure you want to delete \'</string>
+    <string name="ui_upload_store_pack">Upload Store Pack</string>
+    <string name="ui_pack_type">Pack Type</string>
+    <string name="ui_block_pack">Block Pack</string>
+    <string name="ui_component_pack">Component Pack</string>
+    <string name="ui_pack_name">Pack Name *</string>
+    <string name="ui_description_min_15_characters">Description (min 15 characters) *</string>
+    <string name="ui_tags_comma_or_space_separated">Tags (comma or space separated)</string>
+    <string name="ui_select_local_items_to_include">Select Local Items to Include</string>
+    <string name="ui_choose_from_your_local_sketchware_block_componen">Choose from your local Sketchware block/component library.</string>
+    <string name="ui_select_block_palettes">Select Block Palettes</string>
+    <string name="ui_preview_selected_contents">Preview Selected Contents</string>
+    <string name="ui_select_local">Select Local</string>
+    <string name="ui_confirm">Confirm</string>
+    <string name="ui_no_items_selected_yet_select_items_above_to_incl">No items selected yet. Select items above to include them in the pack.</string>
+    <string name="ui_pack_name_is_required">Pack name is required</string>
+    <string name="ui_description_must_be_at_least_15_characters_long">Description must be at least 15 characters long</string>
+    <string name="ui_pending_approval">Pending Approval</string>
+    <string name="ui_super_snapshot">Super Snapshot</string>
+    <string name="ui_auto_save_snapshots_on_project_save">Auto-save snapshots on project save</string>
+    <string name="ui_storage_size_0_kb">Storage size: 0 KB</string>
+    <string name="ui_take_snapshot">Take Snapshot</string>
+    <string name="ui_clear_all">Clear All</string>
+    <string name="ui_storage_size">Storage size:</string>
+    <string name="ui_clear_all_snapshots">Clear All Snapshots</string>
+    <string name="ui_restore_snapshot">Restore Snapshot</string>
+    <string name="ui_restore_project_to">Restore project to \'</string>
+    <string name="ui_restore_failed">Restore Failed</string>
+    <string name="ui_failed_to_restore_project">Failed to restore project:</string>
+    <string name="ui_add_to_androidmanifest">Add to AndroidManifest</string>
+    <string name="ui_edit_with">Edit with...</string>
+    <string name="ui_java_kotlin_manager">Java/Kotlin Manager</string>
+    <string name="ui_invalid_file_name">Invalid file name</string>
+    <string name="ui_folder_was_created_successfully">Folder was created successfully</string>
+    <string name="ui_select_a_file_type">Select a file type</string>
+    <string name="ui_file_was_created_successfully">File was created successfully</string>
+    <string name="ui_select_java_kotlin_file_s_or_folder_s">Select Java/Kotlin file(s) or folder(s)</string>
+    <string name="ui_note_removed_activity_from_manifest">NOTE: Removed Activity from manifest</string>
+    <string name="ui_successfully_added">Successfully added</string>
+    <string name="ui_successfully_removed_activity">Successfully removed Activity</string>
+    <string name="ui_activity_was_not_defined_in_androidmanifest">Activity was not defined in AndroidManifest.</string>
+    <string name="ui_successfully_removed_service">Successfully removed Service</string>
+    <string name="ui_service_was_not_defined_in_androidmanifest">Service was not defined in AndroidManifest.</string>
+    <string name="ui_select_ai_provider">Select AI Provider</string>
+    <string name="ui_google_ai_gemini">Google AI (Gemini)</string>
+    <string name="ui_custom_openai_compatible">Custom (OpenAI Compatible)</string>
+    <string name="ui_ai_model_selection">AI Model Selection</string>
+    <string name="ui_fetch_available_models_from_google_ai">Fetch Available Models from Google AI</string>
+    <string name="ui_fetch_google_ai_models">Fetch Google AI Models</string>
+    <string name="ui_api_key_saved_would_you_like_to_fetch_available_">API Key saved! Would you like to fetch available Gemini models now?</string>
+    <string name="ui_fetch_models">Fetch Models</string>
+    <string name="ui_later">Later</string>
+    <string name="ui_select_ai_model">Select AI Model</string>
+    <string name="ui_java_command_manager">Java Command Manager</string>
+    <string name="ui_move_up">Move up</string>
+    <string name="ui_move_down">Move down</string>
+    <string name="ui_select_a_java_file">Select a Java file</string>
+    <string name="ui_java_name_is_required">Java name is required</string>
+    <string name="ui_reference_is_required">reference is required</string>
+    <string name="ui_dismiss">Dismiss</string>
+    <string name="ui_block_configuration">Block configuration</string>
+    <string name="ui_defaults">Defaults</string>
+    <string name="ui_no_palettes">No palettes</string>
+    <string name="ui_are_you_sure_you_want_to_empty_the_recycle_bin">Are you sure you want to empty the recycle bin?</string>
+    <string name="ui_name_cannot_be_empty">Name cannot be empty</string>
+    <string name="ui_please_enter_a_valid_hex_color">Please enter a valid HEX color</string>
+    <string name="ui_remove_all_blocks_related_to_this_palette">Remove all blocks related to this palette?</string>
+    <string name="ui_remove_permanently">Remove permanently</string>
+    <string name="ui_block_name_already_in_use">Block name already in use</string>
+    <string name="ui_block_type">Block type</string>
+    <string name="ui_invalid_hex_color">Invalid hex color</string>
+    <string name="ui_add_a_new_block">Add a new block</string>
+    <string name="ui_insert_block">Insert block</string>
+    <string name="ui_edit_block">Edit block</string>
+    <string name="ui_invalid_name_block_data">Invalid name block data</string>
+    <string name="ui_invalid_type_block_data">Invalid type block data</string>
+    <string name="ui_invalid_typename_block_data">Invalid typeName block data</string>
+    <string name="ui_invalid_spec_block_data">Invalid spec block data</string>
+    <string name="ui_invalid_spec2_block_data">Invalid spec2 block data</string>
+    <string name="ui_invalid_imports_block_data">Invalid imports block data</string>
+    <string name="ui_invalid_color_block_data">Invalid color block data</string>
+    <string name="ui_invalid_code_block_data">(Invalid code block data)</string>
+    <string name="ui_backup_options">Backup Options</string>
+    <string name="ui_include_used_local_libraries">Include used Local libraries</string>
+    <string name="ui_include_used_custom_blocks">Include used Custom Blocks</string>
+    <string name="ui_back_up">Back up</string>
+    <string name="ui_select_backup_to_restore">Select backup to restore (</string>
+    <string name="ui_don_t_copy">Don\'t copy</string>
+    <string name="ui_initializing_backup">Initializing backup...</string>
+    <string name="ui_backing_up_project">Backing up Project</string>
+    <string name="ui_successfully_created_backup_to">Successfully created backup to:</string>
+    <string name="ui_error">Error:</string>
+    <string name="ui_force_restore">Force restore</string>
+    <string name="ui_force_restore_failed">Force Restore Failed</string>
+    <string name="ui_project_restored_with_warnings">Project Restored with Warnings</string>
+    <string name="ui_project_force_restored">Project Force Restored</string>
+    <string name="ui_restored_successfully">Restored successfully</string>
+    <string name="ui_restored_successfully_refresh_to_see_the_project">Restored successfully. Refresh to see the project</string>
+    <string name="ui_failed_to_parse_custom_filename_for_backup_using">Failed To Parse Custom Filename For Backup. Using default</string>
+    <string name="ui_failed_to_get_custom_blocks">Failed to get Custom Blocks :</string>
+    <string name="ui_create_or_import">Create or import</string>
+    <string name="ui_resource_manager">Resource Manager</string>
+    <string name="ui_enter_a_name_for_the_new">Enter a name for the new</string>
+    <string name="ui_invalid_name">Invalid name</string>
+    <string name="ui_file_exists_already">File exists already</string>
+    <string name="ui_created_file_successfully">Created file successfully</string>
+    <string name="ui_select_resource_files">Select resource files</string>
+    <string name="ui_no_files_selected">No files selected</string>
+    <string name="ui_couldn_t_import_resource">Couldn\'t import resource! [</string>
+    <string name="ui_renaming_failed">Renaming failed</string>
+    <string name="ui_are_you_sure_you_want_to_delete_this">Are you sure you want to delete this</string>
+    <string name="ui_deleted_2">Deleted</string>
+
+    <string name="update_header_current">Your current version</string>
+    <string name="update_header_checking">Checking for updates</string>
+    <string name="update_header_failed">Update check failed</string>
+    <string name="update_header_ready">Ready to install</string>
+    <string name="ui_properties">Properties</string>
+    <string name="ui_type">Type</string>
+    <string name="ui_type_name">Type name</string>
+    <string name="ui_design">Design</string>
+    <string name="ui_parameters">Parameters</string>
+    <string name="ui_spec">Spec</string>
+    <string name="ui_spec2">Spec2</string>
+    <string name="ui_block_preview">Block Preview</string>
+    <string name="ui_block_import_e_g_android_view_view">Block import (e.g., android.view.View)</string>
+    <string name="ui_enter_imports_line_by_line">Enter imports line by line</string>
+    <string name="ui_block_embedded_code">Block embedded code</string>
+    <string name="ui_code">Code</string>
+    <string name="ui_background_type">Background Type</string>
+    <string name="ui_gradient">Gradient</string>
+    <string name="ui_gradient_direction">Gradient Direction</string>
+    <string name="ui_effects">Effects</string>
+    <string name="ui_score_effect">Score effect</string>
+    <string name="ui_textures">Textures</string>
+    <string name="ui_opacity">Opacity</string>
+    <string name="ui_scale">Scale</string>
+    <string name="ui_rotation">Rotation</string>
+    <string name="ui_corners">Corners</string>
+    <string name="ui_image">Image</string>
+    <string name="ui_size">Size</string>
+    <string name="ui_vertical_position">Vertical position</string>
+    <string name="ui_horizontal_position">horizontal position</string>
+    <string name="ui_text">Text</string>
+    <string name="ui_other">Other</string>
+    <string name="ui_badge_text">Badge text</string>
+    <string name="ui_badge_background_color">Badge background color</string>
+    <string name="ui_adaptive_icon">Adaptive Icon</string>
+    <string name="ui_pack_details">Pack Details</string>
+    <string name="ui_description">Description</string>
+    <string name="ui_included_blocks_5">Included Blocks (5)</string>
+    <string name="ui_report">Report</string>
+    <string name="ui_install_pack">Install Pack</string>
+    <string name="ui_uploaded_by">Uploaded by</string>
+    <string name="ui_included">Included</string>
+    <string name="ui_rename_item">Rename Item</string>
+    <string name="ui_enter_a_new_name_for_this_pack_to_avoid_conflict">Enter a new name for this pack to avoid conflict:</string>
+    <string name="ui_install">Install</string>
+    <string name="ui_installed">Installed</string>
+    <string name="ui_logcat_reader">Logcat Reader</string>
+    <string name="ui_search_log">Search log</string>
+    <string name="ui_logcat_hasn_t_captured_anything_yet">Logcat hasn\'t captured anything yet</string>
+    <string name="ui_keep_this_screen_open_then_run_your_app">Keep this screen open then run your app</string>
+    <string name="ui_store_account">Store Account</string>
+    <string name="ui_welcome_to_store">Welcome to Store</string>
+    <string name="ui_continue_with_google">Continue with Google</string>
+    <string name="ui_manage_custom_attribute">Manage Custom Attribute</string>
+    <string name="ui_what_is_ai_remote_bridge">What is AI Remote Bridge?</string>
+    <string name="ui_3_step_setup_guide">3-Step Setup Guide:</string>
+    <string name="ui_server_connection">Server Connection</string>
+    <string name="ui_new_url">New URL</string>
+    <string name="ui_token_settings">Token Settings</string>
+    <string name="ui_quick_ai_integration">Quick AI Integration</string>
+    <string name="ui_copy_url">Copy URL</string>
+    <string name="ui_copy_token">Copy Token</string>
+    <string name="ui_copy_json">Copy JSON</string>
+    <string name="ui_connect_gemini_app_cli">Connect Gemini (App / CLI)</string>
+    <string name="ui_ai_action_history_undo">AI Action History &amp; Undo</string>
+    <string name="ui_clear_log">Clear Log</string>
+    <string name="ui_login_register">Login / Register</string>
+    <string name="ui_activities">Activities</string>
+    <string name="ui_array_name">Array name</string>
+    <string name="ui_array_type">Array type</string>
+    <string name="ui_array_header_value_optional">Array header value ( optional )</string>
+    <string name="ui_enter_item_name">Enter Item Name</string>
+    <string name="ui_enter_item_value">Enter Item Value</string>
+    <string name="ui_project_settings">Project Settings</string>
+    <string name="ui_change_project_settings">Change project settings</string>
+    <string name="ui_super_snapshots">Super Snapshots</string>
+    <string name="ui_backup_project">Backup project</string>
+    <string name="ui_git_version_control_2">Git Version Control</string>
+    <string name="ui_export_sign">Export/Sign</string>
+    <string name="ui_project_configuration">Project configuration</string>
+    <string name="ui_delete_project">Delete project</string>
+    <string name="ui_checking_syntax">Checking syntax...</string>
+    <string name="ui_color_name">Color name</string>
+    <string name="ui_color_value">Color value</string>
+    <string name="ui_string_header_value_optional">String header value ( optional )</string>
+    <string name="ui_pick_your_color">Pick your color</string>
+    <string name="ui_new_color">New color</string>
+    <string name="ui_color_preview">Color Preview :</string>
+    <string name="ui_last_compile_log">Last Compile Log</string>
+    <string name="ui_awesome_no_bugs_to_fix">Awesome, no bugs to fix!</string>
+    <string name="ui_let_s_continue_working_on_the_project">Let\'s continue working on the project</string>
+    <string name="ui_design_drawer">Design Drawer</string>
+    <string name="ui_activity_name">Activity name</string>
+    <string name="ui_enter_activity_name">Enter activity name</string>
+    <string name="ui_new_activity_added">New Activity added</string>
+    <string name="ui_activity_removed">Activity removed</string>
+    <string name="ui_androidmanifest_manager">AndroidManifest Manager</string>
+    <string name="ui_show_manifest_source">Show Manifest Source</string>
+    <string name="ui_restore_generated_manifest">Restore generated manifest?</string>
+    <string name="ui_restored_generated_manifest">Restored generated manifest</string>
+    <string name="ui_custom_import">Custom import</string>
+    <string name="ui_independent_class_method">Independent class/method</string>
+    <string name="ui_version_code">Version code</string>
+    <string name="ui_version_name">Version name</string>
+    <string name="ui_version_name_extra">Version name extra</string>
+    <string name="ui_json_file_with_palettes">JSON file with palettes</string>
+    <string name="ui_json_file_with_blocks">JSON file with blocks</string>
+    <string name="ui_enter_a_name">Enter a name</string>
+    <string name="ui_folder">Folder</string>
+    <string name="ui_class">Class</string>
+    <string name="ui_file_2">File</string>
+    <string name="ui_java_class">Java Class</string>
+    <string name="ui_java_activity">Java Activity</string>
+    <string name="ui_kotlin_class">Kotlin Class</string>
+    <string name="ui_kotlin_activity">Kotlin Activity</string>
+    <string name="ui_select_file">Select file</string>
+    <string name="ui_go_up">Go up</string>
+    <string name="ui_sort_files">Sort files</string>
+    <string name="ui_this_folder_is_empty">This folder is empty</string>
+    <string name="ui_nothing_selected">Nothing selected</string>
+    <string name="ui_1_item_selected">1 item selected</string>
+    <string name="ui_sort_by">Sort by</string>
+    <string name="ui_worked_for_0s">Worked for 0s</string>
+    <string name="ui_sk_assistant_is_in_development_industry_quality_">SK Assistant is in development. Industry quality not guaranteed.</string>
+    <string name="ui_scroll_to_bottom">Scroll to bottom</string>
+    <string name="ui_tpm_tokens_min">TPM (Tokens / min)</string>
+    <string name="ui_tps_tokens_sec">TPS (Tokens / sec)</string>
+    <string name="ui_rpm_requests_min">RPM (Requests / min)</string>
+    <string name="ui_disables_local_pacing_delays_while_continuing_to">Disables local pacing delays while continuing to calculate token statistics.</string>
+    <string name="ui_max_focus">Max Focus</string>
+    <string name="ui_low_focus">Low Focus</string>
+    <string name="ui_model_effort">Model Effort</string>
+    <string name="ui_action_dispatch_failed">Action dispatch failed:</string>
+    <string name="ui_run">Run:</string>
+    <string name="ui_selector_name">Selector name</string>
+    <string name="ui_selector_title_ex_select_view">Selector title (ex: Select View:)</string>
+    <string name="ui_an_item_with_this_name_already_exists">An item with this name already exists</string>
+    <string name="ui_you_cannot_change_the_name_of_this_selector">You cannot change the name of this selector</string>
+    <string name="ui_please_type_the_selector_s_name">Please type the selector\'s name</string>
+    <string name="ui_please_type_the_selector_s_title">Please type the selector\'s title</string>
+    <string name="ui_attention">Attention</string>
+    <string name="ui_make_sure_you_select_a_file_that_contains_select">Make sure you select a file that contains selector item(s).</string>
+    <string name="ui_make_sure_you_select_a_file_that_contains_a_sele">Make sure you select a file that contains a selector item(s).</string>
+    <string name="ui_an_error_occurred_while_trying_to_get_the_select">An error occurred while trying to get the selector</string>
+    <string name="ui_an_error_occurred_while_trying_to_get_the_select_2">An error occurred while trying to get the selectors</string>
+    <string name="ui_invalid_name_2">Invalid name!</string>
+    <string name="ui_select_a_txt_file">Select a .txt file</string>
+    <string name="ui_invalid_file">Invalid file</string>
+    <string name="ui_successfully_imported_events">Successfully imported events</string>
+    <string name="ui_delete_listener">Delete listener</string>
+    <string name="ui_failed_to_render_preview_falling_back_to_code_ed">Failed to render preview. Falling back to code editor.</string>
+    <string name="ui_apply_modification">Apply Modification</string>
+    <string name="ui_delete_view_2">Delete view \'</string>
+    <string name="ui_error_cannot_move_view">Error: Cannot move view \'</string>
+    <string name="ui_error_new_parent">Error: New parent \'</string>
+    <string name="ui_move_2">Move \'</string>
+    <string name="ui_create">Create \'</string>
+    <string name="ui_failed_to_create_custom_view">Failed to create Custom View:</string>
+    <string name="ui_invalid_id_entry_in_custom_component">Invalid ID entry in Custom Component #</string>
+    <string name="ui_invalid_type_name_entry_in_custom_component">Invalid type name entry in Custom Component #</string>
+    <string name="ui_invalid_type_name_entry_at_custom_component">Invalid type name entry at Custom Component #</string>
+    <string name="ui_invalid_id_entry_at_custom_component">Invalid ID entry at Custom Component #</string>
+    <string name="ui_invalid_name_entry_for_custom_component">Invalid name entry for Custom Component #</string>
+    <string name="ui_invalid_icon_entry_for_custom_component">Invalid icon entry for Custom Component #</string>
+    <string name="ui_invalid_description_entry_for_custom_component">Invalid description entry for Custom Component #</string>
+    <string name="ui_invalid_url_entry_for_custom_component">Invalid URL entry for Custom Component #</string>
+    <string name="ui_invalid_build_class_entry_for_custom_component">Invalid build class entry for Custom Component #</string>
+    <string name="ui_invalid_variable_name_entry_for_custom_component">Invalid variable name entry for Custom Component #</string>
+    <string name="ui_invalid_class_entry_for_custom_component">Invalid class entry for Custom Component #</string>
+    <string name="ui_invalid_type_name_entry_for_custom_component">Invalid type name entry for Custom Component #</string>
+    <string name="ui_invalid_additional_variable_entry_at_custom_comp">Invalid additional variable entry at Custom Component #</string>
+    <string name="ui_invalid_name_entry_at_custom_component">Invalid name entry at Custom Component #</string>
+    <string name="ui_invalid_additional_variable_entry_in_custom_comp">Invalid additional variable entry in Custom Component #</string>
+    <string name="ui_invalid_name_entry_in_custom_component">Invalid name entry in Custom Component #</string>
+    <string name="ui_invalid_imports_entry_in_custom_component">Invalid imports entry in Custom Component #</string>
+    <string name="ui_invalid_variable_name_entry_in_custom_component">Invalid variable name entry in Custom Component #</string>
+    <string name="ui_couldn_t_read_custom_components_file">Couldn\'t read Custom Components file:</string>
+    <string name="ui_found_invalid_custom_components_file">Found invalid Custom Components file</string>
+    <string name="ui_found_invalid_listener_data_type_in_custom_event">Found invalid listener data type in Custom Event #</string>
+    <string name="ui_found_invalid_icon_data_type_in_custom_event">Found invalid icon data type in Custom Event #</string>
+    <string name="ui_found_invalid_description_data_type_in_custom_ev">Found invalid description data type in Custom Event #</string>
+    <string name="ui_found_invalid_code_data_type_in_custom_event">Found invalid code data type in Custom Event #</string>
+    <string name="ui_found_invalid_parameters_data_type_in_custom_eve">Found invalid parameters data type in Custom Event #</string>
+    <string name="ui_found_invalid_header_spec_data_type_in_custom_ev">Found invalid header spec data type in Custom Event #</string>
+    <string name="ui_found_invalid_import_data_type_in_custom_event">Found invalid import data type in Custom Event #</string>
+    <string name="ui_applied_changes_to_code_editor">Applied changes to code editor</string>
+    <string name="ui_select_theme">Select Theme</string>
+    <string name="ui_select_language">Select Language</string>
+    <string name="ui_review_saved_manifest_edits">Review saved manifest edits</string>
+    <string name="ui_could_not_open_manifest">Could not open manifest</string>
+    <string name="ui_no_syntax_errors_found">No syntax errors found</string>
+    <string name="ui_syntax_diagnostics">Syntax Diagnostics (</string>
+    <string name="ui_tap_to_jump_to_line">Tap to jump to line</string>
+    <string name="ui_jumped_to_line">Jumped to Line</string>
+    <string name="ui_manifest_edits_could_not_be_saved">Manifest edits could not be saved</string>
+    <string name="ui_select_language_2">Select language</string>
+    <string name="ui_select_theme_2">Select theme</string>
+    <string name="ui_sk_assistant">SK Assistant</string>
+    <string name="ui_reset_custom_code">Reset custom code</string>
+    <string name="ui_reset_custom_code_2">Reset Custom Code</string>
+    <string name="ui_delete_custom_edits_for">Delete custom edits for</string>
+    <string name="ui_restored_auto_generated">Restored auto-generated</string>
+    <string name="ui_failed_to_format_xml_file">Failed to format XML file</string>
+    <string name="ui_only_java_and_xml_files_can_be_formatted">Only Java and XML files can be formatted</string>
+    <string name="ui_project_id_not_available_for_ai_assistant">Project ID not available for AI Assistant</string>
+    <string name="ui_configure_parent_attributes">Configure parent attributes</string>
+    <string name="ui_choose_an_attributes">Choose an attributes</string>
+    <string name="ui_choose_an_id">Choose an id</string>
+    <string name="ui_are_you_sure_you_want_to_delete_3">Are you sure you want to delete</string>
+    <string name="ui_storage_usage">Storage Usage</string>
+    <string name="ui_device_storage_calculating">Device Storage: Calculating...</string>
+    <string name="ui_sketchware_folder_initializing_scan">.sketchware Folder: Initializing scan...</string>
+    <string name="ui_other_system_apps_calculating">Other System &amp; Apps: Calculating...</string>
+    <string name="ui_free_storage_calculating">Free Storage: Calculating...</string>
+    <string name="ui_explore">Explore</string>
+    <string name="ui_offline_bridge_disconnected">OFFLINE • Bridge Disconnected</string>
+    <string name="ui_upload_pack">Upload Pack</string>
+    <string name="ui_profile">Profile</string>
+    <string name="ui_type_e_g_arraylist_data">Type, e.g. ArrayList&lt;Data&gt;</string>
+    <string name="ui_name_e_g_datalist">Name, e.g. dataList</string>
+    <string name="ui_private_public_or_public_static_optional">private, public or public static (optional)</string>
+    <string name="ui_type_e_g_file">Type, e.g. File</string>
+    <string name="ui_name_e_g_file">Name, e.g. file</string>
+    <string name="ui_initializer_e_g_new_file_optional">Initializer, e.g. new File() (optional)</string>
+    <string name="ui_entre_your_custom_attr">Entre your custom attr</string>
+    <string name="ui_run_2">Run</string>
+    <string name="ui_code_variable_name">Code (### =&gt; variable name)</string>
+    <string name="ui_permission_required">Permission Required</string>
+    <string name="ui_reading_directory">Reading directory \'</string>
+    <string name="ui_grant">Grant</string>
+    <string name="ui_style">Style</string>
+    <string name="ui_outlined">Outlined</string>
+    <string name="ui_baseline">Baseline</string>
+    <string name="ui_round">Round</string>
+    <string name="ui_sharp">Sharp</string>
+    <string name="ui_two_tone">Two Tone</string>
+    <string name="ui_selected_color">Selected color</string>
+    <string name="ui_enter_the_new_name">Enter the new name</string>
+    <string name="ui_rename_occurrences_in_file">Rename occurrences in file</string>
+    <string name="ui_signing_mode">Signing mode</string>
+    <string name="ui_keystore_alias">Keystore alias</string>
+    <string name="ui_alias_password">Alias password</string>
+    <string name="ui_signing_algorithm">Signing algorithm</string>
+    <string name="ui_signature_schemes">Signature Schemes</string>
+    <string name="ui_v1_scheme_jar_signing_legacy_android">V1 Scheme (JAR signing - legacy Android)</string>
+    <string name="ui_v2_scheme_full_apk_payload_android_7_0">V2 Scheme (Full APK Payload - Android 7.0+)</string>
+    <string name="ui_v3_scheme_key_rotation_android_9_0">V3 Scheme (Key Rotation - Android 9.0+)</string>
+    <string name="ui_connect_to_google_gemini">Connect to Google Gemini</string>
+    <string name="ui_streamable_http_oauth_2_1_ready">Streamable HTTP • OAuth 2.1 Ready</string>
+    <string name="ui_mcp_server_url">MCP Server URL</string>
+    <string name="ui_oauth_client_id">OAuth Client ID</string>
+    <string name="ui_optional_for_advanced_enterprise">Optional • for Advanced / Enterprise</string>
+    <string name="ui_copy_id">Copy ID</string>
+    <string name="ui_access_token_client_secret">Access Token (Client Secret)</string>
+    <string name="ui_used_on_oauth_consent_screen_cli">Used on OAuth consent screen &amp; CLI</string>
+    <string name="ui_gemini_web_mobile_app_setup">Gemini Web &amp; Mobile App Setup</string>
+    <string name="ui_gemini_cli_command">Gemini CLI Command</string>
+    <string name="ui_access_token_api_key">Access Token (API Key)</string>
+    <string name="ui_generate_new_token">Generate New Token</string>
+    <string name="ui_palette_name">Palette name</string>
+    <string name="ui_color_hex_code">Color hex code</string>
+    <string name="ui_minimum_sdk_version">Minimum SDK version</string>
+    <string name="ui_target_sdk_version">Target SDK version</string>
+    <string name="ui_application_class_name">Application class name</string>
+    <string name="ui_enable_viewbinding">Enable ViewBinding</string>
+    <string name="ui_remove_old_deprecated_methods">Remove old deprecated methods</string>
+    <string name="ui_use_materialcomponents">Use MaterialComponents</string>
+    <string name="ui_report_store_item">Report Store Item</string>
+    <string name="ui_reason_for_reporting">Reason for reporting</string>
+    <string name="ui_spam">Spam</string>
+    <string name="ui_additional_details_optional">Additional details (optional)</string>
+    <string name="ui_malicious">Malicious</string>
+    <string name="ui_broken">Broken</string>
+    <string name="ui_stolen">Stolen</string>
+    <string name="ui_submit_report">Submit Report</string>
+    <string name="ui_enter_icon_name">Enter icon name</string>
+    <string name="ui_selected_apk">Selected APK</string>
+    <string name="ui_apk_path_will_appear_here">APK path will appear here</string>
+    <string name="ui_export_aab_android_app_bundle">Export AAB (Android App Bundle)</string>
+    <string name="ui_export_aab">Export AAB</string>
+    <string name="ui_understood">Understood</string>
+    <string name="ui_finished_exporting_aab">Finished exporting AAB</string>
+    <string name="ui_create_or_import_view">Create or import view</string>
+    <string name="ui_import_view">Import view</string>
+    <string name="ui_build_progress">Build progress</string>
+    <string name="ui_building_project">Building project...</string>
+    <string name="ui_starting_build">Starting build...</string>
+    <string name="ui_open_app">Open App</string>
+    <string name="ui_build_failed">Build Failed</string>
+    <string name="ui_view_error">View Error</string>
+    <string name="ui_edit_activity_java">Edit Activity.java</string>
+    <string name="ui_logic_block_editor">Logic &amp; Block Editor</string>
+    <string name="ui_built_in_blocks">Built-in blocks</string>
+    <string name="ui_may_slow_down_loading_blocks_in_logic_editor">May slow down loading blocks in Logic Editor.</string>
+    <string name="ui_show_all_variable_blocks">Show all variable blocks</string>
+    <string name="ui_show_all_blocks_of_palettes">Show all blocks of palettes</string>
+    <string name="ui_enable_block_text_input_highlighting">Enable block text input highlighting</string>
+    <string name="ui_building_installation">Building &amp; Installation</string>
+    <string name="ui_install_projects_with_root_access">Install projects with root access</string>
+    <string name="ui_launch_projects_after_installing">Launch projects after installing</string>
+    <string name="ui_use_new_version_control">Use new Version Control</string>
+    <string name="ui_enables_custom_version_code_and_name_for_project">Enables custom version code and name for projects.</string>
+    <string name="ui_backup_storage">Backup &amp; Storage</string>
+    <string name="ui_backup_directory">Backup directory</string>
+    <string name="ui_backup_filename_format">Backup filename format</string>
+    <string name="ui_new_listener">New Listener</string>
+    <string name="ui_event_name">Event Name</string>
+    <string name="ui_widget_component_name">Widget/Component name</string>
+    <string name="ui_icon">Icon</string>
+    <string name="ui_spec_variable_name">Spec  (### =&gt; Variable name)</string>
+    <string name="ui_sign_in_with_your_google_account_to_upload_manag">Sign in with your Google account to upload, manage, and share custom blocks &amp; components.</string>
+    <string name="ui_either_enter_a_hex_color_code_or_pick_a_color_fr">Either enter a hex color code or pick a color from the list below.</string>
+    <string name="ui_remove_all_direct_xml_edits_for_this_project_ske">Remove all direct XML edits for this project? Sketchware will generate the manifest from your current project settings and injections.</string>
+    <string name="ui_bridge_is_offline_tap_start_ai_bridge_first_to_g">Bridge is offline. Tap \'Start AI Bridge\' first to generate your public HTTPS URL for Gemini.</string>
+    <string name="ui_1_open_gemini_google_com_settings_connected_apps">1. Open gemini.google.com → Settings → Connected Apps → Custom apps → Add a custom app (or gemini.google.com/devmode → Create new).\n2. Paste the MCP Server URL and click Next. OAuth 2.1 registers automatically — or expand Advanced features and paste the Client ID &amp; Access Token.\n3. On the Sketchware-Next consent screen, paste your Access Token and tap Allow &amp; Connect.\n4. In any Gemini chat (web or mobile), type @ and select Sketchware-Next.</string>
+    <string name="ui_the_access_token_authenticates_your_ai_assistant">The Access Token authenticates your AI assistant (Gemini OAuth sign-in, Claude, Cursor, Windsurf). Changing or regenerating it will also revoke active OAuth sessions.</string>
+    <string name="ui_help_us_maintain_quality_by_reporting_harmful_st">Help us maintain quality by reporting harmful, stolen, or broken packs.</string>
+    <string name="ui_no_snapshots_available_for_this_project_yet_nena">No snapshots available for this project yet.\nEnable Super Snapshot above or tap Take Snapshot.</string>
+    <string name="ui_are_you_sure_you_want_to_delete_all_snapshots_fo">Are you sure you want to delete all snapshots for this project? This cannot be undone.</string>
+    <string name="ui_enable_this_feature_if_disabled_and_tap_a_floati">Enable this feature if disabled, and tap a floating action button to select and exclude built-in library.</string>
+    <string name="ui_this_might_break_your_project_if_you_don_t_know_">This might break your project if you don\'t know what you\'re doing!</string>
+    <string name="ui_reset_excluded_built_in_libraries_this_action_ca">Reset excluded built-in libraries? This action cannot be undone.</string>
+    <string name="ui_configure_firebase_settings_first_either_by_impo">Configure Firebase settings first, either by importing google-services.json, </string>
+    <string name="ui_custom_view_can_be_used_to_change_the_way_items_">Custom View can be used to change the way items are displayed inside the ListView or the Spinner</string>
+    <string name="ui_this_block_menu_was_initially_used_to_parse_reso">This Block Menu was initially used to parse resource values, but was too I/O heavy and has been removed due to that. Please use the Code Editor instead.</string>
+    <string name="ui_file_extension_will_be_added_automatically_based">File extension will be added automatically based on the file type you select</string>
+    <string name="ui_only_use_letters_a_za_z_numbers_and_special_char">Only use letters (a-zA-Z), numbers and Special characters (_)</string>
+    <string name="ui_access_modifier_can_only_set_one_of_public_prote">Access modifier can only set one of public / protected / private</string>
+    <string name="ui_don_t_forget_to_enable_d8_to_be_able_to_compile_">Don\'t forget to enable D8 to be able to compile Java 8+ code</string>
+    <string name="ui_note_that_this_option_may_cause_issues_if_reques">Note that this option may cause issues if RequestNetwork component is used</string>
+    <string name="ui_this_will_reset_all_modified_project_files_back__2">This will reset all modified project files back to the last commit. All uncommitted work will be permanently discarded.</string>
+    <string name="ui_a_pull_request_pr_proposed_code_changes_from_a_b_2">A Pull Request (PR) proposed code changes from a branch to the main project repository. Teammates can review, comment, and merge updates safely.</string>
+    <string name="ui_no_github_repository_linked_please_initialize_gi_2">No GitHub repository linked. Please initialize Git and connect a remote URL to view Pull Requests.</string>
+    <string name="ui_enter_the_project_url_and_anon_key_from_your_sup">Enter the project URL and anon key from your Supabase dashboard. </string>
+    <string name="ui_project_url_must_look_like_https_your_project_su">Project URL must look like https://your-project.supabase.co</string>
+    <string name="ui_directory_inside_internal_storage_e_g_sketchware">Directory inside /Internal storage/, e.g. .sketchware/backups</string>
+    <string name="ui_failed_to_parse_androidmanifest_attribute_inject">Failed to parse AndroidManifest attribute injections; Reason: </string>
+    <string name="ui_enable_this_feature_if_disabled_and_tap_the_floa">Enable this feature if disabled, and tap the floating action button to select built-in libraries to include.</string>
+    <string name="ui_built_in_libraries_will_be_force_included_in_you">Built-in libraries will be force-included in your project build dependencies.</string>
+    <string name="ui_reset_included_built_in_libraries_this_action_ca">Reset included built-in libraries? This action cannot be undone.</string>
+    <string name="ui_please_select_at_least_one_signature_scheme_v1_v">Please select at least one signature scheme (V1, V2, or V3)</string>
+    <string name="ui_are_you_sure_you_want_to_reset_all_permissions_t">Are you sure you want to reset all permissions? This cannot be undone!</string>
+    <string name="ui_illegalstateexception_circular_dependencies_cann">IllegalStateException : Circular dependencies cannot exist in RelativeLayout</string>
+    <string name="ui_sketchware_folder_cleaning_apk_download_cache_do">.sketchware Folder: Cleaning APK download cache (download/apk/)...</string>
+    <string name="ui_badge">badge</string>
+    <string name="ui_event_code_variable_name">Event code (### ==&gt; Variable name)</string>
+    <string name="ui_listener_properties">Listener properties :</string>
+    <string name="ui_listener_code_variable_name">Listener Code (### ==&gt; variable name)</string>
+    <string name="ui_custom_import_2">Custom Import</string>
+    <string name="ui_no_events">No events</string>
+    <string name="ui_start_by_creating_a_new_one">Start by creating a new one</string>
+    <string name="ui_your_contributions">Your Contributions</string>
+    <string name="ui_today">Today</string>
+    <string name="ui_total">Total</string>
+    <string name="ui_streak">Streak</string>
+    <string name="ui_best">Best</string>
+    <string name="ui_system_profiler">System Profiler</string>
+    <string name="ui_security_guard">Security Guard</string>
+    <string name="ui_protect_your_app_from_clones_and_tampering">Protect your app from clones and tampering</string>
+    <string name="ui_string_obfuscation">String Obfuscation</string>
+    <string name="ui_package_name_lock">Package Name Lock</string>
+    <string name="ui_package_not_locked">Package: Not locked</string>
+    <string name="ui_anti_cloning_signature_check">Anti Cloning (Signature Check)</string>
+    <string name="ui_auto_sync_signature">Auto-Sync Signature</string>
+    <string name="ui_signature_syncing_on_next_build">Signature: Syncing on next build</string>
+    <string name="ui_view_signature_details">View Signature Details</string>
+    <string name="ui_advanced_protections">Advanced Protections</string>
+    <string name="ui_root_detection">Root Detection</string>
+    <string name="ui_closes_app_on_rooted_devices">Closes app on rooted devices</string>
+    <string name="ui_emulator_detection">Emulator Detection</string>
+    <string name="ui_blocks_virtual_environments">Blocks virtual environments</string>
+    <string name="ui_anti_debugger">Anti-Debugger</string>
+    <string name="ui_detects_technical_analysis">Detects technical analysis</string>
+    <string name="ui_theme_settings">Theme Settings</string>
+    <string name="ui_system_default">System default</string>
+    <string name="ui_follow_system_theme_settings">Follow system theme settings</string>
+    <string name="ui_app_icon">App Icon</string>
+    <string name="ui_sk_assistant_pattern">SK Assistant Pattern</string>
+    <string name="ui_screenshots">Screenshots</string>
+    <string name="ui_about_this_project">About this project</string>
+    <string name="ui_download">Download</string>
+    <string name="ui_store_under_construction">Store Under Construction</string>
+    <string name="ui_work_in_progress">WORK IN PROGRESS</string>
+    <string name="ui_store_feature_coming_soon">Store Feature Coming Soon </string>
+    <string name="ui_stringfog_manager">StringFog Manager</string>
+    <string name="ui_general_settings">General Settings</string>
+    <string name="ui_direct_java_code_editing">Direct Java Code Editing</string>
+    <string name="ui_enable_direct_java_text_editing_for_logic_blocks">Enable direct Java text editing for logic blocks</string>
+    <string name="ui_ai_features">AI Features</string>
+    <string name="ui_separate_groq_gemini_api_keys">Separate Groq &amp; Gemini API Keys</string>
+    <string name="ui_use_individual_api_keys_for_groq_and_google_gemi">Use individual API keys for Groq and Google Gemini</string>
+    <string name="ui_groq_api_key">Groq API Key</string>
+    <string name="ui_google_gemini_api_key">Google Gemini API Key</string>
+    <string name="ui_filter">Filter</string>
+    <string name="ui_the_model_context_protocol_mcp_connects_external">The Model Context Protocol (MCP) connects external AI assistants (Gemini, Claude, Cursor, Windsurf, AI agents) directly to your active Sketchware project over secure HTTPS with built-in OAuth 2.1 &amp; token auth. Your AI assistant can inspect source code, modify UI layouts, run builds, and manage project files in real time.</string>
+    <string name="ui_1_tap_start_ai_bridge_below_to_generate_your_sec">1. Tap \'Start AI Bridge\' below to generate your secure HTTPS MCP URL.\n2. For Gemini App: tap \'Connect Gemini\', paste the URL in gemini.google.com → Connected Apps → Custom apps (or Developer Mode), and approve with your Access Token.\n3. For Claude, Cursor, Windsurf, or Gemini CLI: tap \'Copy JSON\' or \'Connect Gemini\' to copy your ready-to-use config.</string>
+    <string name="ui_one_tap_setup_for_gemini_app_gemini_cli_claude_c">One-tap setup for Gemini App, Gemini CLI, Claude, Cursor, &amp; Windsurf</string>
+    <string name="ui_every_edit_made_by_remote_ai_agents_is_recorded_">Every edit made by remote AI agents is recorded with full snapshots. You can undo any file change at any time.</string>
+    <string name="ui_item">Item</string>
+    <string name="ui_pending">PENDING</string>
+    <string name="ui_by">by</string>
+    <string name="ui_export_path">Export path:</string>
+    <string name="ui_loading_items">Loading items...</string>
+    <string name="ui_no_items_found">No Items Found</string>
+    <string name="ui_try_searching_for_something_else_or_upload_your_">Try searching for something else or upload your own pack.</string>
+    <string name="ui_error_2">Error</string>
+    <string name="ui_something_went_wrong">Something went wrong</string>
+    <string name="ui_failed_to_load_items_from_store">Failed to load items from store.</string>
+    <string name="ui_retry">Retry</string>
+    <string name="ui_show_source_code">Show Source Code</string>
+    <string name="ui_edit_block_code">Edit Block Code</string>
+    <string name="ui_blocks_collection">Blocks collection</string>
+    <string name="ui_couldn_t_load_font">Couldn\'t load font</string>
+    <string name="ui_direct_java_code_editing_is_disabled_in_settings">Direct Java code editing is disabled in Settings</string>
+    <string name="ui_created_custom_block_s">Created custom block(s):</string>
+    <string name="ui_applied_direct_java_edits_to_blocks">Applied direct Java edits to blocks</string>
+    <string name="ui_search_for_projects">Search for projects...</string>
+    <string name="ui_about_the_team">About the team</string>
+    <string name="ui_changelog">Changelog</string>
+    <string name="ui_app_information">App information</string>
+    <string name="ui_create_keystore">Create keystore</string>
+    <string name="ui_related_links">Related links</string>
+    <string name="ui_telegram">Telegram</string>
+    <string name="ui_sound_manager">Sound Manager</string>
+    <string name="ui_edit_3">edit</string>
+    <string name="ui_remove">remove</string>
+    <string name="ui_library_manager">Library Manager</string>
+    <string name="ui_no_excluded_built_in_libraries_found">No excluded built-in libraries found</string>
+    <string name="ui_excluded_built_in_libraries">Excluded built-in libraries</string>
+    <string name="ui_exclude_library">Exclude library</string>
+    <string name="ui_select_built_in_libraries">Select built-in libraries</string>
+    <string name="ui_no_ad_units_to_display">No Ad Units to display</string>
+    <string name="ui_import_from_google_services_json">Import from google-services.json</string>
+    <string name="ui_help">Help</string>
+    <string name="ui_config">Config</string>
+    <string name="ui_select_your_google_services_json">Select your google-services.json</string>
+    <string name="ui_add_sound">Add Sound</string>
+    <string name="ui_enter_sound_name">Enter sound name</string>
+    <string name="ui_error_while_loading_sound">Error while loading sound:</string>
+    <string name="ui_enter_divider_height_value">Enter divider height value</string>
+    <string name="ui_custom_activities">Custom Activities</string>
+    <string name="ui_select_an_asset">Select an Asset</string>
+    <string name="ui_select_a_native_library">Select a Native library</string>
+    <string name="ui_save_changes">Save changes</string>
+    <string name="ui_failed_to_load_image">Failed to load image</string>
+    <string name="ui_select_app_icon_image">Select App Icon Image</string>
+    <string name="ui_invalid_or_unsupported_image_file">Invalid or unsupported image file</string>
+    <string name="ui_drag_here_to_delete">Drag here to delete</string>
+    <string name="ui_toolbar">Toolbar</string>
+    <string name="ui_drag_here_to_see_the_actions">Drag here to see the Actions</string>
+    <string name="ui_widget">Widget</string>
+    <string name="ui_import_block_selector_menus">Import block selector menus</string>
+    <string name="ui_export_all_block_selector_menus">Export all block selector menus</string>
+    <string name="ui_import_events">Import events</string>
+    <string name="ui_export_events">Export events</string>
+    <string name="ui_admob_help">Admob Help</string>
+    <string name="ui_admob_configuration">Admob Configuration</string>
+    <string name="ui_components_asd">Components ASD</string>
+    <string name="ui_add_2">add</string>
+    <string name="ui_paste">Paste</string>
+    <string name="ui_select_all_2">Select all</string>
+    <string name="ui_delete_selected_local_libraries">Delete selected local libraries</string>
+    <string name="ui_auto_scroll">Auto scroll</string>
+    <string name="ui_filter_by_package_name">Filter by package name</string>
+    <string name="ui_filter_by_log_level">Filter by log level</string>
+    <string name="ui_export_logcat">Export Logcat</string>
+    <string name="ui_clear_all_logs">Clear all logs</string>
+    <string name="ui_sort_options">Sort options</string>
+    <string name="ui_open_in_editor">Open in editor</string>
+    <string name="ui_open_code_editor">Open code editor</string>
+    <string name="ui_save_completed">Save completed</string>
+    <string name="ui_strings">strings</string>
+    <string name="ui_colors">colors</string>
+    <string name="ui_styles">styles</string>
+    <string name="ui_themes">themes</string>
+    <string name="ui_arrays">arrays</string>
+    <string name="ui_values">values</string>
+    <string name="ui_invalid_variant_input">Invalid variant input</string>
+    <string name="ui_variables">Variables</string>
+    <string name="ui_views">Views</string>
+    <string name="ui_error_loading_widgets">Error loading widgets:</string>
+    <string name="ui_missing_required_keys_for_widget">Missing required keys for widget:</string>
+    <string name="ui_invalid_widget_type">Invalid widget type:</string>
+    <string name="ui_invalid_type_format_for_widget">Invalid type format for widget:</string>
+    <string name="ui_failed">Failed:</string>
+    <string name="ui_select_json_widgets_files">Select .json widgets files</string>
+    <string name="ui_imported">Imported!</string>
+    <string name="ui_component">Component.</string>
+    <string name="ui_new_selector_item">New Selector Item</string>
+    <string name="ui_saved_2">Saved!</string>
+    <string name="ui_some_required_fields_are_empty">Some required fields are empty!</string>
+    <string name="ui_invalid_icon_id">Invalid icon ID</string>
+    <string name="ui_event_properties">Event Properties</string>
+    <string name="ui_new_activity_event">New Activity Event</string>
+    <string name="ui_event_details">Event Details</string>
+    <string name="ui_activity_event">Activity event</string>
+    <string name="ui_delete_this_event">Delete this event?</string>
+    <string name="ui_package">Package:</string>
+    <string name="ui_signature_auto_syncing_on_build">Signature: Auto-Syncing on build</string>
+    <string name="ui_signature_not_locked">Signature: Not locked</string>
+    <string name="ui_locked">Locked:</string>
+    <string name="ui_spaces_aren_t_allowed_to_prevent_crashes">Spaces aren\'t allowed to prevent crashes</string>
+    <string name="ui_extra_spaces_between_or_at_the_end_are_not_allow">Extra spaces between or at the end are not allowed.</string>
+    <string name="ui_variable_data_type_must_start_with_a_letter">Variable data type must start with a letter</string>
+    <string name="ui_angle_bracket_not_matched">Angle bracket not matched</string>
+    <string name="ui_box_bracket_not_matched">Box bracket not matched</string>
+    <string name="ui_invalid_variable_data_type">Invalid variable data type</string>
+    <string name="ui_extra_spaces_between_words_or_at_the_end_are_not">Extra spaces between words or at the end are not allowed.</string>
+    <string name="ui_invalid_modifier">Invalid modifier:</string>
+    <string name="ui_duplicate_modifier">Duplicate modifier:</string>
+    <string name="ui_couldn_t_get">Couldn\'t get</string>
+    <string name="ui_failed_to_parse">Failed to parse</string>
+    <string name="ui_copied_to_clipboard">Copied to clipboard</string>
+    <string name="ui_select_project">Select Project</string>
+    <string name="ui_select_view_to_import">Select View to Import</string>
+    <string name="ui_enable_firebase_library">Enable Firebase Library</string>
+    <string name="ui_the_imported_view">The imported view \'</string>
+    <string name="ui_enable_firebase">Enable Firebase</string>
+    <string name="ui_skip">Skip</string>
+    <string name="ui_advanced_version_control">Advanced Version Control</string>
+    <string name="ui_invalid_version_code">Invalid Version Code</string>
+    <string name="ui_invalid_version_name">Invalid Version Name</string>
+    <string name="ui_add_a_new_custom_variable">Add a new custom variable</string>
+    <string name="ui_type_can_t_be_empty">Type can\'t be empty</string>
+    <string name="ui_name_can_t_be_empty">Name can\'t be empty</string>
+    <string name="ui_add_a_new_custom_list">Add a new custom List</string>
+    <string name="ui_new_folder">New folder</string>
+    <string name="ui_import_library">Import library</string>
+    <string name="ui_native_library_manager">Native Library Manager</string>
+    <string name="ui_create_a_new_folder">Create a new folder</string>
+    <string name="ui_enter_the_name_of_the_new_folder">Enter the name of the new folder</string>
+    <string name="ui_folder_name">Folder name</string>
+    <string name="ui_invalid_folder_name">Invalid folder name</string>
+    <string name="ui_folder_already_exists">Folder already exists</string>
+    <string name="ui_please_select_at_least_one_block_to_import">Please select at least one block to import.</string>
+    <string name="ui_you_haven_t_used_any_custom_blocks_in_this_proje">You haven\'t used any custom blocks in this project</string>
+    <string name="ui_import_custom_blocks_to">Import Custom blocks to</string>
+    <string name="ui_create_new_palette">Create new palette</string>
+    <string name="ui_blocks_imported">Blocks imported!</string>
+    <string name="ui_create_a_new_palette">Create a new palette</string>
+    <string name="ui_color_cannot_be_empty">Color cannot be empty</string>
+    <string name="ui_library_issue">Library Issue: </string>
+    <string name="ui_fix_config">Fix Config</string>
+    <string name="ui_build_dex">Build DEX</string>
+    <string name="ui_package_name_e_g_com_example_lib">Package Name (e.g. com.example.lib)</string>
+    <string name="ui_fix_config_2">Fix Config: </string>
+    <string name="ui_saved_config_for">Saved config for </string>
+    <string name="ui_package_name_cannot_be_empty">Package name cannot be empty</string>
+    <string name="ui_line">  Line </string>
+    <string name="ui_xml_command_manager">XML Command Manager</string>
+    <string name="ui_select_an_xml">Select an XML</string>
+    <string name="ui_xml_name_is_required">XML name is required</string>
+    <string name="ui_confirmation">Confirmation</string>
+    <string name="ui_xml_editor">XML Editor</string>
+    <string name="ui_edit_appcompat">Edit AppCompat</string>
+    <string name="ui_reload_color_schemes">Reload color schemes</string>
+    <string name="ui_no_changes_to_save">No changes to save</string>
+    <string name="ui_create_new_array">Create new array</string>
+    <string name="ui_select_array_type">Select Array Type</string>
+    <string name="ui_array_name_input_is_empty">Array name Input is Empty</string>
+    <string name="ui_array_type_not_selected">Array type not selected</string>
+    <string name="ui_edit_array">Edit array</string>
+    <string name="ui_value_must_be_0_1_or_greater">Value must be 0.1 or greater</string>
+    <string name="ui_value_must_be_0_or_greater">Value must be 0 or greater</string>
+    <string name="ui_invalid_value">Invalid value</string>
+    <string name="ui_custom">Custom</string>
+    <string name="ui_slider">Slider</string>
+    <string name="ui_add_new_attribute">Add new attribute</string>
+    <string name="ui_enter_new_attribute">Enter new attribute</string>
+    <string name="ui_clean_cache">Clean Cache</string>
+    <string name="ui_device_storage">Device Storage: </string>
+    <string name="ui_sketchware_folder_scanning">.sketchware Folder: Scanning </string>
+    <string name="ui_sketchware_folder">.sketchware Folder: </string>
+    <string name="ui_other_system_apps">Other System &amp; Apps: </string>
+    <string name="ui_free_storage">Free Storage: </string>
+    <string name="ui_device_storage_measuring_storage_capacity">Device Storage: Measuring storage capacity...</string>
+    <string name="ui_other_system_apps_measuring">Other System &amp; Apps: Measuring...</string>
+    <string name="ui_free_storage_measuring">Free Storage: Measuring...</string>
+    <string name="ui_clear_sketchware_cache">Clear Sketchware Cache</string>
+    <string name="ui_supabase">Supabase</string>
+    <string name="ui_project_url">Project URL</string>
+    <string name="ui_anon_key">Anon key</string>
+    <string name="ui_enable_supabase_for_this_project">Enable Supabase for this project</string>
+    <string name="ui_that_does_not_look_like_a_supabase_anon_key">That does not look like a Supabase anon key</string>
+    <string name="ui_add_the_url_and_anon_key_before_enabling_supabas">Add the URL and anon key before enabling Supabase</string>
+    <string name="ui_edit_value">Edit Value</string>
+    <string name="ui_permission">permission</string>
+    <string name="ui_delete_this_attribute">Delete this attribute?</string>
+    <string name="ui_this_action_cannot_be_undone">This action cannot be undone.</string>
+    <string name="ui_failed_to_get_custom_blocks_for_project">Failed to get Custom Blocks for project </string>
+    <string name="ui_invalid_name_entry_in_custom_block">Invalid name entry in Custom Block #</string>
+    <string name="ui_invalid_color_in_custom_block">Invalid color in Custom Block #</string>
+    <string name="ui_invalid_color_value_type_in_custom_block_palette">Invalid color value type in Custom Block palette #</string>
+    <string name="ui_invalid_palette_index_value_type_in_custom_block">Invalid palette index value type in Custom Block palette #</string>
+    <string name="ui_invalid_palette_number_in_custom_block">Invalid palette number in Custom Block #</string>
+    <string name="ui_invalid_palette_number_value_type_in_custom_bloc">Invalid palette number value type in Custom Block #</string>
+    <string name="ui_invalid_assets_path_of_enabled_local_library">Invalid assets path of enabled Local library #</string>
+    <string name="ui_invalid_dex_path_of_enabled_local_library">Invalid DEX path of enabled Local library #</string>
+    <string name="ui_invalid_jar_path_of_enabled_local_library">Invalid JAR path of enabled Local library #</string>
+    <string name="ui_invalid_package_name_of_enabled_local_library">Invalid package name of enabled Local library #</string>
+    <string name="ui_invalid_proguard_path_of_enabled_local_library">Invalid ProGuard path of enabled Local library #</string>
+    <string name="ui_invalid_res_folder_path_of_enabled_local_library">Invalid res/ folder path of enabled Local library #</string>
+    <string name="ui_local">Local</string>
+    <string name="ui_item_already_exists">Item already exists</string>
+    <string name="ui_a_pack_or_item_named">A pack or item named \'</string>
+    <string name="ui_replace">Replace</string>
+    <string name="ui_reference_2">Reference:</string>
+    <string name="ui_select_json_file">Select json file</string>
+    <string name="ui_added_2">Added</string>
+    <string name="ui_filter_icons">Filter icons</string>
+    <string name="ui_received_invalid_data">Received invalid data</string>
+    <string name="ui_create_new_style">Create new style</string>
+    <string name="ui_style_name_input_is_empty">Style name Input is Empty</string>
+    <string name="ui_edit_style">Edit style</string>
+    <string name="ui_edit_color">Edit color</string>
+    <string name="ui_create_new_color">Create new color</string>
+    <string name="ui_invalid_hex_color_2">Invalid HEX color</string>
+    <string name="ui_create_new_string">Create new string</string>
+    <string name="ui_create_new_theme">Create new theme</string>
+    <string name="ui_theme_name_input_is_empty">Theme name Input is Empty</string>
+    <string name="ui_edit_theme">Edit theme</string>
+    <string name="ui_edit_string">Edit string</string>
+    <string name="ui_no_parent">No Parent</string>
+    <string name="ui_downloads">Downloads:</string>
+    <string name="ui_size_2">Size:</string>
+    <string name="ui_released">Released:</string>
+    <string name="ui_downloading_projects_is_unavailable_right_now">Downloading projects is unavailable right now!</string>
+    <string name="ui_released_on">Released on:</string>
+    <string name="ui_core_team">Core Team</string>
+    <string name="ui_contributor">Contributor</string>
+    <string name="ui_active">Active</string>
+    <string name="ui_inactive">Inactive</string>
+    <string name="ui_action_processing_failed">Action processing failed:</string>
+    <string name="ui_bridge_view">Bridge: View</string>
+    <string name="ui_target">Target:</string>
+    <string name="ui_ai_logic_change_confirmation">AI Logic Change Confirmation</string>
+    <string name="ui_add_component_s">Add Component(s)</string>
+    <string name="ui_app_settings">App Settings</string>
+    <string name="ui_select_an_icon">Select an icon</string>
+    <string name="ui_stringfog_is_enabled">StringFog is enabled</string>
+    <string name="ui_stringfog_is_disabled">StringFog is disabled</string>
+    <string name="ui_select_local_libraries">Select Local libraries</string>
+    <string name="ui_code_shrinking_manager">Code Shrinking Manager</string>
+    <string name="ui_invalid_hexadecimal_color">Invalid hexadecimal color</string>
+    <string name="ui_this_block_is_missing">This block is Missing</string>
+    <string name="ui_this_block_already_exists_in_your_collection">This block already exists in your collection</string>
+    <string name="ui_select_font_size">Select font size</string>
+    <string name="ui_error_your_code_contains_incorrectly_nested_pare">Error: Your code contains incorrectly nested parentheses</string>
+    <string name="ui_if_you_re_creating_a_file_make_sure_to_add_an_ex">If you\'re creating a file, make sure to add an extension.</string>
+    <string name="ui_select_an_asset_file">Select an asset file</string>
+    <string name="ui_couldn_t_import_file">Couldn\'t import file! [</string>
+    <string name="ui_created_folder_successfully">Created folder successfully</string>
+    <string name="ui_import_native_libraries">Import Native Libraries</string>
+    <string name="ui_couldn_t_import_library">Couldn\'t import library! [</string>
+    <string name="ui_nothing_changed">Nothing changed</string>
+    <string name="ui_select_a_more_block">Select a more block</string>
+    <string name="ui_failed_to_release_file">Failed to release file</string>
+    <string name="ui_failed_to_play_sound">Failed to play Sound:</string>
+    <string name="ui_include_built_in_libraries">Include built-in libraries</string>
+    <string name="ui_include_library">Include library</string>
+    <string name="ui_no_included_built_in_libraries_found">No included built-in libraries found</string>
+    <string name="ui_included_built_in_libraries">Included built-in libraries</string>
+    <string name="ui_select_built_in_libraries_to_include">Select built-in libraries to include</string>
+    <string name="ui_keystore_not_found">Keystore not found</string>
+    <string name="ui_alias_can_t_be_empty">Alias can\'t be empty</string>
+    <string name="ui_content_is_null">content is null</string>
+    <string name="ui_password_can_t_be_empty">Password can\'t be empty</string>
+    <string name="ui_algorithm_can_t_be_empty">Algorithm can\'t be empty</string>
+    <string name="ui_reset_permissions">Reset permissions</string>
+    <string name="ui_couldn_t_parse_color_of_custom_block_palette">Couldn\'t parse color of Custom Block Palette #</string>
+    <string name="ui_error_occurred_while_loading_custom_block_palett">Error occurred while loading Custom Block Palette:</string>
+    <string name="ui_error_copied_to_clipboard">Error copied to clipboard</string>
+    <string name="ui_explain_with_ai">Explain with AI</string>
+    <string name="ui_invalid_format">Invalid format</string>
+    <string name="ui_can_t_open_corrupt_block">Can\'t open corrupt Block</string>
+    <string name="ui_save_image">Save image</string>
+    <string name="ui_saved_image_to_internal_storage_sketchware_saved">Saved image to /Internal storage/sketchware/saved_block/</string>
+    <string name="ui_couldn_t_save_image">Couldn\'t save image</string>
+    <string name="ui_can_t_open_corrupt_more_block">Can\'t open corrupt More Block</string>
+    <string name="ui_googlemap_settings">GoogleMap Settings</string>
+    <string name="ui_next">Next</string>
+    <string name="ui_modern_material_design_with_adaptive_dynamic_the">Modern Material design with adaptive dynamic theming</string>
+    <string name="ui_appcompat_is_disabled">AppCompat is disabled!</string>
+    <string name="ui_please_enable_appcompat_first_to_use_this_featur">Please enable AppCompat first to use this feature</string>
+    <string name="ui_warning_font_doesn_t_seem_to_be_valid">Warning: Font doesn\'t seem to be valid</string>
+    <string name="ui_couldn_t_load_font_2">Couldn\'t load font:</string>
+    <string name="ui_error_while_loading_font">Error while loading font:</string>
+    <string name="ui_confirm_delete">Confirm Delete</string>
+    <string name="ui_click_on_confirm_to_delete_the_selected_event">Click on Confirm to delete the selected Event.</string>
+    <string name="ui_tab_1">Tab 1</string>
+    <string name="ui_tab_2">Tab 2</string>
+    <string name="ui_tab_3">Tab 3</string>
+    <string name="ui_home">Home</string>
+    <string name="ui_chat">Chat</string>
+    <string name="ui_please_enable_material3_in_the_library_manager_f">Please enable Material3 in the Library Manager first</string>
+    <string name="ui_sketchware_folder_cleaning_cache">.sketchware Folder: Cleaning cache...</string>
+    <string name="ui_sketchware_folder_cleaning_temporary_files_temp">.sketchware Folder: Cleaning temporary files (temp)</string>
+    <string name="ui_could_not_generate_source">Could not generate source</string>
+    <string name="ui_no_classes_jar_found_to_build_classes_dex">No classes.jar found to build classes.dex</string>
+    <string name="ui_building_classes_dex_for">Building classes.dex for </string>
+    <string name="ui_successfully_generated_classes_dex">Successfully generated classes.dex!</string>
+    <string name="ui_failed_to_generate_dex">Failed to generate DEX:</string>
+    <string name="ui_found_invalid_data_of_custom_variable">Found invalid data of Custom Variable #</string>
+    <string name="ui_enter_imports_one_per_line_e_g_java_util_list">Enter imports (one per line, e.g., java.util.List)</string>
+    <string name="ui_custom_activity_imports">Custom Activity Imports</string>
+    <string name="ui_invalid_dex_file_path_of_enabled_local_library">Invalid DEX file path of enabled Local library #</string>
+    <string name="ui_invalid_name_of_enabled_local_library">Invalid name of enabled Local library #</string>
+    <string name="ui_left">left:</string>
+    <string name="ui_failed_to_fetch_models">Failed to fetch models: </string>
+    <string name="ui_empty_response_from_server">Empty response from server</string>
+    <string name="ui_remote_url_missing_please_configure_remote_repos">Remote URL missing. Please configure remote repository.</string>
+    <string name="ui_refreshing_git_workspace">Refreshing Git workspace...</string>
+    <string name="ui_please_log_in_to_upload_packs">Please log in to upload packs</string>
+    <string name="ui_no_models_returned_by_server">No models returned by server</string>
+    <string name="ui_no_compatible_gemini_models_found">No compatible Gemini models found</string>
+    <string name="ui_failed_to_fetch_models_http">Failed to fetch models: HTTP </string>
+    <string name="ui_error_parsing_response">Error parsing response: </string>
+    <string name="ui_error_parsing_models">Error parsing models: </string>
+    <string name="ui_your_device_doesn_t_support_the_crop_action">Your device doesn\'t support the crop action!</string>
+    <string name="ui_your_account_is_banned">Your account is banned: </string>
+    <string name="ui_your_account_has_been_suspended_by_an_administra">Your account has been suspended by an administrator.</string>
+    <string name="ui_you_must_be_logged_in_to_report_items">You must be logged in to report items.</string>
+    <string name="ui_working_directory_reset_successfully">Working directory reset successfully!</string>
+    <string name="ui_username_updated">Username updated!</string>
+    <string name="ui_update_project_error">Update Project error: </string>
+    <string name="ui_unpushed_commits_successfully_pushed">Unpushed commits successfully pushed!</string>
+    <string name="ui_unable_to_open_overlay_permission_settings">Unable to open overlay permission settings</string>
+    <string name="ui_switched_to_branch">Switched to branch: </string>
+    <string name="ui_successfully_verified_as">Successfully verified as </string>
+    <string name="ui_successfully_pulled_and_updated_project">Successfully pulled and updated project!</string>
+    <string name="ui_successfully_committed_pushed">Successfully Committed &amp; Pushed! (</string>
+    <string name="ui_something_went_wrong_please_try_again">Something went wrong, please try again</string>
+    <string name="ui_snapshot_deleted">Snapshot deleted</string>
+    <string name="ui_snapshot_created_successfully">Snapshot created successfully</string>
+    <string name="ui_sketchware_cache_cleared_successfully">Sketchware cache cleared successfully!</string>
+    <string name="ui_signed_out_of_github">Signed out of GitHub</string>
+    <string name="ui_sign_in_error">Sign-in error: </string>
+    <string name="ui_show_compile_log">Show compile log</string>
+    <string name="ui_selected_files_rolled_back_successfully">Selected files rolled back successfully!</string>
+    <string name="ui_reset_to_default_complete">Reset to default complete.</string>
+    <string name="ui_report_submitted_thank_you">Report submitted. Thank you!</string>
+    <string name="ui_report_recorded">Report recorded</string>
+    <string name="ui_push_error">Push error: </string>
+    <string name="ui_pull_error">Pull error: </string>
+    <string name="ui_project_updated_successfully_from_remote">Project updated successfully from remote!</string>
+    <string name="ui_project_restored_successfully">Project restored successfully!</string>
+    <string name="ui_please_set_your_ai_endpoint_url_in_system_settin">Please set your AI Endpoint URL in System Settings first</string>
+    <string name="ui_please_set_your_ai_endpoint_url_first">Please set your AI Endpoint URL first</string>
+    <string name="ui_please_set_your_ai_api_key_in_system_settings_fi">Please set your AI API Key in System Settings first</string>
+    <string name="ui_please_set_your_ai_api_key_first">Please set your AI API Key first</string>
+    <string name="ui_please_select_at_least_one_local_item_to_include">Please select at least one local item to include</string>
+    <string name="ui_please_select_at_least_one_local_item_first_so_a">Please select at least one local item first so assistant can analyze its code</string>
+    <string name="ui_please_select_at_least_one_file_to_commit">Please select at least one file to commit.</string>
+    <string name="ui_please_select_a_reason">Please select a reason</string>
+    <string name="ui_please_log_in_to_view_profile">Please log in to view profile</string>
+    <string name="ui_please_log_in_or_sign_up_to_upload_packs">Please log in or sign up to upload packs</string>
+    <string name="ui_please_enter_a_valid_branch_name">Please enter a valid branch name</string>
+    <string name="ui_please_enter_a_valid_github_token">Please enter a valid GitHub token</string>
+    <string name="ui_please_enter_a_commit_message">Please enter a commit message</string>
+    <string name="ui_please_build_the_project_once_first_to_view_sign">Please build the project once first to view signatures!</string>
+    <string name="ui_pack_deleted">Pack deleted</string>
+    <string name="ui_pr_link_copied_to_clipboard">PR Link copied to clipboard!</string>
+    <string name="ui_no_remote_url_set_please_tap_enable_initialize_g">No remote URL set. Please tap \'Enable / Initialize Git\' to set a GitHub remote.</string>
+    <string name="ui_no_remote_url_set">No remote URL set.</string>
+    <string name="ui_no_items_available_to_select">No items available to select</string>
+    <string name="ui_no_files_selected_for_rollback">No files selected for rollback.</string>
+    <string name="ui_main_activity_cannot_be_deleted">Main activity cannot be deleted</string>
+    <string name="ui_logged_out_successfully">Logged out successfully</string>
+    <string name="ui_logged_out">Logged out</string>
+    <string name="ui_installation_skipped">Installation skipped</string>
+    <string name="ui_import_failed_invalid_json_structure">Import failed: Invalid JSON structure</string>
+    <string name="ui_import_failed_file_exceeds_size_limit">Import failed: File exceeds size limit</string>
+    <string name="ui_import_failed">Import failed: </string>
+    <string name="ui_google_auth_failed">Google auth failed: </string>
+    <string name="ui_google_sign_in_failed">Google Sign-In failed (</string>
+    <string name="ui_git_repository_initialized">Git repository initialized!</string>
+    <string name="ui_fetch_error">Fetch error: </string>
+    <string name="ui_fetch_completed_successfully">Fetch completed successfully!</string>
+    <string name="ui_failed_to_upload">Failed to upload: </string>
+    <string name="ui_failed_to_update">Failed to update: </string>
+    <string name="ui_failed_to_update_username">Failed to update username: </string>
+    <string name="ui_failed_to_switch_branch">Failed to switch branch: </string>
+    <string name="ui_failed_to_submit_report">Failed to submit report: </string>
+    <string name="ui_failed_to_send_crash_report">Failed to send crash report</string>
+    <string name="ui_failed_to_load_prs">Failed to load PRs: </string>
+    <string name="ui_failed_to_generate_description">Failed to generate description: </string>
+    <string name="ui_failed_to_delete">Failed to delete: </string>
+    <string name="ui_failed_to_delete_snapshot">Failed to delete snapshot</string>
+    <string name="ui_error_invalid_project_id">Error: Invalid project ID</string>
+    <string name="ui_error_m_must_be_followed_by_param_at_position" formatted="false">Error: \'%m\' must be followed by \'.param\' at position </string>
+    <string name="ui_error_sending_cloud_crash_report">Error sending cloud crash report: </string>
+    <string name="ui_error_reading_status">Error reading status: </string>
+    <string name="ui_error_reading_commit_log">Error reading commit log: </string>
+    <string name="ui_error_listing_branches">Error listing branches: </string>
+    <string name="ui_error_creating_branch">Error creating branch: </string>
+    <string name="ui_detected_github_token_on_clipboard_auto_pasted">Detected GitHub Token on clipboard! Auto-pasted.</string>
+    <string name="ui_description_updated_pack_is_now_pending_review">Description updated! Pack is now pending review.</string>
+    <string name="ui_description_generated_by_assistant">Description generated by assistant!</string>
+    <string name="ui_description_tags_generated_by_assistant">Description &amp; tags generated by assistant!</string>
+    <string name="ui_created_switched_to_branch">Created &amp; switched to branch: </string>
+    <string name="ui_crash_report_sent_successfully">Crash report sent successfully</string>
+    <string name="ui_couldn_t_acquire_root_access">Couldn\'t acquire root access</string>
+    <string name="ui_could_not_open_browser">Could not open browser: </string>
+    <string name="ui_commit_error">Commit error: </string>
+    <string name="ui_app_built_successfully">App built successfully</string>
+    <string name="ui_already_reported">Already reported</string>
+    <string name="ui_already_on_branch">Already on branch: </string>
+    <string name="ui_all_snapshots_cleared">All snapshots cleared</string>
+    <string name="ui_sketchware_folder_cleaning_temporary_files_temp_2">.sketchware Folder: Cleaning temporary files (temp/)...</string>
+    <string name="ui_sketchware_folder_cleaning_build_cache_for_proje">.sketchware Folder: Cleaning build cache for project #</string>
+    <string name="ui_regular">regular</string>
+    <string name="ui_left_2">left</string>
+    <string name="ui_right">right</string>
+    <string name="ui_center">center</string>
+    <string name="ui_center_horizontal">center_horizontal</string>
+    <string name="ui_center_vertical">center_vertical</string>
+    <string name="ui_top">top</string>
+    <string name="ui_bottom">bottom</string>
+    <string name="ui_activating_stringfog_will_encrypt_the_strings_in">Activating StringFog will encrypt the strings in compilation time, which will make your app more difficult to reverse-engineer.</string>
+    <string name="ui_ad_name">Ad Name : </string>
+    <string name="ui_ad_unit_id">Ad Unit ID : </string>
+    <string name="ui_add_variable">Add Variable</string>
+    <string name="ui_add_new_component">Add new component</string>
+    <string name="ui_alias_password_optional">Alias Password (Optional)</string>
+    <string name="ui_all_variable_blocks_will_be_visible_even_if_you_">All variable blocks will be visible, even if you don\'t have variables for them.</string>
+    <string name="ui_appcompat_manager">AppCompat Manager</string>
+    <string name="ui_ascending_a_z">Ascending (A-Z)</string>
+    <string name="ui_automatically_installs_project_apks_after_buildi">Automatically installs project APKs after building using root access.</string>
+    <string name="ui_block_name">Block name</string>
+    <string name="ui_both">Both</string>
+    <string name="ui_build_settings">Build Settings</string>
+    <string name="ui_classpath_separated_by">Classpath \'separated by :\'</string>
+    <string name="ui_custom_keystore">Custom Keystore</string>
+    <string name="ui_custom_parameter">Custom Parameter</string>
+    <string name="ui_custom_android_jar">Custom android.jar</string>
+    <string name="ui_custom_value">Custom value</string>
+    <string name="ui_default_testkey">Default (Testkey)</string>
+    <string name="ui_descending_z_a">Descending (Z-A)</string>
+    <string name="ui_don_t_include_http_legacy_28_dex">Don\'t include http-legacy-28.dex</string>
+    <string name="ui_enable_dynamic_colors">Enable Dynamic Colors</string>
+    <string name="ui_enable_material3">Enable Material3</string>
+    <string name="ui_enable_debug_logcat_logs_viewable_in_logcat_read">Enable debug logcat logs viewable in Logcat Reader. Not enabled in exported AABs/APKs.</string>
+    <string name="ui_enables_syntax_highlighting_while_editing_blocks">Enables syntax highlighting while editing blocks\' text parameters.</string>
+    <string name="ui_encrypts_all_text_strings_in_your_code_during_bu">Encrypts all text strings in your code during build. Makes it difficult to find API keys or private URLs.</string>
+    <string name="ui_ensures_the_app_only_runs_if_the_sha_256_hash_ma">Ensures the app only runs if the SHA-256 hash matches your original signing key.</string>
+    <string name="ui_enter_attribute_name">Enter Attribute Name</string>
+    <string name="ui_enter_attribute_value">Enter Attribute Value</string>
+    <string name="ui_enter_name">Enter name</string>
+    <string name="ui_enter_padding_value">Enter padding value</string>
+    <string name="ui_enter_value">Enter value</string>
+    <string name="ui_every_single_available_block_will_be_shown_will_">Every single available block will be shown. Will slow down opening palettes!</string>
+    <string name="ui_font_name">Font name</string>
+    <string name="ui_font_preview">Font preview</string>
+    <string name="ui_full_mode">Full Mode</string>
+    <string name="ui_get_your_projects_in_a_couple_of_clicks">Get your projects in a couple of clicks</string>
+    <string name="ui_hidden">Hidden</string>
+    <string name="ui_hide_warnings_in_error_log">Hide warnings in error log</string>
+    <string name="ui_java_version">Java version</string>
+    <string name="ui_key_alias">Key Alias</string>
+    <string name="ui_keyboard_settings">Keyboard settings</string>
+    <string name="ui_keystore_file_path">Keystore File Path</string>
+    <string name="ui_keystore_password">Keystore Password</string>
+    <string name="ui_label_text">Label text</string>
+    <string name="ui_landscape">Landscape</string>
+    <string name="ui_library_issues_warning">Library issues warning</string>
+    <string name="ui_material3_theme_preference">Material3 Theme Preference :</string>
+    <string name="ui_merge_and_replace">Merge and Replace</string>
+    <string name="ui_merge_and_skip">Merge and Skip</string>
+    <string name="ui_new_menu">New menu: </string>
+    <string name="ui_no_component_matches">No component matches</string>
+    <string name="ui_opens_projects_automatically_after_auto_installa">Opens projects automatically after auto-installation using root.</string>
+    <string name="ui_padding_on_all_sides">Padding on all sides</string>
+    <string name="ui_parameter">Parameter</string>
+    <string name="ui_parent_attributes">Parent attributes</string>
+    <string name="ui_permissions_manager">Permissions Manager</string>
+    <string name="ui_portrait">Portrait</string>
+    <string name="ui_random_user">Random User</string>
+    <string name="ui_replace_all">Replace all</string>
+    <string name="ui_screen_orientation">Screen orientation</string>
+    <string name="ui_scroll_to_the_top">Scroll to the top</string>
+    <string name="ui_search_components">Search components</string>
+    <string name="ui_search_for_permissions">Search for permissions</string>
+    <string name="ui_search_2">Search...</string>
+    <string name="ui_select_import_option">Select Import option</string>
+    <string name="ui_select_moreblock_type">Select Moreblock type</string>
+    <string name="ui_select_category">Select category</string>
+    <string name="ui_select_widget_type">Select widget type</string>
+    <string name="ui_signing_algorithm_2">Signing Algorithm</string>
+    <string name="ui_sort_by_id">Sort by ID</string>
+    <string name="ui_sort_by_project_name">Sort by Project Name</string>
+    <string name="ui_string_key">String key</string>
+    <string name="ui_string_value">String value</string>
+    <string name="ui_style_parent">Style Parent</string>
+    <string name="ui_style_header_value_optional">Style header value ( optional )</string>
+    <string name="ui_style_name">Style name</string>
+    <string name="ui_test_run_signing_key">Test Run Signing Key</string>
+    <string name="ui_the_default_directory_is_internal_storage_sketch">The default directory is /Internal storage/.sketchware/backups/.</string>
+    <string name="ui_this_icon_is_available_under_the_apache_licence_">This icon is available under the Apache Licence Version 2.0. Press to read more.</string>
+    <string name="ui_this_is_how_your_font_looks_like">This is how your font looks like.</string>
+    <string name="ui_this_will_enable_viewbinding_in_your_project_not">This will enable ViewBinding in your project. Note: Manual changes may be required for widgets used in ASD block</string>
+    <string name="ui_this_will_remove_methods_in_files_like_showmessa">This will remove methods in files, like showMessage, getDip, etc.</string>
+    <string name="ui_this_will_replace_e_g_button_with_materialbutton">This will replace e.g. Button with MaterialButton, be careful!</string>
+    <string name="ui_unspecified">Unspecified</string>
+    <string name="ui_value">Value</string>
+    <string name="ui_visible">Visible</string>
+    <string name="ui_warning_using_default_testkey_anti_cloning_is_ea">WARNING: Using default Testkey. Anti-Cloning is easily bypassed. Use a Custom Keystore for real security.</string>
+    <string name="ui_we_re_actively_building_the_store_so_you_can_bro">We\'re actively building the Store so you can browse, download, and share custom block and component packs. Stay tuned for future releases!</string>
+    <string name="ui_while_you_wait">While you wait...</string>
+    <string name="ui_widget_class_name">Widget class name</string>
+    <string name="ui_widget_title">Widget title</string>
+    <string name="ui_xml_attributes">XML attributes</string>
+    <string name="ui_xml_name_with_xml">XML name(with .xml)</string>
+    <string name="ui_use_moreblockname_type_typename_or_nmoreblocknam">use (moreblockName[type|typeName] or\nmoreblockName[type|typeName|typeCode]) for custom moreblock type(S)</string>
+    <string name="ui_default_is_projectname_v_versionname_pkgname_ver">Default is \"$projectName v$versionName ($pkgName, $versionCode) $time(yyyy-MM-dd\'T\'HHmmss)\"</string>
+    <string name="ui_welcome_user">Welcome %1$s!</string>
+    <string name="ui_installed_pack">Installed %1$s successfully!</string>
+    <string name="ui_pack_status">Pack %1$s successfully!</string>
+    <string name="ui_pack_submitted">Your %1$s pack %2$s has been submitted successfully!\n\nIt is now pending administrator review before it will be visible in the public store.</string>
+    <string name="search_menu_title">Search</string>
+    <string name="ui_spec_java_command_block_reference_s_distance_d_fronte" formatted="false">Java Command Block: reference %s distance %d frontend %d backend %d command</string>
+    <string name="ui_spec_xml_command_block_reference_s_distance_d_fronten" formatted="false">XML Command Block: reference %s distance %d frontend %d backend %d command</string>
+    <string name="ui_spec_when_m_view_clicked" formatted="false">When %m.view clicked</string>
+    <string name="ui_spec_when_m_view_long_clicked" formatted="false">When %m.view long clicked</string>
+    <string name="ui_spec_when_m_view_touched" formatted="false">When %m.view touched</string>
+    <string name="ui_spec_when_m_checkbox_checked" formatted="false">When %m.checkbox checked</string>
+    <string name="ui_spec_when_m_swiperefreshlayout_refreshed" formatted="false">When %m.swiperefreshlayout refreshed</string>
+    <string name="ui_spec_set_recyclerviewlayoutparams_width_m_layoutparam" formatted="false">set RecyclerViewLayoutParams width %m.LayoutParam height %m.LayoutParam</string>
+    <string name="ui_spec_m_listview_invalidate_views" formatted="false">%m.listview invalidate views</string>
+    <string name="ui_spec_m_listview_add_header_view_m_view_data_s_selecta" formatted="false">%m.listview add Header view %m.view data %s selectable? %b</string>
+    <string name="ui_spec_m_listview_add_footer_view_m_view_data_s_selecta" formatted="false">%m.listview add Footer view %m.view data %s selectable? %b</string>
+    <string name="ui_spec_m_listview_remove_header_m_view" formatted="false">%m.listview remove Header %m.view</string>
+    <string name="ui_spec_m_listview_remove_footer_m_view" formatted="false">%m.listview remove Footer %m.view</string>
+    <string name="ui_spec_m_progressdialog_create_in_m_activity" formatted="false">%m.progressdialog Create in %m.activity</string>
+    <string name="ui_spec_m_listview_set_selection_d" formatted="false">%m.listview set selection %d</string>
+    <string name="ui_spec_m_edittext_disable_suggestions" formatted="false">%m.edittext disable suggestions</string>
+    <string name="ui_spec_m_edittext_set_lines_d" formatted="false">%m.edittext set lines %d</string>
+    <string name="ui_spec_m_edittext_singleline_b" formatted="false">%m.edittext singleLine? %b</string>
+    <string name="ui_spec_m_edittext_show_error_s" formatted="false">%m.edittext show error %s</string>
+    <string name="ui_spec_m_edittext_select_all_text" formatted="false">%m.edittext select all text</string>
+    <string name="ui_spec_m_edittext_set_selection_start_d_end_d" formatted="false">%m.edittext set selection start %d end %d</string>
+    <string name="ui_spec_m_edittext_set_max_lines_d" formatted="false">%m.edittext set max lines %d</string>
+    <string name="ui_spec_m_edittext_get_selection_start" formatted="false">%m.edittext get selection start</string>
+    <string name="ui_spec_m_edittext_get_selection_end" formatted="false">%m.edittext get selection end</string>
+    <string name="ui_spec_m_view_performclick" formatted="false">%m.view performClick</string>
+    <string name="ui_spec_m_asynctask_execute_message_s" formatted="false">%m.asynctask execute message %s</string>
+    <string name="ui_spec_publish_progress_d" formatted="false">publish progress %d</string>
+    <string name="ui_spec_m_progressdialog_setcancelablewhentouchoutside_b" formatted="false">%m.progressdialog setCancelableWhenTouchOutside %b</string>
+    <string name="ui_spec_datepickerdialog_show" formatted="false">DatePickerDialog show</string>
+    <string name="ui_spec_m_timepickerdialog_show" formatted="false">%m.timepickerdialog show</string>
+    <string name="ui_spec_cropimageview_fromfilepath_s_requestcode_d" formatted="false">CropImageView fromFilePath %s RequestCode %d</string>
+    <string name="ui_spec_customtoast_s_textcolor_m_color_textsize_d_bgcol" formatted="false">CustomToast %s textColor %m.color textSize %d bgColor %m.color cornerRadius %d</string>
+    <string name="ui_spec_customtoastwithicon_s_textcolor_m_color_textsize" formatted="false">CustomToastWithIcon %s textColor %m.color textSize %d bgColor %m.color</string>
+    <string name="ui_spec_hide_keyboard" formatted="false">Hide keyboard</string>
+    <string name="ui_spec_show_keyboard" formatted="false">Show keyboard</string>
+    <string name="ui_spec_m_progressdialog_settitle_s" formatted="false">%m.progressdialog setTitle %s</string>
+    <string name="ui_spec_m_progressdialog_setmessage_s" formatted="false">%m.progressdialog setMessage %s</string>
+    <string name="ui_spec_m_progressdialog_setmax_d" formatted="false">%m.progressdialog setMax %d</string>
+    <string name="ui_spec_m_progressdialog_setprogress_d" formatted="false">%m.progressdialog setProgress %d</string>
+    <string name="ui_spec_m_progressdialog_setcancelable_b" formatted="false">%m.progressdialog setCancelable %b</string>
+    <string name="ui_spec_m_progressdialog_setcanceledontouchoutside_b" formatted="false">%m.progressdialog setCanceledOnTouchOutside %b</string>
+    <string name="ui_spec_m_progressdialog_setprogressstyle_m_styleprogres" formatted="false">%m.progressdialog setProgressStyle %m.styleprogress</string>
+    <string name="ui_spec_m_progressdialog_dismiss" formatted="false">%m.progressdialog dismiss</string>
+    <string name="ui_spec_m_progressdialog_show" formatted="false">%m.progressdialog show</string>
+    <string name="ui_spec_startservice_m_activity" formatted="false">startService %m.activity</string>
+    <string name="ui_spec_stopservice_m_activity" formatted="false">stopService %m.activity</string>
+    <string name="ui_spec_sendbroadcast_s" formatted="false">sendBroadcast %s</string>
+    <string name="ui_spec_startactivity_m_intent_with_chooser_s" formatted="false">StartActivity %m.intent with Chooser %s</string>
+    <string name="ui_spec_finish_affinity" formatted="false">Finish Affinity</string>
+    <string name="ui_spec_b_s_s" formatted="false">%b ? %s : %s</string>
+    <string name="ui_spec_b_d_d" formatted="false">%b ? %d : %d</string>
+    <string name="ui_spec_refreshdata" formatted="false">RefreshData</string>
+    <string name="ui_spec_menu_get_menu_from_file_m_menu" formatted="false">Menu get menu from file %m.menu</string>
+    <string name="ui_spec_menu_add_id_d_title_s" formatted="false">Menu add id %d title %s</string>
+    <string name="ui_spec_m_menuitem_add_id_d_title_s_icon_m_resource_show" formatted="false">%m.menuitem add id %d title %s icon %m.resource showAsAction %m.menuaction</string>
+    <string name="ui_spec_menu_add_m_submenu_title_s" formatted="false">Menu add %m.submenu title %s;</string>
+    <string name="ui_spec_m_submenu_add_id_d_title_s" formatted="false">%m.submenu add id %d title %s</string>
+    <string name="ui_spec_m_inputstream_getfilefromasset_path_s" formatted="false">%m.inputstream getFileFromAsset path %s</string>
+    <string name="ui_spec_rename_file_path_s_to_s" formatted="false">rename file path %s to %s</string>
+    <string name="ui_spec_m_inputstream_to_string" formatted="false">%m.inputstream to String</string>
+    <string name="ui_spec_sort_m_listmap_key_s_isnumber_b_isascending_b" formatted="false">sort %m.listMap key %s isNumber %b isAscending %b</string>
+    <string name="ui_spec_delete_m_varmap_of_m_listmap" formatted="false">delete %m.varMap of %m.listMap</string>
+    <string name="ui_spec_html_s" formatted="false">html %s</string>
+    <string name="ui_spec_reverse_s" formatted="false">reverse %s</string>
+    <string name="ui_spec_tohashcode_s" formatted="false">toHashCode %s</string>
+    <string name="ui_spec_s_matches_regexp_s" formatted="false">%s matches RegExp %s</string>
+    <string name="ui_spec_s_replace_first_regexp_s_with_s" formatted="false">%s replace first RegExp %s with %s</string>
+    <string name="ui_spec_s_replace_all_regexp_s_with_s" formatted="false">%s replace all RegExp %s with %s</string>
+    <string name="ui_spec_split_s_regexp_s_into_m_liststr" formatted="false">split %s RegExp %s into %m.listStr</string>
+    <string name="ui_spec_m_varmap_contain_value_s" formatted="false">%m.varMap contain value %s</string>
+    <string name="ui_spec_m_view_removeview_m_view" formatted="false">%m.view removeView %m.view</string>
+    <string name="ui_spec_m_view_removeallviews" formatted="false">%m.view removeAllViews</string>
+    <string name="ui_spec_m_view_addview_m_view" formatted="false">%m.view addView %m.view</string>
+    <string name="ui_spec_m_view_addview_m_view_index_d" formatted="false">%m.view addView %m.view index %d</string>
+    <string name="ui_spec_m_view_setgravity_m_gravity_v_m_gravity_h" formatted="false">%m.view setGravity %m.gravity_v %m.gravity_h</string>
+    <string name="ui_spec_m_imageview_set_image_by_name_s" formatted="false">%m.imageview set image by name %s</string>
+    <string name="ui_spec_m_imageview_setimage_m_image" formatted="false">%m.imageview setImage %m.image</string>
+    <string name="ui_spec_m_listview_setselector_m_color" formatted="false">%m.listview setSelector %m.color</string>
+    <string name="ui_spec_m_gridview_setgridcustomviewdata_m_listmap" formatted="false">%m.gridview setGridCustomViewData %m.listMap</string>
+    <string name="ui_spec_m_gridview_setnumcolumns_d" formatted="false">%m.gridview setNumColumns %d</string>
+    <string name="ui_spec_m_gridview_setcolumnwidth_d" formatted="false">%m.gridview setColumnWidth %d</string>
+    <string name="ui_spec_m_gridview_setverticalspacing_d" formatted="false">%m.gridview setVerticalSpacing %d</string>
+    <string name="ui_spec_m_gridview_sethorizontalspacing_d" formatted="false">%m.gridview setHorizontalSpacing %d</string>
+    <string name="ui_spec_m_listview_settranscriptmode_m_transcriptmode" formatted="false">%m.listview setTranscriptMode %m.transcriptmode</string>
+    <string name="ui_spec_m_listview_setstackfrombottom_b" formatted="false">%m.listview setStackFromBottom %b</string>
+    <string name="ui_spec_m_view_setelevation_d" formatted="false">%m.view setElevation %d</string>
+    <string name="ui_spec_m_textview_settextsize_d" formatted="false">%m.textview setTextSize %d</string>
+    <string name="ui_spec_m_view_setcolorfilter_m_color_with_m_porterduff" formatted="false">%m.view setColorFilter %m.color with %m.porterduff</string>
+    <string name="ui_spec_m_view_setcornerradius_d_color_m_color" formatted="false">%m.view setCornerRadius %d color %m.color</string>
+    <string name="ui_spec_m_view_setgradientbackground_m_color_and_m_color" formatted="false">%m.view setGradientBackground %m.color and %m.color</string>
+    <string name="ui_spec_m_view_setstroke_d_strokecolor_m_color_bgcolor_m" formatted="false">%m.view setStroke %d strokeColor %m.color bgColor %m.color</string>
+    <string name="ui_spec_m_view_setcornerradius_d_stroke_d_strokecolor_m_" formatted="false">%m.view setCornerRadius %d stroke %d strokeColor %m.color bgColor %m.color</string>
+    <string name="ui_spec_m_view_showsnackbar_text_s_actiontext_s_onclick" formatted="false">%m.view showSnackbar text %s actionText %s onClick</string>
+    <string name="ui_spec_m_tablayout_addtabtitle_s" formatted="false">%m.tablayout addTabTitle %s</string>
+    <string name="ui_spec_m_tablayout_setupwithviewpager_m_viewpager" formatted="false">%m.tablayout setupWithViewPager %m.viewpager</string>
+    <string name="ui_spec_m_tablayout_setinlinelabel_b" formatted="false">%m.tablayout setInlineLabel %b</string>
+    <string name="ui_spec_m_tablayout_settabtextcolors_normal_m_color_sele" formatted="false">%m.tablayout setTabTextColors Normal %m.color Selected %m.color</string>
+    <string name="ui_spec_m_tablayout_settabripplecolor_m_color" formatted="false">%m.tablayout setTabRippleColor %m.color</string>
+    <string name="ui_spec_m_tablayout_setselectedtabindicatorcolor_m_color" formatted="false">%m.tablayout setSelectedTabIndicatorColor %m.color</string>
+    <string name="ui_spec_m_tablayout_setselectedtabindicatorheight_d" formatted="false">%m.tablayout setSelectedTabIndicatorHeight %d</string>
+    <string name="ui_spec_return_title_s" formatted="false">return Title %s</string>
+    <string name="ui_spec_return_fragment_m_activity" formatted="false">return Fragment %m.activity</string>
+    <string name="ui_spec_m_bottomnavigation_add_item_id_d_title_s_icon_m_" formatted="false">%m.bottomnavigation add item id %d title %s icon %m.resource</string>
+    <string name="ui_spec_m_codeview_setcode_s" formatted="false">%m.codeview setCode %s</string>
+    <string name="ui_spec_m_codeview_settheme_m_cv_theme" formatted="false">%m.codeview setTheme %m.cv_theme</string>
+    <string name="ui_spec_m_codeview_setlanguage_m_cv_language" formatted="false">%m.codeview setLanguage %m.cv_language</string>
+    <string name="ui_spec_fab_set_icon_m_resource" formatted="false">FAB set icon %m.resource</string>
+    <string name="ui_spec_fab_setsize_m_fabsize" formatted="false">FAB setSize %m.fabsize</string>
+    <string name="ui_spec_fab_setvisibility_m_fabvisible" formatted="false">FAB setVisibility %m.fabvisible</string>
+    <string name="ui_spec_m_view_setbackgrounddrawable_m_drawable" formatted="false">%m.view setBackgroundDrawable %m.drawable</string>
+    <string name="ui_spec_m_cardview_setcardbackgroundcolor_m_color" formatted="false">%m.cardview setCardBackgroundColor %m.color</string>
+    <string name="ui_spec_m_cardview_setcornerradius_d" formatted="false">%m.cardview setCornerRadius %d</string>
+    <string name="ui_spec_m_cardview_setcardelevation_d" formatted="false">%m.cardview setCardElevation %d</string>
+    <string name="ui_spec_m_cardview_setpreventcorneroverlap_b" formatted="false">%m.cardview setPreventCornerOverlap %b</string>
+    <string name="ui_spec_m_cardview_setusecompatpadding_b" formatted="false">%m.cardview setUseCompatPadding %b</string>
+    <string name="ui_spec_m_spinner_setspinnercustomviewdata_m_listmap" formatted="false">%m.spinner setSpinnerCustomViewData %m.listMap</string>
+    <string name="ui_spec_m_lottie_setanimationfromasset_s" formatted="false">%m.lottie setAnimationFromAsset %s</string>
+    <string name="ui_spec_m_lottie_setanimationfromjson_s" formatted="false">%m.lottie setAnimationFromJson %s</string>
+    <string name="ui_spec_m_lottie_setanimationfromurl_s" formatted="false">%m.lottie setAnimationFromUrl %s</string>
+    <string name="ui_spec_m_lottie_setrepeatcount_d" formatted="false">%m.lottie setRepeatCount %d</string>
+    <string name="ui_spec_m_lottie_setspeed_d" formatted="false">%m.lottie setSpeed %d</string>
+    <string name="ui_spec_m_firebasestorage_cancel_upload" formatted="false">%m.firebasestorage cancel upload</string>
+    <string name="ui_spec_m_firebasestorage_upload_task_s_path_s_name_as_s" formatted="false">%m.firebasestorage upload task %s path %s name as %s</string>
+    <string name="ui_spec_if_task_failed" formatted="false">if task failed</string>
+    <string name="ui_spec_else_if_task_succeeded" formatted="false">else if task succeeded</string>
+    <string name="ui_spec_cancel_upload_task_s" formatted="false">cancel upload task %s</string>
+    <string name="ui_spec_get_download_url_to_m_varstr" formatted="false">get download url to %m.varStr</string>
+    <string name="ui_spec_m_vibrator_perform_haptic_effect_m_hapticeffect" formatted="false">%m.vibrator perform haptic effect %m.hapticEffect</string>
+    <string name="ui_spec_m_vibrator_vibrate_for_d_ms_with_amplitude_d" formatted="false">%m.vibrator vibrate for %d ms with amplitude %d</string>
+    <string name="ui_spec_m_vibrator_cancel_vibration" formatted="false">%m.vibrator cancel vibration</string>
+    <string name="ui_spec_m_view_perform_haptic_feedback_m_hapticfeedback" formatted="false">%m.view perform haptic feedback %m.hapticFeedback</string>
+    <string name="ui_spec_m_recyclerview_setrecyclercustomviewdata_m_listm" formatted="false">%m.recyclerview setRecyclerCustomViewData %m.listMap</string>
+    <string name="ui_spec_m_recyclerview_setlayoutmanager" formatted="false">%m.recyclerview setLayoutManager</string>
+    <string name="ui_spec_m_recyclerview_set_horizontal_layoutmanager" formatted="false">%m.recyclerview set Horizontal LayoutManager</string>
+    <string name="ui_spec_m_recyclerview_sethasfixedsize_b" formatted="false">%m.recyclerview setHasFixedSize %b</string>
+    <string name="ui_spec_m_recyclerview_smoothscrolltoposition_d" formatted="false">%m.recyclerview smoothScrollToPosition %d</string>
+    <string name="ui_spec_m_recyclerview_scrolltoposition_d" formatted="false">%m.recyclerview scrollToPosition %d</string>
+    <string name="ui_spec_m_recyclerview_scrolltoposition_d_offset_d" formatted="false">%m.recyclerview scrollToPosition %d offset %d </string>
+    <string name="ui_spec_m_recyclerview_refresh_data" formatted="false">%m.recyclerview refresh data</string>
+    <string name="ui_spec_m_recyclerview_notifyitemchanged_at_position_d" formatted="false">%m.recyclerview notifyItemChanged at position %d</string>
+    <string name="ui_spec_m_recyclerview_notifyiteminserted_at_position_d" formatted="false">%m.recyclerview notifyItemInserted at position %d</string>
+    <string name="ui_spec_m_recyclerview_notifyitemremoved_at_position_d" formatted="false">%m.recyclerview notifyItemRemoved at position %d</string>
+    <string name="ui_spec_m_viewpager_setpagercustomviewdata_m_listmap" formatted="false">%m.viewpager setPagerCustomViewData %m.listMap</string>
+    <string name="ui_spec_m_viewpager_setfragmentadapter_m_fragmentadapter" formatted="false">%m.viewpager setFragmentAdapter %m.fragmentAdapter TabCount %d</string>
+    <string name="ui_spec_m_viewpager_getoffscreenpagelimit" formatted="false">%m.viewpager getOffscreenPageLimit</string>
+    <string name="ui_spec_m_viewpager_setoffscreenpagelimit_d" formatted="false">%m.viewpager setOffscreenPageLimit %d</string>
+    <string name="ui_spec_m_viewpager_getcurrentitem" formatted="false">%m.viewpager getCurrentItem</string>
+    <string name="ui_spec_m_viewpager_setcurrentitem_d" formatted="false">%m.viewpager setCurrentItem %d</string>
+    <string name="ui_spec_m_swiperefreshlayout_setrefreshing_b" formatted="false">%m.swiperefreshlayout setRefreshing %b</string>
+    <string name="ui_spec_m_sidebar_setcustomletter_string_s_inputonly" formatted="false">%m.sidebar setCustomLetter String[] %s.inputOnly</string>
+    <string name="ui_spec_bubblelayout_m_view_setbubblecolor_m_color" formatted="false">BubbleLayout %m.view setBubbleColor %m.color</string>
+    <string name="ui_spec_bubblelayout_m_view_setstrokecolor_m_color" formatted="false">BubbleLayout %m.view setStrokeColor %m.color</string>
+    <string name="ui_spec_bubblelayout_m_view_setstrokewidth_d" formatted="false">BubbleLayout %m.view setStrokeWidth %d</string>
+    <string name="ui_spec_bubblelayout_m_view_setcornerradius_d" formatted="false">BubbleLayout %m.view setCornerRadius %d</string>
+    <string name="ui_spec_bubblelayout_m_view_setarrowheight_d" formatted="false">BubbleLayout %m.view setArrowHeight %d</string>
+    <string name="ui_spec_bubblelayout_m_view_setarrowwidth_d" formatted="false">BubbleLayout %m.view setArrowWidth %d</string>
+    <string name="ui_spec_bubblelayout_m_view_setarrowposition_d" formatted="false">BubbleLayout %m.view setArrowPosition %d</string>
+    <string name="ui_spec_m_patternview_getpattern_from_m_liststr_to_strin" formatted="false">%m.patternview getPattern from %m.listStr to String </string>
+    <string name="ui_spec_m_patternview_getpattern_from_m_liststr_to_md5" formatted="false">%m.patternview getPattern from %m.listStr to MD5</string>
+    <string name="ui_spec_m_patternview_getpattern_from_m_liststr_to_sha1" formatted="false">%m.patternview getPattern from %m.listStr to SHA1</string>
+    <string name="ui_spec_m_patternview_setdotcount_d" formatted="false">%m.patternview setDotCount %d </string>
+    <string name="ui_spec_m_patternview_setnormalstatecolor_m_color" formatted="false">%m.patternview setNormalStateColor %m.color</string>
+    <string name="ui_spec_m_patternview_setcorrectstatecolor_m_color" formatted="false">%m.patternview setCorrectStateColor %m.color</string>
+    <string name="ui_spec_m_patternview_setwrongstatecolor_m_color" formatted="false">%m.patternview setWrongStateColor %m.color</string>
+    <string name="ui_spec_m_patternview_setviewmode_m_patternviewmode" formatted="false">%m.patternview setViewMode %m.patternviewmode</string>
+    <string name="ui_spec_m_patternview_clearpattern" formatted="false">%m.patternview clearPattern</string>
+    <string name="ui_spec_m_textinputlayout_setboxbackgroundcolor_m_color" formatted="false">%m.textinputlayout setBoxBackgroundColor %m.color</string>
+    <string name="ui_spec_m_textinputlayout_setboxstrokecolor_m_color" formatted="false">%m.textinputlayout setBoxStrokeColor %m.color</string>
+    <string name="ui_spec_m_textinputlayout_setboxbackgroundmode_m_til_box" formatted="false">%m.textinputlayout setBoxBackgroundMode %m.til_box_mode</string>
+    <string name="ui_spec_m_textinputlayout_setboxcornerradius_tl_d_tr_d_b" formatted="false">%m.textinputlayout setBoxCornerRadius TL %d TR %d BL %d BR %d </string>
+    <string name="ui_spec_m_textinputlayout_seterror_s" formatted="false">%m.textinputlayout setError %s </string>
+    <string name="ui_spec_m_textinputlayout_seterrorenabled_b" formatted="false">%m.textinputlayout setErrorEnabled %b </string>
+    <string name="ui_spec_m_textinputlayout_setcounterenabled_b" formatted="false">%m.textinputlayout setCounterEnabled %b </string>
+    <string name="ui_spec_m_textinputlayout_setcountermaxlength_d" formatted="false">%m.textinputlayout setCounterMaxLength %d </string>
+    <string name="ui_spec_m_textinputlayout_getcountermaxlength" formatted="false">%m.textinputlayout getCounterMaxLength</string>
+    <string name="ui_spec_m_youtubeview_addyoutubeplayerlistener_videoid_s" formatted="false">%m.youtubeview addYouTubePlayerListener VideoID %s</string>
+    <string name="ui_spec_m_intent_set_app_package_s" formatted="false">%m.intent set app package %s</string>
+    <string name="ui_spec_m_activity_set_statebar_color_m_color" formatted="false">%m.activity set statebar color %m.color</string>
+    <string name="ui_spec_m_dialog_seticon_m_resource_bg" formatted="false">%m.dialog setIcon %m.resource_bg</string>
+    <string name="ui_spec_repeat_d_s_inputonly" formatted="false">repeat %d: %s.inputOnly ++</string>
+    <string name="ui_spec_repeat_d_s_inputonly_2" formatted="false">repeat %d: %s.inputOnly --</string>
+    <string name="ui_spec_while_b" formatted="false">while %b</string>
+    <string name="ui_spec_switch_s" formatted="false">switch %s</string>
+    <string name="ui_spec_switch_d" formatted="false">switch %d</string>
+    <string name="ui_spec_case_s" formatted="false">case %s</string>
+    <string name="ui_spec_case_d" formatted="false">case %d</string>
+    <string name="ui_spec_reverse_m_list" formatted="false">reverse %m.list</string>
+    <string name="ui_spec_shuffle_m_list" formatted="false">shuffle %m.list</string>
+    <string name="ui_spec_sort_m_liststr" formatted="false">sort %m.listStr</string>
+    <string name="ui_spec_sort_m_listint" formatted="false">sort %m.listInt</string>
+    <string name="ui_spec_swap_m_list_position_d_with_d" formatted="false">swap %m.list position %d with %d</string>
+    <string name="ui_spec_get_map_at_d_of_m_listmap" formatted="false">get Map at %d of %m.listMap</string>
+    <string name="ui_spec_set_m_varmap_at_d_of_m_listmap" formatted="false">set %m.varMap at %d of %m.listMap</string>
+    <string name="ui_spec_set_s_at_d_of_m_liststr" formatted="false">set %s at %d of %m.listStr</string>
+    <string name="ui_spec_set_d_at_d_of_m_listint" formatted="false">set %d at %d of %m.listInt</string>
+    <string name="ui_spec_m_list_to_json_string" formatted="false">%m.list to JSON String</string>
+    <string name="ui_spec_json_s_to_m_liststr" formatted="false">JSON %s to %m.listStr</string>
+    <string name="ui_spec_json_s_to_m_listint" formatted="false">JSON %s to %m.listInt</string>
+    <string name="ui_spec_m_varmap_get_number_key_s" formatted="false">%m.varMap get number key %s</string>
+    <string name="ui_spec_m_varmap_put_key_s_value_int_d" formatted="false">%m.varMap put key %s value int %d</string>
+    <string name="ui_spec_m_varmap_put_key_s_value_double_d" formatted="false">%m.varMap put key %s value double %d</string>
+    <string name="ui_spec_m_varmap_get_boolean_key_s" formatted="false">%m.varMap get boolean key %s</string>
+    <string name="ui_spec_m_varmap_put_key_s_value_b" formatted="false">%m.varMap put key %s value %b</string>
+    <string name="ui_spec_m_varmap_get_map_key_s" formatted="false">%m.varMap get Map key %s</string>
+    <string name="ui_spec_m_varmap_put_key_s_value_m_varmap" formatted="false">%m.varMap put key %s value %m.varMap</string>
+    <string name="ui_spec_m_varmap_get_list_string_key_s" formatted="false">%m.varMap get List String key %s</string>
+    <string name="ui_spec_m_varmap_put_key_s_value_m_liststr" formatted="false">%m.varMap put key %s value %m.listStr</string>
+    <string name="ui_spec_m_varmap_get_list_map_key_s" formatted="false">%m.varMap get List Map key %s</string>
+    <string name="ui_spec_m_varmap_put_key_s_value_m_listmap" formatted="false">%m.varMap put key %s value %m.listMap</string>
+    <string name="ui_spec_add_source_directly_s_inputonly" formatted="false">add source directly %s.inputOnly</string>
+    <string name="ui_spec_boolean_s_inputonly" formatted="false">boolean %s.inputOnly</string>
+    <string name="ui_spec_number_s_inputonly" formatted="false">number %s.inputOnly</string>
+    <string name="ui_spec_string_s_inputonly" formatted="false">string %s.inputOnly</string>
+    <string name="ui_spec_m_interstitialad_load_in_m_activity" formatted="false">%m.interstitialad load in %m.activity</string>
+    <string name="ui_spec_m_interstitialad_show_ad_in_m_activity" formatted="false">%m.interstitialad show ad in %m.activity</string>
+    <string name="ui_spec_m_interstitialad_is_loaded" formatted="false">%m.interstitialad is loaded</string>
+    <string name="ui_spec_get_string_from_m_resstring" formatted="false">get String from %m.ResString</string>
+    <string name="ui_spec_isconnected" formatted="false">isConnected</string>
+    <string name="ui_spec_ischecked" formatted="false">isChecked</string>
+    <string name="ui_spec_ad_interstitial_callbacks" formatted="false">%m.interstitialad register fullscreen content callbacks (This Block isn\'t needed anymore, please remove it)</string>
+    <string name="ui_spec_ad_video_callbacks" formatted="false">%m.videoad register fullscreen content callbacks (This Block isn\'t needed anymore, please remove it)</string>
 </resources>

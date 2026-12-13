@@ -1,5 +1,6 @@
 package com.besome.sketch.tools;
 
+import sketchware.next.R;
 import android.os.Bundle;
 import android.view.LayoutInflater;
 import android.view.View;
@@ -73,10 +74,10 @@ public class CompileLogFragment extends Fragment {
         MaterialAlertDialogBuilder builder = new MaterialAlertDialogBuilder(requireContext())
                 .setTitle(item.filePath + (item.lineNumber > 0 ? " (Line " + item.lineNumber + ")" : ""))
                 .setMessage(item.rawBlock)
-                .setPositiveButton("Close", null);
+                .setPositiveButton(getString(R.string.common_word_close),  null);
 
         if (AiClient.isAiEnabled(requireContext())) {
-            builder.setNeutralButton("Explain with AI", (dialog, which) -> {
+            builder.setNeutralButton(getString(R.string.ui_explain_with_ai),  (dialog, which) -> {
                 if (requireActivity() instanceof CompileLogActivity activity) {
                     activity.explainErrorsWithSk(item.rawBlock);
                 }

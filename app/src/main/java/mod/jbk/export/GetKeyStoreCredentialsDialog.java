@@ -84,7 +84,7 @@ public class GetKeyStoreCredentialsDialog {
                     ));
                 }
             } else {
-                SketchwareUtil.toastError("Keystore not found");
+                SketchwareUtil.toastError(Helper.getResString(R.string.ui_keystore_not_found));
             }
         } else if (mode == SigningMode.TESTKEY) {
             dialogInterface.dismiss();
@@ -99,28 +99,28 @@ public class GetKeyStoreCredentialsDialog {
         boolean isValid = true;
 
         if (TextUtils.isEmpty(binding.etAlias.getText())) {
-            binding.tilAlias.setError("Alias can't be empty");
+            binding.tilAlias.setError(Helper.getResString(R.string.ui_alias_can_t_be_empty));
             isValid = false;
         } else {
             binding.tilAlias.setError(null);
         }
 
         if (TextUtils.isEmpty(binding.etPassword.getText())) {
-            binding.tilPassword.setError("Password can't be empty");
+            binding.tilPassword.setError(Helper.getResString(R.string.ui_password_can_t_be_empty));
             isValid = false;
         } else {
             binding.tilPassword.setError(null);
         }
 
         if (TextUtils.isEmpty(binding.etSigningAlgorithm.getText())) {
-            binding.tilSigningAlgorithm.setError("Algorithm can't be empty");
+            binding.tilSigningAlgorithm.setError(Helper.getResString(R.string.ui_algorithm_can_t_be_empty));
             isValid = false;
         } else {
             binding.tilSigningAlgorithm.setError(null);
         }
 
         if (!binding.cbV1.isChecked() && !binding.cbV2.isChecked() && !binding.cbV3.isChecked()) {
-            SketchwareUtil.toastError("Please select at least one signature scheme (V1, V2, or V3)");
+            SketchwareUtil.toastError(Helper.getResString(R.string.ui_please_select_at_least_one_signature_scheme_v1_v));
             isValid = false;
         }
 

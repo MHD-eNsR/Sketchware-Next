@@ -1,5 +1,6 @@
 package mod.hilal.saif.android_manifest;
 
+import sketchware.next.R;
 import static sketchware.plus.utility.GsonUtils.getGson;
 
 import android.os.Environment;
@@ -74,7 +75,7 @@ public class AndroidManifestInjector {
             }
 
             attributes = new ArrayList<>();
-            SketchwareUtil.toastError("Failed to parse AndroidManifest attribute injections; Reason: " + errorMessage);
+            SketchwareUtil.toastError(Helper.getResString(R.string.ui_failed_to_parse_androidmanifest_attribute_inject) + errorMessage);
         }
 
         return attributes;
@@ -104,10 +105,10 @@ public class AndroidManifestInjector {
                         }
                     }
                 } else {
-                    SketchwareUtil.toastError("Invalid AndroidManifest attribute injection value in attribute #" + (i + 1));
+                    SketchwareUtil.toastError(Helper.getResString(R.string.ui_invalid_androidmanifest_attribute_injection_valu) + (i + 1));
                 }
             } else {
-                SketchwareUtil.toastError("Invalid AndroidManifest attribute injection name in attribute #" + (i + 1));
+                SketchwareUtil.toastError(Helper.getResString(R.string.ui_invalid_androidmanifest_attribute_injection_name) + (i + 1));
             }
         }
     }
@@ -130,7 +131,7 @@ public class AndroidManifestInjector {
                     return true;
                 }
             } else {
-                SketchwareUtil.toastError("Invalid AndroidManifest attribute injection name in attribute #" + (i + 1));
+                SketchwareUtil.toastError(Helper.getResString(R.string.ui_invalid_androidmanifest_attribute_injection_name) + (i + 1));
             }
         }
 
@@ -170,11 +171,11 @@ public class AndroidManifestInjector {
                             return true;
                         }
                     } else {
-                        SketchwareUtil.toastError("Invalid AndroidManifest attribute injection value in attribute #" + (i + 1));
+                        SketchwareUtil.toastError(Helper.getResString(R.string.ui_invalid_androidmanifest_attribute_injection_valu) + (i + 1));
                     }
                 }
             } else {
-                SketchwareUtil.toastError("Invalid AndroidManifest attribute injection name in attribute #" + (i + 1));
+                SketchwareUtil.toastError(Helper.getResString(R.string.ui_invalid_androidmanifest_attribute_injection_name) + (i + 1));
             }
         }
 
@@ -524,11 +525,11 @@ public class AndroidManifestInjector {
                             themeInjected = true;
                         }
                     } else {
-                        SketchwareUtil.toastError("Invalid AndroidManifest attribute injection value in attribute #" + (i + 1));
+                        SketchwareUtil.toastError(Helper.getResString(R.string.ui_invalid_androidmanifest_attribute_injection_valu) + (i + 1));
                     }
                 }
             } else {
-                SketchwareUtil.toastError("Invalid AndroidManifest attribute injection name in attribute #" + (i + 1));
+                SketchwareUtil.toastError(Helper.getResString(R.string.ui_invalid_androidmanifest_attribute_injection_name) + (i + 1));
             }
         }
 
@@ -552,11 +553,11 @@ public class AndroidManifestInjector {
                     if (value instanceof String) {
                         nx.addAttributeValue((String) value);
                     } else {
-                        SketchwareUtil.toastError("Invalid AndroidManifest attribute injection value in attribute #" + (i + 1));
+                        SketchwareUtil.toastError(Helper.getResString(R.string.ui_invalid_androidmanifest_attribute_injection_valu) + (i + 1));
                     }
                 }
             } else {
-                SketchwareUtil.toastError("Invalid AndroidManifest attribute injection name in attribute #" + (i + 1));
+                SketchwareUtil.toastError(Helper.getResString(R.string.ui_invalid_androidmanifest_attribute_injection_name) + (i + 1));
             }
         }
     }

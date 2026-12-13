@@ -1,5 +1,7 @@
 package sketchware.plus.lib.validator;
 
+import sketchware.next.R;
+import mod.hey.studios.util.Helper;
 import android.content.Context;
 
 import com.google.android.material.textfield.TextInputLayout;
@@ -27,7 +29,7 @@ public class VariableModifierValidator extends MB {
         String reconsInput = String.join(" ", words);
 
         if (!input.equals(reconsInput)) {
-            b.setError("Extra spaces between words or at the end are not allowed.");
+            b.setError(Helper.getResString(R.string.ui_extra_spaces_between_words_or_at_the_end_are_not));
             d = false;
             return;
         }
@@ -36,18 +38,18 @@ public class VariableModifierValidator extends MB {
 
         for (String word : words) {
             if (!PATTERN_MODIFIER.matcher(word).matches()) {
-                b.setError("Invalid modifier: " + word);
+                b.setError(Helper.getResString(R.string.ui_invalid_modifier) + word);
                 d = false;
                 return;
             }
             if (!usedModifiers.add(word)) {
-                b.setError("Duplicate modifier: " + word);
+                b.setError(Helper.getResString(R.string.ui_duplicate_modifier) + word);
                 d = false;
                 return;
             }
             if (isAccessModifier(word)) {
                 if (hasAccessModifier) {
-                    b.setError("Access modifier can only set one of public / protected / private");
+                    b.setError(Helper.getResString(R.string.ui_access_modifier_can_only_set_one_of_public_prote));
                     d = false;
                     return;
                 }

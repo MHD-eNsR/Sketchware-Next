@@ -88,7 +88,7 @@
                             android:focusable="true"
                             android:gravity="center"
                             android:paddingHorizontal="8dp"
-                            android:text="Model"
+                            android:text="@string/ui_model"
                             android:textColor="?attr/colorSecondary"
                             android:textSize="10sp"
                             android:textStyle="bold" />
@@ -142,7 +142,7 @@
                     android:drawableTint="#FFFFC107"
                     android:gravity="center_vertical"
                     android:paddingHorizontal="16dp"
-                    android:text="SK Assistant is in development. Industry quality not guaranteed."
+                    android:text="@string/ui_sk_assistant_is_in_development_industry_quality_"
                     android:textColor="?attr/colorOnSurfaceVariant"
                     android:textSize="10sp" />
             </LinearLayout>
@@ -183,7 +183,7 @@
                 android:layout_gravity="bottom|end"
                 android:layout_marginEnd="16dp"
                 android:layout_marginBottom="12dp"
-                android:contentDescription="Scroll to bottom"
+                android:contentDescription="@string/ui_scroll_to_bottom"
                 android:visibility="gone"
                 app:backgroundTint="?attr/colorSecondaryContainer"
                 app:elevation="4dp"
@@ -219,7 +219,7 @@
                     android:layout_height="wrap_content"
                     android:layout_weight="1"
                     android:background="@android:color/transparent"
-                    android:hint="Ask something..."
+                    android:hint="@string/ui_ask_something"
                     android:inputType="textMultiLine"
                     android:maxLines="6"
                     android:minHeight="48dp"
@@ -238,7 +238,7 @@
                     android:insetBottom="0dp"
                     android:paddingHorizontal="10dp"
                     android:paddingVertical="0dp"
-                    android:text="Medium Focus"
+                    android:text="@string/ui_medium_focus"
                     android:textSize="11sp"
                     android:visibility="gone"
                     app:cornerRadius="16dp" />
@@ -250,7 +250,7 @@
                     android:layout_height="40dp"
                     android:layout_gravity="center_vertical"
                     android:layout_marginEnd="4dp"
-                    android:contentDescription="Send"
+                    android:contentDescription="@string/ui_send"
                     android:insetLeft="0dp"
                     android:insetTop="0dp"
                     android:insetRight="0dp"

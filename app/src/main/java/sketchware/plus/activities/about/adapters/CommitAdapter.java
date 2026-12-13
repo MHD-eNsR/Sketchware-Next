@@ -1,5 +1,6 @@
 package sketchware.plus.activities.about.adapters;
 
+import mod.hey.studios.util.Helper;
 import static sketchware.plus.utility.UI.advancedCorners;
 import static sketchware.plus.utility.UI.loadImageFromUrl;
 import static sketchware.plus.utility.UI.rippleRound;
@@ -77,11 +78,11 @@ public class CommitAdapter extends RecyclerView.Adapter<RecyclerView.ViewHolder>
             int activeBackgroundColor;
             int activeBackgroundTextColor;
             if (isCoreTeamMember(commitDetails.getCommitterName())) {
-                itemHolder.binding.tvStatus.setText("Core Team");
+                itemHolder.binding.tvStatus.setText(Helper.getResString(R.string.ui_core_team));
                 activeBackgroundColor = MaterialColors.getColor(itemHolder.binding.tvStatus, R.attr.colorCoolGreenContainer);
                 activeBackgroundTextColor = MaterialColors.getColor(itemHolder.binding.tvStatus, R.attr.colorOnCoolGreenContainer);
             } else {
-                itemHolder.binding.tvStatus.setText("Contributor");
+                itemHolder.binding.tvStatus.setText(Helper.getResString(R.string.ui_contributor));
                 activeBackgroundColor = MaterialColors.getColor(itemHolder.binding.tvStatus, R.attr.colorAmberContainer);
                 activeBackgroundTextColor = MaterialColors.getColor(itemHolder.binding.tvStatus, R.attr.colorOnAmberContainer);
             }

@@ -1,5 +1,6 @@
 package mod.hey.studios.project.stringfog;
 
+import sketchware.next.R;
 import android.os.Bundle;
 import android.view.LayoutInflater;
 import android.view.View;
@@ -37,9 +38,9 @@ public class ManageStringFogFragment extends BottomSheetDialogFragment {
 
     private void setStringFogStatus(boolean enabled) {
         if (enabled) {
-            binding.swPgEnabled.setText("StringFog is enabled");
+            binding.swPgEnabled.setText(getString(R.string.ui_stringfog_is_enabled));
         } else {
-            binding.swPgEnabled.setText("StringFog is disabled");
+            binding.swPgEnabled.setText(getString(R.string.ui_stringfog_is_disabled));
         }
     }
 }

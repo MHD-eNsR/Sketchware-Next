@@ -1,5 +1,6 @@
 package sketchware.plus.utility;
 
+import mod.hey.studios.util.Helper;
 import android.app.Activity;
 import android.net.Uri;
 import android.util.Pair;
@@ -67,7 +68,7 @@ public class ProjectViewImporter {
         }
 
         MaterialAlertDialogBuilder dialogBuilder = new MaterialAlertDialogBuilder(activity);
-        dialogBuilder.setTitle("Select Project");
+        dialogBuilder.setTitle(Helper.getResString(R.string.ui_select_project));
 
         RecyclerView recyclerView = new RecyclerView(activity);
         recyclerView.setLayoutManager(new LinearLayoutManager(activity));
@@ -183,7 +184,7 @@ public class ProjectViewImporter {
         }
 
         MaterialAlertDialogBuilder dialogBuilder = new MaterialAlertDialogBuilder(activity);
-        dialogBuilder.setTitle("Select View to Import");
+        dialogBuilder.setTitle(Helper.getResString(R.string.ui_select_view_to_import));
 
         RecyclerView recyclerView = new RecyclerView(activity);
         recyclerView.setLayoutManager(new LinearLayoutManager(activity));
@@ -432,11 +433,11 @@ public class ProjectViewImporter {
 
             if (isFirebaseOff) {
                 new MaterialAlertDialogBuilder(activity)
-                        .setTitle("Enable Firebase Library")
-                        .setMessage("The imported view '" + importedFileName + "' includes Firebase components ("
+                        .setTitle(Helper.getResString(R.string.ui_enable_firebase_library))
+                        .setMessage(Helper.getResString(R.string.ui_the_imported_view) + importedFileName + "' includes Firebase components ("
                                 + firebaseComponents.toString()
                                 + ").\n\nFirebase Library is currently turned off in this project. Would you like to enable Firebase Library now to prevent project corruption?")
-                        .setPositiveButton("Enable Firebase", (dialog, which) -> {
+                        .setPositiveButton(Helper.getResString(R.string.ui_enable_firebase),  (dialog, which) -> {
                             ProjectLibraryBean lib = jC.c(targetScId).d();
                             lib.useYn = ProjectLibraryBean.LIB_USE_Y;
                             jC.c(targetScId).c = lib;  // iC.c is the Firebase slot; iC.c(bean) wrongly writes compat slot
@@ -445,7 +446,7 @@ public class ProjectViewImporter {
                             jC.b(targetScId).a(jC.c(targetScId));
                             bB.a(activity.getApplicationContext(), "Firebase library enabled!", bB.TOAST_NORMAL).show();
                         })
-                        .setNegativeButton("Skip", null)
+                        .setNegativeButton(Helper.getResString(R.string.ui_skip),  null)
                         .show();
             }
         }

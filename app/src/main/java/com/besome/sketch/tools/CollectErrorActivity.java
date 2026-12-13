@@ -41,9 +41,9 @@ public class CollectErrorActivity extends BaseAppCompatActivity {
         var dialogBuilder = new MaterialAlertDialogBuilder(this)
                 .setTitle(R.string.common_error_an_error_occurred)
                 .setMessage("An error occurred while running Sketchware-Next. Would you like to send this crash report?\n\n" + error)
-                .setPositiveButton("Send", (dialogInterface, which) -> sendCrashReport(error))
-                .setNeutralButton("Copy", null)
-                .setNegativeButton("Cancel", (dialogInterface, which) -> finish())
+                .setPositiveButton(getString(R.string.ui_send),  (dialogInterface, which) -> sendCrashReport(error))
+                .setNeutralButton(getString(R.string.common_word_copy),  null)
+                .setNegativeButton(getString(R.string.common_word_cancel),  (dialogInterface, which) -> finish())
                 .setOnDismissListener(dialogInterface -> {
                     if (!isFinishing()) {
                         finish();
@@ -95,7 +95,7 @@ public class CollectErrorActivity extends BaseAppCompatActivity {
     private void sendCrashReport(String error) {
         final String hash = hashStackTrace(error);
         if (isAlreadySent(hash)) {
-            Toast.makeText(this, "Already reported", Toast.LENGTH_SHORT).show();
+            Toast.makeText(this, getString(R.string.ui_already_reported), Toast.LENGTH_SHORT).show();
             finish();
             return;
         }
@@ -123,15 +123,15 @@ public class CollectErrorActivity extends BaseAppCompatActivity {
                 runOnUiThread(() -> {
                     if (response.isSuccessful()) {
                         markSent(hash);
-                        Toast.makeText(CollectErrorActivity.this, "Crash report sent successfully", Toast.LENGTH_SHORT).show();
+                        Toast.makeText(CollectErrorActivity.this, getString(R.string.ui_crash_report_sent_successfully), Toast.LENGTH_SHORT).show();
                     } else {
-                        Toast.makeText(CollectErrorActivity.this, "Failed to send crash report", Toast.LENGTH_SHORT).show();
+                        Toast.makeText(CollectErrorActivity.this, getString(R.string.ui_failed_to_send_crash_report), Toast.LENGTH_SHORT).show();
                     }
                     finish();
                 });
             } catch (IOException e) {
                 runOnUiThread(() -> {
-                    Toast.makeText(CollectErrorActivity.this, "Error sending cloud crash report: " + e.getMessage(), Toast.LENGTH_SHORT).show();
+                    Toast.makeText(CollectErrorActivity.this, getString(R.string.ui_error_sending_cloud_crash_report) + e.getMessage(), Toast.LENGTH_SHORT).show();
                     finish();
                 });
             }
@@ -150,6 +150,6 @@ public class CollectErrorActivity extends BaseAppCompatActivity {
         ClipboardManager clipboard = (ClipboardManager) getSystemService(Context.CLIPBOARD_SERVICE);
         ClipData clip = ClipData.newPlainText("error", deviceInfo + "\n\n```\n" + error + "\n```");
         clipboard.setPrimaryClip(clip);
-        Toast.makeText(this, "Copied to clipboard", Toast.LENGTH_SHORT).show();
+        Toast.makeText(this, getString(R.string.ui_copied_to_clipboard), Toast.LENGTH_SHORT).show();
     }
 }

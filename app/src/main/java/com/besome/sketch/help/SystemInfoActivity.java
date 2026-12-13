@@ -78,14 +78,14 @@ public class SystemInfoActivity extends BaseAppCompatActivity {
         layout.setPadding(32, 32, 32, 32);
 
         TextView title = new TextView(this);
-        title.setText("Storage Usage");
+        title.setText(getString(R.string.ui_storage_usage));
         title.setTextSize(18f);
         title.setTypeface(null, android.graphics.Typeface.BOLD);
         title.setTextColor(MaterialColors.getColor(title, com.google.android.material.R.attr.colorOnSurface, 0xFF000000));
         layout.addView(title);
 
         deviceSummaryStats = new TextView(this);
-        deviceSummaryStats.setText("Device Storage: Calculating...");
+        deviceSummaryStats.setText(getString(R.string.ui_device_storage_calculating));
         deviceSummaryStats.setTextSize(13f);
         deviceSummaryStats.setSingleLine(true);
         deviceSummaryStats.setEllipsize(android.text.TextUtils.TruncateAt.END);
@@ -108,7 +108,7 @@ public class SystemInfoActivity extends BaseAppCompatActivity {
         storageProgressBar.setColors(trackColor, otherUsedColor, sketchwareColor);
 
         sketchwareStats = new TextView(this);
-        sketchwareStats.setText(".sketchware Folder: Initializing scan...");
+        sketchwareStats.setText(getString(R.string.ui_sketchware_folder_initializing_scan));
         sketchwareStats.setTextSize(13f);
         sketchwareStats.setSingleLine(true);
         sketchwareStats.setEllipsize(android.text.TextUtils.TruncateAt.END);
@@ -120,7 +120,7 @@ public class SystemInfoActivity extends BaseAppCompatActivity {
         layout.addView(sketchwareStats);
 
         otherDeviceStats = new TextView(this);
-        otherDeviceStats.setText("Other System & Apps: Calculating...");
+        otherDeviceStats.setText(getString(R.string.ui_other_system_apps_calculating));
         otherDeviceStats.setTextSize(13f);
         otherDeviceStats.setSingleLine(true);
         otherDeviceStats.setEllipsize(android.text.TextUtils.TruncateAt.END);
@@ -131,7 +131,7 @@ public class SystemInfoActivity extends BaseAppCompatActivity {
         layout.addView(otherDeviceStats);
 
         freeStats = new TextView(this);
-        freeStats.setText("Free Storage: Calculating...");
+        freeStats.setText(getString(R.string.ui_free_storage_calculating));
         freeStats.setTextSize(13f);
         freeStats.setSingleLine(true);
         freeStats.setEllipsize(android.text.TextUtils.TruncateAt.END);
@@ -148,7 +148,7 @@ public class SystemInfoActivity extends BaseAppCompatActivity {
                 LinearLayout.LayoutParams.WRAP_CONTENT
         );
         cleanButton.setLayoutParams(btnParams);
-        cleanButton.setText("Clean Cache");
+        cleanButton.setText(getString(R.string.ui_clean_cache));
         cleanButton.setOnClickListener(v -> showClearCacheConfirmationDialog());
         layout.addView(cleanButton);
 
@@ -183,23 +183,23 @@ public class SystemInfoActivity extends BaseAppCompatActivity {
         long otherUsed = Math.max(0, totalDeviceUsed - sketchwareSize);
 
         if (deviceSummaryStats != null) {
-            deviceSummaryStats.setText("Device Storage: " + formatSize(totalDeviceUsed) + " used of " + formatSize(deviceTotal) + " (" + formatPercent(totalDeviceUsed, deviceTotal) + ")");
+            deviceSummaryStats.setText(getString(R.string.ui_device_storage) + formatSize(totalDeviceUsed) + " used of " + formatSize(deviceTotal) + " (" + formatPercent(totalDeviceUsed, deviceTotal) + ")");
         }
 
         if (sketchwareStats != null) {
             if (isScanning && scanningPath != null) {
-                sketchwareStats.setText(".sketchware Folder: Scanning " + scanningPath + "... (" + formatSize(sketchwareSize) + ")");
+                sketchwareStats.setText(getString(R.string.ui_sketchware_folder_scanning) + scanningPath + "... (" + formatSize(sketchwareSize) + ")");
             } else {
-                sketchwareStats.setText(".sketchware Folder: " + formatSize(sketchwareSize) + " (" + formatPercent(sketchwareSize, deviceTotal) + ")");
+                sketchwareStats.setText(getString(R.string.ui_sketchware_folder) + formatSize(sketchwareSize) + " (" + formatPercent(sketchwareSize, deviceTotal) + ")");
             }
         }
 
         if (otherDeviceStats != null) {
-            otherDeviceStats.setText("Other System & Apps: " + formatSize(otherUsed) + " (" + formatPercent(otherUsed, deviceTotal) + ")");
+            otherDeviceStats.setText(getString(R.string.ui_other_system_apps) + formatSize(otherUsed) + " (" + formatPercent(otherUsed, deviceTotal) + ")");
         }
 
         if (freeStats != null) {
-            freeStats.setText("Free Storage: " + formatSize(deviceFree) + " (" + formatPercent(deviceFree, deviceTotal) + ")");
+            freeStats.setText(getString(R.string.ui_free_storage) + formatSize(deviceFree) + " (" + formatPercent(deviceFree, deviceTotal) + ")");
         }
 
         if (storageProgressBar != null) {
@@ -208,10 +208,10 @@ public class SystemInfoActivity extends BaseAppCompatActivity {
     }
 
     private void loadStorageInfo() {
-        if (deviceSummaryStats != null) deviceSummaryStats.setText("Device Storage: Measuring storage capacity...");
-        if (sketchwareStats != null) sketchwareStats.setText(".sketchware Folder: Initializing scan...");
-        if (otherDeviceStats != null) otherDeviceStats.setText("Other System & Apps: Measuring...");
-        if (freeStats != null) freeStats.setText("Free Storage: Measuring...");
+        if (deviceSummaryStats != null) deviceSummaryStats.setText(getString(R.string.ui_device_storage_measuring_storage_capacity));
+        if (sketchwareStats != null) sketchwareStats.setText(getString(R.string.ui_sketchware_folder_initializing_scan));
+        if (otherDeviceStats != null) otherDeviceStats.setText(getString(R.string.ui_other_system_apps_measuring));
+        if (freeStats != null) freeStats.setText(getString(R.string.ui_free_storage_measuring));
         if (storageProgressBar != null) {
             storageProgressBar.setIndeterminate(true);
         }
@@ -250,29 +250,29 @@ public class SystemInfoActivity extends BaseAppCompatActivity {
 
     private void showClearCacheConfirmationDialog() {
         new MaterialAlertDialogBuilder(this)
-                .setTitle("Clear Sketchware Cache")
+                .setTitle(getString(R.string.ui_clear_sketchware_cache))
                 .setMessage("This will clean temporary files, build bins, and download APK caches inside the .sketchware folder.\n\nYour projects, source code, blocks, and user files will NOT be affected.")
-                .setPositiveButton("Clear", (dialog, which) -> clearSketchwareCache())
-                .setNegativeButton("Cancel", null)
+                .setPositiveButton(getString(R.string.ui_clear),  (dialog, which) -> clearSketchwareCache())
+                .setNegativeButton(getString(R.string.common_word_cancel),  null)
                 .show();
     }
 
     private void clearSketchwareCache() {
-        if (sketchwareStats != null) sketchwareStats.setText(".sketchware Folder: Cleaning cache...");
+        if (sketchwareStats != null) sketchwareStats.setText(getString(R.string.ui_sketchware_folder_cleaning_cache));
         new Thread(() -> {
             try {
                 File sketchwareDir = new File(FileUtil.getExternalStorageDir(), ".sketchware");
                 if (sketchwareDir.exists()) {
                     // 1. Clean .sketchware/temp/
                     runOnUiThread(() -> {
-                        if (sketchwareStats != null) sketchwareStats.setText(".sketchware Folder: Cleaning temporary files (temp/)...");
+                        if (sketchwareStats != null) sketchwareStats.setText(getString(R.string.ui_sketchware_folder_cleaning_temporary_files_temp_2));
                     });
                     File tempDir = new File(sketchwareDir, "temp");
                     deleteRecursive(tempDir);
 
                     // 2. Clean .sketchware/download/apk/
                     runOnUiThread(() -> {
-                        if (sketchwareStats != null) sketchwareStats.setText(".sketchware Folder: Cleaning APK download cache (download/apk/)...");
+                        if (sketchwareStats != null) sketchwareStats.setText(getString(R.string.ui_sketchware_folder_cleaning_apk_download_cache_do));
                     });
                     File apkDir = new File(new File(sketchwareDir, "download"), "apk");
                     deleteRecursive(apkDir);
@@ -286,7 +286,7 @@ public class SystemInfoActivity extends BaseAppCompatActivity {
                                 if (proj.isDirectory()) {
                                     final String projName = proj.getName();
                                     runOnUiThread(() -> {
-                                        if (sketchwareStats != null) sketchwareStats.setText(".sketchware Folder: Cleaning build cache for project #" + projName + "...");
+                                        if (sketchwareStats != null) sketchwareStats.setText(getString(R.string.ui_sketchware_folder_cleaning_build_cache_for_proje) + projName + "...");
                                     });
                                     File binDir = new File(proj, "bin");
                                     deleteRecursive(binDir);
@@ -302,7 +302,7 @@ public class SystemInfoActivity extends BaseAppCompatActivity {
             }
 
             runOnUiThread(() -> {
-                Toast.makeText(this, "Sketchware cache cleared successfully!", Toast.LENGTH_SHORT).show();
+                Toast.makeText(this, getString(R.string.ui_sketchware_cache_cleared_successfully), Toast.LENGTH_SHORT).show();
                 loadStorageInfo(); // Recalculate and update UI automatically
             });
         }).start();

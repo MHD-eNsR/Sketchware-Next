@@ -11,7 +11,7 @@
         android:id="@+id/toolbar_under_construction"
         android:layout_width="match_parent"
         android:layout_height="?attr/actionBarSize"
-        app:title="Blocks &amp; Components Store"
+        app:title="@string/ui_blocks_components_store"
         app:titleTextAppearance="?attr/textAppearanceTitleLarge" />
 
     <View
@@ -36,7 +36,7 @@
                 android:id="@+id/img_under_construction"
                 android:layout_width="180dp"
                 android:layout_height="180dp"
-                android:contentDescription="Store Under Construction"
+                android:contentDescription="@string/ui_store_under_construction"
                 android:clickable="true"
                 android:focusable="true"
                 android:foreground="?attr/selectableItemBackgroundBorderless"
@@ -50,7 +50,7 @@
                 android:layout_height="wrap_content"
                 android:layout_marginTop="24dp"
                 android:clickable="false"
-                android:text="WORK IN PROGRESS"
+                android:text="@string/ui_work_in_progress"
                 android:textColor="?attr/colorPrimary"
                 app:chipBackgroundColor="?attr/colorSurfaceContainerHigh"
                 app:chipIcon="@drawable/ic_mtrl_deployed_code"
@@ -64,7 +64,7 @@
                 android:layout_height="wrap_content"
                 android:layout_marginTop="16dp"
                 android:gravity="center"
-                android:text="Store Feature Coming Soon "
+                android:text="@string/ui_store_feature_coming_soon"
                 android:textAppearance="?attr/textAppearanceHeadlineMedium"
                 android:textColor="?attr/colorOnSurface"
                 android:textStyle="bold" />
@@ -78,7 +78,7 @@
                 android:gravity="center"
                 android:lineSpacingExtra="4dp"
                 android:maxWidth="320dp"
-                android:text="We're actively building the Store so you can browse, download, and share custom block and component packs. Stay tuned for future releases!"
+                android:text="@string/ui_we_re_actively_building_the_store_so_you_can_bro"
                 android:textAppearance="?attr/textAppearanceBodyMedium"
                 android:textColor="?attr/colorOnSurfaceVariant" />
 

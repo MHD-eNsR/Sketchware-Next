@@ -39,13 +39,13 @@
                     android:layout_height="16dp"
                     android:src="@drawable/ic_mtrl_copy"
                     app:tint="?attr/colorPrimary"
-                    android:contentDescription="Copy" />
+                    android:contentDescription="@string/common_word_copy" />
 
                 <TextView
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:layout_marginStart="6dp"
-                    android:text="Copy"
+                    android:text="@string/common_word_copy"
                     android:textColor="?attr/colorOnSurface"
                     android:textSize="12sp"
                     android:textStyle="bold" />
@@ -68,13 +68,13 @@
                     android:layout_height="16dp"
                     android:src="@drawable/ic_mtrl_send"
                     app:tint="?attr/colorPrimary"
-                    android:contentDescription="Resend" />
+                    android:contentDescription="@string/ui_resend" />
 
                 <TextView
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:layout_marginStart="6dp"
-                    android:text="Resend"
+                    android:text="@string/ui_resend"
                     android:textColor="?attr/colorOnSurface"
                     android:textSize="12sp"
                     android:textStyle="bold" />

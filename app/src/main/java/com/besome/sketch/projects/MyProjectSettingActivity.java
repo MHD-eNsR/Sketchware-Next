@@ -158,12 +158,12 @@ public class MyProjectSettingActivity extends BaseAppCompatActivity implements V
         }
         if (updatingExistingProject) {
             /* Set the dialog's title & save button label */
-            binding.toolbar.setTitle("Project Settings");
+            binding.toolbar.setTitle(getString(R.string.ui_project_settings));
             HashMap<String, Object> metadata = lC.b(sc_id);
             binding.etPackageName.setText(yB.c(metadata, "my_sc_pkg_name"));
             binding.etProjectName.setText(yB.c(metadata, "my_ws_name"));
             binding.etAppName.setText(yB.c(metadata, "my_app_name"));
-            binding.okButton.setText("Save changes");
+            binding.okButton.setText(getString(R.string.ui_save_changes));
             projectVersionCode = parseInt(yB.c(metadata, "sc_ver_code"), 1);
             parseVersion(yB.c(metadata, "sc_ver_name"));
             binding.verCode.setText(yB.c(metadata, "sc_ver_code"));
@@ -232,7 +232,7 @@ public class MyProjectSettingActivity extends BaseAppCompatActivity implements V
                         projectHasCustomIcon = true;
                     }
                 } catch (Exception e) {
-                    SketchwareUtil.toastError("Failed to load image");
+                    SketchwareUtil.toastError(getString(R.string.ui_failed_to_load_image));
                 }
             }
         }
@@ -303,7 +303,7 @@ public class MyProjectSettingActivity extends BaseAppCompatActivity implements V
         options.setSelectionMode(SelectionMode.FILE_ONLY);
         options.setMultipleSelection(false);
         options.setExtensions(new String[]{"png", "jpg", "jpeg", "webp"});
-        options.setTitle("Select App Icon Image");
+        options.setTitle(getString(R.string.ui_select_app_icon_image));
 
         FilePickerCallback callback = new FilePickerCallback() {
             @Override
@@ -314,7 +314,7 @@ public class MyProjectSettingActivity extends BaseAppCompatActivity implements V
                     binding.appIcon.setImageBitmap(icon);
                     projectHasCustomIcon = true;
                 } else {
-                    SketchwareUtil.toastError("Invalid or unsupported image file");
+                    SketchwareUtil.toastError(getString(R.string.ui_invalid_or_unsupported_image_file));
                 }
             }
         };

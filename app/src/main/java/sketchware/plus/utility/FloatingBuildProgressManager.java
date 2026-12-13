@@ -1,5 +1,6 @@
 package sketchware.plus.utility;
 
+import mod.hey.studios.util.Helper;
 import android.animation.ObjectAnimator;
 import android.annotation.SuppressLint;
 import android.content.Context;
@@ -116,15 +117,15 @@ public class FloatingBuildProgressManager {
                     tvPercent.setTextSize(11);
                 }
                 if (tvStatus != null) {
-                    tvStatus.setText("Starting build...");
+                    tvStatus.setText(Helper.getResString(R.string.ui_starting_build));
                     tvStatus.setTextColor(onSurfaceVariant);
                 }
                 if (tvTitle != null) {
-                    tvTitle.setText("Building project...");
+                    tvTitle.setText(Helper.getResString(R.string.ui_building_project));
                     tvTitle.setTextColor(primaryColor);
                 }
                 if (btnOpenApp != null) {
-                    btnOpenApp.setText("Open App");
+                    btnOpenApp.setText(Helper.getResString(R.string.ui_open_app));
                     btnOpenApp.setTextColor(primaryColor);
                 }
                 if (circularProgress != null) {
@@ -281,11 +282,11 @@ public class FloatingBuildProgressManager {
                 tvStatus.setText(lastMessage);
             }
             if (tvTitle != null) {
-                tvTitle.setText("Build Failed");
+                tvTitle.setText(Helper.getResString(R.string.ui_build_failed));
                 tvTitle.setTextColor(errorColor);
             }
             if (btnOpenApp != null) {
-                btnOpenApp.setText("View Error");
+                btnOpenApp.setText(Helper.getResString(R.string.ui_view_error));
                 btnOpenApp.setTextColor(errorColor);
             }
             if (circularProgress != null) {

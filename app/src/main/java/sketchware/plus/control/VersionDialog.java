@@ -25,7 +25,7 @@ public class VersionDialog {
     public void show() {
         MaterialAlertDialogBuilder dialog = new MaterialAlertDialogBuilder(activity);
         dialog.setIcon(R.drawable.numbers_48);
-        dialog.setTitle("Advanced Version Control");
+        dialog.setTitle(Helper.getResString(R.string.ui_advanced_version_control));
 
         binding.versionCode.setText(String.valueOf(Integer.parseInt(Helper.getText(activity.binding.verCode))));
         binding.versionName1.setText(Helper.getText(activity.binding.verName).split(" ")[0]);
@@ -44,13 +44,13 @@ public class VersionDialog {
             if (validVerCode) {
                 binding.versionCode.setError(null);
             } else {
-                binding.versionCode.setError("Invalid Version Code");
+                binding.versionCode.setError(Helper.getResString(R.string.ui_invalid_version_code));
             }
 
             if (validVerName) {
                 binding.versionName1.setError(null);
             } else {
-                binding.versionName1.setError("Invalid Version Name");
+                binding.versionName1.setError(Helper.getResString(R.string.ui_invalid_version_name));
             }
 
             if (!mB.a() && validVerCode && validVerName) {

@@ -7,6 +7,7 @@ import android.content.pm.PackageManager;
 import android.content.pm.Signature;
 import android.net.Uri;
 import android.os.Build;
+import android.util.Log;
 
 import androidx.core.content.FileProvider;
 
@@ -40,6 +41,8 @@ public final class UpdateManager {
     private static final String RELEASE_DOWNLOAD_BASE =
             "https://github.com/MHD-eNsR/Sketchware-Next/releases/latest/download/";
 
+    private static final String TAG = "UpdateManager";
+
     /** One published build. */
     public static final class UpdateInfo {
         public int versionCode;
@@ -70,8 +73,22 @@ public final class UpdateManager {
         }
     }
 
+    /** Why a check ended without a build to offer. Nothing here is shown to the user as-is. */
+    public enum Failure {
+        /** No failure. */
+        NONE,
+        /** No update manifest published yet: that is a normal state, not an error. */
+        NO_MANIFEST,
+        /** The phone could not reach the server at all. */
+        NETWORK,
+        /** The server answered with an error. */
+        SERVER,
+        /** The server answered with something that is not a manifest we understand. */
+        BAD_DATA
+    }
+
     public interface Callback {
-        void onResult(UpdateInfo info, String error);
+        void onResult(UpdateInfo info, Failure failure);
     }
 
     public interface Progress {
@@ -89,21 +106,47 @@ public final class UpdateManager {
         }
     }
 
-    /** Fetches the manifest and returns it only when it is newer than what is installed. */
+    /**
+     * Fetches the manifest and returns it only when it is newer than what is installed.
+     *
+     * Failures come back as a {@link Failure} so the screen can say something a person understands;
+     * the technical detail (HTTP code, exception) goes to the log, never on screen.
+     */
     public static void check(final Context context, final Callback callback) {
         new Thread(() -> {
             try {
                 JSONObject json = new JSONObject(readUrl(MANIFEST_URL));
                 UpdateInfo info = parse(json);
                 if (info.versionCode <= installedVersionCode(context)) {
-                    callback.onResult(null, null);
+                    callback.onResult(null, Failure.NONE);
                 } else {
-                    callback.onResult(info, null);
+                    callback.onResult(info, Failure.NONE);
                 }
+            } catch (NoManifestException e) {
+                Log.i(TAG, "No update manifest published yet (" + e.getMessage() + ")");
+                callback.onResult(null, Failure.NO_MANIFEST);
+            } catch (java.net.UnknownHostException | java.net.ConnectException
+                     | java.net.SocketTimeoutException e) {
+                Log.w(TAG, "Update check could not reach the server", e);
+                callback.onResult(null, Failure.NETWORK);
+            } catch (java.io.IOException e) {
+                Log.w(TAG, "Update check failed: " + e.getMessage(), e);
+                callback.onResult(null, Failure.SERVER);
+            } catch (org.json.JSONException e) {
+                Log.w(TAG, "Update manifest is not readable", e);
+                callback.onResult(null, Failure.BAD_DATA);
             } catch (Exception e) {
-                callback.onResult(null, e.getMessage() != null ? e.getMessage() : e.getClass().getSimpleName());
+                Log.w(TAG, "Update check failed unexpectedly", e);
+                callback.onResult(null, Failure.SERVER);
             }
         }, "update-check").start();
+    }
+
+    /** The release has no update manifest yet (a preview build publishes none). */
+    private static final class NoManifestException extends IOException {
+        NoManifestException(String message) {
+            super(message);
+        }
     }
 
     private static UpdateInfo parse(JSONObject json) throws Exception {
@@ -260,6 +303,9 @@ public final class UpdateManager {
         connection.setRequestProperty("User-Agent", "Sketchware-Next-Updater");
         try {
             int code = connection.getResponseCode();
+            if (code == HttpURLConnection.HTTP_NOT_FOUND) {
+                throw new NoManifestException("HTTP " + code);
+            }
             if (code != HttpURLConnection.HTTP_OK) throw new IOException("HTTP " + code);
             try (InputStream in = connection.getInputStream()) {
                 java.io.ByteArrayOutputStream out = new java.io.ByteArrayOutputStream();

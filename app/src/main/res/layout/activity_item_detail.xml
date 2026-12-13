@@ -17,7 +17,7 @@
             android:layout_width="match_parent"
             android:layout_height="?attr/actionBarSize"
             app:navigationIcon="@drawable/abc_ic_ab_back_material"
-            app:title="Pack Details"
+            app:title="@string/ui_pack_details"
             app:titleTextAppearance="?attr/textAppearanceTitleLarge" />
 
     </com.google.android.material.appbar.AppBarLayout>
@@ -54,7 +54,7 @@
                         android:background="@drawable/bg_store_badge"
                         android:paddingHorizontal="10dp"
                         android:paddingVertical="4dp"
-                        android:text="BLOCK"
+                        android:text="@string/ui_block"
                         android:textAppearance="?attr/textAppearanceLabelMedium"
                         android:textColor="@color/color_primary"
                         android:textStyle="bold" />
@@ -102,7 +102,7 @@
                 <TextView
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:text="Description"
+                    android:text="@string/ui_description"
                     android:textAppearance="?attr/textAppearanceTitleMedium"
                     android:textStyle="bold" />
 
@@ -127,7 +127,7 @@
                     android:id="@+id/tv_contents_header"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:text="Included Blocks (5)"
+                    android:text="@string/ui_included_blocks_5"
                     android:textAppearance="?attr/textAppearanceTitleMedium"
                     android:textStyle="bold" />
 
@@ -166,7 +166,7 @@
             style="@style/Widget.Material3.Button.OutlinedButton"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:text="Report" />
+            android:text="@string/ui_report" />
 
         <com.google.android.material.button.MaterialButton
             android:id="@+id/btn_install"
@@ -175,7 +175,7 @@
             android:layout_height="wrap_content"
             android:layout_marginStart="12dp"
             android:layout_weight="1"
-            android:text="Install Pack" />
+            android:text="@string/ui_install_pack" />
 
     </LinearLayout>
 

@@ -149,7 +149,7 @@ public class ItemDetailActivity extends AppCompatActivity {
         btnReport.setOnClickListener(v -> {
             if (itemId != null) {
                 ReportDialog.show(this, itemId, () -> {
-                    Snackbar.make(btnReport, "Report recorded", Snackbar.LENGTH_SHORT).show();
+                    Snackbar.make(btnReport, getString(R.string.ui_report_recorded), Snackbar.LENGTH_SHORT).show();
                 });
             }
         });
@@ -182,7 +182,7 @@ public class ItemDetailActivity extends AppCompatActivity {
         tvItemName.setText(item.getName());
 
         String dateStr = new SimpleDateFormat("MMM dd, yyyy", Locale.US).format(new Date(item.getCreatedAt()));
-        tvItemAuthor.setText("Uploaded by " + (item.getAuthor() != null ? item.getAuthor() : "Anonymous") + " • " + dateStr);
+        tvItemAuthor.setText(getString(R.string.ui_uploaded_by) + (item.getAuthor() != null ? item.getAuthor() : "Anonymous") + " • " + dateStr);
 
         tvItemDesc.setText(item.getDescription());
 
@@ -201,7 +201,7 @@ public class ItemDetailActivity extends AppCompatActivity {
         // Contents
         int count = item.getContentNames() != null ? item.getContentNames().size() : 0;
         String typeLabel = StoreItem.TYPE_COMPONENT.equalsIgnoreCase(item.getType()) ? "Components" : "Blocks";
-        tvContentsHeader.setText("Included " + typeLabel + " (" + count + ")");
+        tvContentsHeader.setText(getString(R.string.ui_included) + typeLabel + " (" + count + ")");
 
         if (item.getContentNames() != null) {
             contentsAdapter.setNames(item.getContentNames());
@@ -212,18 +212,18 @@ public class ItemDetailActivity extends AppCompatActivity {
         if (jsonStr == null) return false;
         // Size limit check (max 5MB)
         if (jsonStr.getBytes().length > 5 * 1024 * 1024) {
-            Toast.makeText(this, "Import failed: File exceeds size limit", Toast.LENGTH_SHORT).show();
+            Toast.makeText(this, getString(R.string.ui_import_failed_file_exceeds_size_limit), Toast.LENGTH_SHORT).show();
             return false;
         }
         try {
             JsonObject obj = SupabaseClient.getInstance().getGson().fromJson(jsonStr, JsonObject.class);
             if (obj == null) {
-                Toast.makeText(this, "Import failed: Invalid JSON structure", Toast.LENGTH_SHORT).show();
+                Toast.makeText(this, getString(R.string.ui_import_failed_invalid_json_structure), Toast.LENGTH_SHORT).show();
                 return false;
             }
             return true;
         } catch (Exception e) {
-            Toast.makeText(this, "Import failed: " + e.getMessage(), Toast.LENGTH_SHORT).show();
+            Toast.makeText(this, getString(R.string.ui_import_failed) + e.getMessage(), Toast.LENGTH_SHORT).show();
             return false;
         }
     }
@@ -252,7 +252,7 @@ public class ItemDetailActivity extends AppCompatActivity {
                         showRenameDialog(json);
                         break;
                     case SKIP:
-                        Toast.makeText(this, "Installation skipped", Toast.LENGTH_SHORT).show();
+                        Toast.makeText(this, getString(R.string.ui_installation_skipped), Toast.LENGTH_SHORT).show();
                         break;
                 }
             });
@@ -303,17 +303,17 @@ public class ItemDetailActivity extends AppCompatActivity {
         input.setText(currentItem.getName() + " (2)");
 
         new MaterialAlertDialogBuilder(this)
-                .setTitle("Rename Item")
-                .setMessage("Enter a new name for this pack to avoid conflict:")
+                .setTitle(getString(R.string.ui_rename_item))
+                .setMessage(getString(R.string.ui_enter_a_new_name_for_this_pack_to_avoid_conflict))
                 .setView(input)
-                .setPositiveButton("Install", (dialog, which) -> {
+                .setPositiveButton(getString(R.string.ui_install),  (dialog, which) -> {
                     String newName = input.getText() != null ? input.getText().toString().trim() : "";
                     if (!newName.isEmpty()) {
                         currentItem.setName(newName);
                         installPack("renamed & installed", originalJson);
                     }
                 })
-                .setNegativeButton("Cancel", null)
+                .setNegativeButton(getString(R.string.common_word_cancel),  null)
                 .show();
     }
 
@@ -446,8 +446,8 @@ public class ItemDetailActivity extends AppCompatActivity {
         } else if (currentItem.getId() != null) {
             repository.incrementDownloads(currentItem.getId());
         }
-        btnInstall.setText("Installed");
+        btnInstall.setText(getString(R.string.ui_installed));
         btnInstall.setEnabled(false);
-        Snackbar.make(btnInstall, "Pack " + statusMessage + " successfully!", Snackbar.LENGTH_LONG).show();
+        Snackbar.make(btnInstall, getString(R.string.ui_pack_status, statusMessage), Snackbar.LENGTH_LONG).show();
     }
 }

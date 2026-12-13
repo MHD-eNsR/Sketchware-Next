@@ -15,7 +15,7 @@
         android:layout_height="wrap_content"
         android:layout_marginStart="16dp"
         android:layout_marginBottom="10dp"
-        android:text="Project Settings"
+        android:text="@string/ui_project_settings"
         android:textAppearance="?attr/textAppearanceTitleLarge" />
 
     <LinearLayout
@@ -40,7 +40,7 @@
             android:layout_height="wrap_content"
             android:layout_marginStart="16dp"
             android:gravity="center_vertical"
-            android:text="Change project settings"
+            android:text="@string/ui_change_project_settings"
             android:textAppearance="?attr/textAppearanceBodyLarge"
             app:drawableEndCompat="@drawable/ic_mtrl_arrow_right" />
 
@@ -68,7 +68,7 @@
             android:layout_height="wrap_content"
             android:layout_marginStart="16dp"
             android:gravity="center_vertical"
-            android:text="Super Snapshots"
+            android:text="@string/ui_super_snapshots"
             android:textAppearance="?attr/textAppearanceBodyLarge"
             app:drawableEndCompat="@drawable/ic_mtrl_arrow_right" />
 
@@ -96,7 +96,7 @@
             android:layout_height="wrap_content"
             android:layout_marginStart="16dp"
             android:gravity="center_vertical"
-            android:text="Backup project"
+            android:text="@string/ui_backup_project"
             android:textAppearance="?attr/textAppearanceBodyLarge"
             app:drawableEndCompat="@drawable/ic_mtrl_arrow_right" />
 
@@ -124,7 +124,7 @@
             android:layout_height="wrap_content"
             android:layout_marginStart="16dp"
             android:gravity="center_vertical"
-            android:text="Git Version Control"
+            android:text="@string/ui_git_version_control_2"
             android:textAppearance="?attr/textAppearanceBodyLarge"
             app:drawableEndCompat="@drawable/ic_mtrl_arrow_right" />
 
@@ -152,7 +152,7 @@
             android:layout_height="wrap_content"
             android:layout_marginStart="16dp"
             android:gravity="center_vertical"
-            android:text="Export/Sign"
+            android:text="@string/ui_export_sign"
             android:textAppearance="?attr/textAppearanceBodyLarge"
             app:drawableEndCompat="@drawable/ic_mtrl_arrow_right" />
 
@@ -180,7 +180,7 @@
             android:layout_height="wrap_content"
             android:layout_marginStart="16dp"
             android:gravity="center_vertical"
-            android:text="Project configuration"
+            android:text="@string/ui_project_configuration"
             android:textAppearance="?attr/textAppearanceBodyLarge"
             app:drawableEndCompat="@drawable/ic_mtrl_arrow_right" />
 
@@ -209,7 +209,7 @@
             android:layout_height="wrap_content"
             android:layout_marginStart="16dp"
             android:gravity="center_vertical"
-            android:text="Delete project"
+            android:text="@string/ui_delete_project"
             android:textAppearance="?attr/textAppearanceBodyLarge"
             android:textColor="?attr/colorError"
             app:drawableEndCompat="@drawable/ic_mtrl_arrow_right" />

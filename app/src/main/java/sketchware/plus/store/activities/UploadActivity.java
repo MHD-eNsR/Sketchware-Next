@@ -178,7 +178,7 @@ public class UploadActivity extends AppCompatActivity {
                 selectedType = StoreItem.TYPE_COMPONENT;
             }
             boolean isBlock = selectedType.equalsIgnoreCase(StoreItem.TYPE_BLOCK);
-            tvLocalSectionTitle.setText("Select Local " + (isBlock ? "Block Palettes" : "Components") + " to Include");
+            tvLocalSectionTitle.setText(getString(R.string.ui_select_local) + (isBlock ? "Block Palettes" : "Components") + " to Include");
             btnSelectItems.setText(isBlock ? "Select Block Palettes" : "Select Components");
             isNameAutoFilled = true;
             isProgrammaticChange = true;
@@ -193,7 +193,7 @@ public class UploadActivity extends AppCompatActivity {
 
     private void showItemSelectionDialog() {
         if (localItemsAdapter.getItemCount() == 0) {
-            Toast.makeText(this, "No items available to select", Toast.LENGTH_SHORT).show();
+            Toast.makeText(this, getString(R.string.ui_no_items_available_to_select), Toast.LENGTH_SHORT).show();
             return;
         }
 
@@ -206,10 +206,10 @@ public class UploadActivity extends AppCompatActivity {
         new MaterialAlertDialogBuilder(this)
                 .setTitle(selectedType.equalsIgnoreCase(StoreItem.TYPE_BLOCK) ? "Select Block Palettes" : "Select Components")
                 .setView(rvDialog)
-                .setPositiveButton("Confirm", (dialog, which) -> {
+                .setPositiveButton(getString(R.string.ui_confirm),  (dialog, which) -> {
                     updatePreview(localItemsAdapter.getSelectedItems());
                 })
-                .setNegativeButton("Cancel", null)
+                .setNegativeButton(getString(R.string.common_word_cancel),  null)
                 .show();
     }
 
@@ -308,7 +308,7 @@ public class UploadActivity extends AppCompatActivity {
 
     private void updatePreview(List<LocalItem> selectedItems) {
         if (selectedItems == null || selectedItems.isEmpty()) {
-            tvPreviewSelected.setText("No items selected yet. Select items above to include them in the pack.");
+            tvPreviewSelected.setText(getString(R.string.ui_no_items_selected_yet_select_items_above_to_incl));
         } else {
             StringBuilder sb = new StringBuilder();
             for (int i = 0; i < selectedItems.size(); i++) {
@@ -332,20 +332,20 @@ public class UploadActivity extends AppCompatActivity {
 
         // Validation
         if (TextUtils.isEmpty(name)) {
-            tilName.setError("Pack name is required");
+            tilName.setError(getString(R.string.ui_pack_name_is_required));
             etName.requestFocus();
             return;
         }
 
         if (TextUtils.isEmpty(description) || description.length() < 15) {
-            tilDescription.setError("Description must be at least 15 characters long");
+            tilDescription.setError(getString(R.string.ui_description_must_be_at_least_15_characters_long));
             etDescription.requestFocus();
             return;
         }
 
         List<LocalItem> selectedLocalItems = localItemsAdapter.getSelectedItems();
         if (selectedLocalItems.isEmpty()) {
-            Toast.makeText(this, "Please select at least one local item to include", Toast.LENGTH_SHORT).show();
+            Toast.makeText(this, getString(R.string.ui_please_select_at_least_one_local_item_to_include), Toast.LENGTH_SHORT).show();
             return;
         }
 
@@ -390,13 +390,13 @@ public class UploadActivity extends AppCompatActivity {
             public void onSuccess(Boolean result) {
                 pbSubmit.setVisibility(View.GONE);
                 btnSubmit.setEnabled(true);
-                btnSubmit.setText("Submit Pack for Approval");
+                btnSubmit.setText(R.string.ui_submit_pack_for_approval);
 
                 // Pending approval success state
                 new MaterialAlertDialogBuilder(UploadActivity.this)
-                        .setTitle("Pending Approval")
-                        .setMessage("Your " + selectedType.toLowerCase() + " pack '" + name + "' has been submitted successfully!\n\nIt is now pending administrator review before it will be visible in the public store.")
-                        .setPositiveButton("OK", (dialog, which) -> finish())
+                        .setTitle(getString(R.string.ui_pending_approval))
+                        .setMessage(getString(R.string.ui_pack_submitted, selectedType.toLowerCase(), name))
+                        .setPositiveButton(getString(R.string.common_word_ok),  (dialog, which) -> finish())
                         .setCancelable(false)
                         .show();
             }
@@ -405,8 +405,8 @@ public class UploadActivity extends AppCompatActivity {
             public void onError(String error) {
                 pbSubmit.setVisibility(View.GONE);
                 btnSubmit.setEnabled(true);
-                btnSubmit.setText("Submit Pack for Approval");
-                Toast.makeText(UploadActivity.this, "Failed to upload: " + error, Toast.LENGTH_SHORT).show();
+                btnSubmit.setText(R.string.ui_submit_pack_for_approval);
+                Toast.makeText(UploadActivity.this, getString(R.string.ui_failed_to_upload) + error, Toast.LENGTH_SHORT).show();
             }
         });
     }
@@ -499,7 +499,7 @@ public class UploadActivity extends AppCompatActivity {
     private void generateAiDescription() {
         List<LocalItem> selectedLocalItems = localItemsAdapter.getSelectedItems();
         if (selectedLocalItems.isEmpty()) {
-            Toast.makeText(this, "Please select at least one local item first so assistant can analyze its code", Toast.LENGTH_SHORT).show();
+            Toast.makeText(this, getString(R.string.ui_please_select_at_least_one_local_item_first_so_a), Toast.LENGTH_SHORT).show();
             return;
         }
 
@@ -577,7 +577,7 @@ public class UploadActivity extends AppCompatActivity {
                                 }
                             }
 
-                            Toast.makeText(UploadActivity.this, "Description & tags generated by assistant!", Toast.LENGTH_SHORT).show();
+                            Toast.makeText(UploadActivity.this, getString(R.string.ui_description_tags_generated_by_assistant), Toast.LENGTH_SHORT).show();
                         } catch (Exception e) {
                             String desc = response != null ? response.trim() : "";
                             if (desc.startsWith("```")) {
@@ -589,7 +589,7 @@ public class UploadActivity extends AppCompatActivity {
                                 etDescription.setSelection(editable.length());
                             }
                             tilDescription.setError(null);
-                            Toast.makeText(UploadActivity.this, "Description generated by assistant!", Toast.LENGTH_SHORT).show();
+                            Toast.makeText(UploadActivity.this, getString(R.string.ui_description_generated_by_assistant), Toast.LENGTH_SHORT).show();
                         }
                     });
                 }
@@ -600,7 +600,7 @@ public class UploadActivity extends AppCompatActivity {
                         if (loadingDialog != null && loadingDialog.isShowing()) {
                             loadingDialog.dismiss();
                         }
-                        Toast.makeText(UploadActivity.this, "Failed to generate description: " + error, Toast.LENGTH_LONG).show();
+                        Toast.makeText(UploadActivity.this, getString(R.string.ui_failed_to_generate_description) + error, Toast.LENGTH_LONG).show();
                     });
                 }
             });

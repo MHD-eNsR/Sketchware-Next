@@ -70,7 +70,7 @@
             android:layout_centerHorizontal="true"
             android:layout_alignParentBottom="true"
             android:layout_marginBottom="16dp"
-            android:text="Create or import view"
+            android:text="@string/ui_create_or_import_view"
             app:icon="@drawable/ic_add_white_24dp" />
 
         <LinearLayout
@@ -93,7 +93,7 @@
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:layout_marginEnd="6dp"
-                android:text="Create view"
+                android:text="@string/ui_create_view"
                 app:icon="@drawable/ic_mtrl_add" />
 
             <com.google.android.material.floatingactionbutton.FloatingActionButton
@@ -110,7 +110,7 @@
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:layout_marginStart="6dp"
-                android:text="Import view"
+                android:text="@string/ui_import_view"
                 app:icon="@drawable/ic_import_white_24dp" />
 
         </LinearLayout>

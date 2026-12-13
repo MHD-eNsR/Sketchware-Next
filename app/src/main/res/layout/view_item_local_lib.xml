@@ -62,7 +62,7 @@
                 android:background="?attr/selectableItemBackgroundBorderless"
                 android:clickable="true"
                 android:focusable="true"
-                android:contentDescription="Library issues warning"
+                android:contentDescription="@string/ui_library_issues_warning"
                 android:src="@drawable/ic_mtrl_warning"
                 android:visibility="gone"
                 app:tint="?attr/colorError"

@@ -1,5 +1,6 @@
 package mod.hilal.saif.activities.tools;
 
+import sketchware.next.R;
 import static sketchware.plus.utility.GsonUtils.getGson;
 
 import android.os.Bundle;
@@ -148,7 +149,7 @@ public class ConfigActivity extends BaseAppCompatActivity {
         var binding = PreferenceActivityBinding.inflate(getLayoutInflater());
         setContentView(binding.getRoot());
 
-        binding.topAppBar.setTitle("App Settings");
+        binding.topAppBar.setTitle(getString(R.string.ui_app_settings));
         binding.topAppBar.setNavigationOnClickListener(Helper.getBackPressedClickListener(this));
         var fragment = new ConfigFragment();
         fragment.setSnackbarView(binding.getRoot());

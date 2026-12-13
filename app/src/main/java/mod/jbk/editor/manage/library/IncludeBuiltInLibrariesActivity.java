@@ -172,29 +172,29 @@ public class IncludeBuiltInLibrariesActivity extends BaseAppCompatActivity {
         setSupportActionBar(binding.toolbar);
         Objects.requireNonNull(getSupportActionBar()).setDisplayShowTitleEnabled(true);
         getSupportActionBar().setDisplayHomeAsUpEnabled(true);
-        getSupportActionBar().setTitle("Include built-in libraries");
+        getSupportActionBar().setTitle(getString(R.string.ui_include_built_in_libraries));
         binding.toolbar.setNavigationOnClickListener(view -> onBackPressed());
 
         binding.tvEnable.setText(Helper.getResString(R.string.design_library_settings_title_enabled));
 
-        binding.excludeLibrary.setText("Include library");
+        binding.excludeLibrary.setText(getString(R.string.ui_include_library));
 
         ViewGroup noContentLayout = binding.noContent;
         if (noContentLayout.getChildCount() >= 2) {
             if (noContentLayout.getChildAt(0) instanceof TextView tv1) {
-                tv1.setText("No included built-in libraries found");
+                tv1.setText(getString(R.string.ui_no_included_built_in_libraries_found));
             }
             if (noContentLayout.getChildAt(1) instanceof TextView tv2) {
-                tv2.setText("Enable this feature if disabled, and tap the floating action button to select built-in libraries to include.");
+                tv2.setText(getString(R.string.ui_enable_this_feature_if_disabled_and_tap_the_floa));
             }
         }
 
-        binding.tvTitle.setText("Included built-in libraries");
+        binding.tvTitle.setText(getString(R.string.ui_included_built_in_libraries));
 
         ViewGroup actualContentLayout = binding.actualContent;
         View lastChild = actualContentLayout.getChildAt(actualContentLayout.getChildCount() - 1);
         if (lastChild instanceof TextView warningTv) {
-            warningTv.setText("Built-in libraries will be force-included in your project build dependencies.");
+            warningTv.setText(getString(R.string.ui_built_in_libraries_will_be_force_included_in_you));
         }
 
         binding.excludeLibrary.setOnClickListener(v -> showSelectBuiltInLibrariesDialog());
@@ -209,7 +209,7 @@ public class IncludeBuiltInLibrariesActivity extends BaseAppCompatActivity {
 
     @Override
     public boolean onCreateOptionsMenu(Menu menu) {
-        menu.add(Menu.NONE, Menu.NONE, Menu.NONE, "Reset")
+        menu.add(Menu.NONE, Menu.NONE, Menu.NONE, getString(R.string.common_word_reset))
                 .setIcon(AppCompatResources.getDrawable(this, R.drawable.history_24px))
                 .setShowAsAction(MenuItem.SHOW_AS_ACTION_ALWAYS);
         return true;
@@ -301,7 +301,7 @@ public class IncludeBuiltInLibrariesActivity extends BaseAppCompatActivity {
         MaterialAlertDialogBuilder dialog = new MaterialAlertDialogBuilder(this);
         dialog.setIcon(R.drawable.rollback_96);
         dialog.setTitle(Helper.getResString(R.string.common_word_reset));
-        dialog.setMessage("Reset included built-in libraries? This action cannot be undone.");
+        dialog.setMessage(getString(R.string.ui_reset_included_built_in_libraries_this_action_ca));
         dialog.setPositiveButton(Helper.getResString(R.string.common_word_reset), (v, which) -> {
             saveConfig(sc_id, false, Collections.emptyList());
             binding.libSwitch.setChecked(false);
@@ -317,7 +317,7 @@ public class IncludeBuiltInLibrariesActivity extends BaseAppCompatActivity {
         DialogSelectLibrariesBinding binding = DialogSelectLibrariesBinding.inflate(getLayoutInflater());
 
         MaterialAlertDialogBuilder dialog = new MaterialAlertDialogBuilder(this);
-        dialog.setTitle("Select built-in libraries to include");
+        dialog.setTitle(getString(R.string.ui_select_built_in_libraries_to_include));
 
         TypedArray typedArray = obtainStyledAttributes(null, new int[0]);
         try {

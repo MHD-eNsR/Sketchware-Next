@@ -117,7 +117,7 @@ public class SrcCodeEditor extends BaseAppCompatActivity implements SkAssistantD
                 FileUtil.writeFile(contentPath, newCodeText);
             }
         }
-        SketchwareUtil.toast("Applied changes to code editor");
+        SketchwareUtil.toast(getString(R.string.ui_applied_changes_to_code_editor));
     }
 
     @Override
@@ -358,7 +358,7 @@ public class SrcCodeEditor extends BaseAppCompatActivity implements SkAssistantD
                 .map(pair -> pair.first)
                 .toArray(String[]::new);
         new MaterialAlertDialogBuilder(activity)
-                .setTitle("Select Theme")
+                .setTitle(Helper.getResString(R.string.ui_select_theme))
                 .setSingleChoiceItems(themeItems, selectedThemeIndex, listener)
                 .setNegativeButton(R.string.common_word_cancel, null)
                 .show();
@@ -372,7 +372,7 @@ public class SrcCodeEditor extends BaseAppCompatActivity implements SkAssistantD
         };
 
         new MaterialAlertDialogBuilder(activity)
-                .setTitle("Select Language")
+                .setTitle(Helper.getResString(R.string.ui_select_language))
                 .setSingleChoiceItems(languagesList, languageId, listener)
                 .setNegativeButton(R.string.common_word_cancel, null)
                 .show();
@@ -493,7 +493,7 @@ public class SrcCodeEditor extends BaseAppCompatActivity implements SkAssistantD
                     runOnUiThread(() -> {
                         if (isFinishing() || isDestroyed()) return;
                         displayManifest(snapshot, saved.baseline, generated, saved.edited);
-                        new MaterialAlertDialogBuilder(this).setTitle("Review saved manifest edits")
+                        new MaterialAlertDialogBuilder(this).setTitle(getString(R.string.ui_review_saved_manifest_edits))
                                 .setMessage(conflict.getMessage() + "\n\nYou are viewing the last saved XML. Undo the conflicting edit and save to merge again.")
                                 .setPositiveButton(android.R.string.ok, null).show();
                     });
@@ -506,7 +506,7 @@ public class SrcCodeEditor extends BaseAppCompatActivity implements SkAssistantD
                 runOnUiThread(() -> {
                     if (isFinishing() || isDestroyed()) return;
                     h();
-                    new MaterialAlertDialogBuilder(this).setTitle("Could not open manifest")
+                    new MaterialAlertDialogBuilder(this).setTitle(getString(R.string.ui_could_not_open_manifest))
                             .setMessage(error.getMessage()).setPositiveButton(android.R.string.ok, null)
                             .setOnDismissListener(d -> finish()).show();
                 });
@@ -548,7 +548,7 @@ public class SrcCodeEditor extends BaseAppCompatActivity implements SkAssistantD
 
     private void showDiagnosticsDialog() {
         if (currentIssues == null || currentIssues.isEmpty()) {
-            SketchwareUtil.toast("No syntax errors found");
+            SketchwareUtil.toast(getString(R.string.ui_no_syntax_errors_found));
             return;
         }
 
@@ -561,7 +561,7 @@ public class SrcCodeEditor extends BaseAppCompatActivity implements SkAssistantD
         scrollView.addView(listContainer);
 
         final androidx.appcompat.app.AlertDialog dialog = new MaterialAlertDialogBuilder(this)
-                .setTitle("Syntax Diagnostics (" + currentIssues.size() + ")")
+                .setTitle(getString(R.string.ui_syntax_diagnostics) + currentIssues.size() + ")")
                 .setView(scrollView)
                 .setPositiveButton(android.R.string.ok, null)
                 .create();
@@ -586,15 +586,15 @@ public class SrcCodeEditor extends BaseAppCompatActivity implements SkAssistantD
             android.widget.TextView badge = new android.widget.TextView(this);
             badge.setText(issue.isError ? "ERROR" : "WARNING");
             badge.setTextSize(11);
-            badge.setTypeface(android.graphics.Typeface.DEFAULT_BOLD);
+            badge.setTypeface(sketchware.plus.utility.Typefaces.bold(this));
             badge.setTextColor(ThemeUtils.getColor(this, issue.isError ? R.attr.colorOnError : R.attr.colorOnTertiaryContainer));
             badge.setBackgroundColor(ThemeUtils.getColor(this, issue.isError ? R.attr.colorError : R.attr.colorTertiaryContainer));
             badge.setPadding((int) (6 * getResources().getDisplayMetrics().density), (int) (2 * getResources().getDisplayMetrics().density), (int) (6 * getResources().getDisplayMetrics().density), (int) (2 * getResources().getDisplayMetrics().density));
 
             android.widget.TextView locationText = new android.widget.TextView(this);
-            locationText.setText("  Line " + issue.line + ", Col " + issue.column);
+            locationText.setText(getString(R.string.ui_line) + issue.line + ", Col " + issue.column);
             locationText.setTextSize(13);
-            locationText.setTypeface(android.graphics.Typeface.DEFAULT_BOLD);
+            locationText.setTypeface(sketchware.plus.utility.Typefaces.bold(this));
             locationText.setTextColor(ThemeUtils.getColor(this, R.attr.colorOnSurface));
 
             headerLayout.addView(badge);
@@ -607,7 +607,7 @@ public class SrcCodeEditor extends BaseAppCompatActivity implements SkAssistantD
             messageText.setPadding(0, (int) (6 * getResources().getDisplayMetrics().density), 0, 0);
 
             android.widget.TextView hintText = new android.widget.TextView(this);
-            hintText.setText("Tap to jump to line " + issue.line);
+            hintText.setText(getString(R.string.ui_tap_to_jump_to_line) + issue.line);
             hintText.setTextSize(11);
             hintText.setTextColor(ThemeUtils.getColor(this, R.attr.colorPrimary));
             hintText.setPadding(0, (int) (4 * getResources().getDisplayMetrics().density), 0, 0);
@@ -625,7 +625,7 @@ public class SrcCodeEditor extends BaseAppCompatActivity implements SkAssistantD
                     binding.editor.setSelection(targetLine, targetCol, true);
                 } catch (Exception ignored) {
                 }
-                SketchwareUtil.toast("Jumped to Line " + issue.line);
+                SketchwareUtil.toast(getString(R.string.ui_jumped_to_line) + issue.line);
             });
 
             android.widget.LinearLayout.LayoutParams lp = new android.widget.LinearLayout.LayoutParams(
@@ -653,7 +653,7 @@ public class SrcCodeEditor extends BaseAppCompatActivity implements SkAssistantD
             Intent resultIntent = new Intent();
             resultIntent.putExtra(EXTRA_RESULT_CODE, beforeContent);
             setResult(Activity.RESULT_OK, resultIntent);
-            SketchwareUtil.toast("Saved");
+            SketchwareUtil.toast(getString(R.string.ui_saved));
             finish();
             return;
         }
@@ -672,7 +672,7 @@ public class SrcCodeEditor extends BaseAppCompatActivity implements SkAssistantD
                 DirectJavaClassManager.setCustomClass(scId, className, beforeContent, autoBase);
                 DirectJavaClassManager.syncInitializeLogicBlocks(this, scId, className, beforeContent);
             }
-            SketchwareUtil.toast("Saved");
+            SketchwareUtil.toast(getString(R.string.ui_saved));
             return;
         }
         if (editProjectManifest) {
@@ -680,9 +680,9 @@ public class SrcCodeEditor extends BaseAppCompatActivity implements SkAssistantD
             try {
                 String edited = getCodeText();
                 saveProjectManifestText(edited);
-                SketchwareUtil.toast("Saved");
+                SketchwareUtil.toast(getString(R.string.ui_saved));
             } catch (Exception error) {
-                new MaterialAlertDialogBuilder(this).setTitle("Manifest edits could not be saved")
+                new MaterialAlertDialogBuilder(this).setTitle(getString(R.string.ui_manifest_edits_could_not_be_saved))
                         .setMessage(error.getMessage()).setPositiveButton(android.R.string.ok, null).show();
             }
             return;
@@ -698,7 +698,7 @@ public class SrcCodeEditor extends BaseAppCompatActivity implements SkAssistantD
                     if (activitiesComponents.get(i).get("name").equals(activityName)) {
                         activitiesComponents.get(i).put("value", beforeContent);
                         FileUtil.writeFile(filePath, getGson().toJson(activitiesComponents));
-                        SketchwareUtil.toast("Saved");
+                        SketchwareUtil.toast(getString(R.string.ui_saved));
                         return;
                     }
                 }
@@ -717,7 +717,7 @@ public class SrcCodeEditor extends BaseAppCompatActivity implements SkAssistantD
             }
         } else FileUtil.writeFile(getIntent().getStringExtra("content"), beforeContent);
 
-        SketchwareUtil.toast("Saved");
+        SketchwareUtil.toast(getString(R.string.ui_saved));
     }
 
     public static String normalizeEventKey(String javaName, String eventKey) {
@@ -827,24 +827,24 @@ public class SrcCodeEditor extends BaseAppCompatActivity implements SkAssistantD
             SharedPreferences local_pref = getSharedPreferences("hsce", Activity.MODE_PRIVATE);
             Menu toolbarMenu = binding.toolbar.getMenu();
             toolbarMenu.clear();
-            toolbarMenu.add(Menu.NONE, Menu.NONE, Menu.NONE, "Undo").setIcon(AppCompatResources.getDrawable(this, R.drawable.ic_mtrl_undo)).setShowAsAction(MenuItem.SHOW_AS_ACTION_ALWAYS);
-            toolbarMenu.add(Menu.NONE, Menu.NONE, Menu.NONE, "Redo").setIcon(AppCompatResources.getDrawable(this, R.drawable.ic_mtrl_redo)).setShowAsAction(MenuItem.SHOW_AS_ACTION_ALWAYS);
-            toolbarMenu.add(Menu.NONE, Menu.NONE, Menu.NONE, "Save").setIcon(AppCompatResources.getDrawable(this, R.drawable.ic_mtrl_save)).setShowAsAction(MenuItem.SHOW_AS_ACTION_ALWAYS);
+            toolbarMenu.add(Menu.NONE, Menu.NONE, Menu.NONE, getString(R.string.ui_undo)).setIcon(AppCompatResources.getDrawable(this, R.drawable.ic_mtrl_undo)).setShowAsAction(MenuItem.SHOW_AS_ACTION_ALWAYS);
+            toolbarMenu.add(Menu.NONE, Menu.NONE, Menu.NONE, getString(R.string.ui_redo)).setIcon(AppCompatResources.getDrawable(this, R.drawable.ic_mtrl_redo)).setShowAsAction(MenuItem.SHOW_AS_ACTION_ALWAYS);
+            toolbarMenu.add(Menu.NONE, Menu.NONE, Menu.NONE, getString(R.string.common_word_save)).setIcon(AppCompatResources.getDrawable(this, R.drawable.ic_mtrl_save)).setShowAsAction(MenuItem.SHOW_AS_ACTION_ALWAYS);
             if (isFileInLayoutFolder() && getIntent().hasExtra("sc_id")) {
-                toolbarMenu.add(Menu.NONE, Menu.NONE, Menu.NONE, "Layout Preview");
+                toolbarMenu.add(Menu.NONE, Menu.NONE, Menu.NONE, getString(R.string.ui_layout_preview));
             }
-            toolbarMenu.add(Menu.NONE, Menu.NONE, Menu.NONE, "Find & Replace");
-            toolbarMenu.add(Menu.NONE, Menu.NONE, Menu.NONE, "Word wrap").setCheckable(true).setChecked(local_pref.getBoolean("act_ww", false));
-            toolbarMenu.add(Menu.NONE, Menu.NONE, Menu.NONE, "Pretty print");
-            toolbarMenu.add(Menu.NONE, Menu.NONE, Menu.NONE, "Select language");
-            toolbarMenu.add(Menu.NONE, Menu.NONE, Menu.NONE, "Select theme");
-            toolbarMenu.add(Menu.NONE, Menu.NONE, Menu.NONE, "Auto complete").setCheckable(true).setChecked(local_pref.getBoolean("act_ac", true));
-            toolbarMenu.add(Menu.NONE, Menu.NONE, Menu.NONE, "Auto complete symbol pair").setCheckable(true).setChecked(local_pref.getBoolean("act_acsp", true));
+            toolbarMenu.add(Menu.NONE, Menu.NONE, Menu.NONE, getString(R.string.ui_find_replace));
+            toolbarMenu.add(Menu.NONE, Menu.NONE, Menu.NONE, getString(R.string.ui_word_wrap)).setCheckable(true).setChecked(local_pref.getBoolean("act_ww", false));
+            toolbarMenu.add(Menu.NONE, Menu.NONE, Menu.NONE, getString(R.string.ui_pretty_print));
+            toolbarMenu.add(Menu.NONE, Menu.NONE, Menu.NONE, getString(R.string.ui_select_language_2));
+            toolbarMenu.add(Menu.NONE, Menu.NONE, Menu.NONE, getString(R.string.ui_select_theme_2));
+            toolbarMenu.add(Menu.NONE, Menu.NONE, Menu.NONE, getString(R.string.ui_auto_complete)).setCheckable(true).setChecked(local_pref.getBoolean("act_ac", true));
+            toolbarMenu.add(Menu.NONE, Menu.NONE, Menu.NONE, getString(R.string.ui_auto_complete_symbol_pair)).setCheckable(true).setChecked(local_pref.getBoolean("act_acsp", true));
             if (scId != null && !scId.isEmpty()) {
-                toolbarMenu.add(Menu.NONE, Menu.NONE, Menu.NONE, "SK Assistant");
+                toolbarMenu.add(Menu.NONE, Menu.NONE, Menu.NONE, getString(R.string.ui_sk_assistant));
             }
             if (directJavaClass && scId != null) {
-                toolbarMenu.add(Menu.NONE, Menu.NONE, Menu.NONE, "Reset custom code");
+                toolbarMenu.add(Menu.NONE, Menu.NONE, Menu.NONE, getString(R.string.ui_reset_custom_code));
             }
 
             binding.toolbar.setOnMenuItemClickListener(item -> {
@@ -855,15 +855,15 @@ public class SrcCodeEditor extends BaseAppCompatActivity implements SkAssistantD
                             String className = getIntent().getStringExtra("title");
                             new MaterialAlertDialogBuilder(this)
                                     .setIcon(R.drawable.ic_warning_96dp)
-                                    .setTitle("Reset Custom Code")
-                                    .setMessage("Delete custom edits for " + className + " and restore auto-generated class?")
-                                    .setPositiveButton("Reset", (d, w) -> {
+                                    .setTitle(getString(R.string.ui_reset_custom_code_2))
+                                    .setMessage(getString(R.string.ui_delete_custom_edits_for) + className + " and restore auto-generated class?")
+                                    .setPositiveButton(getString(R.string.common_word_reset),  (d, w) -> {
                                         DirectJavaClassManager.clearCustomClass(scId, className);
-                                        SketchwareUtil.toast("Restored auto-generated " + className);
+                                        SketchwareUtil.toast(getString(R.string.ui_restored_auto_generated) + className);
                                         d.dismiss();
                                         finish();
                                     })
-                                    .setNegativeButton("Cancel", null)
+                                    .setNegativeButton(getString(R.string.common_word_cancel),  null)
                                     .show();
                         }
                         break;
@@ -898,7 +898,7 @@ public class SrcCodeEditor extends BaseAppCompatActivity implements SkAssistantD
                                 ss = Lx.j(ss, true);
                             } catch (Exception e) {
                                 err = true;
-                                SketchwareUtil.toastError("Your code contains incorrectly nested parentheses");
+                                SketchwareUtil.toastError(getString(R.string.ui_your_code_contains_incorrectly_nested_parenthese));
                             }
 
                             if (!err) binding.editor.setText(ss);
@@ -909,10 +909,10 @@ public class SrcCodeEditor extends BaseAppCompatActivity implements SkAssistantD
                             if (format != null) {
                                 binding.editor.setText(format);
                             } else {
-                                SketchwareUtil.toastError("Failed to format XML file", Toast.LENGTH_LONG);
+                                SketchwareUtil.toastError(getString(R.string.ui_failed_to_format_xml_file),  Toast.LENGTH_LONG);
                             }
                         } else {
-                            SketchwareUtil.toast("Only Java and XML files can be formatted");
+                            SketchwareUtil.toast(getString(R.string.ui_only_java_and_xml_files_can_be_formatted));
                         }
                         break;
 
@@ -1022,7 +1022,7 @@ public class SrcCodeEditor extends BaseAppCompatActivity implements SkAssistantD
 
     private void showSkAssistantDialog() {
         if (scId == null || scId.isEmpty()) {
-            SketchwareUtil.toast("Project ID not available for AI Assistant");
+            SketchwareUtil.toast(getString(R.string.ui_project_id_not_available_for_ai_assistant));
             return;
         }
         String title = getIntent().getStringExtra("title");

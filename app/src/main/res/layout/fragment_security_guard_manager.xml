@@ -15,7 +15,7 @@
         android:layout_height="wrap_content"
         android:layout_marginBottom="8dp"
         android:gravity="center"
-        android:text="Security Guard" />
+        android:text="@string/ui_security_guard" />
 
     <TextView
         android:layout_width="match_parent"
@@ -23,7 +23,7 @@
         android:layout_marginBottom="24dp"
         android:alpha="0.6"
         android:gravity="center"
-        android:text="Protect your app from clones and tampering"
+        android:text="@string/ui_protect_your_app_from_clones_and_tampering"
         android:textAppearance="?attr/textAppearanceBodySmall" />
 
     <androidx.core.widget.NestedScrollView
@@ -69,7 +69,7 @@
                             android:layout_height="wrap_content"
                             android:layout_marginStart="12dp"
                             android:layout_weight="1"
-                            android:text="String Obfuscation" />
+                            android:text="@string/ui_string_obfuscation" />
 
                         <com.google.android.material.materialswitch.MaterialSwitch
                             android:id="@+id/sw_stringfog"
@@ -83,7 +83,7 @@
                         android:layout_height="wrap_content"
                         android:layout_marginTop="8dp"
                         android:alpha="0.7"
-                        android:text="Encrypts all text strings in your code during build. Makes it difficult to find API keys or private URLs." />
+                        android:text="@string/ui_encrypts_all_text_strings_in_your_code_during_bu" />
                 </LinearLayout>
             </com.google.android.material.card.MaterialCardView>
 
@@ -106,7 +106,7 @@
                         android:id="@+id/sw_package_lock"
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
-                        android:text="Package Name Lock"
+                        android:text="@string/ui_package_name_lock"
                         android:textAppearance="?attr/textAppearanceBodySmall"
                         android:textSize="16sp"
                         android:textStyle="bold" />
@@ -118,7 +118,7 @@
                             android:layout_height="wrap_content"
                             android:layout_marginTop="4dp"
                             android:fontFamily="monospace"
-                            android:text="Package: Not locked"
+                            android:text="@string/ui_package_not_locked"
                             android:textColor="?attr/colorPrimary" />
 
                         <com.google.android.material.divider.MaterialDivider
@@ -131,7 +131,7 @@
                         style="?attr/textAppearanceTitleMedium"
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
-                        android:text="Anti Cloning (Signature Check)" />
+                        android:text="@string/ui_anti_cloning_signature_check" />
 
                         <TextView
                             style="?attr/textAppearanceBodySmall"
@@ -139,7 +139,7 @@
                             android:layout_height="wrap_content"
                             android:layout_marginTop="8dp"
                             android:alpha="0.7"
-                            android:text="Ensures the app only runs if the SHA-256 hash matches your original signing key." />
+                            android:text="@string/ui_ensures_the_app_only_runs_if_the_sha_256_hash_ma" />
 
                     <LinearLayout
                         android:id="@+id/layout_testkey_warning"
@@ -162,7 +162,7 @@
                             android:layout_width="match_parent"
                             android:layout_height="wrap_content"
                             android:layout_marginStart="8dp"
-                            android:text="WARNING: Using default Testkey. Anti-Cloning is easily bypassed. Use a Custom Keystore for real security."
+                            android:text="@string/ui_warning_using_default_testkey_anti_cloning_is_ea"
                             android:textColor="?attr/colorOnErrorContainer" />
                     </LinearLayout>
 
@@ -180,7 +180,7 @@
                             android:layout_width="match_parent"
                             android:layout_height="wrap_content"
                             android:checked="true"
-                            android:text="Auto-Sync Signature"
+                            android:text="@string/ui_auto_sync_signature"
                             android:textAppearance="?attr/textAppearanceBodySmall" />
 
                         <TextView
@@ -190,7 +190,7 @@
                             android:layout_height="wrap_content"
                             android:layout_marginTop="8dp"
                             android:fontFamily="monospace"
-                            android:text="Signature: Syncing on next build"
+                            android:text="@string/ui_signature_syncing_on_next_build"
                             android:textColor="?attr/colorPrimary" />
 
                         <com.google.android.material.button.MaterialButton
@@ -199,7 +199,7 @@
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
                             android:layout_marginTop="4dp"
-                            android:text="View Signature Details"
+                            android:text="@string/ui_view_signature_details"
                             android:textSize="11sp"
                             app:icon="@drawable/ic_mtrl_info"
                             app:iconSize="16dp" />
@@ -226,7 +226,7 @@
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
                         android:layout_marginBottom="12dp"
-                        android:text="Advanced Protections" />
+                        android:text="@string/ui_advanced_protections" />
 
                     <!-- Root Detection -->
                     <LinearLayout
@@ -245,14 +245,14 @@
                                 style="?attr/textAppearanceBodyLarge"
                                 android:layout_width="match_parent"
                                 android:layout_height="wrap_content"
-                                android:text="Root Detection" />
+                                android:text="@string/ui_root_detection" />
 
                             <TextView
                                 style="?attr/textAppearanceBodySmall"
                                 android:layout_width="match_parent"
                                 android:layout_height="wrap_content"
                                 android:alpha="0.6"
-                                android:text="Closes app on rooted devices" />
+                                android:text="@string/ui_closes_app_on_rooted_devices" />
                         </LinearLayout>
 
                         <com.google.android.material.materialswitch.MaterialSwitch
@@ -283,14 +283,14 @@
                                 style="?attr/textAppearanceBodyLarge"
                                 android:layout_width="match_parent"
                                 android:layout_height="wrap_content"
-                                android:text="Emulator Detection" />
+                                android:text="@string/ui_emulator_detection" />
 
                             <TextView
                                 style="?attr/textAppearanceBodySmall"
                                 android:layout_width="match_parent"
                                 android:layout_height="wrap_content"
                                 android:alpha="0.6"
-                                android:text="Blocks virtual environments" />
+                                android:text="@string/ui_blocks_virtual_environments" />
                         </LinearLayout>
 
                         <com.google.android.material.materialswitch.MaterialSwitch
@@ -321,14 +321,14 @@
                                 style="?attr/textAppearanceBodyLarge"
                                 android:layout_width="match_parent"
                                 android:layout_height="wrap_content"
-                                android:text="Anti-Debugger" />
+                                android:text="@string/ui_anti_debugger" />
 
                             <TextView
                                 style="?attr/textAppearanceBodySmall"
                                 android:layout_width="match_parent"
                                 android:layout_height="wrap_content"
                                 android:alpha="0.6"
-                                android:text="Detects technical analysis" />
+                                android:text="@string/ui_detects_technical_analysis" />
                         </LinearLayout>
 
                         <com.google.android.material.materialswitch.MaterialSwitch

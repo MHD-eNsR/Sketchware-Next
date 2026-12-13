@@ -5,20 +5,20 @@
     <item
         android:id="@+id/action_search"
         android:icon="@drawable/abc_ic_search_api_material"
-        android:title="Search"
+        android:title="@string/ui_search"
         app:actionViewClass="androidx.appcompat.widget.SearchView"
         app:showAsAction="collapseActionView|ifRoom" />
 
     <item
         android:id="@+id/action_profile"
         android:icon="@drawable/ic_mtrl_person_profile"
-        android:title="Profile"
+        android:title="@string/ui_profile"
         app:showAsAction="ifRoom" />
 
     <item
         android:id="@+id/action_login"
         android:icon="@drawable/ic_mtrl_login"
-        android:title="Login / Register"
+        android:title="@string/ui_login_register"
         app:showAsAction="ifRoom" />
 
 </menu>

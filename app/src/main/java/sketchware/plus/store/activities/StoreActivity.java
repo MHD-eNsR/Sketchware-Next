@@ -92,14 +92,14 @@ public class StoreActivity extends AppCompatActivity {
         new TabLayoutMediator(tabLayout, viewPager, (tab, position) -> {
             switch (position) {
                 case 1:
-                    tab.setText("Blocks");
+                    tab.setText(R.string.ui_blocks);
                     break;
                 case 2:
-                    tab.setText("Components");
+                    tab.setText(R.string.ui_components);
                     break;
                 case 0:
                 default:
-                    tab.setText("All");
+                    tab.setText(R.string.ui_all);
                     break;
             }
         }).attach();
@@ -113,7 +113,7 @@ public class StoreActivity extends AppCompatActivity {
         if (isLoggedIn()) {
             UploadActivity.start(this);
         } else {
-            Toast.makeText(this, "Please log in or sign up to upload packs", Toast.LENGTH_SHORT).show();
+            Toast.makeText(this, getString(R.string.ui_please_log_in_or_sign_up_to_upload_packs), Toast.LENGTH_SHORT).show();
             LoginActivity.start(this);
         }
     }

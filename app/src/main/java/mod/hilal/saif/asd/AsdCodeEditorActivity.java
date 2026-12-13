@@ -69,7 +69,7 @@ public class AsdCodeEditorActivity extends BaseAppCompatActivity {
         resultIntent.putExtra("content", newContent);
         setResult(RESULT_OK, resultIntent);
 
-        SketchwareUtil.toast("Saved");
+        SketchwareUtil.toast(getString(R.string.ui_saved));
         finish();
     }
 
@@ -101,31 +101,31 @@ public class AsdCodeEditorActivity extends BaseAppCompatActivity {
         Menu toolbarMenu = binding.toolbar.getMenu();
         toolbarMenu.clear();
 
-        toolbarMenu.add(Menu.NONE, Menu.NONE, Menu.NONE, "Undo")
+        toolbarMenu.add(Menu.NONE, Menu.NONE, Menu.NONE, getString(R.string.ui_undo))
                 .setIcon(AppCompatResources.getDrawable(this, R.drawable.ic_mtrl_undo))
                 .setShowAsAction(MenuItem.SHOW_AS_ACTION_ALWAYS);
 
-        toolbarMenu.add(Menu.NONE, Menu.NONE, Menu.NONE, "Redo")
+        toolbarMenu.add(Menu.NONE, Menu.NONE, Menu.NONE, getString(R.string.ui_redo))
                 .setIcon(AppCompatResources.getDrawable(this, R.drawable.ic_mtrl_redo))
                 .setShowAsAction(MenuItem.SHOW_AS_ACTION_ALWAYS);
 
-        toolbarMenu.add(Menu.NONE, Menu.NONE, Menu.NONE, "Save")
+        toolbarMenu.add(Menu.NONE, Menu.NONE, Menu.NONE, getString(R.string.common_word_save))
                 .setIcon(AppCompatResources.getDrawable(this, R.drawable.ic_mtrl_save))
                 .setShowAsAction(MenuItem.SHOW_AS_ACTION_ALWAYS);
 
-        toolbarMenu.add(Menu.NONE, Menu.NONE, Menu.NONE, "Find & Replace");
-        toolbarMenu.add(Menu.NONE, Menu.NONE, Menu.NONE, "Word wrap")
+        toolbarMenu.add(Menu.NONE, Menu.NONE, Menu.NONE, getString(R.string.ui_find_replace));
+        toolbarMenu.add(Menu.NONE, Menu.NONE, Menu.NONE, getString(R.string.ui_word_wrap))
                 .setCheckable(true)
                 .setChecked(local_pref.getBoolean("act_ww", false));
 
-        toolbarMenu.add(Menu.NONE, Menu.NONE, Menu.NONE, "Pretty print");
-        toolbarMenu.add(Menu.NONE, Menu.NONE, Menu.NONE, "Select language");
-        toolbarMenu.add(Menu.NONE, Menu.NONE, Menu.NONE, "Select theme");
-        toolbarMenu.add(Menu.NONE, Menu.NONE, Menu.NONE, "Auto complete")
+        toolbarMenu.add(Menu.NONE, Menu.NONE, Menu.NONE, getString(R.string.ui_pretty_print));
+        toolbarMenu.add(Menu.NONE, Menu.NONE, Menu.NONE, getString(R.string.ui_select_language_2));
+        toolbarMenu.add(Menu.NONE, Menu.NONE, Menu.NONE, getString(R.string.ui_select_theme_2));
+        toolbarMenu.add(Menu.NONE, Menu.NONE, Menu.NONE, getString(R.string.ui_auto_complete))
                 .setCheckable(true)
                 .setChecked(local_pref.getBoolean("act_ac", true));
 
-        toolbarMenu.add(Menu.NONE, Menu.NONE, Menu.NONE, "Auto complete symbol pair")
+        toolbarMenu.add(Menu.NONE, Menu.NONE, Menu.NONE, getString(R.string.ui_auto_complete_symbol_pair))
                 .setCheckable(true)
                 .setChecked(local_pref.getBoolean("act_acsp", true));
 
@@ -156,7 +156,7 @@ public class AsdCodeEditorActivity extends BaseAppCompatActivity {
                         code = Lx.j(code, true);
                     } catch (Exception e) {
                         err = true;
-                        SketchwareUtil.toastError("Your code contains incorrectly nested parentheses");
+                        SketchwareUtil.toastError(getString(R.string.ui_your_code_contains_incorrectly_nested_parenthese));
                     }
                     if (!err) binding.editor.setText(code);
                     break;

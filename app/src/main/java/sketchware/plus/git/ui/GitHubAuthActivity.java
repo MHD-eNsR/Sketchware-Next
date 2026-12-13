@@ -59,7 +59,7 @@ public class GitHubAuthActivity extends AppCompatActivity {
         // M3 Top App Bar
         AppBarLayout appBarLayout = new AppBarLayout(this);
         MaterialToolbar toolbar = new MaterialToolbar(this);
-        toolbar.setTitle("GitHub Account Settings");
+        toolbar.setTitle(R.string.ui_github_account_settings);
         setSupportActionBar(toolbar);
         if (getSupportActionBar() != null) {
             getSupportActionBar().setDisplayHomeAsUpEnabled(true);
@@ -97,7 +97,7 @@ public class GitHubAuthActivity extends AppCompatActivity {
 
         // Quick Token Generator Tonal Button
         btnGenerateToken = new MaterialButton(this, null, com.google.android.material.R.attr.materialButtonOutlinedStyle);
-        btnGenerateToken.setText("1-Tap Generate Token on GitHub");
+        btnGenerateToken.setText(R.string.ui_1_tap_generate_token_on_github);
         btnGenerateToken.setIconResource(R.drawable.ic_github);
         btnGenerateToken.setPadding(0, 24, 0, 24);
         content.addView(btnGenerateToken);
@@ -109,7 +109,7 @@ public class GitHubAuthActivity extends AppCompatActivity {
 
         // Outlined Text Fields with Password Masking & Toggle
         TextInputLayout tilToken = new TextInputLayout(this, null, com.google.android.material.R.attr.textInputStyle);
-        tilToken.setHint("Personal Access Token (ghp_... or github_pat_...)");
+        tilToken.setHint(R.string.ui_personal_access_token_ghp_or_github_pat);
         tilToken.setBoxBackgroundMode(TextInputLayout.BOX_BACKGROUND_OUTLINE);
         tilToken.setEndIconMode(TextInputLayout.END_ICON_PASSWORD_TOGGLE);
         etToken = new EditText(this);
@@ -118,14 +118,14 @@ public class GitHubAuthActivity extends AppCompatActivity {
         content.addView(tilToken);
 
         TextInputLayout tilUsername = new TextInputLayout(this, null, com.google.android.material.R.attr.textInputStyle);
-        tilUsername.setHint("Git User Name (Optional)");
+        tilUsername.setHint(R.string.ui_git_user_name_optional);
         tilUsername.setBoxBackgroundMode(TextInputLayout.BOX_BACKGROUND_OUTLINE);
         etUsername = new EditText(this);
         tilUsername.addView(etUsername);
         content.addView(tilUsername);
 
         TextInputLayout tilEmail = new TextInputLayout(this, null, com.google.android.material.R.attr.textInputStyle);
-        tilEmail.setHint("Git Commit Email (Optional)");
+        tilEmail.setHint(R.string.ui_git_commit_email_optional);
         tilEmail.setBoxBackgroundMode(TextInputLayout.BOX_BACKGROUND_OUTLINE);
         etEmail = new EditText(this);
         tilEmail.addView(etEmail);
@@ -137,11 +137,11 @@ public class GitHubAuthActivity extends AppCompatActivity {
         btnRow.setPadding(0, 32, 0, 0);
 
         btnSave = new MaterialButton(this);
-        btnSave.setText("Save & Verify Token");
+        btnSave.setText(R.string.ui_save_verify_token);
         btnRow.addView(btnSave);
 
         btnClear = new MaterialButton(this, null, com.google.android.material.R.attr.materialButtonOutlinedStyle);
-        btnClear.setText("Sign Out");
+        btnClear.setText(R.string.ui_sign_out);
         btnRow.addView(btnClear);
 
         content.addView(btnRow);
@@ -157,7 +157,7 @@ public class GitHubAuthActivity extends AppCompatActivity {
         btnClear.setOnClickListener(v -> {
             GitHubApiClient.clearCredentials(this);
             loadCurrentStatus();
-            Toast.makeText(this, "Signed out of GitHub", Toast.LENGTH_SHORT).show();
+            Toast.makeText(this, getString(R.string.ui_signed_out_of_github), Toast.LENGTH_SHORT).show();
         });
     }
 
@@ -176,7 +176,7 @@ public class GitHubAuthActivity extends AppCompatActivity {
                     String clipText = item.getText().toString().trim();
                     if ((clipText.startsWith("ghp_") || clipText.startsWith("github_pat_")) && etToken.getText().toString().isEmpty()) {
                         etToken.setText(clipText);
-                        Toast.makeText(this, "Detected GitHub Token on clipboard! Auto-pasted.", Toast.LENGTH_SHORT).show();
+                        Toast.makeText(this, getString(R.string.ui_detected_github_token_on_clipboard_auto_pasted), Toast.LENGTH_SHORT).show();
                     }
                 }
             }
@@ -194,22 +194,22 @@ public class GitHubAuthActivity extends AppCompatActivity {
         etEmail.setText(email);
 
         if (GitHubApiClient.isLoggedIn(this)) {
-            tvStatus.setText("Status: Signed in as " + (username.isEmpty() ? "GitHub User" : username));
+            tvStatus.setText(getString(R.string.ui_status_signed_in_as) + (username.isEmpty() ? "GitHub User" : username));
         } else {
-            tvStatus.setText("Status: Not signed in");
+            tvStatus.setText(R.string.ui_status_not_signed_in);
         }
     }
 
     private void openGitHubTokenGenerator() {
         String url = "https://github.com/settings/tokens/new?scopes=repo,user&description=Sketchware%20Plus";
         new MaterialAlertDialogBuilder(this)
-                .setTitle("Generate Personal Access Token")
+                .setTitle(R.string.ui_generate_personal_access_token)
                 .setMessage("Opening GitHub in your browser with 'repo' and 'user' permissions pre-selected.\n\n1. Tap 'Generate token' on GitHub\n2. Copy the generated token\n3. Return to Sketchware-Next to auto-paste and verify")
-                .setPositiveButton("Open GitHub", (d, w) -> {
+                .setPositiveButton(getString(R.string.ui_open_github),  (d, w) -> {
                     Intent intent = new Intent(Intent.ACTION_VIEW, Uri.parse(url));
                     startActivity(intent);
                 })
-                .setNegativeButton("Cancel", null)
+                .setNegativeButton(getString(R.string.common_word_cancel),  null)
                 .show();
     }
 
@@ -219,13 +219,13 @@ public class GitHubAuthActivity extends AppCompatActivity {
         String email = etEmail.getText().toString().trim();
 
         if (token.isEmpty()) {
-            Toast.makeText(this, "Please enter a valid GitHub token", Toast.LENGTH_SHORT).show();
+            Toast.makeText(this, getString(R.string.ui_please_enter_a_valid_github_token), Toast.LENGTH_SHORT).show();
             return;
         }
 
         btnSave.setEnabled(false);
         progressBar.setVisibility(View.VISIBLE);
-        tvStatus.setText("Status: Verifying token with GitHub...");
+        tvStatus.setText(R.string.ui_status_verifying_token_with_github);
 
         apiClient.fetchUserProfile(token, new GitHubApiClient.ApiCallback<GitHubApiClient.GitHubUser>() {
             @Override
@@ -238,7 +238,7 @@ public class GitHubAuthActivity extends AppCompatActivity {
 
                     GitHubApiClient.saveCredentials(GitHubAuthActivity.this, token, finalUsername, finalEmail);
                     loadCurrentStatus();
-                    Toast.makeText(GitHubAuthActivity.this, "Successfully verified as " + user.login, Toast.LENGTH_SHORT).show();
+                    Toast.makeText(GitHubAuthActivity.this, getString(R.string.ui_successfully_verified_as) + user.login, Toast.LENGTH_SHORT).show();
                 });
             }
 
@@ -247,8 +247,8 @@ public class GitHubAuthActivity extends AppCompatActivity {
                 mainHandler.post(() -> {
                     btnSave.setEnabled(true);
                     progressBar.setVisibility(View.GONE);
-                    tvStatus.setText("Verification failed: " + errorMessage);
-                    Toast.makeText(GitHubAuthActivity.this, "Verification failed: " + errorMessage, Toast.LENGTH_LONG).show();
+                    tvStatus.setText(getString(R.string.ui_verification_failed) + errorMessage);
+                    Toast.makeText(GitHubAuthActivity.this, getString(R.string.ui_verification_failed) + errorMessage, Toast.LENGTH_LONG).show();
                 });
             }
         });

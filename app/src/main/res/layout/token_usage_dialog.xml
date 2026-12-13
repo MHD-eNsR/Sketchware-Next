@@ -37,7 +37,7 @@
                         android:layout_height="wrap_content"
                         android:layout_alignParentStart="true"
                         android:layout_centerVertical="true"
-                        android:text="Context Window"
+                        android:text="@string/ui_context_window"
                         android:textColor="?attr/colorOnSurface"
                         android:textSize="15sp"
                         android:textStyle="bold" />
@@ -106,7 +106,7 @@
                     <TextView
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        android:text="Prompt (In)"
+                        android:text="@string/ui_prompt_in"
                         android:textColor="?attr/colorOnSurfaceVariant"
                         android:textSize="11sp" />
 
@@ -143,7 +143,7 @@
                     <TextView
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        android:text="Output"
+                        android:text="@string/ui_output"
                         android:textColor="?attr/colorOnSurfaceVariant"
                         android:textSize="11sp" />
 
@@ -179,7 +179,7 @@
                     <TextView
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        android:text="Total Tokens"
+                        android:text="@string/ui_total_tokens"
                         android:textColor="?attr/colorOnSurfaceVariant"
                         android:textSize="11sp" />
 
@@ -222,7 +222,7 @@
                         android:layout_height="wrap_content"
                         android:layout_alignParentStart="true"
                         android:layout_centerVertical="true"
-                        android:text="Rate Limits"
+                        android:text="@string/ui_rate_limits"
                         android:textColor="?attr/colorOnSurface"
                         android:textSize="15sp"
                         android:textStyle="bold" />
@@ -250,7 +250,7 @@
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:layout_alignParentStart="true"
-                        android:text="TPM (Tokens / min)"
+                        android:text="@string/ui_tpm_tokens_min"
                         android:textColor="?attr/colorOnSurfaceVariant"
                         android:textSize="12sp" />
 
@@ -285,7 +285,7 @@
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:layout_alignParentStart="true"
-                        android:text="TPS (Tokens / sec)"
+                        android:text="@string/ui_tps_tokens_sec"
                         android:textColor="?attr/colorOnSurfaceVariant"
                         android:textSize="12sp" />
 
@@ -320,7 +320,7 @@
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:layout_alignParentStart="true"
-                        android:text="RPM (Requests / min)"
+                        android:text="@string/ui_rpm_requests_min"
                         android:textColor="?attr/colorOnSurfaceVariant"
                         android:textSize="12sp" />
 
@@ -387,7 +387,7 @@
                         <TextView
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
-                            android:text="Bypass Rate Limits (Paid API)"
+                            android:text="@string/ui_bypass_rate_limits_paid_api"
                             android:textColor="?attr/colorOnSurface"
                             android:textSize="14sp"
                             android:textStyle="bold" />
@@ -396,7 +396,7 @@
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
                             android:layout_marginTop="2dp"
-                            android:text="Disables local pacing delays while continuing to calculate token statistics."
+                            android:text="@string/ui_disables_local_pacing_delays_while_continuing_to"
                             android:textColor="?attr/colorOnSurfaceVariant"
                             android:textSize="11sp" />
                     </LinearLayout>

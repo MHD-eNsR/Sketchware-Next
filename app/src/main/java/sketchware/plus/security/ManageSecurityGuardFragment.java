@@ -1,5 +1,6 @@
 package sketchware.plus.security;
 
+import sketchware.next.R;
 import android.os.Bundle;
 import android.view.LayoutInflater;
 import android.view.View;
@@ -78,7 +79,7 @@ public class ManageSecurityGuardFragment extends BottomSheetDialogFragment {
         // Package Info
         HashMap<String, Object> projectInfo = lC.b(scId);
         String pkgName = yB.c(projectInfo, "my_sc_pkg_name");
-        binding.tvLockedPackage.setText("Package: " + pkgName);
+        binding.tvLockedPackage.setText(getString(R.string.ui_package) + pkgName);
         binding.tvLockedPackage.setAlpha(handler.isFeatureEnabled("package_lock") ? 1.0f : 0.5f);
 
         // Signature Info
@@ -86,13 +87,13 @@ public class ManageSecurityGuardFragment extends BottomSheetDialogFragment {
         String locked = handler.getFeatureString("expected_signature");
         
         if (autoSync) {
-            binding.tvCurrentSignature.setText("Signature: Auto-Syncing on build");
+            binding.tvCurrentSignature.setText(getString(R.string.ui_signature_auto_syncing_on_build));
             binding.tvCurrentSignature.setAlpha(0.6f);
         } else {
             if (locked.isEmpty()) {
-                binding.tvCurrentSignature.setText("Signature: Not locked");
+                binding.tvCurrentSignature.setText(getString(R.string.ui_signature_not_locked));
             } else {
-                binding.tvCurrentSignature.setText("Locked: " + (locked.length() > 8 ? locked.substring(0, 8) : locked) + "...");
+                binding.tvCurrentSignature.setText(getString(R.string.ui_locked) + (locked.length() > 8 ? locked.substring(0, 8) : locked) + "...");
             }
             binding.tvCurrentSignature.setAlpha(1.0f);
         }
@@ -122,7 +123,7 @@ public class ManageSecurityGuardFragment extends BottomSheetDialogFragment {
             ApkSignatures apkSignatures = new ApkSignatures(requireContext(), apkPath);
             apkSignatures.showSignaturesDialog();
         } else {
-            Toast.makeText(getContext(), "Please build the project once first to view signatures!", Toast.LENGTH_LONG).show();
+            Toast.makeText(getContext(), getString(R.string.ui_please_build_the_project_once_first_to_view_sign), Toast.LENGTH_LONG).show();
         }
     }
 }

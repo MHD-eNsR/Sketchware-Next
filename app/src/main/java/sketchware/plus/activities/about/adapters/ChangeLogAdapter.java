@@ -1,5 +1,7 @@
 package sketchware.plus.activities.about.adapters;
 
+import mod.hey.studios.util.Helper;
+import sketchware.next.R;
 import static sketchware.plus.utility.UI.advancedCorners;
 import static sketchware.plus.utility.UI.animateLayoutChanges;
 import static sketchware.plus.utility.UI.shadAnim;
@@ -76,7 +78,7 @@ public class ChangeLogAdapter extends RecyclerView.Adapter<ChangeLogAdapter.View
         if (releaseDate > 0) {
             holder.binding.tvReleaseNote.setVisibility(View.VISIBLE);
             SimpleDateFormat formatter = new SimpleDateFormat("yyyy-MM-dd", Locale.US);
-            holder.binding.tvReleaseNote.setText("Released on: " + formatter.format(new Date(releaseDate)));
+            holder.binding.tvReleaseNote.setText(Helper.getResString(R.string.ui_released_on) + formatter.format(new Date(releaseDate)));
         } else {
             holder.binding.tvReleaseNote.setVisibility(View.GONE);
         }

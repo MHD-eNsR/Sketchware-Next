@@ -9,7 +9,7 @@
     <TextView
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:text="The Access Token authenticates your AI assistant (Gemini OAuth sign-in, Claude, Cursor, Windsurf). Changing or regenerating it will also revoke active OAuth sessions."
+        android:text="@string/ui_the_access_token_authenticates_your_ai_assistant"
         android:textAppearance="?attr/textAppearanceBodyMedium"
         android:textColor="?attr/colorOnSurfaceVariant" />
 
@@ -18,7 +18,7 @@
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:layout_marginTop="16dp"
-        android:hint="Access Token (API Key)"
+        android:hint="@string/ui_access_token_api_key"
         app:startIconDrawable="@drawable/ic_mtrl_key">
 
         <com.google.android.material.textfield.TextInputEditText
@@ -35,6 +35,6 @@
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:layout_marginTop="12dp"
-        android:text="Generate New Token"
+        android:text="@string/ui_generate_new_token"
         app:icon="@drawable/ic_mtrl_refresh" />
 </LinearLayout>

@@ -1,5 +1,6 @@
 package com.besome.sketch.tools;
 
+import mod.hey.studios.util.Helper;
 import android.content.ClipData;
 import android.content.ClipboardManager;
 import android.content.Context;
@@ -73,8 +74,8 @@ public class CompileLogAdapter extends RecyclerView.Adapter<CompileLogAdapter.Vi
             holder.tvErrorMessage.setTypeface(Typeface.MONOSPACE);
             holder.tvFileName.setTypeface(Typeface.MONOSPACE);
         } else {
-            holder.tvErrorMessage.setTypeface(Typeface.DEFAULT);
-            holder.tvFileName.setTypeface(Typeface.DEFAULT);
+            holder.tvErrorMessage.setTypeface(sketchware.plus.utility.Typefaces.regular(context));
+            holder.tvFileName.setTypeface(sketchware.plus.utility.Typefaces.regular(context));
         }
         holder.tvErrorMessage.setTextSize(fontSize);
         holder.tvFileName.setTextSize(fontSize + 1);
@@ -101,7 +102,7 @@ public class CompileLogAdapter extends RecyclerView.Adapter<CompileLogAdapter.Vi
             ClipboardManager clipboard = (ClipboardManager) context.getSystemService(Context.CLIPBOARD_SERVICE);
             if (clipboard != null) {
                 clipboard.setPrimaryClip(ClipData.newPlainText("Compile Error", item.rawBlock));
-                SketchwareUtil.toast("Error copied to clipboard");
+                SketchwareUtil.toast(Helper.getResString(R.string.ui_error_copied_to_clipboard));
             }
             return true;
         });

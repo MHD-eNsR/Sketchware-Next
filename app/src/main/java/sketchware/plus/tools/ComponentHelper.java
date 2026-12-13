@@ -1,5 +1,7 @@
 package sketchware.plus.tools;
 
+import mod.hey.studios.util.Helper;
+import sketchware.next.R;
 import android.text.Editable;
 import android.text.TextWatcher;
 import android.widget.EditText;
@@ -19,7 +21,7 @@ public class ComponentHelper implements TextWatcher {
         String charSequence2 = s.toString();
         for (EditText editText : mEditArray) {
             editText.setText(charSequence2);
-            mTypeClass.setText("Component." + charSequence2);
+            mTypeClass.setText(Helper.getResString(R.string.ui_component) + charSequence2);
         }
     }
 

@@ -12,6 +12,7 @@ on:
       - mcp-full-control
       - next-branding
       - visibility-and-branding
+      - arabic-coverage
   workflow_dispatch:
 
 permissions:
@@ -19,7 +20,7 @@ permissions:
 
 concurrency:
   group: compile-check-${{ github.ref }}
-  cancel-in-progress: true
+  cancel-in-progress: false
 
 jobs:
   compile:

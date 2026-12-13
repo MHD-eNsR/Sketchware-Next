@@ -172,7 +172,7 @@ public class ManageLocalLibraryActivity extends BaseAppCompatActivity {
                     deleteSelectedLocalLibraries(scId, adapter.getLocalLibraries(), projectUsedLibs);
                     runOnUiThread(() -> {
                         h();
-                        SketchwareUtil.toast("Deleted successfully");
+                        SketchwareUtil.toast(getString(R.string.ui_deleted_successfully));
                         adapter.isSelectionModeEnabled = false;
                         adapter.notifyDataSetChanged();
                         collapseContextualToolbar();
@@ -342,17 +342,17 @@ public class ManageLocalLibraryActivity extends BaseAppCompatActivity {
 
     private void showLibraryIssueDialog(LocalLibrary library) {
         MaterialAlertDialogBuilder builder = new MaterialAlertDialogBuilder(this)
-                .setTitle("Library Issue: " + library.getName())
+                .setTitle(getString(R.string.ui_library_issue) + library.getName())
                 .setMessage(library.getIssuesDescription())
                 .setNegativeButton(Helper.getResString(R.string.common_word_ok), (dialog, which) -> dialog.dismiss());
 
         if (!library.hasConfig()) {
-            builder.setPositiveButton("Fix Config", (dialog, which) -> showFixConfigDialog(library));
+            builder.setPositiveButton(getString(R.string.ui_fix_config),  (dialog, which) -> showFixConfigDialog(library));
             if (!library.hasDex() && library.hasJar()) {
-                builder.setNeutralButton("Build DEX", (dialog, which) -> buildDexFromJar(library));
+                builder.setNeutralButton(getString(R.string.ui_build_dex),  (dialog, which) -> buildDexFromJar(library));
             }
         } else if (!library.hasDex() && library.hasJar()) {
-            builder.setPositiveButton("Build DEX", (dialog, which) -> buildDexFromJar(library));
+            builder.setPositiveButton(getString(R.string.ui_build_dex),  (dialog, which) -> buildDexFromJar(library));
         }
 
         builder.show();
@@ -363,7 +363,7 @@ public class ManageLocalLibraryActivity extends BaseAppCompatActivity {
         inputLayout.setPadding(40, 20, 40, 0);
 
         com.google.android.material.textfield.TextInputEditText editText = new com.google.android.material.textfield.TextInputEditText(this);
-        editText.setHint("Package Name (e.g. com.example.lib)");
+        editText.setHint(getString(R.string.ui_package_name_e_g_com_example_lib));
 
         LocalLibrary.DetectionResult result = library.getDetectedPackageInfo();
         if (!result.packageName.isEmpty()) {
@@ -379,7 +379,7 @@ public class ManageLocalLibraryActivity extends BaseAppCompatActivity {
         }
 
         new MaterialAlertDialogBuilder(this)
-                .setTitle("Fix Config: " + library.getName())
+                .setTitle(getString(R.string.ui_fix_config_2) + library.getName())
                 .setMessage(dialogMessage)
                 .setView(inputLayout)
                 .setPositiveButton(Helper.getResString(R.string.common_word_save), (dialog, which) -> {
@@ -387,10 +387,10 @@ public class ManageLocalLibraryActivity extends BaseAppCompatActivity {
                     if (!pkg.isEmpty()) {
                         File configFile = new File(library.getLibraryDir(), "config");
                         sketchware.plus.utility.FileUtil.writeFile(configFile.getAbsolutePath(), pkg);
-                        SketchwareUtil.toast("Saved config for " + library.getName());
+                        SketchwareUtil.toast(getString(R.string.ui_saved_config_for) + library.getName());
                         loadLibraries();
                     } else {
-                        SketchwareUtil.toastError("Package name cannot be empty");
+                        SketchwareUtil.toastError(getString(R.string.ui_package_name_cannot_be_empty));
                     }
                 })
                 .setNegativeButton(Helper.getResString(R.string.common_word_cancel), null)
@@ -400,12 +400,12 @@ public class ManageLocalLibraryActivity extends BaseAppCompatActivity {
     private void buildDexFromJar(LocalLibrary library) {
         File jarFile = new File(library.getLibraryDir(), "classes.jar");
         if (!jarFile.exists()) {
-            SketchwareUtil.toastError("No classes.jar found to build classes.dex");
+            SketchwareUtil.toastError(getString(R.string.ui_no_classes_jar_found_to_build_classes_dex));
             return;
         }
 
         android.app.ProgressDialog progressDialog = new android.app.ProgressDialog(this);
-        progressDialog.setMessage("Building classes.dex for " + library.getName() + "...");
+        progressDialog.setMessage(getString(R.string.ui_building_classes_dex_for) + library.getName() + "...");
         progressDialog.setCancelable(false);
         progressDialog.show();
 
@@ -428,10 +428,10 @@ public class ManageLocalLibraryActivity extends BaseAppCompatActivity {
             runOnUiThread(() -> {
                 progressDialog.dismiss();
                 if (finalSuccess) {
-                    SketchwareUtil.toast("Successfully generated classes.dex!");
+                    SketchwareUtil.toast(getString(R.string.ui_successfully_generated_classes_dex));
                     loadLibraries();
                 } else {
-                    SketchwareUtil.toastError("Failed to generate DEX: " + finalError);
+                    SketchwareUtil.toastError(getString(R.string.ui_failed_to_generate_dex) + finalError);
                 }
             });
         });
@@ -518,7 +518,7 @@ public class ManageLocalLibraryActivity extends BaseAppCompatActivity {
             }
             if (library.isSelected() && isUsedLibrary(library.getName())) {
                 new MaterialAlertDialogBuilder(ManageLocalLibraryActivity.this)
-                        .setTitle("Warning")
+                        .setTitle(R.string.common_word_warning)
                         .setMessage("This library \"" + library.getName() + "\" already used in your project, removing it may break your project\rDo you want to continue removing it?")
                         .setPositiveButton(Helper.getResString(R.string.common_word_yes), (dialog, which) -> dialog.dismiss())
                         .setNegativeButton(Helper.getResString(R.string.common_word_cancel), (dialog, which) -> {

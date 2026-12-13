@@ -143,9 +143,9 @@ public class FilePickerDialogFragment extends BottomSheetDialogFragment {
             btnSelect.setEnabled(count > 0);
             if (tvSelection != null) {
                 if (count == 0) {
-                    tvSelection.setText("Nothing selected");
+                    tvSelection.setText(getString(R.string.ui_nothing_selected));
                 } else if (count == 1) {
-                    tvSelection.setText("1 item selected");
+                    tvSelection.setText(getString(R.string.ui_1_item_selected));
                 } else {
                     tvSelection.setText(count + " items selected");
                 }
@@ -183,7 +183,7 @@ public class FilePickerDialogFragment extends BottomSheetDialogFragment {
                     "Size (Smallest first)"
             };
             new MaterialAlertDialogBuilder(ctx)
-                    .setTitle("Sort by")
+                    .setTitle(getString(R.string.ui_sort_by))
                     .setSingleChoiceItems(sortOptions, sortMode, (dialog, which) -> {
                         sortMode = which;
                         loadDirectory(currentDirectory);
@@ -329,9 +329,9 @@ public class FilePickerDialogFragment extends BottomSheetDialogFragment {
 
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.R && !Environment.isExternalStorageManager()) {
             new MaterialAlertDialogBuilder(ctx)
-                    .setTitle("Permission Required")
-                    .setMessage("Reading directory '" + dir.getName() + "' requires 'All Files Access' permission on Android 11+. Would you like to grant it?")
-                    .setPositiveButton("Grant", (dialog, which) -> {
+                    .setTitle(getString(R.string.ui_permission_required))
+                    .setMessage(getString(R.string.ui_reading_directory) + dir.getName() + "' requires 'All Files Access' permission on Android 11+. Would you like to grant it?")
+                    .setPositiveButton(getString(R.string.ui_grant),  (dialog, which) -> {
                         Context currentCtx = getSafeContext();
                         if (currentCtx == null) return;
                         try {
@@ -340,7 +340,7 @@ public class FilePickerDialogFragment extends BottomSheetDialogFragment {
                             showToast("Failed to open permission settings");
                         }
                     })
-                    .setNegativeButton("Cancel", null)
+                    .setNegativeButton(getString(R.string.common_word_cancel),  null)
                     .show();
         } else {
             View view = getView();

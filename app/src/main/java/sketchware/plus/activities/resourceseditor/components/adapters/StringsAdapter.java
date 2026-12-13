@@ -99,12 +99,12 @@ public class StringsAdapter extends RecyclerView.Adapter<StringsAdapter.ViewHold
                 dialogBinding.stringKeyInput.setEnabled(false);
             }
 
-            dialog.setTitle("Edit string");
-            dialog.setPositiveButton("Save", (d, which) -> {
+            dialog.setTitle(Helper.getResString(R.string.ui_edit_string));
+            dialog.setPositiveButton(Helper.getResString(R.string.common_word_save),  (d, which) -> {
                 String keyInput = Objects.requireNonNull(dialogBinding.stringKeyInput.getText()).toString();
                 String valueInput = Objects.requireNonNull(dialogBinding.stringValueInput.getText()).toString();
                 if (keyInput.isEmpty() || valueInput.isEmpty()) {
-                    SketchwareUtil.toast("Please fill in all fields", Toast.LENGTH_SHORT);
+                    SketchwareUtil.toast(Helper.getResString(R.string.ui_please_fill_in_all_fields),  Toast.LENGTH_SHORT);
                     return;
                 }
                 currentItem.put("key", keyInput);

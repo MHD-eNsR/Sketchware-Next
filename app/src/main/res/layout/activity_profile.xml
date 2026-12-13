@@ -17,7 +17,7 @@
             android:layout_width="match_parent"
             android:layout_height="?attr/actionBarSize"
             app:navigationIcon="@drawable/abc_ic_ab_back_material"
-            app:title="My Profile"
+            app:title="@string/ui_my_profile"
             app:titleTextAppearance="?attr/textAppearanceTitleLarge" />
 
     </com.google.android.material.appbar.AppBarLayout>
@@ -58,7 +58,7 @@
                         <ImageView
                             android:layout_width="72dp"
                             android:layout_height="72dp"
-                            android:contentDescription="Avatar"
+                            android:contentDescription="@string/ui_avatar"
                             android:src="@drawable/ic_person_white_96dp"
                             app:tint="@color/color_primary" />
 
@@ -79,7 +79,7 @@
                             android:background="@drawable/bg_store_badge"
                             android:paddingHorizontal="10dp"
                             android:paddingVertical="4dp"
-                            android:text="STORE ADMIN"
+                            android:text="@string/ui_store_admin"
                             android:textAppearance="?attr/textAppearanceLabelSmall"
                             android:textColor="@color/color_primary"
                             android:textStyle="bold"
@@ -112,7 +112,7 @@
                                 <TextView
                                     android:layout_width="wrap_content"
                                     android:layout_height="wrap_content"
-                                    android:text="Packs Uploaded"
+                                    android:text="@string/ui_packs_uploaded"
                                     android:textAppearance="?attr/textAppearanceBodySmall"
                                     android:textColor="?attr/colorOnSurfaceVariant" />
                             </LinearLayout>
@@ -141,7 +141,7 @@
                                 <TextView
                                     android:layout_width="wrap_content"
                                     android:layout_height="wrap_content"
-                                    android:text="Total Downloads"
+                                    android:text="@string/ui_total_downloads"
                                     android:textAppearance="?attr/textAppearanceBodySmall"
                                     android:textColor="?attr/colorOnSurfaceVariant" />
                             </LinearLayout>
@@ -157,7 +157,7 @@
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:layout_marginTop="24dp"
-                    android:text="My Uploads"
+                    android:text="@string/ui_my_uploads"
                     android:textAppearance="?attr/textAppearanceTitleMedium"
                     android:textStyle="bold" />
 

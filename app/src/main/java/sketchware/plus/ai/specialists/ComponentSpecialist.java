@@ -1,5 +1,7 @@
 package sketchware.plus.ai.specialists;
 
+import sketchware.next.R;
+import mod.hey.studios.util.Helper;
 import android.app.Activity;
 import android.content.Context;
 
@@ -113,14 +115,14 @@ public class ComponentSpecialist extends BaseSpecialist {
                     : "Add " + actualCount + " " + typeStr + " components with base ID '" + id + "'?";
 
             new MaterialAlertDialogBuilder(getContext())
-                    .setTitle("Add Component(s)")
+                    .setTitle(Helper.getResString(R.string.ui_add_component_s))
                     .setMessage(message)
-                    .setPositiveButton("Add", (dialog, which) -> {
+                    .setPositiveButton(Helper.getResString(R.string.ui_add),  (dialog, which) -> {
                         log("[ComponentSpecialist.applyAddComponent] User confirmed adding component(s)");
                         fragment.undoSnapshot = new ProjectSnapshot(getScId(), getProjectFile().getXmlName());
                         applyBatchAddComponent(type, id, actualCount, params);
                     })
-                    .setNegativeButton("Cancel", (d, w) -> log("[ComponentSpecialist.applyAddComponent] User canceled adding component(s)"))
+                    .setNegativeButton(Helper.getResString(R.string.common_word_cancel),  (d, w) -> log("[ComponentSpecialist.applyAddComponent] User canceled adding component(s)"))
                     .show();
         } catch (Exception e) {
             log("[ComponentSpecialist.applyAddComponent] ERROR: " + e.getMessage());
