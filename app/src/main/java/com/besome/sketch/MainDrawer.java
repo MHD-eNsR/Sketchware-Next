@@ -27,6 +27,7 @@ import dev.chrisbanes.insetter.Side;
 import mod.hilal.saif.activities.tools.AppSettings;
 import sketchware.next.R;
 import sketchware.plus.activities.about.AboutActivity;
+import sketchware.plus.components.ComponentActivity;
 import sketchware.plus.utility.UI;
 
 public class MainDrawer extends NavigationView {
@@ -101,6 +102,10 @@ public class MainDrawer extends NavigationView {
             activity.startActivity(intent);
         } else if (id == R.id.create_release_keystore) {
             Intent intent = new Intent(activity, NewKeyStoreActivity.class);
+            intent.setFlags(Intent.FLAG_ACTIVITY_SINGLE_TOP);
+            activity.startActivity(intent);
+        } else if (id == R.id.components) {
+            Intent intent = new Intent(activity, ComponentActivity.class);
             intent.setFlags(Intent.FLAG_ACTIVITY_SINGLE_TOP);
             activity.startActivity(intent);
         }

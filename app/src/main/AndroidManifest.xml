@@ -27,7 +27,7 @@
         android:icon="@mipmap/ic_launcher_next"
         android:roundIcon="@mipmap/ic_launcher_next_round"
         android:supportsRtl="true"
-        android:label="@string/app_name"
+        android:label="@string/app_name_next2"
         android:largeHeap="true"
         android:requestLegacyExternalStorage="true"
         android:theme="@style/Theme.SketchwarePro"
@@ -80,6 +80,11 @@
             android:name="sketchware.plus.store.activities.ProfileActivity"
             android:configChanges="orientation|screenSize"
             android:label="User Profile"
+            android:theme="@style/Theme.SketchwarePro" />
+        <activity
+            android:name="sketchware.plus.components.ComponentActivity"
+            android:configChanges="orientation|screenSize"
+            android:label="@string/components_title"
             android:theme="@style/Theme.SketchwarePro" />
         <activity android:name="com.besome.sketch.help.LicenseActivity" />
         <activity android:name="com.besome.sketch.help.ProgramInfoActivity" />

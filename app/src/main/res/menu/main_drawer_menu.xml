@@ -21,6 +21,11 @@
         android:title="@string/ui_create_keystore" />
 
     <item
+        android:id="@+id/components"
+        android:icon="@drawable/ic_mtrl_download"
+        android:title="@string/components_title" />
+
+    <item
         android:id="@+id/app_settings"
         android:icon="@drawable/ic_mtrl_settings"
         android:title="@string/ui_settings" />

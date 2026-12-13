@@ -195,6 +195,15 @@ public class BuildService extends Service implements BuildProgressReceiver {
                         ? outcome.error
                         : "This project needs components that are not installed.";
                 FloatingBuildProgressManager.getInstance(this).showBuildError(message);
+                // Open the screen with exactly these packs preselected, so the fix is one tap.
+                android.content.Intent componentsIntent = new android.content.Intent(this,
+                        sketchware.plus.components.ComponentActivity.class);
+                componentsIntent.putStringArrayListExtra(
+                        sketchware.plus.components.ComponentActivity.EXTRA_COMPONENT_IDS,
+                        new java.util.ArrayList<>(outcome.missingComponentIds));
+                componentsIntent.addFlags(android.content.Intent.FLAG_ACTIVITY_NEW_TASK
+                        | android.content.Intent.FLAG_ACTIVITY_SINGLE_TOP);
+                startActivity(componentsIntent);
                 if (resultListener != null) resultListener.onBuildError(outcome.error);
             }
             case ProjectBuildPipeline.COMPILER -> {

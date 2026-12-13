@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name_next2">Sketchware Next 2</string>
+    <string name="components_title">المكوّنات</string>
+    <string name="components_intro">مكتبات وأدوات بناء ينزّلها التطبيق لما المشروع يحتاجها.</string>
+    <string name="components_installed">مثبّت</string>
+    <string name="components_not_installed">غير مثبّت</string>
+    <string name="components_install">تثبيت</string>
+    <string name="components_remove">إزالة</string>
+    <string name="components_install_all">تثبيت كل المطلوب</string>
+    <string name="components_refresh">تحديث القائمة</string>
+    <string name="components_manifest_missing">لسه ما نزّلتش قائمة المكوّنات.</string>
+    <string name="components_downloading">جارٍ التنزيل…</string>
+</resources>

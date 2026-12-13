@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name_next2">Sketchware Next 2</string>
+    <string name="components_title">Components</string>
+    <string name="components_intro">Libraries, SDKs and build tools this app downloads when a project needs them.</string>
+    <string name="components_installed">Installed</string>
+    <string name="components_not_installed">Not installed</string>
+    <string name="components_install">Install</string>
+    <string name="components_remove">Remove</string>
+    <string name="components_install_all">Install all required</string>
+    <string name="components_refresh">Refresh list</string>
+    <string name="components_manifest_missing">The component list has not been downloaded yet.</string>
+    <string name="components_downloading">Downloading…</string>
+</resources>
