@@ -74,13 +74,19 @@ adb shell pm list packages | grep -q "$PKG2" || fail "$PKG2 is not installed"
 say "creating a throwaway project in the current app"
 adb shell monkey -p "$PKG1" -c android.intent.category.LAUNCHER 1 >/dev/null 2>&1
 sleep 15
-tap_text dismiss "تخطي" "Skip" "Not now" "متظهرهاش تاني" "تمام" "Got it" || true
-tap_text dismiss2 "تخطي" "Skip" "Not now" "متظهرهاش تاني" || true
+# the first launch shows a "what's new" sheet whose only way out is its own button
+tap_text dismiss "View changes" "شوف التغييرات" "Got it" "تمام" "Skip" "تخطي" || true
+sleep 2
+tap_text dismiss2 "Skip" "تخطي" "Not now" "متظهرهاش تاني" "Don't show again" "Got it" || true
+sleep 2
+tap_text dismiss3 "Close" "إغلاق" "Done" || true
 shot "01-next1-home"
 
-tap_text newproject "مشروع جديد" "Create new project" "New project" "New Project" || fail "no new project entry"
+tap_text newproject "مشروع جديد" "Create new project" "New project" "New Project" "Create a new project" \
+    || tap_text newproject2 "مشروع جديد" "Create new project" "New project" "New Project" \
+    || fail "no new project entry"
 sleep 3
-tap_text name "Enter application name" "اسم التطبيق" || true
+tap_text name "Enter application name" "اسم التطبيق" "Application name" || true
 sleep 1
 adb shell input text "Next2Pass"
 sleep 1
@@ -107,7 +113,9 @@ say "opening the project in Next 2 and leaving it alone"
 adb shell am force-stop "$PKG2"
 adb shell monkey -p "$PKG2" -c android.intent.category.LAUNCHER 1 >/dev/null 2>&1
 sleep 20
-tap_text n2-dismiss "تخطي" "Skip" "Not now" "تمام" "Got it" "شوف التغييرات" || true
+tap_text n2-dismiss "View changes" "شوف التغييرات" "Got it" "تمام" "Skip" "تخطي" "Skip tour" || true
+sleep 2
+tap_text n2-dismiss2 "Skip" "تخطي" "Not now" "Got it" "تمام" || true
 shot "03-next2-home"
 tap_text n2-open "Next2Pass" || advisory "the project list did not show the throwaway project by name"
 sleep 15
