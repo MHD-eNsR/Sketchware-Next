@@ -103,3 +103,31 @@ above the bootstrap minimum above.
   build itself stays the javac/D8/AAPT2 pipeline.
 * R8 shrinking of the app's own code. `minifyEnabled` is false and the app's dex is mostly
   compiler code reached by reflection, so this is a separate project with its own test plan.
+
+## What this version has, and what it does not
+
+Downloaded on demand, from the app itself:
+
+* Library packs: Firebase, Play Services, Supabase and Ktor, Kotlin extras, media and UI extras,
+  each with its size, SHA-256 and the packs it needs.
+* SDK platforms from Google's own repository, any API level from 30 up, keeping only android.jar.
+* Gradle distributions from Gradle's own service, pinnable per project.
+
+Inside the APK, always available offline: the compile engine, one SDK platform, the core AndroidX
+set, icons, animations and the API completion database.
+
+Screens and behaviour:
+
+* Components screen: what exists, what is installed, download and remove with progress, plus SDK
+  platforms and Gradle versions.
+* A build that needs a pack stops before the compiler runs, names the packs and their sizes, and
+  opens the Components screen with them preselected, so the fix is one tap.
+* Project files: the generated project as a tree, any file opening in the app's own editor.
+* Installed packs are put back automatically after an app update rebuilds the library directories.
+
+Not in this version, and not to be described as if it were:
+
+* Running real Gradle on the phone. The app compiles with its own javac/D8/AAPT2 pipeline; Gradle
+  files are real, editable and exported with a pinned version, but Gradle does not execute here.
+* A blocks-to-code or code-to-blocks converter. Code is edited as files; conversion does not exist.
+* A rebuilt home screen. The look change is the colour identity across the whole app.
