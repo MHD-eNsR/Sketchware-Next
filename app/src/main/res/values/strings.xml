@@ -3838,6 +3838,6 @@ Update the URL in Gemini, Claude, Cursor or Windsurf</string>
     <string name="ui_welcome_user">Welcome %1$s!</string>
     <string name="ui_installed_pack">Installed %1$s successfully!</string>
     <string name="ui_pack_status">Pack %1$s successfully!</string>
-    <string name="ui_pack_submitted">Your %1$s pack '%2$s' has been submitted successfully!\n\nIt is now pending administrator review before it will be visible in the public store.</string>
+    <string name="ui_pack_submitted">Your %1$s pack %2$s has been submitted successfully!\n\nIt is now pending administrator review before it will be visible in the public store.</string>
     <string name="search_menu_title">Search</string>
 </resources>

@@ -2195,7 +2195,7 @@ Sketchware-Next يقدر يعمله %1$s</string>
     <string name="ui_welcome_user">أهلاً %1$s</string>
     <string name="ui_installed_pack">%1$s اتثبتت</string>
     <string name="ui_pack_status">الحزمة %1$s بنجاح</string>
-    <string name="ui_pack_submitted">حزمة %1$s '%2$s' اتبعتت للمراجعة\n\nهتظهر في المتجر بعد ما الإدارة توافق عليها</string>
+    <string name="ui_pack_submitted">حزمة %1$s %2$s اتبعتت للمراجعة\n\nهتظهر في المتجر بعد ما الإدارة توافق عليها</string>
     <string name="search_menu_title">بحث</string>
     <string name="import_widgets">استيراد ويدجتات</string>
     <string name="export_widgets">تصدير ويدجتات</string>
