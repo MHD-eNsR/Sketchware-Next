@@ -341,15 +341,17 @@ fi
 
 # ---------------------------------------------------------------- generated code compiles
 # 7.0.7 wrote a SketchwareUtil.java that called our own Helper and R.string, so a project carrying
-# it could not compile. This plants that exact broken file in the project the run just created and
-# builds the project, which is the only proof that matters for the bug he hit himself.
+# it could not compile. This plants that exact broken file in the project the run just created,
+# builds the project, and then proves the outcome from the filesystem: the build output, the
+# repaired source and a valid zip. Tapping a success label is not proof; these three are.
 say "planting a 7.0.7 SketchwareUtil.java and building the project"
 SC=$(adb shell ls -t /storage/emulated/0/.sketchware/data 2>/dev/null | head -1 | tr -d '\r')
 if [ -z "$SC" ]; then
   fail "no project folder found under .sketchware/data"
 else
   say "project id $SC"
-  JAVA_DIR="/storage/emulated/0/.sketchware/data/$SC/files/java"
+  DATA_DIR="/storage/emulated/0/.sketchware/data/$SC"
+  JAVA_DIR="$DATA_DIR/files/java"
   adb shell mkdir -p "$JAVA_DIR"
   adb shell "cat > $JAVA_DIR/SketchwareUtil.java" <<'BROKEN'
 package com.my.smoketest;
@@ -360,6 +362,8 @@ public class SketchwareUtil {
     }
 }
 BROKEN
+  PLANTED_SUM=$(adb shell "sha256sum $JAVA_DIR/SketchwareUtil.java 2>/dev/null" | tr -d '\r' | awk '{print $1}')
+  say "planted SketchwareUtil.java sha256 $PLANTED_SUM"
   adb pull "$JAVA_DIR/SketchwareUtil.java" "$OUT/sketchwareutil-planted.java" >/dev/null 2>&1
   if grep -q "Helper.getResString" "$OUT/sketchwareutil-planted.java" 2>/dev/null; then
     say "the project now carries the broken file"
@@ -367,16 +371,23 @@ BROKEN
     fail "could not plant the broken SketchwareUtil.java"
   fi
 
-  # back to the design screen of that project, then build it
+  # where this app puts a built project: <project>/bin/<name>.apk
+  PROJECT_NAME=$(adb shell "cat $DATA_DIR/project 2>/dev/null" | tr -d '\r' | head -1)
+  if [ -z "$PROJECT_NAME" ]; then
+    PROJECT_NAME="NewProject"
+  fi
+  APK_PATH="$DATA_DIR/bin/$PROJECT_NAME.apk"
+  adb shell rm -f "$APK_PATH" 2>/dev/null
+  BUILD_START=$(date +%s)
+  say "build output to watch: $APK_PATH"
+
   adb shell am force-stop "$PKG"
   sleep 1
   adb shell monkey -p "$PKG" -c android.intent.category.LAUNCHER 1 >/dev/null 2>&1
   wait_for_activity 12
   dismiss
-  find_and_tap ui-open-project "SmokeTest" || true
+  find_and_tap ui-open-project "$PROJECT_NAME" "SmokeTest" || true
   sleep 6
-  # opening a project can raise the "restore project data" recovery dialog, which covers the
-  # design screen until it is answered; say no and keep the project as it is
   for _ in 1 2 3; do
     adb shell uiautomator dump /sdcard/ui-open-dialog.xml >/dev/null 2>&1
     adb pull /sdcard/ui-open-dialog.xml "$OUT/ui-open-dialog.xml" >/dev/null 2>&1
@@ -399,7 +410,6 @@ BROKEN
     if [ -n "$RUN_TAP" ]; then
       break
     fi
-    # the design screen builds its views after the project loads, so give it time and retry
     sleep 6
   done
   if [ -z "$RUN_TAP" ]; then
@@ -407,49 +417,39 @@ BROKEN
   else
     say "building the project at $RUN_TAP"
     adb shell input tap $RUN_TAP
-    sleep 12
-    # the build announces itself with a snackbar whose action opens the build log; the log is the
-    # only place that says whether javac accepted the project
-    adb shell uiautomator dump /sdcard/ui-snack.xml >/dev/null 2>&1
-    adb pull /sdcard/ui-snack.xml "$OUT/ui-snack.xml" >/dev/null 2>&1
-    # "عرض" alone is the rail's view category too, so the snackbar action is taken by id first
-    LOG_TAP=$(python3 scripts/smoke-ui.py byid "$OUT/ui-snack.xml" snackbar_action 2>/dev/null | head -1)
-    if [ -z "$LOG_TAP" ]; then
-      LOG_TAP=$(python3 scripts/smoke-find.py "$OUT/ui-snack.xml" "اعرض سجل البناء" 2>/dev/null)
-    fi
-    if [ -n "$LOG_TAP" ]; then
-      say "opening the build log at $LOG_TAP"
-      adb shell input tap $LOG_TAP
-      sleep 6
-    else
-      say "no build snackbar was found"
-    fi
+    sleep 10
     shot "16-build-started"
-    # the build runs a real javac/d8 pass in the app; give it time and watch the screen
+    BUILT=0
     for _ in $(seq 1 24); do
       sleep 10
-      adb shell uiautomator dump /sdcard/ui-build.xml >/dev/null 2>&1
-      adb pull /sdcard/ui-build.xml "$OUT/ui-build.xml" >/dev/null 2>&1
-      if grep -q "BUILD SUCCESSFUL\|البناء نجح\|تم البناء\|نجح البناء" "$OUT/ui-build.xml" 2>/dev/null; then
-        break
-      fi
-      if grep -q "فشل\|failed\|error" "$OUT/ui-build.xml" 2>/dev/null; then
-        break
+      EXISTS=$(adb shell "[ -f $APK_PATH ] && echo yes || echo no" | tr -d '\r')
+      if [ "$EXISTS" = "yes" ]; then
+        MTIME=$(adb shell "stat -c %Y $APK_PATH 2>/dev/null" | tr -d '\r')
+        if [ -n "$MTIME" ] && [ "$MTIME" -ge "$BUILD_START" ] 2>/dev/null; then
+          BUILT=1
+          break
+        fi
       fi
     done
     shot "17-build-result"
-    adb shell uiautomator dump /sdcard/ui-build-result.xml >/dev/null 2>&1
-    adb pull /sdcard/ui-build-result.xml "$OUT/ui-build-result.xml" >/dev/null 2>&1
-    if grep -q "Helper cannot be resolved\|R.string.ui_your_device\|cannot find symbol" "$OUT/ui-build-result.xml" 2>/dev/null; then
-      fail "the project build still fails on the generated SketchwareUtil, see 17-build-result.png"
-    elif grep -q "نجح\|Build finished\|تم البناء\|APK" "$OUT/ui-build-result.xml" 2>/dev/null; then
-      say "the project built"
+    if [ "$BUILT" = "1" ]; then
+      SIZE=$(adb shell "stat -c %s $APK_PATH" | tr -d '\r')
+      say "the project built: $APK_PATH is $SIZE bytes and newer than the build start"
+      adb pull "$APK_PATH" "$OUT/project-built.apk" >/dev/null 2>&1
+      if unzip -l "$OUT/project-built.apk" > "$OUT/project-built-zip.txt" 2>&1; then
+        say "the built APK is a valid zip with $(grep -c 'AndroidManifest.xml' "$OUT/project-built-zip.txt") manifest entries"
+      else
+        fail "the built APK is not a valid zip"
+      fi
     else
-      fail "the build result screen was not recognised, see 17-build-result.png"
+      fail "no fresh APK appeared in the project's bin folder, the build did not finish"
+      adb shell "ls -l $DATA_DIR/bin 2>/dev/null" > "$OUT/project-bin-listing.txt" 2>&1
     fi
     adb pull "$JAVA_DIR/SketchwareUtil.java" "$OUT/sketchwareutil-after-build.java" >/dev/null 2>&1
-    if grep -q "Helper.getResString" "$OUT/sketchwareutil-after-build.java" 2>/dev/null; then
-      fail "the broken SketchwareUtil.java is still on disk after the build"
+    AFTER_SUM=$(adb shell "sha256sum $JAVA_DIR/SketchwareUtil.java 2>/dev/null" | tr -d '\r' | awk '{print $1}')
+    say "SketchwareUtil.java after the build sha256 $AFTER_SUM"
+    if grep -q "Helper.getResString\|R.string.ui_your_device" "$OUT/sketchwareutil-after-build.java" 2>/dev/null; then
+      fail "the broken SketchwareUtil.java is still on disk after the build, the repair path did not run"
     else
       say "the build replaced the broken SketchwareUtil.java with a self-contained one"
     fi
