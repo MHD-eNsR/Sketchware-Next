@@ -54,6 +54,14 @@ public final class UpdateManager {
         public String patchSha256 = "";
         public String patchBaseSha256 = "";
         public int patchFromVersionCode;
+        // the per-entry patch (DeltaPatcherV2): offered beside the old one so a phone that already
+        // runs a build with the new applier gets the small download, and older installs keep working
+        public String patch2Name = "";
+        public long patch2Size;
+        public String patch2Sha256 = "";
+        public String patch2BaseSha256 = "";
+        public int patch2FromVersionCode;
+        public String patch2Url = "";
         public String fullUrl = MANIFEST_URL.replace("update.json", "app-release.apk");
         public String patchUrl = "";
         public String arabicTitle = "";
@@ -63,6 +71,10 @@ public final class UpdateManager {
 
         public boolean canPatch(int installedVersionCode) {
             return !patchName.isEmpty() && patchFromVersionCode == installedVersionCode;
+        }
+
+        public boolean canPatchV2(int installedVersionCode) {
+            return !patch2Name.isEmpty() && patch2FromVersionCode == installedVersionCode;
         }
 
         public List<String> itemsFor(String language) {
@@ -169,6 +181,15 @@ public final class UpdateManager {
             info.patchBaseSha256 = patch.optString("baseSha256", "");
             if (!info.patchName.isEmpty()) info.patchUrl = RELEASE_DOWNLOAD_BASE + info.patchName;
         }
+        JSONObject patch2 = json.optJSONObject("patch2");
+        if (patch2 != null) {
+            info.patch2Name = patch2.optString("name", "");
+            info.patch2Size = patch2.optLong("size", 0);
+            info.patch2Sha256 = patch2.optString("sha256", "");
+            info.patch2FromVersionCode = patch2.optInt("fromVersionCode", 0);
+            info.patch2BaseSha256 = patch2.optString("baseSha256", "");
+            if (!info.patch2Name.isEmpty()) info.patch2Url = RELEASE_DOWNLOAD_BASE + info.patch2Name;
+        }
         JSONObject changelog = json.optJSONObject("changelog");
         if (changelog != null) {
             JSONObject ar = changelog.optJSONObject("ar");
@@ -188,7 +209,46 @@ public final class UpdateManager {
     }
 
     /**
-     * Downloads the patch when it applies to the installed build, otherwise the full APK, verifies
+     * Downloads one patch and rebuilds the APK with it. Returns false when it could not be used, and
+     * says why through the progress callback, so the caller can try the other format or the full file.
+     */
+    private static boolean applyPatch(Context context, UpdateInfo info, File base, File dir, File apk,
+                                      Progress progress, boolean perEntry) {
+        String sha = perEntry ? info.patch2Sha256 : info.patchSha256;
+        String baseSha = perEntry ? info.patch2BaseSha256 : info.patchBaseSha256;
+        String url = perEntry ? info.patch2Url : info.patchUrl;
+        try {
+            if (!baseSha.isEmpty() && !baseSha.equalsIgnoreCase(sha256(base))) {
+                // the phone holds a build of the same version that this patch was not made against,
+                // so the patch cannot reproduce the new APK from it
+                throw new IOException(context.getString(sketchware.next.R.string.update_patch_base_mismatch));
+            }
+            progress.onProgress("patch", 5);
+            File patch = new File(dir, "patch-" + info.versionCode + ".bin");
+            download(url, patch, percent -> progress.onProgress("patch", 5 + percent * 35 / 100));
+            if (!sha.isEmpty() && !sha.equalsIgnoreCase(sha256(patch))) {
+                throw new IOException("Patch checksum mismatch");
+            }
+            progress.onProgress("apply", 45);
+            DeltaPatcher.Progress reporter = (written, total) ->
+                    progress.onProgress("apply", total > 0 ? 45 + (int) (written * 40 / total) : 45);
+            if (perEntry) {
+                DeltaPatcherV2.patch(base, patch, apk, reporter);
+            } else {
+                DeltaPatcher.patch(base, patch, apk, reporter);
+            }
+            patch.delete();
+            return true;
+        } catch (Exception e) {
+            if (apk.exists()) apk.delete();
+            Log.w(TAG, "Patch could not be applied, trying the next option", e);
+            String reason = e.getMessage() == null ? e.getClass().getSimpleName() : e.getMessage();
+            progress.onFallback(reason);
+            return false;
+        }
+    }
+
+    /** Downloads the patch when it applies to the installed build, otherwise the full APK, verifies
      * the result and opens the system installer. Returns the APK file that was handed over.
      */
     public static File downloadAndInstall(Context context, UpdateInfo info, Progress progress) throws Exception {
@@ -200,32 +260,12 @@ public final class UpdateManager {
         int installed = installedVersionCode(context);
         boolean patched = false;
 
-        if (info.canPatch(installed)) {
-            try {
-                File base = new File(context.getApplicationInfo().sourceDir);
-                if (!info.patchBaseSha256.isEmpty() && !info.patchBaseSha256.equalsIgnoreCase(sha256(base))) {
-                    // the phone holds a build of the same version that this patch was not made
-                    // against, so the patch cannot reproduce the new APK from it
-                    throw new IOException(context.getString(sketchware.next.R.string.update_patch_base_mismatch));
-                }
-                progress.onProgress("patch", 5);
-                File patch = new File(dir, "patch-" + info.versionCode + ".bin");
-                download(info.patchUrl, patch, percent -> progress.onProgress("patch", 5 + percent * 35 / 100));
-                if (!info.patchSha256.isEmpty() && !info.patchSha256.equalsIgnoreCase(sha256(patch))) {
-                    throw new IOException("Patch checksum mismatch");
-                }
-                progress.onProgress("apply", 45);
-                DeltaPatcher.patch(base, patch, apk, (written, total) ->
-                        progress.onProgress("apply", total > 0 ? 45 + (int) (written * 40 / total) : 45));
-                patch.delete();
-                patched = true;
-            } catch (Exception e) {
-                if (apk.exists()) apk.delete();
-                patched = false;
-                Log.w(TAG, "Patch could not be applied, downloading the full file", e);
-                String reason = e.getMessage() == null ? e.getClass().getSimpleName() : e.getMessage();
-                progress.onFallback(reason);
-            }
+        File base = new File(context.getApplicationInfo().sourceDir);
+        if (info.canPatchV2(installed)) {
+            patched = applyPatch(context, info, base, dir, apk, progress, true);
+        }
+        if (!patched && info.canPatch(installed)) {
+            patched = applyPatch(context, info, base, dir, apk, progress, false);
         }
 
         if (!patched) {
