@@ -230,12 +230,13 @@ public final class UpdateManager {
                 throw new IOException("Patch checksum mismatch");
             }
             progress.onProgress("apply", 45);
-            DeltaPatcher.Progress reporter = (written, total) ->
-                    progress.onProgress("apply", total > 0 ? 45 + (int) (written * 40 / total) : 45);
             if (perEntry) {
-                DeltaPatcherV2.patch(base, patch, apk, reporter);
+                // the two appliers declare their own progress interfaces, so each gets its own lambda
+                DeltaPatcherV2.patch(base, patch, apk, (written, total) ->
+                        progress.onProgress("apply", total > 0 ? 45 + (int) (written * 40 / total) : 45));
             } else {
-                DeltaPatcher.patch(base, patch, apk, reporter);
+                DeltaPatcher.patch(base, patch, apk, (written, total) ->
+                        progress.onProgress("apply", total > 0 ? 45 + (int) (written * 40 / total) : 45));
             }
             patch.delete();
             return true;
