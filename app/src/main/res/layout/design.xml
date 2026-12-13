@@ -30,8 +30,8 @@
                     app:navigationIcon="?attr/homeAsUpIndicator"
                     app:subtitleTextAppearance="?attr/textAppearanceLabelMedium"
                     app:subtitleTextColor="?attr/colorOnSurfaceVariant"
-                    app:titleTextAppearance="?attr/textAppearanceTitleMedium"
-                    app:titleTextColor="?attr/colorOnSurface"
+                    app:titleTextAppearance="?attr/textAppearanceLabelMedium"
+                    app:titleTextColor="?attr/colorOnSurfaceVariant"
                     tools:menu="@menu/design_menu"
                     tools:subtitle="605"
                     tools:title="InternalDemo" />

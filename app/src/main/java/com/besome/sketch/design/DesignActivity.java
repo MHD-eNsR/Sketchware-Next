@@ -960,8 +960,10 @@ public class DesignActivity extends BaseAppCompatActivity implements View.OnClic
 
         HashMap<String, Object> projectInfo = lC.b(sc_id);
         // The bar already carries five actions, so a project name here only truncates on a narrow
-        // screen. The name is one tap back in the project list, and the id stays as the subtitle.
-        getSupportActionBar().setDisplayShowTitleEnabled(false);
+        // screen. The id is short enough to always fit, and it is the one piece of identity the
+        // editor needs, so it takes the title slot and the layout renders it as a quiet label.
+        // Hiding the title instead hides the subtitle with it, which lost the id entirely.
+        getSupportActionBar().setTitle(sc_id);
         q = new yq(getApplicationContext(), wq.d(sc_id), projectInfo);
 
         try {
