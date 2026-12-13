@@ -147,19 +147,31 @@ sleep 15
 shot "02-next1-design"
 
 say "adding a second screen"
+# The file name in the top bar opens the view selector. Inside it, "Create or import view" reveals
+# the Create/Import pair, and Create opens the add-screen form (name field, then Save). Each step is
+# tapped by resource id, so none of it depends on the language the app is running in.
+ADDED_SCREEN=""
 if tap_id screen-name file_name; then
   sleep 4
   shot "02b-screen-list"
-  if tap_text add-screen "إضافة شاشة" "Add screen" "Add Activity" "شاشة جديدة"; then
+  if tap_id add-view createNewView; then
     sleep 3
-    tap_text add-screen-name "Enter screen name" "اسم الشاشة" "Screen name" || true
-    adb shell input text "SecondScreen"
-    sleep 1
-    tap_text add-screen-create "Create" "إنشاء" "Add" "إضافة" || true
-    sleep 8
-    shot "02c-second-screen"
+    shot "02b2-add-view-options"
+    if tap_id add-view-create createNewButton; then
+      sleep 5
+      shot "02b3-add-view-form"
+      tap_id add-view-name ed_name || true
+      adb shell input text "SecondScreen"
+      sleep 1
+      tap_id add-view-save btn_save || true
+      sleep 8
+      shot "02c-second-screen"
+      ADDED_SCREEN="tried"
+    else
+      advisory "the view selector had no Create button, the project keeps one screen"
+    fi
   else
-    advisory "the screen list had no add-screen entry, the project keeps one screen"
+    advisory "the view selector had no 'Create or import view' button, the project keeps one screen"
   fi
 else
   advisory "the design screen name was not tappable, the project keeps one screen"
@@ -175,6 +187,15 @@ if [ -z "$SC" ]; then
   exit 1
 fi
 say "throwaway project id $SC"
+
+say "layouts on disk after adding a screen:"
+adb shell "ls /storage/emulated/0/.sketchware/data/$SC/files/res/layout 2>/dev/null | tr '\n' ' '" > "$OUT/screens-after-add.txt" 2>&1
+cat "$OUT/screens-after-add.txt"
+if grep -qi "second_screen" "$OUT/screens-after-add.txt"; then
+  say "the second screen exists as a layout in the project"
+else
+  fail "no second screen on disk (${ADDED_SCREEN:-the add-screen entry was never reached}), see 02b-screen-list.png, 02b2-add-view-options.png, 02b3-add-view-form.png, 02c-second-screen.png"
+fi
 
 hash_workspace "$OUT/hash-before.txt"
 say "workspace before Next 2:"; head -3 "$OUT/hash-before.txt"
@@ -227,13 +248,34 @@ say "reopening the project in the current app"
 adb shell am force-stop "$PKG1"
 adb shell monkey -p "$PKG1" -c android.intent.category.LAUNCHER 1 >/dev/null 2>&1
 sleep 15
-tap_id n1-reopen name || tap_text n1-reopen2 "Next2Pass" || advisory "the current app did not list the project"
+# The current app asks for storage access on its own, and that sheet covers the project list. Answer
+# it first, otherwise the list is never on screen and this check would fail for the wrong reason.
+for _ in 1 2 3; do
+  dump n1-storage
+  if grep -q "Storage access\|الوصول للتخزين" "$OUT/ui-n1-storage.xml" 2>/dev/null; then
+    say "answering the current app's storage sheet"
+    tap_text n1-storage2 "Don't show again" "متظهرهاش تاني" "Skip" "تخطي" || true
+    sleep 4
+  else
+    break
+  fi
+done
+tap_text n1-dismiss "View changes" "شوف التغييرات" "Got it" "تمام" "Skip" "تخطي" || true
+sleep 2
+shot "05a-next1-list"
+# the project row is a TextView with id project_name (the app name); the row itself has no id
+tap_id n1-reopen project_name || tap_text n1-reopen2 "Next2Pass" || advisory "the current app did not list the project"
 sleep 8
 tap_text n1-recover "No" "لا" "لأ" || true
 sleep 6
 shot "05-next1-after-next2"
-if grep -q "حصلت مشكلة\|cannot be opened\|corrupt" "$OUT/ui-n1-reopen.xml" 2>/dev/null; then
+dump n1-after
+if grep -q "حصلت مشكلة\|cannot be opened\|corrupt" "$OUT/ui-n1-after.xml" 2>/dev/null; then
   fail "the current app could not open a project that Next 2 had opened"
+elif grep -q 'file_name\|View\|Event\|Component\|Run' "$OUT/ui-n1-after.xml" 2>/dev/null; then
+  say "the current app opened the project Next 2 had opened and showed its design screen"
+else
+  fail "the current app did not show the design screen for a project Next 2 had opened, see 05-next1-after-next2.png"
 fi
 
 # ---------------------------------------------------------------- the Components screen
@@ -262,7 +304,7 @@ say "capturing the drawer"
 adb shell am force-stop "$PKG2"
 adb shell monkey -p "$PKG2" -c android.intent.category.LAUNCHER 1 >/dev/null 2>&1
 sleep 12
-if ! tap_text n2-drawer "Navigate up" "Open navigation" "Menu" "Show navigation"; then
+if ! tap_id n2-drawer-id design_actionbar_titleopen_drawer && ! tap_text n2-drawer "Navigate up" "Open navigation" "Menu" "Show navigation"; then
   say "swiping from the left edge to open the drawer"
   adb shell input swipe 5 300 260 300 400
 fi
