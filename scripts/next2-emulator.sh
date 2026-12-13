@@ -102,6 +102,19 @@ sleep 2
 tap_text dismiss2 "Skip" "تخطي" "Not now" "متظهرهاش تاني" "Don't show again" "Got it" || true
 sleep 2
 tap_text dismiss3 "Close" "إغلاق" "Done" || true
+# the storage sheet appears after the what's new one and sits over the home screen; answer it once,
+# permanently, so every screenshot after this point is of the app and not of a permission sheet
+for _ in 1 2 3; do
+  dump storage
+  if grep -q "Storage access\|الوصول للتخزين" "$OUT/ui-storage.xml" 2>/dev/null; then
+    say "answering the storage sheet"
+    tap_text storage2 "Don't show again" "متظهرهاش تاني" "Skip" "تخطي" || true
+    sleep 4
+  else
+    break
+  fi
+done
+shot "01a-home-after-sheets"
 shot "01-next1-home"
 sleep 2
 shot "01b-next1-home-clean"
@@ -171,6 +184,16 @@ say "opening the project in Next 2 and leaving it alone"
 adb shell am force-stop "$PKG2"
 adb shell monkey -p "$PKG2" -c android.intent.category.LAUNCHER 1 >/dev/null 2>&1
 sleep 20
+for _ in 1 2 3; do
+  dump n2storage
+  if grep -q "Storage access\|الوصول للتخزين" "$OUT/ui-n2storage.xml" 2>/dev/null; then
+    say "answering Next 2's storage sheet"
+    tap_text n2storage2 "Don't show again" "متظهرهاش تاني" "Skip" "تخطي" || true
+    sleep 4
+  else
+    break
+  fi
+done
 shot "03a-next2-home-clean"
 tap_text n2-dismiss "View changes" "شوف التغييرات" "Got it" "تمام" "Skip" "تخطي" "Skip tour" || true
 sleep 2
