@@ -392,17 +392,17 @@ say "filling the certificate form"
 FILLED=0
 adb shell input swipe 160 260 160 480 300   # start from the top of the form
 sleep 1
-# the screen only accepts lowercase letters, digits and underscore, and it says so under each
-# field; capitals and spaces are rejected before the certificate generator is ever reached
+# realistic values, the way he would type them: a name and a city are capitalised, and a space is
+# sent as %s because adb's input text splits on spaces
 fill_by_id et_keystore_alias smokekey && FILLED=$((FILLED + 1))
 fill_by_id et_keystore_passwd smokepass123 && FILLED=$((FILLED + 1))
 fill_by_id et_keystore_passwd1 smokepass123 && FILLED=$((FILLED + 1))
-fill_by_id et_dn_cn smoketester && FILLED=$((FILLED + 1))
-fill_by_id et_dn_ou qa && FILLED=$((FILLED + 1))
-fill_by_id et_dn_o sketchware && FILLED=$((FILLED + 1))
-fill_by_id et_dn_l cairo && FILLED=$((FILLED + 1))
-fill_by_id et_dn_st cairo && FILLED=$((FILLED + 1))
-fill_by_id et_dn_c eg && FILLED=$((FILLED + 1))
+fill_by_id et_dn_cn "Mohamed%sElsayed" && FILLED=$((FILLED + 1))
+fill_by_id et_dn_ou Mobile && FILLED=$((FILLED + 1))
+fill_by_id et_dn_o Sketchware && FILLED=$((FILLED + 1))
+fill_by_id et_dn_l Cairo && FILLED=$((FILLED + 1))
+fill_by_id et_dn_st Cairo && FILLED=$((FILLED + 1))
+fill_by_id et_dn_c EG && FILLED=$((FILLED + 1))
 say "filled $FILLED certificate fields"
 shot "13-keystore-filled"
 
@@ -413,6 +413,14 @@ if find_and_tap ui-keystore-save "إنشاء" "Create" "حفظ" "Save"; then
   adb pull /sdcard/ui-ks.xml "$OUT/ui-keystore-result.xml" >/dev/null 2>&1
   if grep -q "اتعملت\|تم إنشاء\|complete" "$OUT/ui-keystore-result.xml" 2>/dev/null; then
     say "the certificate was created"
+    # the proof is the file on the card, not the dialog
+    adb shell ls -l /storage/emulated/0/sketchware/keystore/ > "$OUT/keystore-folder.txt" 2>&1
+    cat "$OUT/keystore-folder.txt"
+    if grep -q "release_key.jks" "$OUT/keystore-folder.txt"; then
+      say "release_key.jks is in the keystore folder"
+    else
+      fail "the dialog said the certificate was created but release_key.jks is not in the keystore folder"
+    fi
   elif grep -q "فشل" "$OUT/ui-keystore-result.xml" 2>/dev/null; then
     say "the certificate failed, the reason is in the screenshot and logcat"
     fail "certificate creation failed"

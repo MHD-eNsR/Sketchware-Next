@@ -14,7 +14,7 @@ import com.besome.sketch.lib.base.BaseAppCompatActivity;
 import com.google.android.material.dialog.MaterialAlertDialogBuilder;
 import com.google.android.material.textfield.TextInputLayout;
 
-import a.a.a.RB;
+import a.a.a.CertificateFieldValidator;
 import a.a.a.SB;
 import a.a.a.VB;
 import a.a.a.bB;
@@ -26,12 +26,16 @@ import sketchware.next.R;
 
 public class NewKeyStoreActivity extends BaseAppCompatActivity implements OnClickListener {
     private final int validityInYears = 25;
-    private RB organizationValidator;
-    private RB localityValidator;
-    private RB stateValidator;
-    private RB countryValidator;
-    private RB commonNameValidator;
-    private RB organizationalUnitValidator;
+    // letters in any language and case, digits, spaces, dots, dashes and underscores
+    private static final String NAME_PATTERN = "^[\\p{L}][\\p{L}0-9 ._-]*$";
+    // the country is the two letter code the certificate standard uses, like EG
+    private static final String COUNTRY_PATTERN = "^[A-Za-z]{2}$";
+    private CertificateFieldValidator organizationValidator;
+    private CertificateFieldValidator localityValidator;
+    private CertificateFieldValidator stateValidator;
+    private CertificateFieldValidator countryValidator;
+    private CertificateFieldValidator commonNameValidator;
+    private CertificateFieldValidator organizationalUnitValidator;
     private iI E;
     private EditText alias;
     private EditText password;
@@ -222,12 +226,20 @@ public class NewKeyStoreActivity extends BaseAppCompatActivity implements OnClic
         aliasValidator = new VB(getApplicationContext(), tilAlias);
         passwordValidator = new SB(getApplicationContext(), tilPassword, 4, 32);
         passwordConfirmValidator = new SB(getApplicationContext(), tilPasswordConfirm, 4, 32);
-        commonNameValidator = new RB(getApplicationContext(), tilCommonName);
-        organizationalUnitValidator = new RB(getApplicationContext(), tilOrganizationalUnit);
-        organizationValidator = new RB(getApplicationContext(), tilOrganization);
-        localityValidator = new RB(getApplicationContext(), tilLocality);
-        stateValidator = new RB(getApplicationContext(), tilState);
-        countryValidator = new RB(getApplicationContext(), tilCountry);
+        // a name and a city are written the way the person writes them, so capitals, spaces, dots,
+        // dashes and underscores are allowed here; only the alias has to stay a plain identifier
+        commonNameValidator = new CertificateFieldValidator(getApplicationContext(), tilCommonName,
+                NAME_PATTERN, 1, 64, R.string.invalid_value_rule_certificate_name);
+        organizationalUnitValidator = new CertificateFieldValidator(getApplicationContext(), tilOrganizationalUnit,
+                NAME_PATTERN, 1, 64, R.string.invalid_value_rule_certificate_name);
+        organizationValidator = new CertificateFieldValidator(getApplicationContext(), tilOrganization,
+                NAME_PATTERN, 1, 64, R.string.invalid_value_rule_certificate_name);
+        localityValidator = new CertificateFieldValidator(getApplicationContext(), tilLocality,
+                NAME_PATTERN, 1, 64, R.string.invalid_value_rule_certificate_name);
+        stateValidator = new CertificateFieldValidator(getApplicationContext(), tilState,
+                NAME_PATTERN, 1, 64, R.string.invalid_value_rule_certificate_name);
+        countryValidator = new CertificateFieldValidator(getApplicationContext(), tilCountry,
+                COUNTRY_PATTERN, 2, 2, R.string.invalid_value_rule_certificate_country);
 
 
         alias.setPrivateImeOptions("defaultInputmode=english;");

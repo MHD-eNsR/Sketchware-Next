@@ -2282,6 +2282,8 @@ Sketchware-Next يقدر يعمله %1$s</string>
     <string name="event_title_add_new_event">إضافة حدث جديد</string>
     <string name="invalid_value_rule_1">استخدم حروف (a-z) وأرقام ورموز (.) و(@) بس</string>
     <string name="invalid_value_rule_6">المسافات مش مسموحة</string>
+    <string name="invalid_value_rule_certificate_country">استخدم حرفين إنجليزي بس لكود الدولة — مثال EG</string>
+    <string name="invalid_value_rule_certificate_name">استخدم حروف وأرقام ومسافات ونقط وشرطات وشرطة سفلية بس — مثال Mohamed Elsayed</string>
     <string name="logic_button_explore_shared_more_block">بلوك مخصص متشارك</string>
     <string name="logic_editor_message_select_copy_block">اختار البلوك اللي عايز تنسخه</string>
     <string name="logic_editor_more_block_button_add">إضافة</string>
