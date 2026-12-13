@@ -46,7 +46,7 @@ public final class GeneratedClassRepair {
     }
 
     /** The same repair over any directory, so it can be proven by a unit test. */
-    static int repairIn(File javaDir) {
+    public static int repairIn(File javaDir) {
         File[] files = javaDir.listFiles();
         if (files == null) {
             return 0;
