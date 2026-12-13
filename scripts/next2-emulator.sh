@@ -430,20 +430,42 @@ shot "09-next2-home-ar"
 say "opening the Components screen in Arabic"
 adb shell am force-stop "$PKG2"
 AR_COMPONENTS=""
-for _ in 1 2 3; do
-  adb shell am start -W -n "$PKG2/sketchware.plus.components.ComponentActivity" >/dev/null 2>&1 || true
-  sleep 6
+# Right after the locale reboot a direct activity start has not worked. Go the way a person does
+# instead: launch the app, open the drawer (it sits on the right in RTL), tap the Components row by id.
+adb shell monkey -p "$PKG2" -c android.intent.category.LAUNCHER 1 >/dev/null 2>&1
+sleep 16
+AR_W=$(adb shell wm size 2>/dev/null | sed -n 's/.*: \([0-9]\{3,\}\)x.*/\1/p' | head -1 | tr -d '\r')
+[ -n "$AR_W" ] || AR_W=1080
+adb shell input swipe $((AR_W-5)) 400 $((AR_W-280)) 400 400
+sleep 4
+dump ar-components-drawer
+if tap_id ar-components-entry components; then
+  sleep 9
   dump ar-components
-  if grep -q "Firebase\|فايربيس\|المكونات\|Components" "$OUT/ui-ar-components.xml" 2>/dev/null; then
+  if grep -q "Firebase\|فايربيس\|المكونات" "$OUT/ui-ar-components.xml" 2>/dev/null; then
     AR_COMPONENTS="yes"
-    break
+    say "the Components screen opened from the drawer in Arabic"
   fi
-  say "the Components screen was not up yet, trying again"
-  sleep 5
-done
-shot "10-next2-components-ar"
+fi
 if [ -z "$AR_COMPONENTS" ]; then
-  advisory "ComponentActivity did not come up in Arabic after three tries, see 10-next2-components-ar.png"
+  say "the drawer route did not open it, trying the activity directly"
+  for _ in 1 2 3; do
+    adb shell am start -W -n "$PKG2/sketchware.plus.components.ComponentActivity" >/dev/null 2>&1 || true
+    sleep 6
+    dump ar-components
+    if grep -q "Firebase\|فايربيس\|المكونات" "$OUT/ui-ar-components.xml" 2>/dev/null; then
+      AR_COMPONENTS="yes"
+      break
+    fi
+    say "the Components screen was not up yet, trying again"
+    sleep 5
+  done
+fi
+shot "10-next2-components-ar"
+# a screen that refuses to open is either a refused start or a crash, and the crash buffer says which
+adb shell logcat -d -b crash > "$OUT/ar-components-crash.txt" 2>&1 || true
+if [ -z "$AR_COMPONENTS" ]; then
+  advisory "the Components screen did not come up in Arabic; the crash buffer is in ar-components-crash.txt"
 fi
 
 say "opening the throwaway project in Arabic"
