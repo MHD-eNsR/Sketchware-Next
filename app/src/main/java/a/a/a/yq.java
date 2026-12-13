@@ -311,6 +311,25 @@ public class yq {
                 android.enableJetifier=true
                 android.useAndroidX=true
                 """.trim());
+
+        // A pinned Gradle version belongs in the exported project's wrapper. It is written here,
+        // while the project files are generated, because the generated directory is wiped at the
+        // start of every build and anything written there at another time would not survive.
+        String gradleVersion = projectSettings.getValue(ProjectSettings.SETTING_GRADLE_VERSION, "");
+        if (!gradleVersion.isEmpty()) {
+            java.io.File wrapperDir = new java.io.File(projectMyscPath + File.separator + "gradle"
+                    + File.separator + "wrapper");
+            if (wrapperDir.isDirectory() || wrapperDir.mkdirs()) {
+                sketchware.plus.utility.FileUtil.writeFile(
+                        new java.io.File(wrapperDir, "gradle-wrapper.properties").getAbsolutePath(),
+                        "distributionBase=GRADLE_USER_HOME\n"
+                                + "distributionPath=wrapper/dists\n"
+                                + "distributionUrl=https\\://services.gradle.org/distributions/gradle-"
+                                + gradleVersion + "-bin.zip\n"
+                                + "zipStoreBase=GRADLE_USER_HOME\n"
+                                + "zipStorePath=wrapper/dists\n");
+            }
+        }
     }
 
     /**

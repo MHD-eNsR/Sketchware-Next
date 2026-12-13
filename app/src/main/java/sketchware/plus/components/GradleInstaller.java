@@ -37,28 +37,14 @@ public final class GradleInstaller {
     }
 
     /**
-     * Pins a Gradle version to a project: the exported project's wrapper properties name it, and
-     * the project settings keep it so a later export uses the same one.
+     * Pins a Gradle version to a project. The version is kept in the project's settings and written
+     * into the exported project's wrapper the next time the project files are generated; the
+     * generated directory itself is wiped at the start of every build, so writing the file here
+     * would be lost.
      */
-    public static void useForProject(String scId, GradleRepository.Distribution distribution) throws IOException {
+    public static void useForProject(String scId, GradleRepository.Distribution distribution) {
         mod.hey.studios.project.ProjectSettings settings = new mod.hey.studios.project.ProjectSettings(scId);
         settings.setValue(mod.hey.studios.project.ProjectSettings.SETTING_GRADLE_VERSION, distribution.version);
-
-        File projectDir = new File(a.a.a.wq.getAbsolutePathOf(".sketchware/mysc/" + scId));
-        File wrapperDir = new File(projectDir, "gradle/wrapper");
-        if (!wrapperDir.isDirectory() && !wrapperDir.mkdirs()) {
-            throw new IOException("Cannot create " + wrapperDir.getAbsolutePath());
-        }
-        String properties = "distributionBase=GRADLE_USER_HOME\n"
-                + "distributionPath=wrapper/dists\n"
-                + "distributionUrl=https\\://services.gradle.org/distributions/gradle-"
-                + distribution.version + "-bin.zip\n"
-                + "zipStoreBase=GRADLE_USER_HOME\n"
-                + "zipStorePath=wrapper/dists\n";
-        File target = new File(wrapperDir, "gradle-wrapper.properties");
-        try (java.io.OutputStream out = new java.io.FileOutputStream(target)) {
-            out.write(properties.getBytes(java.nio.charset.StandardCharsets.UTF_8));
-        }
         LogUtil.d(TAG, "Pinned Gradle " + distribution.version + " to project " + scId);
     }
 }

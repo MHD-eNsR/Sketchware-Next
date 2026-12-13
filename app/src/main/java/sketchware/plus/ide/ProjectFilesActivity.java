@@ -16,7 +16,6 @@ import androidx.appcompat.app.AppCompatActivity;
 import java.io.File;
 import java.util.ArrayList;
 import java.util.Arrays;
-import java.util.Comparator;
 import java.util.List;
 
 import sketchware.next.R;
@@ -104,9 +103,12 @@ public class ProjectFilesActivity extends AppCompatActivity {
         if (children == null) {
             return;
         }
-        Arrays.sort(children, Comparator
-                .comparing((File file) -> !file.isDirectory())
-                .thenComparing(file -> file.getName().toLowerCase()));
+        Arrays.sort(children, (left, right) -> {
+            if (left.isDirectory() != right.isDirectory()) {
+                return left.isDirectory() ? -1 : 1;
+            }
+            return left.getName().compareToIgnoreCase(right.getName());
+        });
         for (File child : children) {
             if (out.size() >= MAX_ENTRIES) {
                 return;
