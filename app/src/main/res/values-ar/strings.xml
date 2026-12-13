@@ -1988,4 +1988,16 @@ Sketchware-Next يقدر يعمله %1$s</string>
     <string name="ui_invalid_dex_file_path_of_enabled_local_library">مسار DEX غلط في المكتبة المحلية #</string>
     <string name="ui_invalid_name_of_enabled_local_library">اسم غلط في المكتبة المحلية #</string>
     <string name="ui_left">شمال:</string>
+
+    <string name="common_word_block">بلوك</string>
+    <string name="common_word_change_variant">غيّر النسخة</string>
+    <string name="common_word_font">خط</string>
+    <string name="common_word_image">صورة</string>
+    <string name="common_word_sound">صوت</string>
+    <string name="common_word_widget">ويدجت</string>
+    <string name="design_option_menu_title_save_project">احفظ المشروع</string>
+    <string name="export_widgets">صدّر الويدجتس</string>
+    <string name="import_widgets">استورد ويدجتس</string>
+    <string name="ok">تمام</string>
+    <string name="search_menu_title">بحث</string>
 </resources>
