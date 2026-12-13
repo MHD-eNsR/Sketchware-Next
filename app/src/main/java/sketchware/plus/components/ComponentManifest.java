@@ -123,7 +123,12 @@ public final class ComponentManifest {
                 copy(in, buffer);
             }
             String json = buffer.toString("UTF-8");
-            ComponentManifest manifest = parse(json);
+            ComponentManifest manifest;
+            try {
+                manifest = parse(json);
+            } catch (JSONException e) {
+                throw new IOException("The component manifest could not be read: " + e.getMessage(), e);
+            }
 
             File file = cacheFile(context);
             File parent = file.getParentFile();
