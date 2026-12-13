@@ -116,6 +116,15 @@ done
 adb root >/dev/null 2>&1 || true
 say "device is up"
 
+# record which APK this run is actually testing: the workflow now fetches the preview built from the
+# same commit, and this line is what proves it in the artifacts rather than in the log alone
+{
+  echo "commit: $(git rev-parse HEAD 2>/dev/null || echo unknown)"
+  sha256sum apks/next2.apk 2>/dev/null || true
+  sha256sum apks/next1.apk 2>/dev/null || true
+} > "$OUT/apks-tested.txt" 2>&1
+cat "$OUT/apks-tested.txt"
+
 say "installing the current app and Next 2 side by side"
 adb install -r -g apks/next1.apk || fail "could not install the current app"
 adb install -r -g apks/next2.apk || fail "could not install the Next 2 preview"
