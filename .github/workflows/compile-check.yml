@@ -67,6 +67,25 @@ jobs:
       - name: Check generated code does not use app resources
         run: python3 scripts/check-generated-strings.py
 
+      # The template check above is static. These two run the generator and the repair path, then
+      # compile what the generator produced against android.jar, so a generated class that cannot
+      # compile in a user's project fails here instead of on his phone.
+      - name: Run the generator and repair unit tests
+        env:
+          SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
+          SUPABASE_ANON_KEY: ${{ secrets.SUPABASE_ANON_KEY }}
+        run: ./gradlew :app:testReleaseUnitTest --stacktrace
+
+      - name: Compile the generated SketchwareUtil against android.jar
+        run: |
+          set -e
+          GENERATED=app/build/generated-sketchwareutil/SketchwareUtil.java
+          test -f "$GENERATED" || { echo "::error::the generator test did not write $GENERATED"; exit 1; }
+          ANDROID_JAR=$(ls "$ANDROID_HOME"/platforms/android-*/android.jar | head -1)
+          mkdir -p /tmp/generated-classes
+          javac -nowarn -cp "$ANDROID_JAR" -d /tmp/generated-classes "$GENERATED"
+          echo "the generated SketchwareUtil compiles against $ANDROID_JAR"
+
       - name: Make gradlew executable
         run: chmod +x ./gradlew
 
