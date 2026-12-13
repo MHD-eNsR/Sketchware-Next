@@ -339,6 +339,84 @@ else
   fail "no way to create a project from the main screen"
 fi
 
+# ---------------------------------------------------------------- generated code compiles
+# 7.0.7 wrote a SketchwareUtil.java that called our own Helper and R.string, so a project carrying
+# it could not compile. This plants that exact broken file in the project the run just created and
+# builds the project, which is the only proof that matters for the bug he hit himself.
+say "planting a 7.0.7 SketchwareUtil.java and building the project"
+SC=$(adb shell ls -t /storage/emulated/0/.sketchware/data 2>/dev/null | head -1 | tr -d '\r')
+if [ -z "$SC" ]; then
+  fail "no project folder found under .sketchware/data"
+else
+  say "project id $SC"
+  JAVA_DIR="/storage/emulated/0/.sketchware/data/$SC/files/java"
+  adb shell mkdir -p "$JAVA_DIR"
+  adb shell "cat > $JAVA_DIR/SketchwareUtil.java" <<'BROKEN'
+package com.my.smoketest;
+
+public class SketchwareUtil {
+    public static void cropUnsupported(android.app.Activity _activity) {
+        android.widget.Toast.makeText(_activity, Helper.getResString(R.string.ui_your_device_doesn_t_support_the_crop_action), android.widget.Toast.LENGTH_SHORT).show();
+    }
+}
+BROKEN
+  adb pull "$JAVA_DIR/SketchwareUtil.java" "$OUT/sketchwareutil-planted.java" >/dev/null 2>&1
+  if grep -q "Helper.getResString" "$OUT/sketchwareutil-planted.java" 2>/dev/null; then
+    say "the project now carries the broken file"
+  else
+    fail "could not plant the broken SketchwareUtil.java"
+  fi
+
+  # back to the design screen of that project, then build it
+  adb shell am force-stop "$PKG"
+  sleep 1
+  adb shell monkey -p "$PKG" -c android.intent.category.LAUNCHER 1 >/dev/null 2>&1
+  wait_for_activity 12
+  dismiss
+  find_and_tap ui-open-project "SmokeTest" || true
+  sleep 6
+  shot "15-project-open"
+  adb shell uiautomator dump /sdcard/ui-run.xml >/dev/null 2>&1
+  adb pull /sdcard/ui-run.xml "$OUT/ui-run.xml" >/dev/null 2>&1
+  RUN_TAP=$(python3 scripts/smoke-ui.py byid "$OUT/ui-run.xml" btn_run 2>/dev/null | head -1)
+  if [ -z "$RUN_TAP" ]; then
+    fail "the design screen had no run button, the project was never built"
+  else
+    say "building the project at $RUN_TAP"
+    adb shell input tap $RUN_TAP
+    sleep 20
+    shot "16-build-started"
+    # the build runs a real javac/d8 pass in the app; give it time and watch the screen
+    for _ in $(seq 1 24); do
+      sleep 10
+      adb shell uiautomator dump /sdcard/ui-build.xml >/dev/null 2>&1
+      adb pull /sdcard/ui-build.xml "$OUT/ui-build.xml" >/dev/null 2>&1
+      if grep -q "البناء نجح\|Build finished\|تم البناء\|نجح البناء\|APK" "$OUT/ui-build.xml" 2>/dev/null; then
+        break
+      fi
+      if grep -q "فشل\|failed\|error" "$OUT/ui-build.xml" 2>/dev/null; then
+        break
+      fi
+    done
+    shot "17-build-result"
+    adb shell uiautomator dump /sdcard/ui-build-result.xml >/dev/null 2>&1
+    adb pull /sdcard/ui-build-result.xml "$OUT/ui-build-result.xml" >/dev/null 2>&1
+    if grep -q "Helper cannot be resolved\|R.string.ui_your_device\|cannot find symbol" "$OUT/ui-build-result.xml" 2>/dev/null; then
+      fail "the project build still fails on the generated SketchwareUtil, see 17-build-result.png"
+    elif grep -q "نجح\|Build finished\|تم البناء\|APK" "$OUT/ui-build-result.xml" 2>/dev/null; then
+      say "the project built"
+    else
+      fail "the build result screen was not recognised, see 17-build-result.png"
+    fi
+    adb pull "$JAVA_DIR/SketchwareUtil.java" "$OUT/sketchwareutil-after-build.java" >/dev/null 2>&1
+    if grep -q "Helper.getResString" "$OUT/sketchwareutil-after-build.java" 2>/dev/null; then
+      fail "the broken SketchwareUtil.java is still on disk after the build"
+    else
+      say "the build replaced the broken SketchwareUtil.java with a self-contained one"
+    fi
+  fi
+fi
+
 # ---------------------------------------------------------------- keystore creation
 # Creating a certificate is a plain screen with no project behind it, and it is the one place the
 # bundled engine writes a file and runs its crypto: worth proving on a real device.
