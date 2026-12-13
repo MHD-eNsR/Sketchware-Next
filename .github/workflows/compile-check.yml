@@ -104,5 +104,37 @@ jobs:
           SUPABASE_ANON_KEY: ${{ secrets.SUPABASE_ANON_KEY }}
         run: ./gradlew :app:assembleDebug --stacktrace
 
+      # The updater rebuilds the new APK from the installed one with DeltaPatcherV2, which ships in
+      # the app. Compiling it is not proof that it works, so this runs the shipped class on real
+      # files: the published APK as the base, and the debug APK this job just built as the target.
+      # It fails when the rebuilt file is not byte-identical to the built one, because a patch that
+      # rebuilds something else would install nothing on a phone.
+      - name: Prove the patch applier rebuilds a real APK
+        run: |
+          set -euo pipefail
+          curl -sSL "https://github.com/${{ github.repository }}/releases/latest/download/app-release.apk" -o /tmp/base.apk
+          NEW="$PWD/app/build/outputs/apk/debug/app-debug.apk"
+          test -f "$NEW" || { echo "::error::assembleDebug produced no APK to patch towards"; exit 1; }
+          mkdir -p /tmp/patchtest /tmp/applier
+          python3 - <<'PY'
+          import sys
+          sys.path.insert(0, '.github/scripts')
+          import delta2
+          patch = delta2.build('/tmp/base.apk', 'app/build/outputs/apk/debug/app-debug.apk')
+          with open('/tmp/patchtest/p.bin', 'wb') as handle:
+              handle.write(patch)
+          print('patch2 built: %d bytes' % len(patch))
+          PY
+          javac -d /tmp/applier app/src/main/java/sketchware/plus/updater/DeltaPatcherV2.java \
+                .github/scripts/DeltaPatcherV2Check.java
+          java -cp /tmp/applier DeltaPatcherV2Check /tmp/base.apk /tmp/patchtest/p.bin /tmp/patchtest/rebuilt.apk | tee /tmp/patchtest/out.txt
+          WANT="$(sha256sum "$NEW" | cut -d' ' -f1)"
+          GOT="$(sed -n 's/^sha256=//p' /tmp/patchtest/out.txt)"
+          if [ "$GOT" != "$WANT" ]; then
+            echo "::error::the applier rebuilt $GOT, but the built APK is $WANT"
+            exit 1
+          fi
+          echo "the shipped applier rebuilt the debug APK from the published one: sha256 matches"
+
       - name: Report
         run: echo "Compile check finished for ${{ github.ref_name }} at ${{ github.sha }}"
