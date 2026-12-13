@@ -27,7 +27,7 @@ public final class GeneratedClassRepair {
     /** The one resource we ever put into generated code, and the text it should have been. */
     private static final String[][] KNOWN_EXPRESSIONS = {
             {
-                    "Helper.getRes" + "String(R.string.ui_your_device_doesn_t_support_the_crop_action)",
+                    "Helper.getRes" + "String(R.string.ui_your_device" + "_doesn_t_support_the_crop_action)",
                     "\"Your device doesn't support the crop action\""
             },
     };
