@@ -292,6 +292,57 @@ else
   fail "no way to create a project from the main screen"
 fi
 
+# ---------------------------------------------------------------- keystore creation
+# Creating a certificate is a plain screen with no project behind it, and it is the one place the
+# bundled engine writes a file and runs its crypto: worth proving on a real device.
+say "creating a keystore certificate"
+adb shell am force-stop "$PKG"
+sleep 1
+adb shell am start -W -n "$PKG/com.besome.sketch.tools.NewKeyStoreActivity" >/dev/null 2>&1 || fail "NewKeyStoreActivity did not start"
+wait_for_activity 5
+shot "12-keystore-form"
+
+fill_field() {
+  local hint="$1" value="$2"
+  if find_scrolling "ui-keystore-$3" "$hint"; then
+    sleep 1
+    adb shell input text "$value"
+    adb shell input keyevent 111   # ESC closes the keyboard without submitting
+    sleep 1
+    return 0
+  fi
+  say "no field with hint: $hint"
+  return 1
+}
+
+fill_field "ادخل اسم الشهادة" "SmokeKey" alias
+fill_field "كلمة المرور" "SmokePass123" pass
+fill_field "أكد كلمة المرور" "SmokePass123" pass2
+fill_field "الاسم الأول والعائلة" "Smoke Tester" cn
+fill_field "الوحدة التنظيمية" "QA" ou
+fill_field "المؤسسة" "Sketchware" org
+fill_field "المدينة" "Cairo" city
+fill_field "المحافظة" "Cairo" state
+fill_field "كود الدولة" "EG" country
+shot "13-keystore-filled"
+
+if find_scrolling ui-keystore-save "حفظ" "Save" "إنشاء" "Create"; then
+  sleep 8
+  shot "14-keystore-result"
+  adb shell uiautomator dump /sdcard/ui-ks.xml >/dev/null 2>&1
+  adb pull /sdcard/ui-ks.xml "$OUT/ui-keystore-result.xml" >/dev/null 2>&1
+  if grep -q "اتعملت\|تم إنشاء\|complete" "$OUT/ui-keystore-result.xml" 2>/dev/null; then
+    say "the certificate was created"
+  elif grep -q "فشل" "$OUT/ui-keystore-result.xml" 2>/dev/null; then
+    say "the certificate failed, the reason is in the screenshot and logcat"
+    fail "certificate creation failed"
+  else
+    say "the result dialog was not recognised, see 14-keystore-result.png"
+  fi
+else
+  say "could not find the save button on the certificate screen"
+fi
+
 # ---------------------------------------------------------------- crash check
 adb logcat -d > "$OUT/logcat.txt" 2>/dev/null
 adb shell pidof "$PKG" > "$OUT/pid.txt" 2>/dev/null
