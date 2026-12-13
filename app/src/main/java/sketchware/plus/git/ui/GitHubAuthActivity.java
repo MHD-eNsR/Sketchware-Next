@@ -1,5 +1,6 @@
 package sketchware.plus.git.ui;
 
+import mod.hey.studios.util.Helper;
 import android.content.ClipData;
 import android.content.ClipboardManager;
 import android.content.Context;
@@ -103,7 +104,7 @@ public class GitHubAuthActivity extends AppCompatActivity {
         content.addView(btnGenerateToken);
 
         TextView tvHelpText = new TextView(this);
-        tvHelpText.setText("\nPaste your Personal Access Token (PAT) below:\n");
+        tvHelpText.setText(Helper.getResString(R.string.code_npaste_your_personal_access_token));
         tvHelpText.setTextSize(14);
         content.addView(tvHelpText);
 
@@ -194,7 +195,7 @@ public class GitHubAuthActivity extends AppCompatActivity {
         etEmail.setText(email);
 
         if (GitHubApiClient.isLoggedIn(this)) {
-            tvStatus.setText(getString(R.string.ui_status_signed_in_as) + (username.isEmpty() ? "GitHub User" : username));
+            tvStatus.setText(getString(R.string.ui_status_signed_in_as) + (username.isEmpty() ? Helper.getResString(R.string.code_github_user) : username));
         } else {
             tvStatus.setText(R.string.ui_status_not_signed_in);
         }

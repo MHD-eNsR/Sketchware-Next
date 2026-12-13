@@ -154,6 +154,7 @@
                         android:layout_height="1dp" />
 
                     <LinearLayout
+                        android:id="@+id/stat_full_card"
                         android:layout_width="0dp"
                         android:layout_height="wrap_content"
                         android:layout_weight="1"
@@ -181,6 +182,15 @@
                 </LinearLayout>
 
                 <TextView
+        android:id="@+id/stat_reason"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="12dp"
+        android:textColor="?attr/colorOnSurfaceVariant"
+        android:textSize="12sp"
+        android:visibility="gone" />
+
+    <TextView
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:paddingStart="20dp"

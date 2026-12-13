@@ -285,9 +285,11 @@ jobs:
               en_items = [l.strip() for l in open('/tmp/subjects.txt', encoding='utf-8') if l.strip()]
           except FileNotFoundError:
               pass
+          # commit subjects never reach the app: the changelog is the hand-written caption, or
+          # nothing at all. en_items is deliberately unused here.
           print(json.dumps({
               "ar": {"title": ar_title or "تحديث جديد", "items": ar_items[:12]},
-              "en": {"title": "What is new", "items": en_items[:12]},
+              "en": {"title": "", "items": []},
           }, ensure_ascii=False))
           PY
           cat /tmp/changelog.json

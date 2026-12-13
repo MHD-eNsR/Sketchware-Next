@@ -52,6 +52,7 @@ public final class UpdateManager {
         public String patchName = "";
         public long patchSize;
         public String patchSha256 = "";
+        public String patchBaseSha256 = "";
         public int patchFromVersionCode;
         public String fullUrl = MANIFEST_URL.replace("update.json", "app-release.apk");
         public String patchUrl = "";
@@ -93,6 +94,10 @@ public final class UpdateManager {
 
     public interface Progress {
         void onProgress(String stage, int percent);
+
+        /** Called when the small patch could not be used, with the reason, before the full file. */
+        default void onFallback(String reason) {
+        }
     }
 
     private UpdateManager() {
@@ -161,6 +166,7 @@ public final class UpdateManager {
             info.patchSize = patch.optLong("size", 0);
             info.patchSha256 = patch.optString("sha256", "");
             info.patchFromVersionCode = patch.optInt("fromVersionCode", 0);
+            info.patchBaseSha256 = patch.optString("baseSha256", "");
             if (!info.patchName.isEmpty()) info.patchUrl = RELEASE_DOWNLOAD_BASE + info.patchName;
         }
         JSONObject changelog = json.optJSONObject("changelog");
@@ -196,13 +202,18 @@ public final class UpdateManager {
 
         if (info.canPatch(installed)) {
             try {
+                File base = new File(context.getApplicationInfo().sourceDir);
+                if (!info.patchBaseSha256.isEmpty() && !info.patchBaseSha256.equalsIgnoreCase(sha256(base))) {
+                    // the phone holds a build of the same version that this patch was not made
+                    // against, so the patch cannot reproduce the new APK from it
+                    throw new IOException(context.getString(sketchware.next.R.string.update_patch_base_mismatch));
+                }
                 progress.onProgress("patch", 5);
                 File patch = new File(dir, "patch-" + info.versionCode + ".bin");
                 download(info.patchUrl, patch, percent -> progress.onProgress("patch", 5 + percent * 35 / 100));
                 if (!info.patchSha256.isEmpty() && !info.patchSha256.equalsIgnoreCase(sha256(patch))) {
                     throw new IOException("Patch checksum mismatch");
                 }
-                File base = new File(context.getApplicationInfo().sourceDir);
                 progress.onProgress("apply", 45);
                 DeltaPatcher.patch(base, patch, apk, (written, total) ->
                         progress.onProgress("apply", total > 0 ? 45 + (int) (written * 40 / total) : 45));
@@ -211,6 +222,9 @@ public final class UpdateManager {
             } catch (Exception e) {
                 if (apk.exists()) apk.delete();
                 patched = false;
+                Log.w(TAG, "Patch could not be applied, downloading the full file", e);
+                String reason = e.getMessage() == null ? e.getClass().getSimpleName() : e.getMessage();
+                progress.onFallback(reason);
             }
         }
 

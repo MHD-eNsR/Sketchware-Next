@@ -512,13 +512,13 @@ public class GitControlActivity extends AppCompatActivity {
                     fileAdapter.notifyDataSetChanged();
                     updateSelectionSummary();
 
-                    tvRepoStatus.setText(getString(R.string.ui_remote) + (remoteUrl.isEmpty() ? "Not connected" : remoteUrl));
-                    tvCurrentBranch.setText( currentBranch + " (" + (statusList != null ? statusList.size() : 0) + " modified files)");
+                    tvRepoStatus.setText(getString(R.string.ui_remote) + (remoteUrl.isEmpty() ? getString(R.string.git_not_connected) : remoteUrl));
+                    tvCurrentBranch.setText(String.format(getString(R.string.git_branch_status), currentBranch, statusList != null ? statusList.size() : 0));
 
                     if (unpushed != null && !unpushed.isEmpty()) {
                         cardUnpushedBanner.setVisibility(View.VISIBLE);
                         JGitEngine.CommitInfo latestUnpushed = unpushed.get(0);
-                        tvUnpushedText.setText(unpushed.size() + " unpushed commit(s) pending (" + latestUnpushed.shortMessage + "). Tap to Push now.");
+                        tvUnpushedText.setText(String.format(getString(R.string.git_unpushed_status), unpushed.size(), latestUnpushed.shortMessage));
                     } else {
                         cardUnpushedBanner.setVisibility(View.GONE);
                     }
@@ -534,7 +534,7 @@ public class GitControlActivity extends AppCompatActivity {
         for (JGitEngine.GitFileStatus s : changedFiles) {
             if (s.selected) selectedCount++;
         }
-        tvFilesHeader.setText(getString(R.string.ui_modified_files) + selectedCount + " of " + changedFiles.size() + " selected - Tap file to inspect diff):");
+        tvFilesHeader.setText(String.format(getString(R.string.git_files_selected), selectedCount, changedFiles.size()));
     }
 
     private void selectAllFiles(boolean select) {
@@ -619,7 +619,7 @@ public class GitControlActivity extends AppCompatActivity {
                         setLoading(false, null);
                         new MaterialAlertDialogBuilder(GitControlActivity.this)
                                 .setTitle(R.string.ui_push_failed)
-                                .setMessage(getString(R.string.ui_committed_locally) + (commitHash != null && commitHash.length() >= 7 ? commitHash.substring(0, 7) : commitHash) + "), but pushing to GitHub failed:\n" + pushEx.getMessage() + "\n\nYou can push your pending commit anytime using the unpushed commit notification.")
+                                    .setMessage(String.format(getString(R.string.git_committed_push_failed), commitHash != null && commitHash.length() >= 7 ? commitHash.substring(0, 7) : commitHash, pushEx.getMessage()))
                                 .setPositiveButton(getString(R.string.ui_check_account),  (d, w) -> startActivity(new Intent(GitControlActivity.this, GitHubAuthActivity.class)))
                                 .setNegativeButton(getString(R.string.common_word_ok),  null)
                                 .show();
@@ -653,7 +653,7 @@ public class GitControlActivity extends AppCompatActivity {
         }
 
         String token = GitHubApiClient.getStoredToken(GitControlActivity.this);
-        setLoading(true, "Pushing unpushed commits to remote...");
+        setLoading(true, getString(R.string.git_pushing_commits));
 
         executor.execute(() -> {
             try {
@@ -786,7 +786,7 @@ public class GitControlActivity extends AppCompatActivity {
         mainHandler.post(() -> {
             new MaterialAlertDialogBuilder(GitControlActivity.this)
                     .setTitle(title)
-                    .setMessage(message != null ? message : "An unknown error occurred.")
+                    .setMessage(message != null ? message : getString(R.string.git_unknown_error))
                     .setPositiveButton(getString(R.string.common_word_ok),  null)
                     .show();
         });
@@ -807,7 +807,7 @@ public class GitControlActivity extends AppCompatActivity {
 
         new MaterialAlertDialogBuilder(GitControlActivity.this)
                 .setTitle(R.string.ui_rollback_selected_files)
-                .setMessage(getString(R.string.ui_this_will_discard_all_uncommitted_modifications_) + selectedPaths.size() + " selected file(s) and restore them from the last commit. Are you sure?")
+                .setMessage(String.format(getString(R.string.git_discard_selected), selectedPaths.size()))
                 .setPositiveButton(getString(R.string.ui_rollback_selected),  (d, w) -> {
                     LinearLayout layout = new LinearLayout(GitControlActivity.this);
                     layout.setOrientation(LinearLayout.VERTICAL);
@@ -852,7 +852,7 @@ public class GitControlActivity extends AppCompatActivity {
                         } catch (Exception e) {
                             mainHandler.post(() -> {
                                 if (progressDialog.isShowing()) progressDialog.dismiss();
-                                showExecutionErrorDialog("Rollback Failed", "Failed to rollback selected files:\n\n" + (e.getMessage() != null ? e.getMessage() : e.toString()));
+                                showExecutionErrorDialog(getString(R.string.git_rollback_failed), String.format(getString(R.string.git_rollback_failed_message), e.getMessage() != null ? e.getMessage() : e.toString()));
                             });
                         }
                     });
@@ -909,7 +909,7 @@ public class GitControlActivity extends AppCompatActivity {
                         } catch (Exception e) {
                             mainHandler.post(() -> {
                                 if (progressDialog.isShowing()) progressDialog.dismiss();
-                                showExecutionErrorDialog("Reset Failed", "Failed to reset working directory:\n\n" + (e.getMessage() != null ? e.getMessage() : e.toString()));
+                                showExecutionErrorDialog(getString(R.string.git_reset_failed), String.format(getString(R.string.git_reset_failed_message), e.getMessage() != null ? e.getMessage() : e.toString()));
                             });
                         }
                     });

@@ -2271,26 +2271,38 @@ Please try again later"</string>
     <string name="code_additionally_you_can_format_your">Additionally, you can format your own time like this using Java\'s date formatter syntax:\n</string>
     <string name="code_an_error_occurred_while_running">An error occurred while running Sketchware-Next. Would you like to send this crash report?\n\n</string>
     <string name="code_api_key_can_t_be">Api key can\'t be empty!</string>
+    <string name="code_authentication_required_please_sign_in">Authentication required. Please sign in to GitHub first.</string>
     <string name="code_available_variables_n">Available variables:\n</string>
+    <string name="code_block_palettes">Block Palettes</string>
+    <string name="code_created_from_sketchware_next">Created from Sketchware-Next</string>
     <string name="code_custom_imports_saved_successfully">Custom imports saved successfully!</string>
     <string name="code_details_invalid_data_type_of">(Details: Invalid data type of \\"title\\")</string>
     <string name="code_details_invalid_data_type_of_2">(Details: Invalid data type of \\"description\\")</string>
     <string name="code_edit_command">Edit command</string>
     <string name="code_failed_to_generate_source">Failed to generate source.</string>
     <string name="code_failed_to_generate_source_code">Failed to generate source code</string>
+    <string name="code_failed_to_init_local_repo">Failed to init local repo: </string>
     <string name="code_failed_to_restore_project_n">Failed to restore project.\n\nReason: </string>
     <string name="code_firebase_app_id_api_key">Firebase App ID / API Key is empty</string>
     <string name="code_force_restore_failed_as_well">Force restore failed as well.\n\nReason: </string>
     <string name="code_force_restoring_project">Force Restoring Project</string>
+    <string name="code_github_api_error">GitHub API error: </string>
+    <string name="code_github_user">GitHub User</string>
     <string name="code_initializing_force_restore">Initializing force restore...</string>
     <string name="code_initializing_restore">Initializing restore...</string>
     <string name="code_n_nnote_the_restored_project">\n\nNote: The restored project could be corrupted or incomplete.</string>
     <string name="code_n_nwould_you_like_to">\n\nWould you like to force restore? Note: The restored project could be corrupted or missing data.</string>
+    <string name="code_no_description_provided">(No description provided)</string>
+    <string name="code_npaste_your_personal_access_token">\nPaste your Personal Access Token (PAT) below:\n</string>
     <string name="code_pkgname_app_package_name_n"> - $pkgName - App package name\n</string>
     <string name="code_project_was_force_restored_but">Project was force-restored, but some warnings were reported:\n\n</string>
     <string name="code_project_was_force_restored_successfully">Project was force restored successfully.\n\nNote: The project could be corrupted or missing some original data.</string>
     <string name="code_projectname_project_name_n"> - $projectName - Project name\n</string>
+    <string name="code_remote_url_cannot_be_empty">Remote URL cannot be empty.</string>
+    <string name="code_repository_name_cannot_be_empty">Repository name cannot be empty.</string>
     <string name="code_restoring_project">Restoring Project</string>
+    <string name="code_select_block_palettes">Select Block Palettes</string>
+    <string name="code_select_components">Select Components</string>
     <string name="code_shrinker_use_r8">Use R8</string>
     <string name="code_shrinker_obfuscate_def">Activating R8/ProGuard will minimize and obfuscate your project by renaming existing classes and methods on compilation time.</string>
     <string name="code_shrinker_warning">Using R8/ProGuard might be risky to some extent. Make sure to provide a proper rules configuration file in order not to break your project.</string>
@@ -2404,6 +2416,8 @@ Please try again later"</string>
     <string name="used_custom_blocks">Used Custom Blocks</string>
     <string name="property_enter_value">Enter %s value</string>
 
+    <string name="code_super_snapshot_disabled">Super Snapshot disabled</string>
+    <string name="code_super_snapshot_enabled">Super Snapshot enabled</string>
     <string name="code_the_default_directory_is_internal">The default directory is /Internal storage/.sketchware/backups/.</string>
     <string name="code_the_generated_aab_file_must">The generated .aab file must be signed.\nCopy your keystore to /Internal storage/sketchware/keystore/release_key.jks and enter the alias\' password.</string>
     <string name="code_this_defines_how_swb_backup">This defines how SWB backup files get named.\n</string>
@@ -2591,9 +2605,13 @@ Update the URL in Gemini, Claude, Cursor or Windsurf</string>
     <string name="mcp_undo_message">Revert %1$s (%2$s) and restore the previous files?</string>
     <string name="library_supabase_enabled">Supabase enabled</string>
     <string name="library_supabase_disabled">Supabase disabled</string>
+    <string name="update_fell_back_to_full">The small update could not be applied, so the full file is downloading
+Reason: %1$s</string>
     <string name="update_language_toggle">English / العربية</string>
 
     <!-- in-app update screen -->
+    <string name="update_no_patch_reason">There is no small update for the version installed on this phone, so the full file is the only option.</string>
+    <string name="update_patch_base_mismatch">The installed build is not the one this small update was made from</string>
     <string name="update_title">App update</string>
     <string name="update_checking">Checking for updates…</string>
     <string name="update_status_latest">You are on the latest version</string>
@@ -4132,4 +4150,23 @@ Update the URL in Gemini, Claude, Cursor or Windsurf</string>
     <string name="myprojects_sign_apk_error_details_copied">Details copied</string>
     <string name="backup_restore_local_libs_message">Looks like the backup file you selected contains some Local libraries. Do you want to copy them to your local_libs directory (if they do not already exist)?</string>
     <string name="backup_restore_local_libs_message_multiple">Looks like backup file %1$s (%2$d out of %3$d) contains some Local libraries. Do you want to copy them to your local_libs directory (if they do not already exist)?</string>
+    <string name="git_branch_status">%1$s (%2$d modified files)</string>
+    <string name="git_committed_push_failed">Committed locally (%1$s), but pushing to GitHub failed:
+%2$s
+
+You can push your pending commit anytime using the unpushed commit notification.</string>
+    <string name="git_discard_selected">This will discard all uncommitted modifications for the %1$d selected file(s) and restore them from the last commit. Are you sure?</string>
+    <string name="git_files_selected">Modified Files (%1$d of %2$d selected - tap a file to inspect the diff)</string>
+    <string name="git_not_connected">Not connected</string>
+    <string name="git_pushing_commits">Pushing unpushed commits to remote</string>
+    <string name="git_reset_failed">Reset Failed</string>
+    <string name="git_reset_failed_message">Failed to reset working directory:
+
+%1$s</string>
+    <string name="git_rollback_failed">Rollback Failed</string>
+    <string name="git_rollback_failed_message">Failed to rollback selected files:
+
+%1$s</string>
+    <string name="git_unknown_error">An unknown error occurred.</string>
+    <string name="git_unpushed_status">%1$d unpushed commit(s) pending (%2$s). Tap to Push now.</string>
 </resources>

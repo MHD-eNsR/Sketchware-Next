@@ -131,6 +131,9 @@ def main():
             "size": len(data),
             "sha256": sha256(patch_path),
             "fromVersionCode": from_version,
+            # the exact build the patch was diffed against: a device holding a different APK with
+            # the same versionCode cannot use this patch, and has to be told why
+            "baseSha256": sha256(old_apk),
             "literalBytes": literal_bytes,
         }
         print("patch %s: %d bytes for a %d byte APK (%.1f%%)"

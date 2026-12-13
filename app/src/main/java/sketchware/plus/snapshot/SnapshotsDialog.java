@@ -66,7 +66,7 @@ public class SnapshotsDialog {
         switchSuperSnapshot.setChecked(manager.isSnapshotEnabled(scId));
         switchSuperSnapshot.setOnCheckedChangeListener((buttonView, isChecked) -> {
             manager.setSnapshotEnabled(scId, isChecked);
-            Toast.makeText(context, isChecked ? "Super Snapshot enabled" : "Super Snapshot disabled", Toast.LENGTH_SHORT).show();
+            Toast.makeText(context, isChecked ? Helper.getResString(R.string.code_super_snapshot_enabled) : Helper.getResString(R.string.code_super_snapshot_disabled), Toast.LENGTH_SHORT).show();
         });
 
         recyclerSnapshots.setLayoutManager(new LinearLayoutManager(context));

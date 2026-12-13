@@ -89,19 +89,19 @@ public class InitGitRepoDialog {
                                     .setPositiveButton(Helper.getResString(R.string.ui_sign_in_to_github),  (d, w) -> context.startActivity(new Intent(context, GitHubAuthActivity.class)))
                                     .setNegativeButton(Helper.getResString(R.string.common_word_cancel),  null)
                                     .show();
-                            if (callback != null) callback.onError("Authentication required. Please sign in to GitHub first.");
+                            if (callback != null) callback.onError(Helper.getResString(R.string.code_authentication_required_please_sign_in));
                             return;
                         }
 
                         String repoName = etRepoName.getText().toString().trim();
                         if (TextUtils.isEmpty(repoName)) {
-                            if (callback != null) callback.onError("Repository name cannot be empty.");
+                            if (callback != null) callback.onError(Helper.getResString(R.string.code_repository_name_cannot_be_empty));
                             return;
                         }
 
                         String token = GitHubApiClient.getStoredToken(context);
                         GitHubApiClient client = new GitHubApiClient();
-                        client.createRepository(token, repoName, "Created from Sketchware-Next", cbPrivate.isChecked(), new GitHubApiClient.ApiCallback<GitHubApiClient.RepositoryInfo>() {
+                        client.createRepository(token, repoName, Helper.getResString(R.string.code_created_from_sketchware_next), cbPrivate.isChecked(), new GitHubApiClient.ApiCallback<GitHubApiClient.RepositoryInfo>() {
                             @Override
                             public void onSuccess(GitHubApiClient.RepositoryInfo result) {
                                 try {
@@ -109,19 +109,19 @@ public class InitGitRepoDialog {
                                     JGitEngine.initRepository(gitRepoDir);
                                     if (callback != null) callback.onSuccess(result.cloneUrlHttp);
                                 } catch (Exception e) {
-                                    if (callback != null) callback.onError("Failed to init local repo: " + e.getMessage());
+                                    if (callback != null) callback.onError(Helper.getResString(R.string.code_failed_to_init_local_repo) + e.getMessage());
                                 }
                             }
 
                             @Override
                             public void onError(String errorMessage) {
-                                if (callback != null) callback.onError("GitHub API error: " + errorMessage);
+                                if (callback != null) callback.onError(Helper.getResString(R.string.code_github_api_error) + errorMessage);
                             }
                         });
                     } else {
                         String remoteUrl = etRemoteUrl.getText().toString().trim();
                         if (TextUtils.isEmpty(remoteUrl)) {
-                            if (callback != null) callback.onError("Remote URL cannot be empty.");
+                            if (callback != null) callback.onError(Helper.getResString(R.string.code_remote_url_cannot_be_empty));
                             return;
                         }
 
@@ -130,7 +130,7 @@ public class InitGitRepoDialog {
                             JGitEngine.initRepository(gitRepoDir);
                             if (callback != null) callback.onSuccess(remoteUrl);
                         } catch (Exception e) {
-                            if (callback != null) callback.onError("Failed to init local repo: " + e.getMessage());
+                            if (callback != null) callback.onError(Helper.getResString(R.string.code_failed_to_init_local_repo) + e.getMessage());
                         }
                     }
                 })

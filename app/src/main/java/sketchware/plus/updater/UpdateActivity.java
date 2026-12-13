@@ -45,8 +45,10 @@ public class UpdateActivity extends BaseAppCompatActivity {
 
     private LinearLayout updateBlock;
     private LinearLayout statPatchCard;
+    private View statFullCard;
     private TextView statPatchValue;
     private TextView statFullValue;
+    private TextView statReason;
     private LinearLayout changes;
     private LinearLayout progressBlock;
     private LinearProgressIndicator progress;
@@ -74,6 +76,8 @@ public class UpdateActivity extends BaseAppCompatActivity {
 
         updateBlock = findViewById(R.id.update_block);
         statPatchCard = findViewById(R.id.stat_patch_card);
+        statFullCard = findViewById(R.id.stat_full_card);
+        statReason = findViewById(R.id.stat_reason);
         statPatchValue = findViewById(R.id.stat_patch_value);
         statFullValue = findViewById(R.id.stat_full_value);
         changes = findViewById(R.id.changes);
@@ -201,14 +205,29 @@ public class UpdateActivity extends BaseAppCompatActivity {
     private void render(UpdateManager.UpdateInfo update) {
         versionBig.setText(update.versionName);
 
+        // the small update is the normal path; the full file is a fallback a person should only
+        // see when there is no patch for the build installed on this phone
         boolean canPatch = update.canPatch(UpdateManager.installedVersionCode(this));
         statPatchCard.setVisibility(canPatch ? View.VISIBLE : View.GONE);
+        statFullCard.setVisibility(canPatch ? View.GONE : View.VISIBLE);
         if (canPatch) statPatchValue.setText(mb(update.patchSize));
         statFullValue.setText(mb(update.size));
+        statReason.setVisibility(canPatch ? View.GONE : View.VISIBLE);
+        if (!canPatch) statReason.setText(R.string.update_no_patch_reason);
 
         boolean arabic = isArabicUi();
         List<String> primary = arabic ? update.arabicItems : update.englishItems;
         List<String> secondary = arabic ? update.englishItems : update.arabicItems;
+        // the published changelog is hand written in Arabic; when the other language has nothing,
+        // show the Arabic list rather than an empty screen
+        if (primary.isEmpty() && !secondary.isEmpty()) {
+            List<String> swap = primary;
+            primary = secondary;
+            secondary = swap;
+        }
+        if (secondary.equals(primary)) {
+            secondary = java.util.Collections.emptyList();
+        }
 
         changes.removeAllViews();
         LayoutInflater inflater = LayoutInflater.from(this);
@@ -242,11 +261,24 @@ public class UpdateActivity extends BaseAppCompatActivity {
 
         new Thread(() -> {
             try {
-                UpdateManager.downloadAndInstall(this, info, (stage, percent) -> runOnUiThread(() -> {
-                    progress.setProgress(percent);
-                    progressText.setText(String.format(getString(R.string.update_progress),
-                            stageText(stage), percent));
-                }));
+                UpdateManager.downloadAndInstall(this, info, new UpdateManager.Progress() {
+                    @Override
+                    public void onProgress(String stage, int percent) {
+                        runOnUiThread(() -> {
+                            progress.setProgress(percent);
+                            progressText.setText(String.format(getString(R.string.update_progress),
+                                    stageText(stage), percent));
+                        });
+                    }
+
+                    @Override
+                    public void onFallback(String reason) {
+                        runOnUiThread(() -> {
+                            statReason.setVisibility(View.VISIBLE);
+                            statReason.setText(String.format(getString(R.string.update_fell_back_to_full), reason));
+                        });
+                    }
+                });
                 runOnUiThread(() -> show(State.READY));
             } catch (Exception e) {
                 Log.w("UpdateActivity", "Update did not finish", e);

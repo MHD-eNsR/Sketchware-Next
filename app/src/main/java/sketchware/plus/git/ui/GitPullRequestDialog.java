@@ -162,7 +162,7 @@ public class GitPullRequestDialog {
 
         TextView tvBody = new TextView(context);
         tvBody.setPadding(24, 24, 24, 24);
-        tvBody.setText(TextUtils.isEmpty(pr.body) ? "(No description provided)" : pr.body);
+        tvBody.setText(TextUtils.isEmpty(pr.body) ? Helper.getResString(R.string.code_no_description_provided) : pr.body);
         cardBody.addView(tvBody);
         layout.addView(cardBody);
 

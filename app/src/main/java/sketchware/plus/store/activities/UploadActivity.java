@@ -1,5 +1,6 @@
 package sketchware.plus.store.activities;
 
+import mod.hey.studios.util.Helper;
 import android.app.Activity;
 import android.content.Context;
 import android.content.Intent;
@@ -178,8 +179,8 @@ public class UploadActivity extends AppCompatActivity {
                 selectedType = StoreItem.TYPE_COMPONENT;
             }
             boolean isBlock = selectedType.equalsIgnoreCase(StoreItem.TYPE_BLOCK);
-            tvLocalSectionTitle.setText(getString(R.string.ui_select_local) + (isBlock ? "Block Palettes" : "Components") + " to Include");
-            btnSelectItems.setText(isBlock ? "Select Block Palettes" : "Select Components");
+            tvLocalSectionTitle.setText(getString(R.string.ui_select_local) + (isBlock ? Helper.getResString(R.string.code_block_palettes) : "Components") + " to Include");
+            btnSelectItems.setText(isBlock ? Helper.getResString(R.string.code_select_block_palettes) : Helper.getResString(R.string.code_select_components));
             isNameAutoFilled = true;
             isProgrammaticChange = true;
             etName.setText("");
@@ -204,7 +205,7 @@ public class UploadActivity extends AppCompatActivity {
         rvDialog.setAdapter(localItemsAdapter);
 
         new MaterialAlertDialogBuilder(this)
-                .setTitle(selectedType.equalsIgnoreCase(StoreItem.TYPE_BLOCK) ? "Select Block Palettes" : "Select Components")
+                .setTitle(selectedType.equalsIgnoreCase(StoreItem.TYPE_BLOCK) ? Helper.getResString(R.string.code_select_block_palettes) : Helper.getResString(R.string.code_select_components))
                 .setView(rvDialog)
                 .setPositiveButton(getString(R.string.ui_confirm),  (dialog, which) -> {
                     updatePreview(localItemsAdapter.getSelectedItems());

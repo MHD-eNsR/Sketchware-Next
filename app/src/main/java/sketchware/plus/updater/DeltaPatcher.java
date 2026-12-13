@@ -8,7 +8,8 @@ import java.io.FileOutputStream;
 import java.io.IOException;
 import java.io.InputStream;
 import java.io.RandomAccessFile;
-import java.util.zip.InflaterInputStream;
+import java.util.zip.DataFormatException;
+import java.util.zip.Inflater;
 
 /**
  * Applies the byte-level delta this project's CI produces (see .github/scripts/make_delta.py).
@@ -35,19 +36,19 @@ public final class DeltaPatcher {
      * @return the number of bytes written to {@code output}
      */
     public static long patch(File baseApk, File patchFile, File output, Progress progress) throws IOException {
-        try (RandomAccessFile base = new RandomAccessFile(baseApk, "r");
-             DataInputStream header = new DataInputStream(new FileInputStream(patchFile))) {
+        byte[] patch = java.nio.file.Files.readAllBytes(patchFile.toPath());
+        if (patch.length < 13) throw new IOException("Not a Sketchware-Next update patch");
+        for (int i = 0; i < MAGIC.length; i++) {
+            if (patch[i] != MAGIC[i]) throw new IOException("Not a Sketchware-Next update patch");
+        }
+        int opsLength = readInt(patch, 5);
+        int literalsLength = readInt(patch, 9);
 
-            byte[] magic = new byte[MAGIC.length];
-            header.readFully(magic);
-            for (int i = 0; i < MAGIC.length; i++) {
-                if (magic[i] != MAGIC[i]) throw new IOException("Not a Sketchware-Next update patch");
-            }
-            int opsLength = header.readInt();
-            int literalsLength = header.readInt();
+        int[] consumed = new int[1];
+        byte[] ops = inflateSection(patch, 13, opsLength, consumed);
+        byte[] literals = inflateSection(patch, 13 + consumed[0], literalsLength, new int[1]);
 
-            byte[] ops = readFully(header, opsLength, true);
-            byte[] literals = readFully(header, literalsLength, true);
+        try (RandomAccessFile base = new RandomAccessFile(baseApk, "r")) {
 
             long total = 0;
             // First pass only to know the total, so progress can be a percentage.
@@ -112,21 +113,35 @@ public final class DeltaPatcher {
         return total;
     }
 
-    private static byte[] readFully(DataInputStream in, int length, boolean inflate) throws IOException {
+    /**
+     * Inflates one section of the patch and reports how many bytes of the patch it occupied, so the
+     * next section can be found. Reading the sections from a byte array rather than from a shared
+     * stream keeps them independent: wrapping a stream in an InflaterInputStream and closing it
+     * closes the patch file, which is why every patch used to fail with "Stream Closed".
+     */
+    private static byte[] inflateSection(byte[] source, int offset, int length, int[] consumed)
+            throws IOException {
         byte[] data = new byte[length];
-        if (!inflate) {
-            in.readFully(data);
-            return data;
-        }
-        try (InputStream stream = new InflaterInputStream(in)) {
-            int offset = 0;
-            while (offset < length) {
-                int read = stream.read(data, offset, length - offset);
-                if (read < 0) throw new EOFException("Patch section ended early");
-                offset += read;
+        Inflater inflater = new Inflater();
+        try {
+            inflater.setInput(source, offset, source.length - offset);
+            int written = 0;
+            while (written < length) {
+                int produced = inflater.inflate(data, written, length - written);
+                if (produced == 0) {
+                    if (inflater.finished() || inflater.needsDictionary() || inflater.needsInput()) {
+                        throw new EOFException("Patch section ended early");
+                    }
+                }
+                written += produced;
             }
+            consumed[0] = (source.length - offset) - inflater.getRemaining();
+            return data;
+        } catch (DataFormatException e) {
+            throw new IOException("Patch section is not readable", e);
+        } finally {
+            inflater.end();
         }
-        return data;
     }
 
     private static int readInt(byte[] data, int offset) {
