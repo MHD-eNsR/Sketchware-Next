@@ -1,0 +1,131 @@
+name: Build Next 2
+
+# Builds the second version of the app (Sketchware Next 2) and publishes a preview release with
+# the component packs it downloads from. It never touches the current version's release:
+#   - no apk-latest release, no Telegram post, no delta patch
+#   - its own preview tag, so a build can be installed and measured without shipping anything
+# The release build fails when the APK leaves the 130 to 150 MB band this version must ship in.
+
+on:
+  push:
+    branches:
+      - next2
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: next2-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  ASSET_NAME: app-release.apk
+  MIN_APK_BYTES: "130000000"
+  MAX_APK_BYTES: "150000000"
+
+jobs:
+  build:
+    name: Build and publish a preview
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Set up JDK 17
+        uses: actions/setup-java@v4
+        with:
+          java-version: '17'
+          distribution: temurin
+
+      - name: Accept Android SDK licenses and install packages
+        run: |
+          set -u
+          SDKMANAGER="$(command -v sdkmanager || echo "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager")"
+          echo "Using sdkmanager: $SDKMANAGER"
+          yes | "$SDKMANAGER" --licenses > /dev/null 2>&1 || true
+          for pkg in "platforms;android-37" "build-tools;37.0.0" "ndk;27.3.13750724" "cmake;3.22.1"; do
+            echo "Installing $pkg"
+            "$SDKMANAGER" --install "$pkg" > /dev/null || echo "::warning::could not install $pkg (Gradle may fetch it itself)"
+          done
+
+      - name: Set up Gradle
+        uses: gradle/actions/setup-gradle@v4
+        with:
+          cache-read-only: false
+          gradle-home-cache-cleanup: true
+
+      - name: Make gradlew executable
+        run: chmod +x ./gradlew
+
+      - name: Split the library packs out of the APK
+        run: |
+          set -euo pipefail
+          python3 scripts/prepare_components.py --apply
+          ls -l app/src/main/assets/libs
+          ls -l dist/components
+
+      - name: Build release APK
+        env:
+          SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
+          SUPABASE_ANON_KEY: ${{ secrets.SUPABASE_ANON_KEY }}
+        run: ./gradlew assembleRelease --stacktrace
+
+      - name: Collect the APK
+        id: apk
+        run: |
+          set -euo pipefail
+          APK_PATH="$(find app/build/outputs/apk/release -name '*.apk' -type f | head -n 1)"
+          if [ -z "$APK_PATH" ]; then
+            echo "No APK found in app/build/outputs/apk/release" >&2
+            exit 1
+          fi
+          cp "$APK_PATH" "$ASSET_NAME"
+          SIZE="$(stat -c %s "$ASSET_NAME")"
+          echo "size=$SIZE" >> "$GITHUB_OUTPUT"
+          echo "short_sha=${GITHUB_SHA::7}" >> "$GITHUB_OUTPUT"
+          ls -lh "$ASSET_NAME"
+          unzip -l "$ASSET_NAME" | grep -E 'assets/libs|assets/aapt' || true
+
+      - name: Enforce the 130 to 150 MB band
+        env:
+          APK_SIZE: ${{ steps.apk.outputs.size }}
+        run: |
+          set -euo pipefail
+          SIZE="${APK_SIZE:-0}"
+          echo "APK is $SIZE bytes (allowed $MIN_APK_BYTES to $MAX_APK_BYTES)"
+          if [ "$SIZE" -lt "$MIN_APK_BYTES" ] || [ "$SIZE" -gt "$MAX_APK_BYTES" ]; then
+            echo "::error::APK is $SIZE bytes, outside the 130-150 MB band this version must ship in"
+            exit 1
+          fi
+          echo "APK is inside the band"
+
+      - name: Publish the preview with its component packs
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          SHORT_SHA: ${{ steps.apk.outputs.short_sha }}
+        run: |
+          set -euo pipefail
+          TAG="next2-preview-${SHORT_SHA}"
+          NOTES="Preview build of Sketchware Next 2 at commit ${GITHUB_SHA}.
+          Install this APK, then let it fetch the component packs from the same release.
+          This is not a public release."
+          if gh release view "$TAG" > /dev/null 2>&1; then
+            gh release upload "$TAG" "$ASSET_NAME" dist/components.json dist/components/*.zip --clobber
+          else
+            gh release create "$TAG" "$ASSET_NAME" dist/components.json dist/components/*.zip \
+              --title "Sketchware Next 2 preview ${SHORT_SHA}" --notes "$NOTES" --target "$GITHUB_SHA" --prerelease
+          fi
+          echo "Preview: https://github.com/${{ github.repository }}/releases/tag/${TAG}"
+          echo "Packs:   https://github.com/${{ github.repository }}/releases/download/${TAG}/components.json"
+
+      - name: Upload the APK and packs as a workflow artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: next2-${{ steps.apk.outputs.short_sha }}
+          path: |
+            app-release.apk
+            dist/components.json
+            dist/components/*.zip
