@@ -189,7 +189,7 @@
     <string name="code_available_variables_n">المتغيرات المتاحة:\n</string>
     <string name="code_block_palettes">بالتهات البلوكات</string>
     <string name="code_blocks_inside_will_be_deleted">البلوكات اللي جوّه هتتمسح خالص مش هتقدر ترجّعها!</string>
-    <string name="code_column_suffix">, عمود %1$d</string>
+    <string name="code_column_suffix">عمود %1$d</string>
     <string name="code_compile_error_location"> : سطر %1$d</string>
     <string name="code_components">المكونات</string>
     <string name="code_conflict_message">%1$s موجود بالفعل في مكتبتك\nتحب تكمل إزاي؟</string>
@@ -204,7 +204,7 @@
     <string name="code_custom_imports_saved_successfully">الاستيراد المخصص اتسيف بنجاح</string>
     <string name="code_custom_view_created">الفيو المخصص \"%1$s\" اتعمل</string>
     <string name="code_custom_view_updated">الفيو المخصص \"%1$s\" اتحدّث</string>
-    <string name="code_default_is_projectname_v_versionname">الافتراضي \"$projectName v$versionName ($pkgName, $versionCode) $time(yyyy-MM-dd\'T\'HHmmss)\"</string>
+    <string name="code_default_is_projectname_v_versionname">الافتراضي \"$projectName v$versionName ($pkgName و $versionCode) $time(yyyy-MM-dd\'T\'HHmmss)\"</string>
     <string name="code_delete_asset_message">متأكد إنك عايز تحذف الـ %1$s؟\nمش هينفع ترجع في الخطوة دي</string>
     <string name="code_delete_java_message">متأكد إنك عايز تحذف الـ %1$s؟\n%2$sمش هينفع ترجع في الخطوة دي</string>
     <string name="code_delete_view_message">تحذف الفيو \"%1$s\" و كل اللي جواه؟</string>
@@ -2374,7 +2374,7 @@ Sketchware-Next يقدر يعمله %1$s</string>
     <string name="ui_xml_attributes">أتريبيوتات XML</string>
     <string name="ui_xml_name_with_xml">اسم الـ XML (بـ .xml)</string>
     <string name="ui_use_moreblockname_type_typename_or_nmoreblocknam">استخدم (moreblockName[type|typeName] أو moreblockName[type|typeName|typeCode]) لنوع بلوك مخصص</string>
-    <string name="ui_default_is_projectname_v_versionname_pkgname_ver">الافتراضي هو \"$projectName v$versionName ($pkgName, $versionCode) $time(yyyy-MM-dd\'T\'HHmmss)\"</string>
+    <string name="ui_default_is_projectname_v_versionname_pkgname_ver">الافتراضي هو \"$projectName v$versionName ($pkgName و $versionCode) $time(yyyy-MM-dd\'T\'HHmmss)\"</string>
     <string name="ui_welcome_user">أهلاً %1$s</string>
     <string name="ui_installed_pack">%1$s اتثبتت</string>
     <string name="ui_pack_status">الحزمة %1$s بنجاح</string>
