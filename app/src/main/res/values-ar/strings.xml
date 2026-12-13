@@ -3533,4 +3533,5 @@ Sketchware-Next يقدر يعمله %1$s</string>
 %1$s</string>
     <string name="git_unknown_error">حصل خطأ مش معروف</string>
     <string name="git_unpushed_status">%1$d كوميت لسه ما اترفعش (%2$s) دوس ترفعهم دلوقتي</string>
+    <string name="build_repaired_generated_classes">صلّحت %1$d ملف من ملفات المشروع اللي نسخة قديمة كانت سايباها</string>
 </resources>

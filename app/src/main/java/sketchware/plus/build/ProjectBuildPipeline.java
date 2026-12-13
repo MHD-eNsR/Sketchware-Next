@@ -100,6 +100,12 @@ public final class ProjectBuildPipeline {
         BuildStatsManager.setResult("Running");
 
         try {
+            // a project built once by 7.0.7 carries a generated SketchwareUtil.java that calls our
+            // own Helper and R.string, which cannot compile inside it; fix it before compiling
+            int repaired = GeneratedClassRepair.repair(sc_id);
+            if (repaired > 0) {
+                callbacks.onProgress(GeneratedClassRepair.describe(repaired), 1);
+            }
             callbacks.onProgress("Deleting temporary files...", 1);
             FileUtil.deleteFile(q.projectMyscPath);
 

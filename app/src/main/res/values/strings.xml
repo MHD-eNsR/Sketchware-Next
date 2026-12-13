@@ -4270,4 +4270,5 @@ You can push your pending commit anytime using the unpushed commit notification.
 %1$s</string>
     <string name="git_unknown_error">An unknown error occurred.</string>
     <string name="git_unpushed_status">%1$d unpushed commit(s) pending (%2$s). Tap to Push now.</string>
+    <string name="build_repaired_generated_classes">Repaired %1$d generated file(s) that an older build left in this project</string>
 </resources>

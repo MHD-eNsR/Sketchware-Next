@@ -1,5 +1,6 @@
 package sketchware.next;
 
+import static org.junit.Assert.assertEquals;
 import static org.junit.Assert.assertFalse;
 import static org.junit.Assert.assertTrue;
 
@@ -86,5 +87,31 @@ public class GeneratedSketchwareUtilTest {
         String repaired = new String(Files.readAllBytes(file.toPath()), StandardCharsets.UTF_8);
         assertSelfContained(repaired);
         assertFalse("the repaired file must not need repair again", Lx.needsRepair(file));
+    }
+
+    @Test
+    public void aProjectBuiltByOlderVersionsIsRepairedOnDisk() throws Exception {
+        File dir = new File("build/test-project/files/java");
+        dir.mkdirs();
+        File generated = new File(dir, "SketchwareUtil.java");
+        Files.write(generated.toPath(), BROKEN.getBytes(StandardCharsets.UTF_8));
+
+        int repaired = sketchware.plus.build.GeneratedClassRepair.repairIn(dir);
+        assertEquals("the repair must report the file it rewrote", 1, repaired);
+
+        String after = new String(Files.readAllBytes(generated.toPath()), StandardCharsets.UTF_8);
+        assertSelfContained(after);
+        assertTrue(after.contains("Your device doesn't support the crop action"));
+        assertEquals("a repaired project must not be rewritten twice", 0,
+                sketchware.plus.build.GeneratedClassRepair.repairIn(dir));
+    }
+
+    @Test
+    public void aProjectThatNeverSawOlderVersionsIsLeftAlone() throws Exception {
+        File dir = new File("build/test-project-clean/files/java");
+        dir.mkdirs();
+        File generated = new File(dir, "SketchwareUtil.java");
+        Files.write(generated.toPath(), Lx.i("com.example.test", false).getBytes(StandardCharsets.UTF_8));
+        assertEquals(0, sketchware.plus.build.GeneratedClassRepair.repairIn(dir));
     }
 }
