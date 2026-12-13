@@ -153,6 +153,14 @@ def scan_built_text(path, source):
     return hits
 
 
+TEXT_BLOCK = re.compile(r'"""(.*?)"""', re.S)
+
+
+def generated_ranges(source):
+    """Character ranges of Java text blocks: generated code that cannot use our resources."""
+    return [(m.start(), m.end()) for m in TEXT_BLOCK.finditer(source)]
+
+
 def scan(path):
     try:
         source = open(path, encoding='utf-8').read()
@@ -160,9 +168,12 @@ def scan(path):
         return []
     hits = []
     seen = set()
+    generated = generated_ranges(source)
     for call in CALLS:
         for match in re.finditer(re.escape(call), source):
             args = argument_list(source, match.end() - 1)
+            if any(a <= match.start() <= b for a, b in generated):
+                continue
             for text in literals_in(args):
                 line = source[:match.start()].count('\n') + 1
                 key = (line, text)

@@ -63,6 +63,10 @@ jobs:
       - name: Check the Arabic house style
         run: python3 scripts/arabic-audit.py --strict
 
+      # Generated code is written into the user's own project and has to compile there.
+      - name: Check generated code does not use app resources
+        run: python3 scripts/check-generated-strings.py
+
       - name: Make gradlew executable
         run: chmod +x ./gradlew
 

@@ -133,6 +133,26 @@ AR_ARRAYS = load_arrays(RES / 'values-ar/arrays.xml') if (RES / 'values-ar/array
 SOURCES = [p for p in JAVA.rglob('*') if p.suffix in ('.java', '.kt')]
 SOURCE_TEXT = {p: p.read_text(encoding='utf-8', errors='ignore') for p in SOURCES}
 
+TEXT_BLOCK = re.compile(r'"""(.*?)"""', re.S)
+
+
+def generated_lines(text):
+    """Line numbers that sit inside a Java text block, i.e. code written into a user's project.
+
+    Generated code has to compile in that project, so it cannot call our resources; its literals
+    are not untranslated app text and must not be reported as hardcoded.
+    """
+    lines = set()
+    for match in TEXT_BLOCK.finditer(text):
+        first = text[:match.start()].count('\n') + 1
+        last = text[:match.end()].count('\n') + 1
+        lines.update(range(first, last + 1))
+    return lines
+
+
+GENERATED = {p: generated_lines(t) for p, t in SOURCE_TEXT.items()}
+
+
 
 def referrers(kind, name):
     needle = 'R.%s.%s' % (kind, name)
@@ -213,7 +233,10 @@ CHOICE_ITEM = re.compile(r'"([^"\\]{2,})"')
 
 def scan_source(path):
     rows = []
+    generated = GENERATED.get(path, set())
     for number, line in enumerate(SOURCE_TEXT[path].splitlines(), 1):
+        if number in generated:
+            continue
         stripped = line.strip()
         if stripped.startswith(('//', '*')):
             continue
