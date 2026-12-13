@@ -63,8 +63,10 @@ jobs:
       - name: Split the library packs out of the APK
         run: |
           set -euo pipefail
-          python3 scripts/prepare_components.py --apply
-          ls -l app/src/main/assets/libs
+          BASE_URL="https://github.com/${{ github.repository }}/releases/download/next2-preview-${GITHUB_SHA}/"
+          python3 scripts/prepare_components.py --apply --base-url "$BASE_URL"
+          cp dist/components.json app/src/main/assets/components.json
+          ls -l app/src/main/assets/libs app/src/main/assets/components.json
           ls -l dist/components
 
       - name: Build release APK

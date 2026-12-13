@@ -38,6 +38,7 @@ public final class ComponentManifest {
     public static final int SCHEMA = 1;
     private static final String CACHE_DIR = "components";
     private static final String CACHE_FILE = "manifest.json";
+    private static final String BUNDLED_FILE = "components.json";
 
     /** One downloadable pack. */
     public static final class Component {
@@ -86,13 +87,21 @@ public final class ComponentManifest {
     /** Reads the cached manifest, or null when the app has never fetched one. */
     public static ComponentManifest load(Context context) {
         File file = cacheFile(context);
-        if (!file.isFile()) {
-            return null;
+        if (file.isFile()) {
+            try {
+                return parse(readFile(file));
+            } catch (Exception e) {
+                LogUtil.w(TAG, "Cached component manifest is unreadable, ignoring it", e);
+            }
         }
-        try {
-            return parse(readFile(file));
+        // The release ships a copy of the manifest, so the first build on a fresh install can
+        // still say which packs it needs instead of failing with missing packages.
+        try (InputStream in = context.getAssets().open(BUNDLED_FILE)) {
+            ByteArrayOutputStream out = new ByteArrayOutputStream();
+            copy(in, out);
+            return parse(out.toString("UTF-8"));
         } catch (Exception e) {
-            LogUtil.w(TAG, "Cached component manifest is unreadable, ignoring it", e);
+            LogUtil.w(TAG, "No bundled component manifest either", e);
             return null;
         }
     }
