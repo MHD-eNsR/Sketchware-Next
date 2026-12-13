@@ -86,6 +86,8 @@ TRANSLATION_EXEMPT_KEYS = {
     'title_sketchware': 'product name',
     'appbar_scrolling_view_behavior': 'framework identifier',
     'strings_xml': 'framework identifier',
+    'bottom_sheet_behavior': 'framework identifier',
+    'ga_trackingId': 'analytics tracking id',
 }
 # A value that is a Java identifier (onAdClosed, moreBlockName) or a bare URL is code, not copy.
 IDENTIFIER = re.compile(r'^[a-z]+[A-Z]\w*$|^[A-Z][a-z0-9]+[A-Z]\w*$')
