@@ -31,6 +31,9 @@ public class SketchApplication extends Application {
     public void onCreate() {
         mApplicationContext = getApplicationContext();
         LogUtil.setLogToLogcatToo(true);
+        // This version shares .sketchware with the current app, so before its first write the
+        // projects are copied, never moved, into a dated folder. Background, once per install.
+        sketchware.plus.utility.WorkspaceBackup.ensureOnceAsync(this);
         Thread.setDefaultUncaughtExceptionHandler(new Thread.UncaughtExceptionHandler() {
             @Override
             public void uncaughtException(@NonNull Thread thread, @NonNull Throwable throwable) {
