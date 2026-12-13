@@ -256,13 +256,17 @@ if find_and_tap ui-new-project "مشروع جديد" "Create new project" "New p
     if find_and_tap ui-event-item2 "لما الشاشة تتعمل" "onCreate" "On activity create"; then
       sleep 8
       shot "10-logic"
-      # the palette is behind the add button in the block editor
-      if find_and_tap ui-palette-open "إضافة بلوك" "Add block" "البلوكات" "Blocks" "Add"; then
+      check_arabic "10-logic"
+      # the palette is either already on screen or behind the add button; either way it is the
+      # screen that has to show Arabic block text
+      if ! grep -q "متغير" "$OUT/ui-10-logic.xml" 2>/dev/null; then
+        find_and_tap ui-palette-open "إضافة بلوك" "Add block" "البلوكات" "Blocks" "Add" || true
         sleep 5
-        shot "11-palette"
-        check_arabic "11-palette"
-      else
-        fail "the block editor showed no way to open the palette"
+      fi
+      shot "11-palette"
+      check_arabic "11-palette"
+      if ! grep -q "متغير" "$OUT/ui-11-palette.xml" 2>/dev/null; then
+        fail "the palette did not open - no block categories on screen"
       fi
     else
       fail "the events tab listed no event to open"
