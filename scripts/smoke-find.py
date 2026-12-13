@@ -12,12 +12,25 @@ def main():
         root = ET.parse(path).getroot()
     except Exception:
         return 1
-    best = None
+    nodes = []
     for node in root.iter('node'):
         label = (node.get('content-desc') or '') + ' ' + (node.get('text') or '')
         label = label.lower().strip()
-        if not label:
-            continue
+        if label:
+            nodes.append((node, label))
+
+    # An exact label wins over a substring: "Create" must not land on "Tap to create new Icon".
+    for node, label in nodes:
+        for needle in needles:
+            if needle in (label, (node.get('text') or '').lower().strip()):
+                bounds = re.match(r'\[(\d+),(\d+)\]\[(\d+),(\d+)\]', node.get('bounds') or '')
+                if bounds:
+                    x1, y1, x2, y2 = map(int, bounds.groups())
+                    print('%d %d' % ((x1 + x2) // 2, (y1 + y2) // 2))
+                    return 0
+
+    best = None
+    for node, label in nodes:
         for needle in needles:
             if needle in label:
                 bounds = re.match(r'\[(\d+),(\d+)\]\[(\d+),(\d+)\]', node.get('bounds') or '')

@@ -158,6 +158,12 @@ dismiss
 shot "02-settings-english"
 check_no_arabic "02-settings-english"
 
+# the Language row sits below the managers list, so scroll it into view first
+adb shell input swipe 160 520 160 160 300
+sleep 1
+adb shell input swipe 160 520 160 160 300
+sleep 2
+
 if find_and_tap ui-language-row "Language" "اللغة"; then
   sleep 3
   shot "02b-language-dialog"
@@ -222,10 +228,12 @@ dismiss
 if find_and_tap ui-new-project "مشروع جديد" "Create new project" "New project" "New Project"; then
   sleep 3
   shot "07-new-project-dialog"
+  find_and_tap ui-project-name "Enter application name" "اسم التطبيق" || true
+  sleep 1
   adb shell input text "SmokeTest"
   sleep 1
-  find_and_tap ui-create-project "إنشاء" "Create" "تمام" "OK" "حفظ" "Save" || true
-  sleep 12
+  find_and_tap ui-create-project "Create" "إنشاء" || true
+  sleep 15
   shot "08-design"
   if find_and_tap ui-design-tabs "الأحداث" "Event" "المنطق" "Logic"; then
     sleep 8
