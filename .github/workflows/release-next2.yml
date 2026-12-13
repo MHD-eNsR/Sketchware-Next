@@ -60,6 +60,9 @@ jobs:
       - name: Make gradlew executable
         run: chmod +x ./gradlew
 
+      - name: Run the component unit tests
+        run: ./gradlew :app:testDebugUnitTest --tests "sketchware.plus.components.*" --stacktrace
+
       - name: Check string resources before aapt2 does
         run: python3 scripts/check_strings.py
 

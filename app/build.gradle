@@ -116,6 +116,12 @@ android {
         compose = true
     }
 
+    testOptions {
+        // The component code is plain Java and is tested on the JVM; anything that touches the
+        // framework returns a default instead of throwing, so a unit test can load those classes.
+        unitTests.returnDefaultValues = true
+    }
+
     configurations.all {
         exclude group: 'com.guardsquare', module: 'proguard-core'
     }
@@ -145,6 +151,10 @@ configurations.all {
 
 dependencies {
     implementation fileTree(dir: "libs", include: ["*.jar", "*.aar"])
+
+    testImplementation "junit:junit:4.13.2"
+    // org.json on the JVM, so the manifest and index parsers can be tested without a device.
+    testImplementation "org.json:json:20240303"
 
     implementation("com.google.guava:guava:33.3.1-jre") {
         attributes {
