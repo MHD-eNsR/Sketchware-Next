@@ -267,7 +267,12 @@ if find_and_tap ui-new-project "مشروع جديد" "Create new project" "New p
         say "the add-event screen offered nothing to select"
       fi
       if find_and_tap ui-add-event "إضافة" "Add"; then
-        sleep 6
+        sleep 4
+        # the events pane reads the project when it is shown, so redraw it through the tabs
+        find_and_tap ui-tab-design "التصميم" "Design" || true
+        sleep 3
+        find_and_tap ui-tab-events "الأحداث" "Events" || true
+        sleep 4
         shot "09e-event-added"
       fi
     fi
@@ -275,7 +280,16 @@ if find_and_tap ui-new-project "مشروع جديد" "Create new project" "New p
     # built at runtime and are not always present in the dump
     adb shell uiautomator dump /sdcard/ui-events-open.xml >/dev/null 2>&1
     adb pull /sdcard/ui-events-open.xml "$OUT/ui-events-open.xml" >/dev/null 2>&1
-    EVENT_ROW=$(python3 scripts/smoke-ui.py byid "$OUT/ui-events-open.xml" description name tv_event_name 2>/dev/null | head -1)
+    EVENT_ROW=$(python3 scripts/smoke-ui.py byid "$OUT/ui-events-open.xml" tv_event_name 2>/dev/null | head -1)
+    if [ -z "$EVENT_ROW" ]; then
+      # the rail picks the event category; tapping it reloads the pane next to it
+      say "selecting the screen category in the events rail"
+      find_and_tap ui-rail-screen "شاشة" || true
+      sleep 4
+      adb shell uiautomator dump /sdcard/ui-events-open2.xml >/dev/null 2>&1
+      adb pull /sdcard/ui-events-open2.xml "$OUT/ui-events-open2.xml" >/dev/null 2>&1
+      EVENT_ROW=$(python3 scripts/smoke-ui.py byid "$OUT/ui-events-open2.xml" tv_event_name 2>/dev/null | head -1)
+    fi
     if [ -n "$EVENT_ROW" ]; then
       say "opening the event at $EVENT_ROW"
       adb shell input tap $EVENT_ROW
@@ -290,7 +304,7 @@ if find_and_tap ui-new-project "مشروع جديد" "Create new project" "New p
       shot "11-palette"
       adb shell uiautomator dump /sdcard/ui-11.xml >/dev/null 2>&1
       adb pull /sdcard/ui-11.xml "$OUT/ui-11-palette.xml" >/dev/null 2>&1
-      if grep -q "متغير" "$OUT/ui-11-palette.xml" 2>/dev/null; then
+      if grep -q "متغير\|المنطق\|الرياضيات" "$OUT/ui-11-palette.xml" 2>/dev/null; then
         check_arabic "11-palette"
       else
         say "the block editor opened but the palette text was not in the dump"
@@ -319,41 +333,49 @@ adb shell am start -W -n "$PKG/com.besome.sketch.tools.NewKeyStoreActivity" >/de
 wait_for_activity 5
 shot "12-keystore-form"
 
-# uiautomator does not expose an EditText hint, so the fields are found by position: the first
-# empty field on screen, top to bottom, one field per round with the keyboard closed again between
-fill_by_position() {
-  local value="$1"
-  adb shell uiautomator dump /sdcard/ui-ks-fill.xml >/dev/null 2>&1
-  adb pull /sdcard/ui-ks-fill.xml "$OUT/ui-ks-fill.xml" >/dev/null 2>&1
-  local tap
-  tap=$(python3 scripts/smoke-ui.py edittexts "$OUT/ui-ks-fill.xml" 2>/dev/null | head -1)
-  if [ -z "$tap" ]; then
-    return 1
-  fi
-  adb shell input tap $tap
-  sleep 1
-  adb shell input text "$value"
-  sleep 1
-  adb shell input keyevent 111   # ESC closes the keyboard without leaving the screen
-  sleep 1
-  return 0
+# Every field on this screen has its own id, so each one is found by id and scrolled into view when
+# it is off screen. The dump puts the hint in the text attribute, which is why searching for an
+# empty field finds nothing here.
+fill_by_id() {
+  local field="$1" value="$2"
+  local attempt tap
+  for attempt in 1 2 3 4; do
+    adb shell uiautomator dump "/sdcard/ui-ks-$field.xml" >/dev/null 2>&1
+    adb pull "/sdcard/ui-ks-$field.xml" "$OUT/ui-ks-$field.xml" >/dev/null 2>&1
+    tap=$(python3 scripts/smoke-ui.py byid "$OUT/ui-ks-$field.xml" "$field" 2>/dev/null | head -1)
+    if [ -n "$tap" ]; then
+      adb shell input tap $tap
+      sleep 1
+      adb shell input text "$value"
+      sleep 1
+      adb shell input keyevent 111   # ESC closes the keyboard without leaving the screen
+      sleep 1
+      return 0
+    fi
+    case $attempt in
+      1) adb shell input swipe 160 480 160 260 300 ;;
+      2) adb shell input swipe 160 260 160 480 300 ;;
+      *) adb shell input swipe 160 480 160 260 300 ;;
+    esac
+    sleep 2
+  done
+  say "could not reach the field $field"
+  return 1
 }
 
 say "filling the certificate form"
 FILLED=0
-for VALUE in SmokeKey SmokePass123 SmokePass123 "Smoke%sTester" QA Sketchware Cairo Cairo EG; do
-  if fill_by_position "$VALUE"; then
-    FILLED=$((FILLED + 1))
-    continue
-  fi
-  adb shell input swipe 160 500 160 280 300
-  sleep 2
-  if fill_by_position "$VALUE"; then
-    FILLED=$((FILLED + 1))
-  else
-    say "no empty field left for $VALUE"
-  fi
-done
+adb shell input swipe 160 260 160 480 300   # start from the top of the form
+sleep 1
+fill_by_id et_keystore_alias SmokeKey && FILLED=$((FILLED + 1))
+fill_by_id et_keystore_passwd SmokePass123 && FILLED=$((FILLED + 1))
+fill_by_id et_keystore_passwd1 SmokePass123 && FILLED=$((FILLED + 1))
+fill_by_id et_dn_cn "Smoke%sTester" && FILLED=$((FILLED + 1))
+fill_by_id et_dn_ou QA && FILLED=$((FILLED + 1))
+fill_by_id et_dn_o Sketchware && FILLED=$((FILLED + 1))
+fill_by_id et_dn_l Cairo && FILLED=$((FILLED + 1))
+fill_by_id et_dn_st Cairo && FILLED=$((FILLED + 1))
+fill_by_id et_dn_c EG && FILLED=$((FILLED + 1))
 say "filled $FILLED certificate fields"
 shot "13-keystore-filled"
 

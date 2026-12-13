@@ -69,15 +69,15 @@ def main(argv):
         return emit(points)
 
     if mode == 'byid':
-        suffixes = argv[3:]
-        for suffix in suffixes:
-            for node in nodes:
-                rid = node.get('resource-id') or ''
-                if rid.endswith(suffix):
-                    c = centre(node)
-                    if c:
-                        print('%d %d' % c)
-                        return 0
+        # the id after "package:id/" has to match whole, or "name" would land on "file_name"
+        wanted = set(argv[3:])
+        for node in nodes:
+            rid = node.get('resource-id') or ''
+            if rid.rsplit('/', 1)[-1] in wanted:
+                c = centre(node)
+                if c:
+                    print('%d %d' % c)
+                    return 0
         return 1
 
     print('unknown mode: %s' % mode, file=sys.stderr)
