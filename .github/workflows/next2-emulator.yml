@@ -8,6 +8,12 @@ name: Next 2 emulator pass
 # Throwaway projects only. Nothing is published here.
 
 on:
+  push:
+    branches:
+      - next2
+    paths:
+      - 'scripts/next2-emulator.sh'
+      - '.github/workflows/next2-emulator.yml'
   workflow_dispatch:
     inputs:
       next2_apk_url:
