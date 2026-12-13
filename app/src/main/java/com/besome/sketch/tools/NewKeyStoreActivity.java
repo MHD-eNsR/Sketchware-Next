@@ -45,7 +45,7 @@ public class NewKeyStoreActivity extends BaseAppCompatActivity implements OnClic
     private VB aliasValidator;
     private SB passwordValidator, passwordConfirmValidator;
 
-    private void showDoneDialog(boolean success, String password) {
+    private void showDoneDialog(boolean success, String password, String detail) {
         MaterialAlertDialogBuilder dialog = new MaterialAlertDialogBuilder(this);
         dialog.setTitle(Helper.getResString(R.string.myprojects_sign_apk_new_certificate_title_certificate));
         if (success) {
@@ -53,7 +53,22 @@ public class NewKeyStoreActivity extends BaseAppCompatActivity implements OnClic
             dialog.setMessage(Helper.getResString(R.string.myprojects_sign_apk_dialog_complete_create_certificate));
         } else {
             dialog.setIcon(R.drawable.error_96_yellow);
-            dialog.setMessage(Helper.getResString(R.string.myprojects_sign_apk_error_failed_create_new_certificate));
+            String reason = detail == null || detail.trim().isEmpty()
+                    ? Helper.getResString(R.string.myprojects_sign_apk_error_no_reason)
+                    : detail.trim();
+            dialog.setMessage(Helper.getResString(R.string.myprojects_sign_apk_error_failed_create_new_certificate)
+                    + "\n\n" + reason);
+            // a failure he cannot report is worse than the failure: let him copy the reason
+            dialog.setNeutralButton(Helper.getResString(R.string.myprojects_sign_apk_error_copy_details), (v, which) -> {
+                android.content.ClipboardManager clipboard =
+                        (android.content.ClipboardManager) getSystemService(CLIPBOARD_SERVICE);
+                if (clipboard != null) {
+                    clipboard.setPrimaryClip(android.content.ClipData.newPlainText(
+                            "keystore error", reason + "\n" + buildFingerprint()));
+                }
+                bB.b(getApplicationContext(),
+                        Helper.getResString(R.string.myprojects_sign_apk_error_details_copied), 0).show();
+            });
         }
 
         dialog.setPositiveButton(Helper.getResString(R.string.common_word_close), (v, which) -> {
@@ -70,6 +85,29 @@ public class NewKeyStoreActivity extends BaseAppCompatActivity implements OnClic
             }
         });
         dialog.show();
+    }
+
+    private String describe(Throwable e) {
+        StringBuilder text = new StringBuilder();
+        Throwable current = e;
+        int depth = 0;
+        while (current != null && depth < 4) {
+            if (depth > 0) text.append("\n");
+            text.append(current.getClass().getSimpleName());
+            if (current.getMessage() != null && !current.getMessage().trim().isEmpty()) {
+                text.append(": ").append(current.getMessage().trim());
+            }
+            current = current.getCause();
+            depth++;
+        }
+        return text.toString();
+    }
+
+    private String buildFingerprint() {
+        return "Android " + android.os.Build.VERSION.RELEASE
+                + " (API " + android.os.Build.VERSION.SDK_INT + ")"
+                + " / " + android.os.Build.MANUFACTURER + " " + android.os.Build.MODEL
+                + " / keystore path: " + wq.j();
     }
 
     private void save() {
@@ -112,10 +150,12 @@ public class NewKeyStoreActivity extends BaseAppCompatActivity implements OnClic
 
             try {
                 E.a(wq.j(), stringBuilder.toString(), validityInYears, Helper.getText(alias), text);
-                showDoneDialog(true, text);
-            } catch (Exception e) {
-                e.printStackTrace();
-                showDoneDialog(false, null);
+                showDoneDialog(true, text, null);
+            } catch (Throwable e) {
+                // the generator throws everything from file errors to missing crypto classes, and
+                // the old dialog swallowed all of it: keep the whole chain and show it
+                android.util.Log.e("KeyStore", "certificate creation failed for " + wq.j(), e);
+                showDoneDialog(false, null, describe(e));
             }
         }
 

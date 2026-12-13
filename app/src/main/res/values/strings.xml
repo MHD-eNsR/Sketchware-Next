@@ -4060,4 +4060,7 @@ Update the URL in Gemini, Claude, Cursor or Windsurf</string>
     <string name="ui_spec_ischecked" formatted="false">isChecked</string>
     <string name="ui_spec_ad_interstitial_callbacks" formatted="false">%m.interstitialad register fullscreen content callbacks (This Block isn\'t needed anymore, please remove it)</string>
     <string name="ui_spec_ad_video_callbacks" formatted="false">%m.videoad register fullscreen content callbacks (This Block isn\'t needed anymore, please remove it)</string>
+    <string name="myprojects_sign_apk_error_no_reason">No technical detail was returned</string>
+    <string name="myprojects_sign_apk_error_copy_details">Copy details</string>
+    <string name="myprojects_sign_apk_error_details_copied">Details copied</string>
 </resources>

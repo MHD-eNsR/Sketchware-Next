@@ -3323,4 +3323,7 @@ Sketchware-Next يقدر يعمله %1$s</string>
     <string name="ui_spec_ischecked" formatted="false">متعلّم</string>
     <string name="ui_spec_ad_interstitial_callbacks" formatted="false">%m.interstitialad سجّل ردود محتوى الشاشة الكاملة (البلوك ده مش محتاجه خالص امسحه)</string>
     <string name="ui_spec_ad_video_callbacks" formatted="false">%m.videoad سجّل ردود محتوى الشاشة الكاملة (البلوك ده مش محتاجه خالص امسحه)</string>
+    <string name="myprojects_sign_apk_error_no_reason">مفيش تفاصيل تقنية رجعت</string>
+    <string name="myprojects_sign_apk_error_copy_details">انسخ التفاصيل</string>
+    <string name="myprojects_sign_apk_error_details_copied">التفاصيل اتنسخت</string>
 </resources>
