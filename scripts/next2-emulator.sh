@@ -418,10 +418,22 @@ shot "09-next2-home-ar"
 
 say "opening the Components screen in Arabic"
 adb shell am force-stop "$PKG2"
-adb shell am start -W -n "$PKG2/sketchware.plus.components.ComponentActivity" >/dev/null 2>&1 \
-  || advisory "ComponentActivity did not start in Arabic"
-sleep 6
+AR_COMPONENTS=""
+for _ in 1 2 3; do
+  adb shell am start -W -n "$PKG2/sketchware.plus.components.ComponentActivity" >/dev/null 2>&1 || true
+  sleep 6
+  dump ar-components
+  if grep -q "Firebase\|فايربيس\|المكونات\|Components" "$OUT/ui-ar-components.xml" 2>/dev/null; then
+    AR_COMPONENTS="yes"
+    break
+  fi
+  say "the Components screen was not up yet, trying again"
+  sleep 5
+done
 shot "10-next2-components-ar"
+if [ -z "$AR_COMPONENTS" ]; then
+  advisory "ComponentActivity did not come up in Arabic after three tries, see 10-next2-components-ar.png"
+fi
 
 say "opening the throwaway project in Arabic"
 adb shell am force-stop "$PKG2"
@@ -440,10 +452,20 @@ say "capturing the Arabic drawer"
 adb shell am force-stop "$PKG2"
 adb shell monkey -p "$PKG2" -c android.intent.category.LAUNCHER 1 >/dev/null 2>&1
 sleep 14
-W=$(adb shell wm size 2>/dev/null | sed -n 's/.*: \([0-9]\{3,\}\)x.*/\1/p' | head -1 | tr -d '\r')
-[ -n "$W" ] || W=1080
-say "swiping in from the right edge, the drawer sits on the right in RTL (width $W)"
-adb shell input swipe $((W-5)) 400 $((W-280)) 400 400
+# the same drawer as 08: the design drawer, which only exists once the project is open
+if tap_id ar-drawer-open project_name; then
+  sleep 8
+  tap_id ar-drawer-recover button2 || true
+  sleep 6
+  if ! tap_id ar-drawer-id design_actionbar_titleopen_drawer; then
+    W=$(adb shell wm size 2>/dev/null | sed -n 's/.*: \([0-9]\{3,\}\)x.*/\1/p' | head -1 | tr -d '\r')
+    [ -n "$W" ] || W=1080
+    say "swiping in from the left edge instead (width $W)"
+    adb shell input swipe 5 400 280 400 400
+  fi
+else
+  advisory "the Arabic project list had no project row to open, see 09-next2-home-ar.png"
+fi
 sleep 4
 shot "12-next2-drawer-ar"
 
