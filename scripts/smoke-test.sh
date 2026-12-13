@@ -167,6 +167,52 @@ wait_for_activity 10
 shot "05-update-arabic"
 check_arabic "05-update-arabic"
 
+# ---------------------------------------------------------------- block editor palette
+# The block editor is the heart of the app, and its text comes from block specs rather than from
+# resources, so it gets its own proof: create a project, open its logic editor and capture the
+# palette. Every step dumps the screen first, so a wrong label shows up as a saved screenshot.
+say "opening the block editor to capture the palette"
+adb shell am force-stop "$PKG"
+sleep 1
+adb shell monkey -p "$PKG" -c android.intent.category.LAUNCHER 1 >/dev/null 2>&1
+wait_for_activity 12
+dismiss
+
+find_and_tap() {
+  local dump="$1"
+  shift
+  adb shell uiautomator dump "/sdcard/$dump.xml" >/dev/null 2>&1
+  adb pull "/sdcard/$dump.xml" "$OUT/$dump.xml" >/dev/null 2>&1
+  local tap
+  tap=$(python3 scripts/smoke-find.py "$OUT/$dump.xml" "$@" 2>/dev/null)
+  if [ -n "$tap" ]; then
+    say "tapping $tap"
+    adb shell input tap $tap
+    return 0
+  fi
+  say "no match for: $*"
+  return 1
+}
+
+if find_and_tap ui-new-project "مشروع جديد" "Create new project" "New project" "New Project"; then
+  sleep 3
+  shot "06-new-project-dialog"
+  adb shell input text "SmokeTest"
+  sleep 1
+  find_and_tap ui-create-project "إنشاء" "Create" "تمام" "OK" "حفظ" "Save" || true
+  sleep 12
+  shot "07-design"
+  if find_and_tap ui-design-tabs "الأحداث" "Event" "المنطق" "Logic"; then
+    sleep 8
+    shot "08-palette"
+    check_arabic "08-palette"
+  else
+    fail "the design screen showed no way into the logic editor"
+  fi
+else
+  fail "no way to create a project from the main screen"
+fi
+
 # ---------------------------------------------------------------- crash check
 adb logcat -d > "$OUT/logcat.txt" 2>/dev/null
 adb shell pidof "$PKG" > "$OUT/pid.txt" 2>/dev/null
