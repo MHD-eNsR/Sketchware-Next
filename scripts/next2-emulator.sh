@@ -6,6 +6,10 @@
 # The question this answers is whether Next 2 can share the workspace safely, and whether the
 # Components screen can actually install a pack. Both are proven from the filesystem and from
 # screenshots, never from a success label.
+#
+# It shoots the home screen, the design screen, the events screen, the Components screen and the
+# design drawer, in English and again in Arabic after a locale reboot. The design shots are how the
+# rebuilt screens are judged, so they are worth re-running whenever those layouts change.
 set -uo pipefail
 
 PKG1="sketchware.next"
