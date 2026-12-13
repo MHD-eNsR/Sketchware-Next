@@ -1,4 +1,6 @@
 #!/usr/bin/env bash
+# Re-runs of this pass are triggered by a change to this file: the workflow cannot be dispatched
+# from a branch that is not the default one.
 # Next 2 emulator pass. Throwaway projects only.
 #
 # The question this answers is whether Next 2 can share the workspace safely, and whether the
