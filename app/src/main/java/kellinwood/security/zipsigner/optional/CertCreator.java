@@ -122,7 +122,14 @@ public class CertCreator {
             v3CertGen.setPublicKey(KPair.getPublic());
             v3CertGen.setSignatureAlgorithm(certSignatureAlgorithm);
 
-            X509Certificate PKCertificate = v3CertGen.generate(KPair.getPrivate(),"BC");
+            // the provider is named "SC" in the Spongy Castle build this app ships, and Android's
+            // own "BC" provider does not implement SHA1withRSA, so asking for "BC" by name threw
+            // "no such algorithm". Use whichever provider the keystore code registered.
+            java.security.Provider signerProvider = KeyStoreFileManager.getProvider();
+            if (java.security.Security.getProvider(signerProvider.getName()) == null) {
+                java.security.Security.addProvider(signerProvider);
+            }
+            X509Certificate PKCertificate = v3CertGen.generate(KPair.getPrivate(), signerProvider.getName());
 
             KeySet keySet = new KeySet();
             keySet.setName(keyName);

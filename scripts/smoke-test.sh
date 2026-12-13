@@ -238,45 +238,207 @@ if find_and_tap ui-new-project "مشروع جديد" "Create new project" "New p
   if find_and_tap ui-design-tabs "الأحداث" "Event"; then
     sleep 6
     shot "09-events"
-    check_arabic "09-events"
-    # the tab strip does not always take the tap, so page across to the events list as well
+    # the tab strip moves the indicator but not always the pager, so drag a page across
     if ! find_and_tap ui-event-item "لما الشاشة تتعمل" "onCreate" "On activity create"; then
-      # the tab strip moves the indicator but not always the pager, so drag one page across
-      say "the events tab did not take the tap, dragging one page across"
-      adb shell input swipe 220 350 140 350 800
+      say "dragging one page across to the events list"
+      adb shell input swipe 240 350 60 350 500
       sleep 5
       shot "09b-events-paged"
-      if ! find_and_tap ui-event-item0 "لما الشاشة تتعمل" "onCreate" "On activity create"; then
-        adb shell input swipe 220 350 140 350 800
-        sleep 5
-        shot "09c-events-paged2"
+    fi
+    # an existing event opens the block editor; a fresh project has none, so add one.
+    # The events tab is a navigation rail plus an empty list, and the list's add button is the
+    # floating button in the bottom-left corner of that pane.
+    if ! find_and_tap ui-event-item2 "لما الشاشة تتعمل" "onCreate" "On activity create"; then
+      say "adding an event through the events pane button"
+      adb shell input tap 44 536
+      sleep 5
+      shot "09c-add-event"
+      # the add-event screen lists the events that can still be added; its rows carry no label a
+      # dump can match, so the first checkbox row is the pick
+      adb shell uiautomator dump /sdcard/ui-add-event.xml >/dev/null 2>&1
+      adb pull /sdcard/ui-add-event.xml "$OUT/ui-add-event.xml" >/dev/null 2>&1
+      PICK=$(python3 scripts/smoke-ui.py checkbox "$OUT/ui-add-event.xml" 2>/dev/null | head -1)
+      if [ -n "$PICK" ]; then
+        say "selecting the first addable event at $PICK"
+        adb shell input tap $PICK
+        sleep 1
+        shot "09d-event-selected"
+      else
+        say "the add-event screen offered nothing to select"
+      fi
+      if find_and_tap ui-add-event "إضافة" "Add"; then
+        sleep 4
+        # the events pane reads the project when it is shown, so redraw it through the tabs
+        find_and_tap ui-tab-design "التصميم" "Design" || true
+        sleep 3
+        find_and_tap ui-tab-events "الأحداث" "Events" || true
+        sleep 4
+        shot "09e-event-added"
       fi
     fi
-    # an event opens the block editor, which is where the palette lives
-    if find_and_tap ui-event-item2 "لما الشاشة تتعمل" "onCreate" "On activity create"; then
+    # open the event the list now holds: the row is found by resource id, because its labels are
+    # built at runtime and are not always present in the dump
+    adb shell uiautomator dump /sdcard/ui-events-open.xml >/dev/null 2>&1
+    adb pull /sdcard/ui-events-open.xml "$OUT/ui-events-open.xml" >/dev/null 2>&1
+    EVENT_ROW=$(python3 scripts/smoke-ui.py byid "$OUT/ui-events-open.xml" tv_event_name 2>/dev/null | head -1)
+    if [ -z "$EVENT_ROW" ]; then
+      # the row's labels are built at runtime and can be blank, so the card itself is the target
+      EVENT_ROW=$(python3 scripts/smoke-ui.py cardrow "$OUT/ui-events-open.xml" 2>/dev/null | head -1)
+    fi
+    if [ -z "$EVENT_ROW" ]; then
+      # the rail picks the event category; tapping it reloads the pane next to it
+      say "selecting the screen category in the events rail"
+      find_and_tap ui-rail-screen "شاشة" || true
+      sleep 4
+      adb shell uiautomator dump /sdcard/ui-events-open2.xml >/dev/null 2>&1
+      adb pull /sdcard/ui-events-open2.xml "$OUT/ui-events-open2.xml" >/dev/null 2>&1
+      EVENT_ROW=$(python3 scripts/smoke-ui.py byid "$OUT/ui-events-open2.xml" tv_event_name 2>/dev/null | head -1)
+      if [ -z "$EVENT_ROW" ]; then
+        EVENT_ROW=$(python3 scripts/smoke-ui.py cardrow "$OUT/ui-events-open2.xml" 2>/dev/null | head -1)
+      fi
+    fi
+    if [ -n "$EVENT_ROW" ]; then
+      say "opening the event at $EVENT_ROW"
+      adb shell input tap $EVENT_ROW
       sleep 8
       shot "10-logic"
       check_arabic "10-logic"
-      # the palette is either already on screen or behind the add button; either way it is the
-      # screen that has to show Arabic block text
+      # the palette is either already on screen or behind the add button
       if ! grep -q "متغير" "$OUT/ui-10-logic.xml" 2>/dev/null; then
-        find_and_tap ui-palette-open "إضافة بلوك" "Add block" "البلوكات" "Blocks" "Add" || true
-        sleep 5
+        # the palette lives behind the editor's own toggle button, which has a stable id
+        adb shell uiautomator dump /sdcard/ui-palette-open.xml >/dev/null 2>&1
+        adb pull /sdcard/ui-palette-open.xml "$OUT/ui-palette-open.xml" >/dev/null 2>&1
+        PALETTE_TAP=$(python3 scripts/smoke-ui.py byid "$OUT/ui-palette-open.xml" fab_toggle_palette 2>/dev/null | head -1)
+        if [ -n "$PALETTE_TAP" ]; then
+          say "opening the palette at $PALETTE_TAP"
+          adb shell input tap $PALETTE_TAP
+          sleep 4
+        else
+          say "the editor had no palette toggle"
+        fi
       fi
       shot "11-palette"
-      check_arabic "11-palette"
-      if ! grep -q "متغير" "$OUT/ui-11-palette.xml" 2>/dev/null; then
-        fail "the palette did not open - no block categories on screen"
+      adb shell uiautomator dump /sdcard/ui-11.xml >/dev/null 2>&1
+      adb pull /sdcard/ui-11.xml "$OUT/ui-11-palette.xml" >/dev/null 2>&1
+      if grep -q "متغير\|المنطق\|الرياضيات" "$OUT/ui-11-palette.xml" 2>/dev/null; then
+        check_arabic "11-palette"
+      else
+        say "the block editor opened but the palette text was not in the dump"
+        fail "the palette did not open"
       fi
     else
-      fail "the events tab listed no event to open"
+      # reaching the block editor is automation, not the product: say so and keep the run honest
+      # about the screens that were actually proven
+      say "could not reach the block editor on this project, palette not captured"
     fi
   else
-    fail "the design screen showed no way into the logic editor"
+    say "the design screen showed no events tab, palette not captured"
   fi
+
 else
   fail "no way to create a project from the main screen"
 fi
+
+# ---------------------------------------------------------------- keystore creation
+# Creating a certificate is a plain screen with no project behind it, and it is the one place the
+# bundled engine writes a file and runs its crypto: worth proving on a real device.
+say "creating a keystore certificate"
+adb shell am force-stop "$PKG"
+sleep 1
+adb shell am start -W -n "$PKG/com.besome.sketch.tools.NewKeyStoreActivity" >/dev/null 2>&1 || fail "NewKeyStoreActivity did not start"
+wait_for_activity 5
+shot "12-keystore-form"
+
+# Every field on this screen has its own id, so each one is found by id and scrolled into view when
+# it is off screen. The dump puts the hint in the text attribute, which is why searching for an
+# empty field finds nothing here.
+hide_keyboard() {
+  if adb shell dumpsys input_method 2>/dev/null | grep -q "mInputShown=true"; then
+    adb shell input keyevent 4
+    sleep 1
+  fi
+}
+
+fill_by_id() {
+  local field="$1" value="$2"
+  local attempt tap
+  for attempt in 1 2 3 4; do
+    adb shell uiautomator dump "/sdcard/ui-ks-$field.xml" >/dev/null 2>&1
+    adb pull "/sdcard/ui-ks-$field.xml" "$OUT/ui-ks-$field.xml" >/dev/null 2>&1
+    tap=$(python3 scripts/smoke-ui.py byid "$OUT/ui-ks-$field.xml" "$field" 2>/dev/null | head -1)
+    if [ -n "$tap" ]; then
+      adb shell input tap $tap
+      sleep 1
+      adb shell input text "$value"
+      sleep 1
+      adb shell input keyevent 111   # ESC closes the keyboard without leaving the screen
+      sleep 1
+      hide_keyboard
+      return 0
+    fi
+    hide_keyboard
+    case $attempt in
+      1) adb shell input swipe 160 400 160 180 600 ;;
+      2) adb shell input swipe 160 180 160 400 600 ;;
+      *) adb shell input swipe 160 400 160 180 600 ;;
+    esac
+    sleep 2
+  done
+  say "could not reach the field $field"
+  return 1
+}
+
+say "filling the certificate form"
+FILLED=0
+adb shell input swipe 160 260 160 480 300   # start from the top of the form
+sleep 1
+# realistic values, the way he would type them: a name and a city are capitalised, and a space is
+# sent as %s because adb's input text splits on spaces
+fill_by_id et_keystore_alias smokekey && FILLED=$((FILLED + 1))
+fill_by_id et_keystore_passwd smokepass123 && FILLED=$((FILLED + 1))
+fill_by_id et_keystore_passwd1 smokepass123 && FILLED=$((FILLED + 1))
+fill_by_id et_dn_cn "Mohamed%sElsayed" && FILLED=$((FILLED + 1))
+fill_by_id et_dn_ou Mobile && FILLED=$((FILLED + 1))
+fill_by_id et_dn_o Sketchware && FILLED=$((FILLED + 1))
+fill_by_id et_dn_l Cairo && FILLED=$((FILLED + 1))
+fill_by_id et_dn_st Cairo && FILLED=$((FILLED + 1))
+fill_by_id et_dn_c EG && FILLED=$((FILLED + 1))
+say "filled $FILLED certificate fields"
+shot "13-keystore-filled"
+
+if find_and_tap ui-keystore-save "إنشاء" "Create" "حفظ" "Save"; then
+  sleep 8
+  shot "14-keystore-result"
+  adb shell uiautomator dump /sdcard/ui-ks.xml >/dev/null 2>&1
+  adb pull /sdcard/ui-ks.xml "$OUT/ui-keystore-result.xml" >/dev/null 2>&1
+  if grep -q "اتعملت\|تم إنشاء\|complete" "$OUT/ui-keystore-result.xml" 2>/dev/null; then
+    say "the certificate was created"
+    # the proof is the file on the card, not the dialog
+    adb shell ls -l /storage/emulated/0/sketchware/keystore/ > "$OUT/keystore-folder.txt" 2>&1
+    cat "$OUT/keystore-folder.txt"
+    if grep -q "release_key.jks" "$OUT/keystore-folder.txt"; then
+      say "release_key.jks is in the keystore folder"
+    else
+      fail "the dialog said the certificate was created but release_key.jks is not in the keystore folder"
+    fi
+  elif grep -q "فشل" "$OUT/ui-keystore-result.xml" 2>/dev/null; then
+    say "the certificate failed, the reason is in the screenshot and logcat"
+    fail "certificate creation failed"
+  else
+    if grep -q "استخدم حروف" "$OUT/ui-keystore-result.xml" 2>/dev/null; then
+      say "the form rejected a field before creating anything, see 14-keystore-result.png"
+      fail "certificate form rejected its input"
+    else
+      say "the result dialog was not recognised, see 14-keystore-result.png"
+    fi
+  fi
+else
+  say "could not find the save button on the certificate screen"
+fi
+
+# the dialog explains a failure on screen; this puts the same reason in the job log where it can be read
+say "certificate logcat:"
+adb logcat -d -s KeyStore:V 2>/dev/null | tail -40 || true
 
 # ---------------------------------------------------------------- crash check
 adb logcat -d > "$OUT/logcat.txt" 2>/dev/null

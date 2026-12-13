@@ -1,6 +1,25 @@
 <resources>
     <string name="app_name">Sketchware-Next</string>
     <string name="appbar_scrolling_view_behavior">com.google.android.material.appbar.AppBarLayout$ScrollingViewBehavior</string>
+    <string name="palette_add_component">Add component</string>
+    <string name="palette_add_custom_list">Add custom List</string>
+    <string name="palette_add_custom_variable">Add custom variable</string>
+    <string name="palette_add_list">Add list</string>
+    <string name="palette_add_variable">Add variable</string>
+    <string name="palette_create">Create</string>
+    <string name="palette_import_from_collection">Import From Collection</string>
+    <string name="palette_open_resources_editor">Open Resources editor</string>
+    <string name="palette_remove_list">Remove list</string>
+    <string name="palette_remove_variable">Remove variable</string>
+    <string name="palette_section_add_source">add source directly</string>
+    <string name="palette_section_blocks">Blocks</string>
+    <string name="palette_section_general">General</string>
+    <string name="palette_section_list_map">List Map</string>
+    <string name="palette_section_list_number">List Number</string>
+    <string name="palette_section_list_string">List String</string>
+    <string name="palette_section_map_general">Map general</string>
+    <string name="palette_section_map_get">Map get values</string>
+    <string name="palette_section_map_put">Map put values</string>
     <string name="system_settings_title_ai_error_explanation_temp">SK Error Explanation Temperature</string>
     <string name="system_settings_description_ai_error_explanation_temp">Control the focus of SK error explanations</string>
     <string name="system_settings_title_ai_code_generation_temp">SK Code Generation Temperature</string>
@@ -1339,6 +1358,7 @@ You must enter the API key to operate the map normally."</string>
 Do you want to continue?"</string>
     <string name="event_dialog_confirm_delete_moreblock">Are you sure you want to delete this moreBlock?</string>
     <string name="event_dialog_confirm_reset_logic">Are you sure you want to reset this logic?</string>
+    <string name="event_import">Add custom imports</string>
     <string name="event_initialize">On activity create</string>
     <string name="event_message_new_event">New event added</string>
     <string name="event_message_new_events">New events added</string>
@@ -1356,6 +1376,7 @@ Do you want to continue?"</string>
     <string name="event_on_response">onResponse</string>
     <string name="event_on_speech_error">onSpeechError</string>
     <string name="event_on_speech_result">onSpeechResponse</string>
+    <string name="event_onactivityresult">When the screen returns a result</string>
     <string name="event_onadclosed">onAdClosed</string>
     <string name="event_onadfailedtoload">onAdFailedToLoad</string>
     <string name="event_onadloaded">onAdLoaded</string>
@@ -1371,6 +1392,9 @@ Do you want to continue?"</string>
     <string name="event_onchildchanged">onChildChanged</string>
     <string name="event_onchildremoved">onChildRemoved</string>
     <string name="event_onclick">onClick</string>
+    <string name="event_oncontextitemselected">On context menu selected</string>
+    <string name="event_oncreatecontextmenu">On create context menu</string>
+    <string name="event_oncreateoptionsmenu">On create options menu</string>
     <string name="event_oncreateusercomplete">onCreateUserComplete</string>
     <string name="event_ondatechange">onDateChange</string>
     <string name="event_ondeletesuccess">onDeleteSuccess</string>
@@ -1383,6 +1407,7 @@ Do you want to continue?"</string>
     <string name="event_onitemclicked">onItemClicked</string>
     <string name="event_onitemlongclicked">onItemLongClicked</string>
     <string name="event_onitemselected">onItemSelected</string>
+    <string name="event_onoptionsitemselected">On options menu selected</string>
     <string name="event_onpagefinished">onPageFinished</string>
     <string name="event_onpagestarted">onPageStarted</string>
     <string name="event_onpause">On activity pause</string>
@@ -1391,13 +1416,16 @@ Do you want to continue?"</string>
     <string name="event_onpostcreated">On activity start-up complete</string>
     <string name="event_onprogresschanged">onProgressChanged</string>
     <string name="event_onresetpasswordemailsent">onResetPasswordEmailSent</string>
+    <string name="event_onrestoreinstancestate">On activity restore instance state</string>
     <string name="event_onresume">On activity resume</string>
+    <string name="event_onsaveinstancestate">On activity save instance state</string>
     <string name="event_onsensorchanged">onSensorChanged</string>
     <string name="event_onsigninusercomplete">onSignInUserComplete</string>
     <string name="event_onstart">On activity becoming visible</string>
     <string name="event_onstarttrackingtouch">onStartTrackingTouch</string>
     <string name="event_onstop">On activity no longer visible</string>
     <string name="event_onstoptrackingtouch">onStopTrackingTouch</string>
+    <string name="event_ontablayoutnewtabadded">When a tab is added</string>
     <string name="event_ontextchanged">onTextChanged</string>
     <string name="event_onuploadprogress">onUploadProgress</string>
     <string name="event_onuploadsuccess">onUploadSuccess</string>
@@ -1420,6 +1448,8 @@ Do you want to continue?"</string>
     <string name="invalid_value_rule_4">Only use small letters(a-z), numbers and special character(_)</string>
     <string name="invalid_value_rule_5">"Special letters(&amp;, &lt;, >, \", ') are not allowed"</string>
     <string name="invalid_value_rule_6">Spaces aren\'t allowed</string>
+    <string name="invalid_value_rule_certificate_country">Only two letters, like EG</string>
+    <string name="invalid_value_rule_certificate_name">Only letters, digits, spaces, dots, dashes and underscores, like Mohamed Elsayed</string>
     <string name="logic_block_favorites_delete_message">Are you sure you want to delete your saved block from My Collection? This action can not be undone.</string>
     <string name="logic_block_favorites_delete_title">Delete from My Collection</string>
     <string name="logic_block_favorites_save_guide">Saved blocks are added to My Collection and are accessible from all the projects.</string>
@@ -4061,4 +4091,7 @@ Update the URL in Gemini, Claude, Cursor or Windsurf</string>
     <string name="ui_spec_ad_interstitial_callbacks" formatted="false">%m.interstitialad register fullscreen content callbacks (This Block isn\'t needed anymore, please remove it)</string>
     <string name="ui_spec_ad_video_callbacks" formatted="false">%m.videoad register fullscreen content callbacks (This Block isn\'t needed anymore, please remove it)</string>
     <string name="ok">OK</string>
+    <string name="myprojects_sign_apk_error_no_reason">No technical detail was returned</string>
+    <string name="myprojects_sign_apk_error_copy_details">Copy details</string>
+    <string name="myprojects_sign_apk_error_details_copied">Details copied</string>
 </resources>

@@ -50,6 +50,25 @@
     <string name="about_team_title">الفريق</string>
     <string name="main_drawer_title_system_settings">إعدادات النظام</string>
     <string name="myprojects_list_menu_title_create_a_new_project">مشروع جديد</string>
+    <string name="palette_add_component">ضيف مكوّن</string>
+    <string name="palette_add_custom_list">ضيف قائمة مخصصة</string>
+    <string name="palette_add_custom_variable">ضيف متغير مخصص</string>
+    <string name="palette_add_list">ضيف قائمة</string>
+    <string name="palette_add_variable">ضيف متغير</string>
+    <string name="palette_create">إنشاء</string>
+    <string name="palette_import_from_collection">استورد من المجموعة</string>
+    <string name="palette_open_resources_editor">افتح محرر الموارد</string>
+    <string name="palette_remove_list">امسح قائمة</string>
+    <string name="palette_remove_variable">امسح متغير</string>
+    <string name="palette_section_add_source">ضيف السورس مباشرة</string>
+    <string name="palette_section_blocks">البلوكات</string>
+    <string name="palette_section_general">عام</string>
+    <string name="palette_section_list_map">قائمة خرائط</string>
+    <string name="palette_section_list_number">قائمة أرقام</string>
+    <string name="palette_section_list_string">قائمة نصوص</string>
+    <string name="palette_section_map_general">خريطة عامة</string>
+    <string name="palette_section_map_get">هات قيم من الخريطة</string>
+    <string name="palette_section_map_put">حط قيم في الخريطة</string>
     <string name="search_header">بحث…</string>
     <string name="common_word_step">الخطوة %d</string>
     <string name="design_manager_message_edit_complete">التعديل اتحفظ</string>
@@ -123,6 +142,8 @@
     <string name="logic_variable_type_map">خريطة</string>
     <string name="logic_variable_type_boolean">منطقي</string>
     <string name="logic_button_import_more_block">استيراد من المجموعة</string>
+    <string name="event_import">ضيف استيراد مخصص</string>
+    <string name="event_onactivityresult">لما الشاشة ترجع بنتيجة</string>
     <string name="event_onclick">عند النقر</string>
     <string name="event_message_new_event">اتضاف حدث جديد</string>
     <string name="event_message_no_events">مفيش أحداث تعرضها</string>
@@ -381,6 +402,13 @@
     <string name="developer_tools_component_message_export">متأكد إنك عايز تصدّر %s</string>
     <string name="developer_tools_component_success_message_export">اتصدّر بنجاح إلى
 %s</string>
+    <string name="event_oncontextitemselected">لما عنصر من قائمة الضغط المطول يتختار</string>
+    <string name="event_oncreatecontextmenu">لما قائمة الضغط المطول تتعمل</string>
+    <string name="event_oncreateoptionsmenu">لما قائمة الخيارات تتعمل</string>
+    <string name="event_onoptionsitemselected">لما خيار من القائمة يتختار</string>
+    <string name="event_onrestoreinstancestate">لما الشاشة ترجع حالتها</string>
+    <string name="event_onsaveinstancestate">لما الشاشة تحفظ حالتها</string>
+    <string name="event_ontablayoutnewtabadded">لما تاب جديد يتضاف</string>
     <string name="event_title_edit_component">تعديل مكوّن</string>
     <string name="event_title_add_new_component">إضافة مكوّن جديد</string>
     <string name="invalid_icon_id">معرّف أيقونة غلط</string>
@@ -2273,6 +2301,8 @@ Sketchware-Next يقدر يعمله %1$s</string>
     <string name="event_title_add_new_event">إضافة حدث جديد</string>
     <string name="invalid_value_rule_1">استخدم حروف (a-z) وأرقام ورموز (.) و(@) بس</string>
     <string name="invalid_value_rule_6">المسافات مش مسموحة</string>
+    <string name="invalid_value_rule_certificate_country">استخدم حرفين إنجليزي بس لكود الدولة — مثال EG</string>
+    <string name="invalid_value_rule_certificate_name">استخدم حروف وأرقام ومسافات ونقط وشرطات وشرطة سفلية بس — مثال Mohamed Elsayed</string>
     <string name="logic_button_explore_shared_more_block">بلوك مخصص متشارك</string>
     <string name="logic_editor_message_select_copy_block">اختار البلوك اللي عايز تنسخه</string>
     <string name="logic_editor_more_block_button_add">إضافة</string>
@@ -3323,4 +3353,7 @@ Sketchware-Next يقدر يعمله %1$s</string>
     <string name="ui_spec_ischecked" formatted="false">متعلّم</string>
     <string name="ui_spec_ad_interstitial_callbacks" formatted="false">%m.interstitialad سجّل ردود محتوى الشاشة الكاملة (البلوك ده مش محتاجه خالص امسحه)</string>
     <string name="ui_spec_ad_video_callbacks" formatted="false">%m.videoad سجّل ردود محتوى الشاشة الكاملة (البلوك ده مش محتاجه خالص امسحه)</string>
+    <string name="myprojects_sign_apk_error_no_reason">مفيش تفاصيل تقنية رجعت</string>
+    <string name="myprojects_sign_apk_error_copy_details">انسخ التفاصيل</string>
+    <string name="myprojects_sign_apk_error_details_copied">التفاصيل اتنسخت</string>
 </resources>

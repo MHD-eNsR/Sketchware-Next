@@ -146,6 +146,17 @@ public class oq {
             case "onMapReady" -> Helper.getResString(R.string.event_on_map_ready);
             case "onMarkerClicked" -> Helper.getResString(R.string.event_on_marker_clicked);
             case "onLocationChanged" -> Helper.getResString(R.string.event_on_location_changed);
+            // these used to fall through to the hardcoded English labels in ManageEvent and
+            // EventsHandler, which left ten of the seventeen activity events in English
+            case "onSaveInstanceState" -> Helper.getResString(R.string.event_onsaveinstancestate);
+            case "onRestoreInstanceState" -> Helper.getResString(R.string.event_onrestoreinstancestate);
+            case "onCreateOptionsMenu" -> Helper.getResString(R.string.event_oncreateoptionsmenu);
+            case "onOptionsItemSelected" -> Helper.getResString(R.string.event_onoptionsitemselected);
+            case "onCreateContextMenu" -> Helper.getResString(R.string.event_oncreatecontextmenu);
+            case "onContextItemSelected" -> Helper.getResString(R.string.event_oncontextitemselected);
+            case "Import" -> Helper.getResString(R.string.event_import);
+            case "onActivityResult" -> Helper.getResString(R.string.event_onactivityresult);
+            case "onTabLayoutNewTabAdded" -> Helper.getResString(R.string.event_ontablayoutnewtabadded);
             default -> ManageEvent.getEventDescription(eventName);
         };
     }
