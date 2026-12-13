@@ -16,4 +16,7 @@
     <string name="components_use_for_project">استخدمها للمشروع ده</string>
     <string name="components_used_for_project">اتحفظت. ابني المشروع تاني عشان يستخدمها.</string>
     <string name="components_refresh_sdk">نزّل قائمة المنصات</string>
+    <string name="components_gradle_title">Gradle</string>
+    <string name="components_gradle_intro">نسخ Gradle للمشاريع المصدّرة. التطبيق بيبني بمترجمه الخاص، فـ Gradle اللي تنزّلها بتحدد النسخة اللي المشروع المصدّر هيستخدمها.</string>
+    <string name="components_refresh_gradle">نزّل قائمة Gradle</string>
 </resources>

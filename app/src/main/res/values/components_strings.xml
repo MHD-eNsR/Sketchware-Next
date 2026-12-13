@@ -16,4 +16,7 @@
     <string name="components_use_for_project">Use for this project</string>
     <string name="components_used_for_project">Saved. Rebuild the project to use it.</string>
     <string name="components_refresh_sdk">Download the SDK list</string>
+    <string name="components_gradle_title">Gradle</string>
+    <string name="components_gradle_intro">Gradle versions for exported projects. This app builds with its own compiler, so a downloaded Gradle pins the version the exported project uses.</string>
+    <string name="components_refresh_gradle">Download the Gradle list</string>
 </resources>

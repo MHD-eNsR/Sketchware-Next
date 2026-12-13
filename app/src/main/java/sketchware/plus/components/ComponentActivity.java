@@ -93,6 +93,7 @@ public class ComponentActivity extends AppCompatActivity {
             status.setText(R.string.components_manifest_missing);
             content.addView(button(R.string.components_refresh, view -> refreshManifest()));
             renderPlatforms();
+            renderGradle();
             return;
         }
 
@@ -121,6 +122,7 @@ public class ComponentActivity extends AppCompatActivity {
             content.addView(row(component));
         }
         renderPlatforms();
+        renderGradle();
     }
 
     private void renderPlatforms() {
@@ -146,6 +148,132 @@ public class ComponentActivity extends AppCompatActivity {
         for (SdkRepository.SdkPackage platform : platforms) {
             content.addView(platformRow(platform));
         }
+    }
+
+    private void renderGradle() {
+        List<GradleRepository.Distribution> distributions = GradleRepository.load(this);
+
+        TextView header = new TextView(this);
+        header.setText(R.string.components_gradle_title);
+        header.setTypeface(Typeface.DEFAULT_BOLD);
+        header.setTextSize(TypedValue.COMPLEX_UNIT_SP, 17);
+        header.setPadding(0, dp(28), 0, dp(4));
+        content.addView(header);
+
+        TextView intro = new TextView(this);
+        intro.setText(R.string.components_gradle_intro);
+        intro.setTextSize(TypedValue.COMPLEX_UNIT_SP, 13);
+        content.addView(intro);
+
+        if (distributions.isEmpty()) {
+            content.addView(button(R.string.components_refresh_gradle, view -> refreshGradleIndex()));
+            return;
+        }
+
+        int shown = 0;
+        for (GradleRepository.Distribution distribution : distributions) {
+            if (shown++ >= 8) {
+                break;
+            }
+            content.addView(gradleRow(distribution));
+        }
+    }
+
+    private View gradleRow(GradleRepository.Distribution distribution) {
+        LinearLayout row = new LinearLayout(this);
+        row.setOrientation(LinearLayout.VERTICAL);
+        row.setPadding(0, dp(12), 0, dp(12));
+
+        boolean installed = GradleRepository.isInstalled(this, distribution);
+
+        TextView title = new TextView(this);
+        title.setText("Gradle " + distribution.version);
+        title.setTypeface(Typeface.DEFAULT_BOLD);
+        title.setTextSize(TypedValue.COMPLEX_UNIT_SP, 15);
+        row.addView(title);
+
+        TextView details = new TextView(this);
+        details.setText(ComponentManifest.formatSize(distribution.size)
+                + " - " + getString(installed ? R.string.components_installed : R.string.components_not_installed));
+        details.setTextSize(TypedValue.COMPLEX_UNIT_SP, 13);
+        row.addView(details);
+
+        LinearLayout actions = new LinearLayout(this);
+        actions.setOrientation(LinearLayout.HORIZONTAL);
+        actions.setPadding(0, dp(8), 0, 0);
+        row.addView(actions);
+
+        Button action = button(installed ? R.string.components_remove : R.string.components_install, view -> {
+            if (installed) {
+                GradleInstaller.remove(this, distribution);
+                render();
+            } else {
+                installGradle(distribution);
+            }
+        });
+        actions.addView(action);
+
+        if (scId != null) {
+            Button use = button(R.string.components_use_for_project, view -> useGradleForProject(distribution));
+            LinearLayout.LayoutParams params = new LinearLayout.LayoutParams(
+                    ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT);
+            params.leftMargin = dp(8);
+            actions.addView(use, params);
+        }
+
+        LinearLayout wrapper = new LinearLayout(this);
+        wrapper.setOrientation(LinearLayout.VERTICAL);
+        wrapper.addView(row);
+        View divider = new View(this);
+        divider.setBackgroundColor(0x22888888);
+        wrapper.addView(divider, new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, dp(1)));
+        return wrapper;
+    }
+
+    private void installGradle(GradleRepository.Distribution distribution) {
+        status.setText(R.string.components_downloading);
+        new Thread(() -> {
+            try {
+                GradleInstaller.install(this, distribution, (message, percent) ->
+                        runOnUiThread(() -> status.setText(message + " (" + percent + "%)")));
+                runOnUiThread(() -> {
+                    Toast.makeText(this, "Gradle " + distribution.version + " downloaded", Toast.LENGTH_SHORT).show();
+                    render();
+                });
+            } catch (Exception e) {
+                LogUtil.e(TAG, "Gradle download failed", e);
+                runOnUiThread(() -> {
+                    status.setText("Download failed: " + e.getMessage());
+                    render();
+                });
+            }
+        }, "gradle-install").start();
+    }
+
+    private void useGradleForProject(GradleRepository.Distribution distribution) {
+        if (scId == null) {
+            return;
+        }
+        try {
+            GradleInstaller.useForProject(scId, distribution);
+            Toast.makeText(this, R.string.components_used_for_project, Toast.LENGTH_SHORT).show();
+        } catch (Exception e) {
+            LogUtil.e(TAG, "Could not pin Gradle to the project", e);
+            Toast.makeText(this, "Could not pin it: " + e.getMessage(), Toast.LENGTH_LONG).show();
+        }
+    }
+
+    private void refreshGradleIndex() {
+        status.setText(R.string.components_downloading);
+        new Thread(() -> {
+            try {
+                GradleRepository.fetch(this);
+                runOnUiThread(this::render);
+            } catch (Exception e) {
+                LogUtil.e(TAG, "Could not fetch the Gradle index", e);
+                runOnUiThread(() -> status.setText("Could not get the Gradle list: " + e.getMessage()));
+            }
+        }, "gradle-index").start();
     }
 
     private View platformRow(SdkRepository.SdkPackage platform) {

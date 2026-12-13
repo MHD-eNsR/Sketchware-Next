@@ -39,6 +39,13 @@ public class ProjectSettings {
     public static final String SETTING_ENABLE_VIEWBINDING = "enable_viewbinding";
 
     /**
+     * Gradle version the exported project's wrapper pins.
+     *
+     * @see <a href="https://services.gradle.org/versions/all">Gradle's version index</a>
+     */
+    public static final String SETTING_GRADLE_VERSION = "gradle_version";
+
+    /**
      * Setting for the final app's {@link Application} class
      *
      * @see Application
