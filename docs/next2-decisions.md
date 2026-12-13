@@ -90,6 +90,7 @@ Measured, not estimated. Current APK: 185,053,911 bytes.
 | strip the 130 optional libraries and their dex copies from the shipped archives | 133.9 MB |
 | drop the x86 AAPT2 build (emulators use x86_64, which stays) | 132.0 MB |
 | new screens and features for this version | 136 to 142 MB |
+| measured on the build at ec1a547 | 136,686,087 bytes (130.4 MiB) |
 
 The release build fails if the APK lands outside 130 to 150 MB, so the band cannot drift silently.
 A fully lean build, with no libraries and no platform inside, measures about 85 to 95 MB, below the
@@ -130,4 +131,37 @@ Not in this version, and not to be described as if it were:
 * Running real Gradle on the phone. The app compiles with its own javac/D8/AAPT2 pipeline; Gradle
   files are real, editable and exported with a pinned version, but Gradle does not execute here.
 * A blocks-to-code or code-to-blocks converter. Code is edited as files; conversion does not exist.
-* A rebuilt home screen. The look change is the colour identity across the whole app.
+
+## What the new look covers
+
+The colour identity is applied across the whole app, and three screens are rebuilt on top of it
+rather than recoloured:
+
+* Home. A tinted header carries the project count and the New project action, the search field is a
+  filled pill, the Restore Projects card is a secondary surface below the header. The floating
+  button no longer sits on this screen; it belongs to Explore, which uses it to upload a pack.
+* The widget palette in the design screen: chips with a hairline, primary-tinted icons, and the
+  add-widget card as the one tinted block.
+* The design screen's frame: one surface behind the app bar and the tab row, the selected tab in the
+  primary colour with its indicator under the label, and a run bar on the same surface with the
+  file pill styled like the palette chips.
+
+The project id that Sketchware shows on the design screen stays, as a quiet label rather than a
+bare number. The app bar carries no title: it already holds five icons, and a title on a narrow
+screen would only truncate.
+
+## How any of this is proven
+
+`scripts/next2-emulator.sh` runs on every push to the branch: it installs the current app and this
+version side by side on an API 33 image, creates a throwaway project, hashes the workspace, opens
+that project in this version and changes nothing, then hashes again. A second hash proves the
+current app still reads the project afterwards. It then installs a component pack from the
+Components screen, and takes screenshots of the home screen, the design screen, the Components
+screen and the drawer.
+
+The pass finishes by switching the device to Arabic and re-shooting the same screens, tapping only
+by resource id, so the right-to-left layout is proven too rather than assumed. The locale switch is
+advisory: if it does not take, the run says so and the Arabic shots are simply wrong, not missing.
+
+None of it is proven from a success label. Installs are proven from the filesystem, and the screens
+are proven from the screenshots in the run's artifacts.
