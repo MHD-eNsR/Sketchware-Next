@@ -72,6 +72,9 @@ ALLOWED_SUBSTRINGS = [
     'Proposed Blocks:', 'CURRENT LOGIC', 'PROPOSED NEW LOGIC', 'mcpServers', 'X-API-Key',
     '"url":', '"headers":', 'sketchware-plus": {',
     'Android 11 hint', '      }',
+    # compiler, dex and protocol internals: diagnostics and wire text, not app copy
+    'Compiler output', 'global errors count', 'Duplicate files from two libraries', 'Archive path',
+    'Missing file', 'Unexpected magic', '0x%02x', 'ERROR in %s.%s', 'Empty JSON-RPC body', 'Parse error.',
 ]
 
 
@@ -133,6 +136,23 @@ def literals_in(text):
     return out
 
 
+
+# Text that is built in a variable and handed to a dialog later, the way the library manager's
+# issue body was: no setMessage call nearby, so the scan above never sees it.
+VARIABLES = ('desc', 'description', 'message', 'msg', 'body', 'summary', 'hint', 'subtitle')
+
+
+def scan_built_text(path, source):
+    hits = []
+    pattern = re.compile(
+        r'\b(?:String\s+)?(%s)\s*(?:\+)?=\s*([^;]*);' % '|'.join(VARIABLES))
+    for match in pattern.finditer(source):
+        for text in literals_in(match.group(2)):
+            line = source[:match.start()].count('\n') + 1
+            hits.append({'file': path, 'line': line, 'text': text})
+    return hits
+
+
 def scan(path):
     try:
         source = open(path, encoding='utf-8').read()
@@ -150,6 +170,7 @@ def scan(path):
                     continue
                 seen.add(key)
                 hits.append({'file': path, 'line': line, 'text': text})
+    hits.extend(scan_built_text(path, source))
     return hits
 
 

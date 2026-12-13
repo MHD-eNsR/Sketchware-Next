@@ -1,5 +1,7 @@
 package dev.aldi.sayuti.editor.manage;
 
+import sketchware.next.R;
+import mod.hey.studios.util.Helper;
 import static sketchware.plus.utility.FileUtil.formatFileSize;
 import static sketchware.plus.utility.FileUtil.getFileSize;
 
@@ -237,25 +239,14 @@ public class LocalLibrary {
     }
 
     public String getIssuesDescription() {
+        String jarHint = hasJar ? Helper.getResString(R.string.code_lib_has_jar_hint) : "";
         if (!hasConfig && !hasDex) {
-            String desc = "This library is missing both the 'config' file (package name) and 'classes.dex' (compiled bytecode).\n\n" +
-                   "• Missing 'config': Automatic package imports and resource compilation will fail.\n" +
-                   "• Missing 'classes.dex': Library code will not be included in the APK, causing runtime crashes (ClassNotFoundException).";
-            if (hasJar) {
-                desc += "\n\n(A 'classes.jar' file was detected, so 'classes.dex' can be generated automatically!)";
-            }
-            return desc;
+            return Helper.getResString(R.string.code_lib_missing_config_and_dex) + jarHint;
         } else if (!hasConfig) {
-            return "This library is missing the 'config' file containing its package name.\n\n" +
-                   "Without 'config', automatic package imports and resource compilation for this library will not work properly.";
+            return Helper.getResString(R.string.code_lib_missing_config);
         } else if (!hasDex) {
-            String desc = "This library is missing 'classes.dex' (compiled bytecode).\n\n" +
-                   "Without 'classes.dex', classes from this library will not be bundled into the APK and will cause runtime crashes (ClassNotFoundException) when accessed.";
-            if (hasJar) {
-                desc += "\n\n(A 'classes.jar' file was detected, so 'classes.dex' can be generated automatically!)";
-            }
-            return desc;
+            return Helper.getResString(R.string.code_lib_missing_dex) + jarHint;
         }
-        return "No issues detected.";
+        return Helper.getResString(R.string.code_lib_no_issues);
     }
 }

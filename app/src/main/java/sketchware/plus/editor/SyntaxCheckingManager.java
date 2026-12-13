@@ -1,5 +1,7 @@
 package sketchware.plus.editor;
 
+import sketchware.next.R;
+import mod.hey.studios.util.Helper;
 import android.os.Handler;
 import android.os.Looper;
 
@@ -56,7 +58,7 @@ public final class SyntaxCheckingManager {
             this.endLine = Math.max(this.line, endLine);
             this.endColumn = Math.max(1, endColumn);
             this.isError = isError;
-            this.message = message != null ? message : "Syntax issue";
+            this.message = message != null ? message : Helper.getResString(R.string.code_syntax_issue);
         }
     }
 

@@ -326,7 +326,7 @@ public class LayoutSpecialist extends BaseSpecialist {
                 return;
             }
 
-            String summary = "Modify '" + viewId + "': set " + cleanField + " = " + finalValue;
+            String summary = Helper.getResString(R.string.code_modify_view_summary, viewId, cleanField, finalValue);
             String finalActionKey = finalKey;
             new MaterialAlertDialogBuilder(getContext())
                     .setTitle(Helper.getResString(R.string.ui_apply_modification))

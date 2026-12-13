@@ -2267,6 +2267,9 @@ Please try again later"</string>
     <string name="design_drawer_menu_subtitle_logcat_reader">Read logs from enabled projects</string>
     <string name="myprojects_list_menu_title_restore_projects">Restore Projects</string>
     <string name="sort_projects">Sort projects</string>
+    <string name="code_action_undone">Action undone successfully</string>
+    <string name="code_add_component_confirm">Add %1$s component with ID \'%2$s\'?</string>
+    <string name="code_add_components_confirm">Add %1$d %2$s components with base ID \'%3$s\'?</string>
     <string name="code_add_new_attribute">Add new attribute</string>
     <string name="code_add_new_command">Add new command</string>
     <string name="code_add_new_permission">Add new permission</string>
@@ -2292,6 +2295,7 @@ Please try again later"</string>
     <string name="code_create_new_attribute">Create new attribute</string>
     <string name="code_create_new_item">Create new item</string>
     <string name="code_created_from_sketchware_next">Created from Sketchware-Next</string>
+    <string name="code_custom_blocks_used">You have used %1$d custom blocks in this project</string>
     <string name="code_custom_imports_saved_successfully">Custom imports saved successfully!</string>
     <string name="code_custom_view_created">Custom View \"%1$s\" created</string>
     <string name="code_custom_view_updated">Custom View \"%1$s\" updated</string>
@@ -2336,8 +2340,16 @@ Please try again later"</string>
     <string name="code_items_selected">%1$d items selected</string>
     <string name="code_keystore_error">keystore error</string>
     <string name="code_layout_applied">Layout applied to %1$s</string>
+    <string name="code_lib_has_jar_hint">\n\n(A \'classes.jar\' file was found so \'classes.dex\' can be generated automatically)</string>
+    <string name="code_lib_missing_config">This library is missing the \'config\' file that has its package name\n\nWithout \'config\' the automatic package imports and resource compilation for this library will not work</string>
+    <string name="code_lib_missing_config_and_dex">This library is missing both the \'config\' file (package name) and \'classes.dex\' (compiled bytecode)\n\n• Missing \'config\': automatic package imports and resource compilation will fail\n• Missing \'classes.dex\': the library code will not be in the APK and it will crash at runtime (ClassNotFoundException)</string>
+    <string name="code_lib_missing_dex">This library is missing \'classes.dex\' (compiled bytecode)\n\nWithout \'classes.dex\' the classes from this library will not be put in the APK and it will crash at runtime (ClassNotFoundException) when they are used</string>
+    <string name="code_lib_no_issues">No issues detected</string>
     <string name="code_local_library_in_use">This library \"%1$s\" is already used in your project and removing it may break the project\nDo you want to remove it anyway?</string>
     <string name="code_logic_applied">Logic applied successfully to %1$s (%2$d blocks)</string>
+    <string name="code_missing_block_one">There is one missing block</string>
+    <string name="code_missing_blocks_many">There are %1$d missing blocks</string>
+    <string name="code_modify_view_summary">Modify \'%1$s\': set %2$s = %3$s</string>
     <string name="code_move_view_message">Move the view \"%1$s\" to parent \"%2$s\" at index %3$d?</string>
     <string name="code_n_nnote_the_restored_project">\n\nNote: The restored project could be corrupted or incomplete.</string>
     <string name="code_n_nwould_you_like_to">\n\nWould you like to force restore? Note: The restored project could be corrupted or missing data.</string>
@@ -2493,6 +2505,7 @@ Please try again later"</string>
     <string name="code_store_replaced">replaced</string>
     <string name="code_super_snapshot_disabled">Super Snapshot disabled</string>
     <string name="code_super_snapshot_enabled">Super Snapshot enabled</string>
+    <string name="code_syntax_issue">Syntax issue</string>
     <string name="code_the_default_directory_is_internal">The default directory is /Internal storage/.sketchware/backups/.</string>
     <string name="code_the_generated_aab_file_must">The generated .aab file must be signed.\nCopy your keystore to /Internal storage/sketchware/keystore/release_key.jks and enter the alias\' password.</string>
     <string name="code_they_are_saved_with_this">They are saved with this project and used by the generated app.</string>

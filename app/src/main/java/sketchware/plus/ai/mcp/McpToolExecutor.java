@@ -1,5 +1,7 @@
 package sketchware.plus.ai.mcp;
 
+import sketchware.next.R;
+import mod.hey.studios.util.Helper;
 import com.besome.sketch.beans.ProjectFileBean;
 import com.google.gson.Gson;
 import com.google.gson.GsonBuilder;
@@ -197,7 +199,7 @@ public final class McpToolExecutor {
                 String actionId = args.has("action_id") ? args.get("action_id").getAsString() : null;
                 String err = McpLog.undo(scId, actionId);
                 boolean ok = err == null;
-                String msg = ok ? "Action undone successfully" : err;
+                String msg = ok ? Helper.getResString(R.string.code_action_undone) : err;
                 McpLog.record(scId, toolName, msg, null, ok, err);
                 DesignActivity.refreshCurrentCanvas(scId);
                 return toolTextResult(GSON.toJson(mapOf("success", ok, "result", msg)), !ok);

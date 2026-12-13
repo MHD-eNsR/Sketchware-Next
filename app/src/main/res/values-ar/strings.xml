@@ -172,6 +172,9 @@
     <string name="lib_downloader_retry">جرّب تاني</string>
     <string name="lib_downloader_close">إغلاق</string>
     <string name="lib_downloader_dexing">بيتحوّل %1$s (%2$d/%3$d فئة)</string>
+    <string name="code_action_undone">الخطوة اترجعت</string>
+    <string name="code_add_component_confirm">ضيف مكون %1$s بالمعرّف \'%2$s\'؟</string>
+    <string name="code_add_components_confirm">ضيف %1$d مكون %2$s بالمعرّف الأساسي \'%3$s\'؟</string>
     <string name="code_add_new_attribute">ضيف خاصية جديدة</string>
     <string name="code_add_new_command">ضيف أمر جديد</string>
     <string name="code_add_new_permission">ضيف صلاحية جديدة</string>
@@ -197,6 +200,7 @@
     <string name="code_create_new_attribute">إضافة خاصية جديدة</string>
     <string name="code_create_new_item">إضافة عنصر جديد</string>
     <string name="code_created_from_sketchware_next">اتعمل من Sketchware-Next</string>
+    <string name="code_custom_blocks_used">استخدمت %1$d بلوك مخصص في المشروع ده</string>
     <string name="code_custom_imports_saved_successfully">الاستيراد المخصص اتسيف بنجاح</string>
     <string name="code_custom_view_created">الفيو المخصص \"%1$s\" اتعمل</string>
     <string name="code_custom_view_updated">الفيو المخصص \"%1$s\" اتحدّث</string>
@@ -241,8 +245,16 @@
     <string name="code_items_selected">اتختار %1$d عنصر</string>
     <string name="code_keystore_error">خطأ الشهادة</string>
     <string name="code_layout_applied">التخطيط اتطبق على %1$s</string>
+    <string name="code_lib_has_jar_hint">\n\n(ملف classes.jar موجود فـ classes.dex ممكن يتعمل لوحده)</string>
+    <string name="code_lib_missing_config">المكتبة دي ناقصها ملف الـ config اللي فيه اسم الباكدج\n\nمن غير الـ config الاستيراد التلقائي للباكدجات و بناء موارد المكتبة مش هيعملوا شغل</string>
+    <string name="code_lib_missing_config_and_dex">المكتبة دي ناقصها ملف الـ config (اسم الباكدج) و ملف classes.dex (الكود المترجم)\n\n• ناقص الـ config: الاستيراد التلقائي للباكدجات و بناء الموارد هيبوظ\n• ناقص classes.dex: كود المكتبة مش هيتحط في الـ APK و هيكراش وقت التشغيل (ClassNotFoundException)</string>
+    <string name="code_lib_missing_dex">المكتبة دي ناقصها classes.dex (الكود المترجم)\n\nمن غير classes.dex كلاسات المكتبة مش هتتحط في الـ APK و هيكراش وقت التشغيل (ClassNotFoundException) لما تتستخدم</string>
+    <string name="code_lib_no_issues">مفيش أي مشاكل</string>
     <string name="code_local_library_in_use">المكتبة \"%1$s\" مستخدمة في المشروع ولو شلتها ممكن المشروع يبوظ\nتحب تكمل الشيل؟</string>
     <string name="code_logic_applied">المنطق اتحفظ بنجاح في %1$s (%2$d بلوك)</string>
+    <string name="code_missing_block_one">فيه بلوك واحد ناقص</string>
+    <string name="code_missing_blocks_many">فيه %1$d بلوك ناقص</string>
+    <string name="code_modify_view_summary">عدّل \'%1$s\': حط %2$s = %3$s</string>
     <string name="code_move_view_message">تحرّك الفيو \"%1$s\" جوه \"%2$s\" عند رقم %3$d؟</string>
     <string name="code_n_nnote_the_restored_project">\n\nخد بالك المشروع ممكن يكون ناقص أو فيه مشاكل</string>
     <string name="code_n_nwould_you_like_to">\n\nعايز ترجّعه بالإجبار؟ خد بالك المشروع ممكن يطلع ناقص أو فيه مشاكل</string>
@@ -334,6 +346,7 @@
     <string name="code_store_replaced">اتستبدل</string>
     <string name="code_super_snapshot_disabled">السوبر سناب شوت اتقفل</string>
     <string name="code_super_snapshot_enabled">السوبر سناب شوت اتفعّل</string>
+    <string name="code_syntax_issue">خطأ في الصيغة</string>
     <string name="code_the_default_directory_is_internal">الفولدر الافتراضي هو /Internal storage/.sketchware/backups/</string>
     <string name="code_the_generated_aab_file_must">ملف الـ aab اللي اتولد لازم يتوقّع\nانقل الشهادة على /Internal storage/sketchware/keystore/release_key.jks و اكتب باسورد الاسم المستعار</string>
     <string name="code_they_are_saved_with_this">بيتسيفوا مع المشروع و التطبيق اللي بيتولد بيستخدمهم</string>

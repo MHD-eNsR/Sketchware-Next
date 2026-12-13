@@ -111,8 +111,8 @@ public class ComponentSpecialist extends BaseSpecialist {
             final int actualCount = Math.max(1, Math.min(count, 1000));
 
             String message = (actualCount == 1)
-                    ? "Add " + typeStr + " component with ID '" + id + "'?"
-                    : "Add " + actualCount + " " + typeStr + " components with base ID '" + id + "'?";
+                    ? Helper.getResString(R.string.code_add_component_confirm, typeStr, id)
+                    : Helper.getResString(R.string.code_add_components_confirm, actualCount, typeStr, id);
 
             new MaterialAlertDialogBuilder(getContext())
                     .setTitle(Helper.getResString(R.string.ui_add_component_s))
