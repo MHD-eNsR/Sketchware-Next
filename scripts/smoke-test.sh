@@ -305,8 +305,17 @@ if find_and_tap ui-new-project "مشروع جديد" "Create new project" "New p
       check_arabic "10-logic"
       # the palette is either already on screen or behind the add button
       if ! grep -q "متغير" "$OUT/ui-10-logic.xml" 2>/dev/null; then
-        find_and_tap ui-palette-open "إضافة بلوك" "Add block" "البلوكات" "Blocks" "Add" || true
-        sleep 5
+        # the palette lives behind the editor's own toggle button, which has a stable id
+        adb shell uiautomator dump /sdcard/ui-palette-open.xml >/dev/null 2>&1
+        adb pull /sdcard/ui-palette-open.xml "$OUT/ui-palette-open.xml" >/dev/null 2>&1
+        PALETTE_TAP=$(python3 scripts/smoke-ui.py byid "$OUT/ui-palette-open.xml" fab_toggle_palette 2>/dev/null | head -1)
+        if [ -n "$PALETTE_TAP" ]; then
+          say "opening the palette at $PALETTE_TAP"
+          adb shell input tap $PALETTE_TAP
+          sleep 4
+        else
+          say "the editor had no palette toggle"
+        fi
       fi
       shot "11-palette"
       adb shell uiautomator dump /sdcard/ui-11.xml >/dev/null 2>&1
@@ -383,15 +392,17 @@ say "filling the certificate form"
 FILLED=0
 adb shell input swipe 160 260 160 480 300   # start from the top of the form
 sleep 1
-fill_by_id et_keystore_alias SmokeKey && FILLED=$((FILLED + 1))
-fill_by_id et_keystore_passwd SmokePass123 && FILLED=$((FILLED + 1))
-fill_by_id et_keystore_passwd1 SmokePass123 && FILLED=$((FILLED + 1))
-fill_by_id et_dn_cn "Smoke%sTester" && FILLED=$((FILLED + 1))
-fill_by_id et_dn_ou QA && FILLED=$((FILLED + 1))
-fill_by_id et_dn_o Sketchware && FILLED=$((FILLED + 1))
-fill_by_id et_dn_l Cairo && FILLED=$((FILLED + 1))
-fill_by_id et_dn_st Cairo && FILLED=$((FILLED + 1))
-fill_by_id et_dn_c EG && FILLED=$((FILLED + 1))
+# the screen only accepts lowercase letters, digits and underscore, and it says so under each
+# field; capitals and spaces are rejected before the certificate generator is ever reached
+fill_by_id et_keystore_alias smokekey && FILLED=$((FILLED + 1))
+fill_by_id et_keystore_passwd smokepass123 && FILLED=$((FILLED + 1))
+fill_by_id et_keystore_passwd1 smokepass123 && FILLED=$((FILLED + 1))
+fill_by_id et_dn_cn smoketester && FILLED=$((FILLED + 1))
+fill_by_id et_dn_ou qa && FILLED=$((FILLED + 1))
+fill_by_id et_dn_o sketchware && FILLED=$((FILLED + 1))
+fill_by_id et_dn_l cairo && FILLED=$((FILLED + 1))
+fill_by_id et_dn_st cairo && FILLED=$((FILLED + 1))
+fill_by_id et_dn_c eg && FILLED=$((FILLED + 1))
 say "filled $FILLED certificate fields"
 shot "13-keystore-filled"
 
@@ -406,7 +417,12 @@ if find_and_tap ui-keystore-save "إنشاء" "Create" "حفظ" "Save"; then
     say "the certificate failed, the reason is in the screenshot and logcat"
     fail "certificate creation failed"
   else
-    say "the result dialog was not recognised, see 14-keystore-result.png"
+    if grep -q "استخدم حروف" "$OUT/ui-keystore-result.xml" 2>/dev/null; then
+      say "the form rejected a field before creating anything, see 14-keystore-result.png"
+      fail "certificate form rejected its input"
+    else
+      say "the result dialog was not recognised, see 14-keystore-result.png"
+    fi
   fi
 else
   say "could not find the save button on the certificate screen"
