@@ -528,8 +528,13 @@ BROKEN
     # snackbar, so the answer is what javac said rather than whether a label appeared
     LAST_SIZE=-1
     STABLE=0
-    for _ in $(seq 1 30); do
+    # a real project build on the emulator runs several minutes: wait for the APK, or for the
+    # compile log to stop growing, for up to fifteen minutes
+    for _ in $(seq 1 90); do
       sleep 10
+      if [ "$(adb shell "[ -f $APK_PATH ] && echo yes || echo no" | tr -d '\r')" = "yes" ]; then
+        break
+      fi
       SIZE=$(adb shell "stat -c %s $LOG_PATH 2>/dev/null || echo 0" | tr -d '\r')
       case "$SIZE" in ''|*[!0-9]*) SIZE=0 ;; esac
       if [ "$SIZE" -gt 0 ] && [ "$SIZE" = "$LAST_SIZE" ]; then
