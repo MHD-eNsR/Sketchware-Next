@@ -3,6 +3,7 @@ package sketchware.plus.components;
 import android.content.Context;
 
 import org.json.JSONArray;
+import org.json.JSONException;
 import org.json.JSONObject;
 
 import java.io.ByteArrayOutputStream;
@@ -115,9 +116,14 @@ public final class GradleRepository {
         }
     }
 
-    static List<Distribution> parse(String json) throws Exception {
-        JSONArray array = new JSONArray(json);
+    static List<Distribution> parse(String json) throws IOException {
         List<Distribution> distributions = new ArrayList<>();
+        JSONArray array;
+        try {
+            array = new JSONArray(json);
+        } catch (JSONException e) {
+            throw new IOException("The Gradle index is not readable: " + e.getMessage(), e);
+        }
         for (int i = 0; i < array.length(); i++) {
             JSONObject item = array.optJSONObject(i);
             if (item == null) {

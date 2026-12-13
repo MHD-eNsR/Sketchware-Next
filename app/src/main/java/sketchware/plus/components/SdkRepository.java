@@ -4,6 +4,7 @@ import android.content.Context;
 import android.util.Xml;
 
 import org.xmlpull.v1.XmlPullParser;
+import org.xmlpull.v1.XmlPullParserException;
 
 import java.io.ByteArrayInputStream;
 import java.io.ByteArrayOutputStream;
@@ -113,55 +114,59 @@ public final class SdkRepository {
         }
     }
 
-    static List<SdkPackage> parse(InputStream in) throws Exception {
-        XmlPullParser parser = Xml.newPullParser();
-        parser.setInput(in, StandardCharsets.UTF_8.name());
+    static List<SdkPackage> parse(InputStream in) throws IOException {
         List<SdkPackage> packages = new ArrayList<>();
+        try {
+            XmlPullParser parser = Xml.newPullParser();
+            parser.setInput(in, StandardCharsets.UTF_8.name());
 
-        String path = null;
-        String displayName = null;
-        String apiLevel = null;
-        String url = null;
-        String checksum = null;
-        long size = 0L;
+            String path = null;
+            String displayName = null;
+            String apiLevel = null;
+            String url = null;
+            String checksum = null;
+            long size = 0L;
 
-        int event = parser.getEventType();
-        while (event != XmlPullParser.END_DOCUMENT) {
-            if (event == XmlPullParser.START_TAG) {
-                String name = parser.getName();
-                if ("remotePackage".equals(name)) {
-                    path = parser.getAttributeValue(null, "path");
-                    displayName = null;
-                    apiLevel = null;
-                    url = null;
-                    checksum = null;
-                    size = 0L;
-                } else if ("api-level".equals(name)) {
-                    apiLevel = text(parser);
-                } else if ("display-name".equals(name)) {
-                    displayName = text(parser);
-                } else if ("size".equals(name)) {
-                    size = parseLong(text(parser));
-                } else if ("checksum".equals(name)) {
-                    checksum = text(parser);
-                } else if ("url".equals(name)) {
-                    url = text(parser);
-                }
-            } else if (event == XmlPullParser.END_TAG && "remotePackage".equals(parser.getName())) {
-                if (path != null && path.startsWith("platforms;android-") && url != null && !url.isEmpty()) {
-                    int api = (int) parseLong(apiLevel);
-                    if (api < MIN_API) {
-                        api = (int) parseLong(path.substring("platforms;android-".length()));
+            int event = parser.getEventType();
+            while (event != XmlPullParser.END_DOCUMENT) {
+                if (event == XmlPullParser.START_TAG) {
+                    String name = parser.getName();
+                    if ("remotePackage".equals(name)) {
+                        path = parser.getAttributeValue(null, "path");
+                        displayName = null;
+                        apiLevel = null;
+                        url = null;
+                        checksum = null;
+                        size = 0L;
+                    } else if ("api-level".equals(name)) {
+                        apiLevel = text(parser);
+                    } else if ("display-name".equals(name)) {
+                        displayName = text(parser);
+                    } else if ("size".equals(name)) {
+                        size = parseLong(text(parser));
+                    } else if ("checksum".equals(name)) {
+                        checksum = text(parser);
+                    } else if ("url".equals(name)) {
+                        url = text(parser);
                     }
-                    if (api >= MIN_API) {
-                        packages.add(new SdkPackage(path, api,
-                                displayName == null || displayName.isEmpty() ? "Android " + api : displayName,
-                                absoluteUrl(url), size, checksum == null ? "" : checksum));
+                } else if (event == XmlPullParser.END_TAG && "remotePackage".equals(parser.getName())) {
+                    if (path != null && path.startsWith("platforms;android-") && url != null && !url.isEmpty()) {
+                        int api = (int) parseLong(apiLevel);
+                        if (api < MIN_API) {
+                            api = (int) parseLong(path.substring("platforms;android-".length()));
+                        }
+                        if (api >= MIN_API) {
+                            packages.add(new SdkPackage(path, api,
+                                    displayName == null || displayName.isEmpty() ? "Android " + api : displayName,
+                                    absoluteUrl(url), size, checksum == null ? "" : checksum));
+                        }
                     }
+                    path = null;
                 }
-                path = null;
+                event = parser.next();
             }
-            event = parser.next();
+        } catch (XmlPullParserException e) {
+            throw new IOException("The SDK index is not readable: " + e.getMessage(), e);
         }
         Collections.sort(packages, (left, right) -> Integer.compare(right.apiLevel, left.apiLevel));
         return packages;
@@ -196,7 +201,7 @@ public final class SdkRepository {
         return "https://dl.google.com/android/repository/" + url;
     }
 
-    private static String text(XmlPullParser parser) throws Exception {
+    private static String text(XmlPullParser parser) throws XmlPullParserException, IOException {
         String text = parser.nextText();
         return text == null ? "" : text.trim();
     }
