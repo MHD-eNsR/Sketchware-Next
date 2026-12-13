@@ -148,7 +148,7 @@ public class EventsManagerFragment extends qA {
         }
 
         var dialog = new MaterialAlertDialogBuilder(requireContext())
-                .setTitle(existingListener == null ? "New Listener" : "Edit Listener")
+                .setTitle(existingListener == null ? Helper.getResString(R.string.code_new_listener) : Helper.getResString(R.string.code_edit_listener))
                 .setView(listenerBinding.getRoot())
                 .setPositiveButton(Helper.getResString(R.string.common_word_save),  (di, i) -> {
                     String listenerName = Helper.getText(listenerBinding.listenerName);

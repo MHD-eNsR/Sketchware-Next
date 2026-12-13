@@ -141,7 +141,7 @@ public class StylesEditor extends Fragment {
             }
 
             if (stylesEditorManager.isStyleExist(stylesList, styleName)) {
-                SketchwareUtil.toastError("\"" + styleName + "\" is already exist");
+                SketchwareUtil.toastError(Helper.getResString(R.string.code_name_already_exists, styleName));
                 return;
             }
 
@@ -269,7 +269,7 @@ public class StylesEditor extends Fragment {
             binding.attrValue.setText(style.getAttribute(attr));
         }
 
-        dialog.setTitle(isEditing ? "Edit attribute" : "Create new attribute");
+        dialog.setTitle(isEditing ? Helper.getResString(R.string.code_edit_attribute) : Helper.getResString(R.string.code_create_new_attribute));
 
         dialog.setPositiveButton(Helper.getResString(R.string.common_word_save), (d, which) -> {
             String attribute = Objects.requireNonNull(binding.attrName.getText()).toString();

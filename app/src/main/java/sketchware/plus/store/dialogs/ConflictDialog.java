@@ -21,7 +21,7 @@ public class ConflictDialog {
     public static void show(Context context, String itemName, OnConflictResolvedListener listener) {
         new MaterialAlertDialogBuilder(context)
                 .setTitle(Helper.getResString(R.string.ui_item_already_exists))
-                .setMessage(Helper.getResString(R.string.ui_a_pack_or_item_named) + itemName + "' already exists in your Sketchware library. How would you like to proceed?")
+                .setMessage(Helper.getResString(R.string.code_conflict_message, itemName))
                 .setPositiveButton(Helper.getResString(R.string.ui_replace),  (dialog, which) -> {
                     if (listener != null) listener.onResolved(ConflictAction.REPLACE);
                 })

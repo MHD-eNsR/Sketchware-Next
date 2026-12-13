@@ -36,6 +36,45 @@ SKIP_PATTERNS = [
 ]
 
 
+# Text that is on purpose not a resource: log tags, labels on the clipboard, templates that get
+# generated into the user's own project, and internal tokens that are never shown as they are.
+ALLOWED = [
+    r'^\[',                                   # logcat tags such as [CodeSpecialist.process]
+    r'^Error Message$',                        # clipboard label
+    r'^Bridge Endpoint URL$',                  # clipboard label
+    r'^MCP JSON Config$',                      # clipboard label
+    r'^Update project$',                       # default git commit message
+    "^^Name can't be empty$",                  # compared against, never shown
+    r'^renamed & installed$',                  # internal status token, shown via code_store_*
+    r'^import %s\.import$',                    # generated Java
+    r'^= new ArrayList<>\(\)$',                # generated Java
+    r'^<LinearLayout',                         # generated XML
+    r'^\{',                                    # generated json template
+    r'^\\\\\"',                                   # generated json template fragment
+    r'^\)\\\\nProposed Blocks:$',
+    r'^\\\\n--- ',                              # prompt scaffolding
+    r'^--- ',
+    r'^\(Empty logic\)$',
+    r'^\)\. Aborting logic sequence\.$',
+    r'^Failed to create file$',                 # log line
+    r'^Error while trying to create$',          # log line
+    r'^\\\\\"Don.t show Android 11 hint\\\\\" dialog file:$',
+    r'^Error: InterstitialAd$',                 # log line
+    r'^Clicked!',                               # generated Java
+    r'^original blocks\.$',
+    r'^Logic modification rejected by user\.$',
+    r'^Upload failed: ',                        # generated Java
+]
+
+
+# fragments of generated json and of the prompts we send to the model, never shown to a person
+ALLOWED_SUBSTRINGS = [
+    'Proposed Blocks:', 'CURRENT LOGIC', 'PROPOSED NEW LOGIC', 'mcpServers', 'X-API-Key',
+    '"url":', '"headers":', 'sketchware-plus": {',
+    'Android 11 hint', '      }',
+]
+
+
 def looks_visible(text):
     """Prose for a person: at least two words, letters, and not a path, key or format."""
     stripped = text.strip()
@@ -48,6 +87,12 @@ def looks_visible(text):
         return False
     if not re.search(r'[A-Za-z\u0600-\u06FF]', stripped):
         return False
+    for pattern in ALLOWED:
+        if re.search(pattern, stripped):
+            return False
+    for piece in ALLOWED_SUBSTRINGS:
+        if piece in stripped:
+            return False
     return True
 
 

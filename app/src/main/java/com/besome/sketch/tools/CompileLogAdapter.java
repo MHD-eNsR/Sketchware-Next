@@ -66,7 +66,7 @@ public class CompileLogAdapter extends RecyclerView.Adapter<CompileLogAdapter.Vi
         CompileErrorItem item = items.get(position);
         Context context = holder.itemView.getContext();
 
-        holder.tvFileName.setText(item.filePath + (item.lineNumber > 0 ? " : Line " + item.lineNumber : ""));
+        holder.tvFileName.setText(item.filePath + (item.lineNumber > 0 ? Helper.getResString(R.string.code_compile_error_location, item.lineNumber) : ""));
         holder.tvErrorType.setText(item.errorType);
         holder.tvErrorMessage.setText(item.message);
 

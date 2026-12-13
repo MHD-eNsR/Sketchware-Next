@@ -1,5 +1,6 @@
 package sketchware.plus.store.activities;
 
+import mod.hey.studios.util.Helper;
 import android.app.Activity;
 import android.content.Context;
 import android.content.Intent;
@@ -448,6 +449,9 @@ public class ItemDetailActivity extends AppCompatActivity {
         }
         btnInstall.setText(getString(R.string.ui_installed));
         btnInstall.setEnabled(false);
-        Snackbar.make(btnInstall, getString(R.string.ui_pack_status, statusMessage), Snackbar.LENGTH_LONG).show();
+        String statusText = statusMessage.contains("renamed") ? Helper.getResString(R.string.code_store_renamed)
+                : statusMessage.contains("replaced") ? Helper.getResString(R.string.code_store_replaced)
+                : Helper.getResString(R.string.code_store_installed);
+        Snackbar.make(btnInstall, getString(R.string.ui_pack_status, statusText), Snackbar.LENGTH_LONG).show();
     }
 }

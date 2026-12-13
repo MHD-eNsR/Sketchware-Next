@@ -1151,7 +1151,7 @@ public class SkAssistantFragment extends Fragment {
                 modelSelectorContainer.setAlpha(1.0f);
             }
             if (model.isEmpty()) {
-                tvCurrentModel.setText(isGoogle ? "Select Gemini Model" : "Select Model");
+                tvCurrentModel.setText(isGoogle ? Helper.getResString(R.string.code_select_gemini_model) : Helper.getResString(R.string.code_select_model));
             } else {
                 tvCurrentModel.setText(model);
             }
@@ -1164,7 +1164,7 @@ public class SkAssistantFragment extends Fragment {
                 modelSelectorContainer.setAlpha(0.6f);
             }
             if (model.isEmpty()) {
-                tvCurrentModel.setText(isGoogle ? "Set API Key First" : "Set Endpoint First");
+                tvCurrentModel.setText(isGoogle ? Helper.getResString(R.string.code_set_api_key_first) : Helper.getResString(R.string.code_set_endpoint_first));
             } else {
                 tvCurrentModel.setText(model);
             }

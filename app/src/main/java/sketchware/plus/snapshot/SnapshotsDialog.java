@@ -170,7 +170,7 @@ public class SnapshotsDialog {
     private void confirmRestore(SnapshotEntry entry) {
         new MaterialAlertDialogBuilder(context)
                 .setTitle(Helper.getResString(R.string.ui_restore_snapshot))
-                .setMessage(Helper.getResString(R.string.ui_restore_project_to) + entry.getName() + "'?\n\nA safety snapshot of your current project state will be created automatically before restoring.")
+                .setMessage(Helper.getResString(R.string.code_restore_snapshot_message, entry.getName()))
                 .setPositiveButton(Helper.getResString(R.string.common_word_restore),  (d, which) -> performRestore(entry))
                 .setNegativeButton(Helper.getResString(R.string.common_word_cancel),  null)
                 .show();

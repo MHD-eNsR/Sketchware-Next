@@ -592,7 +592,7 @@ public class SrcCodeEditor extends BaseAppCompatActivity implements SkAssistantD
             badge.setPadding((int) (6 * getResources().getDisplayMetrics().density), (int) (2 * getResources().getDisplayMetrics().density), (int) (6 * getResources().getDisplayMetrics().density), (int) (2 * getResources().getDisplayMetrics().density));
 
             android.widget.TextView locationText = new android.widget.TextView(this);
-            locationText.setText(getString(R.string.ui_line) + issue.line + ", Col " + issue.column);
+            locationText.setText(getString(R.string.ui_line) + issue.line + getString(R.string.code_column_suffix, issue.column));
             locationText.setTextSize(13);
             locationText.setTypeface(sketchware.plus.utility.Typefaces.bold(this));
             locationText.setTextColor(ThemeUtils.getColor(this, R.attr.colorOnSurface));

@@ -63,7 +63,7 @@ public class ProjectViewImporter {
         });
 
         if (otherProjects.isEmpty()) {
-            bB.a(activity.getApplicationContext(), "No other projects available to import views from.", bB.TOAST_NORMAL).show();
+            bB.a(activity.getApplicationContext(), Helper.getResString(R.string.code_no_other_projects_available_to), bB.TOAST_NORMAL).show();
             return;
         }
 
@@ -179,7 +179,7 @@ public class ProjectViewImporter {
         }
 
         if (allSourceFiles.isEmpty()) {
-            bB.a(activity.getApplicationContext(), "Selected project has no views to import.", bB.TOAST_NORMAL).show();
+            bB.a(activity.getApplicationContext(), Helper.getResString(R.string.code_selected_project_has_no_views), bB.TOAST_NORMAL).show();
             return;
         }
 
@@ -329,7 +329,7 @@ public class ProjectViewImporter {
         targetFileMgr.l();
         targetData.k();
 
-        bB.a(activity.getApplicationContext(), "Imported view '" + importedFile.fileName + "' with logic successfully!", bB.TOAST_NORMAL).show();
+        bB.a(activity.getApplicationContext(), Helper.getResString(R.string.code_imported_view_success, importedFile.fileName), bB.TOAST_NORMAL).show();
 
         // 4. Check if imported view needs Firebase and prompt user if Firebase Library is disabled in target project
         ArrayList<ComponentBean> sourceComponents = sourceData.e(sourceFile.getJavaName());
@@ -434,9 +434,7 @@ public class ProjectViewImporter {
             if (isFirebaseOff) {
                 new MaterialAlertDialogBuilder(activity)
                         .setTitle(Helper.getResString(R.string.ui_enable_firebase_library))
-                        .setMessage(Helper.getResString(R.string.ui_the_imported_view) + importedFileName + "' includes Firebase components ("
-                                + firebaseComponents.toString()
-                                + ").\n\nFirebase Library is currently turned off in this project. Would you like to enable Firebase Library now to prevent project corruption?")
+                        .setMessage(Helper.getResString(R.string.code_firebase_import_message, importedFileName, firebaseComponents.toString()))
                         .setPositiveButton(Helper.getResString(R.string.ui_enable_firebase),  (dialog, which) -> {
                             ProjectLibraryBean lib = jC.c(targetScId).d();
                             lib.useYn = ProjectLibraryBean.LIB_USE_Y;
@@ -444,7 +442,7 @@ public class ProjectViewImporter {
                             jC.c(targetScId).k();
                             jC.saveFirebaseLibraryToDisk(targetScId, lib);
                             jC.b(targetScId).a(jC.c(targetScId));
-                            bB.a(activity.getApplicationContext(), "Firebase library enabled!", bB.TOAST_NORMAL).show();
+                            bB.a(activity.getApplicationContext(), Helper.getResString(R.string.code_firebase_library_enabled), bB.TOAST_NORMAL).show();
                         })
                         .setNegativeButton(Helper.getResString(R.string.ui_skip),  null)
                         .show();

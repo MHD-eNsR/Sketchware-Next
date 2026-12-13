@@ -210,7 +210,7 @@ public class AddComponentBottomSheet extends BottomSheetDialogFragment {
             }
             if (componentList.isEmpty()) {
                 binding.emptyView.setVisibility(View.VISIBLE);
-                binding.emptyView.setText("No component matches \"" + query + "\"");
+                binding.emptyView.setText(Helper.getResString(R.string.code_no_component_matches, query));
                 binding.componentList.setVisibility(View.GONE);
             } else {
                 binding.emptyView.setVisibility(View.GONE);

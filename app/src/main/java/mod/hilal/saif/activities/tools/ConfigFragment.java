@@ -193,7 +193,7 @@ public class ConfigFragment extends qA {
 
     private void updateBackupFilenameSummary() {
         String filename = ConfigActivity.getBackupFileName();
-        binding.tvBackupFilenameSummary.setText(filename.isEmpty() ? "Default is \"$projectName v$versionName ($pkgName, $versionCode) $time(yyyy-MM-dd'T'HHmmss)\"" : filename);
+        binding.tvBackupFilenameSummary.setText(filename.isEmpty() ? Helper.getResString(R.string.code_default_is_projectname_v_versionname) : filename);
     }
 
     private void showBackupDirDialog() {

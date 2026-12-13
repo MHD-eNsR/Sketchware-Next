@@ -180,7 +180,7 @@ public class SketchwareUtil {
         MaterialAlertDialogBuilder dialog = new MaterialAlertDialogBuilder(context);
         dialog.setIcon(R.drawable.break_warning_96_red);
         dialog.setTitle(Helper.getResString(R.string.ui_couldn_t_get) + componentLabel);
-        dialog.setMessage(Helper.getResString(R.string.ui_failed_to_parse) + componentLabel + " from file " + json + ". Fix by renaming old file to " + json.getName() + ".bak? " + "If not, no " + componentLabel + " will be used.");
+        dialog.setMessage(Helper.getResString(R.string.code_fix_json_message, Helper.getResString(R.string.ui_failed_to_parse), componentLabel, json.toString(), json.getName()));
         dialog.setPositiveButton(Helper.getResString(R.string.ui_rename),  (v, which) -> {
             FileUtil.renameFile(json.getAbsolutePath(), json.getAbsolutePath() + ".bak");
             afterRenameLogic.accept(null);

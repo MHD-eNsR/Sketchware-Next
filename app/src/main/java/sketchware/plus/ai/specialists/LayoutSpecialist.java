@@ -217,7 +217,7 @@ public class LayoutSpecialist extends BaseSpecialist {
                     try {
                         fragment.undoSnapshot = new ProjectSnapshot(getScId(), finalXmlName);
                         SketchwareXmlBridge.applyAiXmlToSketchware(getContext(), getScId(), finalXmlName, xml);
-                        fragment.addSystemMessage("Layout applied to " + finalXmlName);
+                        fragment.addSystemMessage(Helper.getResString(R.string.code_layout_applied, finalXmlName));
                         fragment.setUndoVisible(true);
                         fragment.refreshDesigner();
                     } catch (Exception e) {
@@ -246,7 +246,7 @@ public class LayoutSpecialist extends BaseSpecialist {
                     try {
                         fragment.undoSnapshot = new ProjectSnapshot(getScId(), finalXmlName);
                         SketchwareXmlBridge.applyAiXmlToSketchware(getContext(), getScId(), finalXmlName, editedXml);
-                        fragment.addSystemMessage("Layout applied to " + finalXmlName);
+                        fragment.addSystemMessage(Helper.getResString(R.string.code_layout_applied, finalXmlName));
                         fragment.setUndoVisible(true);
                         fragment.refreshDesigner();
                     } catch (Exception e) {
@@ -347,7 +347,7 @@ public class LayoutSpecialist extends BaseSpecialist {
                             new ViewBeanFactory(finalTarget).applyAttributes(attr);
                         }
                         dataManager.n(new yq(getContext(), getScId()).projectMyscPath + "view");
-                        fragment.addSystemMessage("View '" + viewId + "' modified.");
+                        fragment.addSystemMessage(Helper.getResString(R.string.code_view_modified, viewId));
                         fragment.setUndoVisible(true);
                         fragment.refreshDesigner();
                     })
@@ -443,12 +443,12 @@ public class LayoutSpecialist extends BaseSpecialist {
 
             new MaterialAlertDialogBuilder(getContext())
                     .setTitle(Helper.getResString(R.string.ui_add_view))
-                    .setMessage(Helper.getResString(R.string.ui_add) + type + " '" + newId + "' to " + actualParentId + "?")
+                    .setMessage(Helper.getResString(R.string.code_add_view_message, type, newId, actualParentId))
                     .setPositiveButton(Helper.getResString(R.string.ui_add),  (dialog, which) -> {
                         fragment.undoSnapshot = new ProjectSnapshot(getScId(), getProjectFile().getXmlName());
                         dataManager.a(getProjectFile().getXmlName(), bean);
                         dataManager.n(new yq(getContext(), getScId()).projectMyscPath + "view");
-                        fragment.addSystemMessage("View '" + newId + "' added.");
+                        fragment.addSystemMessage(Helper.getResString(R.string.code_view_added, newId));
                         fragment.setUndoVisible(true);
                         fragment.refreshDesigner();
                     })
@@ -489,7 +489,7 @@ public class LayoutSpecialist extends BaseSpecialist {
 
             new MaterialAlertDialogBuilder(getContext())
                     .setTitle(Helper.getResString(R.string.ui_delete_view))
-                    .setMessage(Helper.getResString(R.string.ui_delete_view_2) + viewId + "' and all its children?")
+                    .setMessage(Helper.getResString(R.string.code_delete_view_message, viewId))
                     .setPositiveButton(Helper.getResString(R.string.common_word_delete),  (dialog, which) -> {
                         fragment.undoSnapshot = new ProjectSnapshot(getScId(), getProjectFile().getXmlName());
                         ArrayList<ViewBean> affected = dataManager.b(getProjectFile().getXmlName(), finalTarget);
@@ -497,7 +497,7 @@ public class LayoutSpecialist extends BaseSpecialist {
                             dataManager.a(getProjectFile(), affected.get(i));
                         }
                         dataManager.n(new yq(getContext(), getScId()).projectMyscPath + "view");
-                        fragment.addSystemMessage("View '" + viewId + "' deleted.");
+                        fragment.addSystemMessage(Helper.getResString(R.string.code_view_deleted, viewId));
                         fragment.setUndoVisible(true);
                         fragment.refreshDesigner();
                     })
@@ -598,12 +598,12 @@ public class LayoutSpecialist extends BaseSpecialist {
 
             new MaterialAlertDialogBuilder(getContext())
                     .setTitle(Helper.getResString(R.string.ui_move_view))
-                    .setMessage(Helper.getResString(R.string.ui_move_2) + viewId + "' to parent '" + newParentId + "' at index " + newIndex + "?")
+                    .setMessage(Helper.getResString(R.string.code_move_view_message, viewId, newParentId, newIndex))
                     .setPositiveButton(Helper.getResString(R.string.ui_move),  (dialog, which) -> moveAction.run())
                     .setNegativeButton(Helper.getResString(R.string.common_word_cancel),  null)
                     .show();
         } catch (Exception e) {
-            fragment.addSystemMessage("Error moving view: " + e.getMessage());
+            fragment.addSystemMessage(Helper.getResString(R.string.code_error_moving_view, String.valueOf(e.getMessage())));
         }
     }
 
@@ -628,7 +628,7 @@ public class LayoutSpecialist extends BaseSpecialist {
     public void applyCustomView(String name, String initialXml) {
         new MaterialAlertDialogBuilder(getContext())
                 .setTitle(Helper.getResString(R.string.ui_create_custom_view))
-                .setMessage(Helper.getResString(R.string.ui_create) + name + "'?" + (initialXml != null ? " with initial layout?" : ""))
+                .setMessage(Helper.getResString(R.string.code_create_custom_view_message, name) + (initialXml != null ? Helper.getResString(R.string.code_with_initial_layout) : ""))
                 .setPositiveButton(Helper.getResString(R.string.common_word_create),  (dialog, which) -> {
                     String xmlName = getProjectFile().getXmlName();
                     fragment.undoSnapshot = new ProjectSnapshot(getScId(), xmlName);
@@ -650,7 +650,7 @@ public class LayoutSpecialist extends BaseSpecialist {
 
                     try {
                         SketchwareXmlBridge.applyAiXmlToSketchware(getContext(), getScId(), name + ".xml", initialXml != null ? initialXml : "<LinearLayout android:layout_width=\"match_parent\" android:layout_height=\"match_parent\" android:orientation=\"vertical\"/>");
-                        fragment.addSystemMessage("Custom View '" + name + "' " + (exists ? "updated" : "created") + ".");
+                        fragment.addSystemMessage(Helper.getResString(exists ? R.string.code_custom_view_updated : R.string.code_custom_view_created, name));
                         fragment.setUndoVisible(true);
                         fragment.refreshDesigner();
                     } catch (Exception e) {

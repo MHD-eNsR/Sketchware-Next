@@ -1,5 +1,6 @@
 package sketchware.plus.filepicker;
 
+import mod.hey.studios.util.Helper;
 import android.app.Dialog;
 import android.content.Context;
 import android.os.Build;
@@ -147,7 +148,7 @@ public class FilePickerDialogFragment extends BottomSheetDialogFragment {
                 } else if (count == 1) {
                     tvSelection.setText(getString(R.string.ui_1_item_selected));
                 } else {
-                    tvSelection.setText(count + " items selected");
+                    tvSelection.setText(getString(R.string.code_items_selected, count));
                 }
             }
         });
@@ -330,14 +331,14 @@ public class FilePickerDialogFragment extends BottomSheetDialogFragment {
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.R && !Environment.isExternalStorageManager()) {
             new MaterialAlertDialogBuilder(ctx)
                     .setTitle(getString(R.string.ui_permission_required))
-                    .setMessage(getString(R.string.ui_reading_directory) + dir.getName() + "' requires 'All Files Access' permission on Android 11+. Would you like to grant it?")
+                    .setMessage(getString(R.string.code_permission_all_files_message, getString(R.string.ui_reading_directory), dir.getName()))
                     .setPositiveButton(getString(R.string.ui_grant),  (dialog, which) -> {
                         Context currentCtx = getSafeContext();
                         if (currentCtx == null) return;
                         try {
                             FileUtil.requestAllFilesAccessPermission(currentCtx);
                         } catch (Exception e) {
-                            showToast("Failed to open permission settings");
+                            showToast(Helper.getResString(R.string.code_failed_to_open_permission_settings));
                         }
                     })
                     .setNegativeButton(getString(R.string.common_word_cancel),  null)

@@ -407,7 +407,7 @@ public class ModelFetchManager {
         GroqModelAdapter adapter = new GroqModelAdapter(fragment.requireContext(), models, isGroq);
 
         new MaterialAlertDialogBuilder(fragment.requireContext())
-                .setTitle(isGroq ? "Select Groq Model" : "Select AI Model")
+                .setTitle(isGroq ? Helper.getResString(R.string.code_select_groq_model) : Helper.getResString(R.string.code_select_ai_model))
                 .setSingleChoiceItems(adapter, checkedItem, (dialog, which) -> {
                     String selectedRawModel = models.get(which);
                     aiPref.edit().putString("P12I5", selectedRawModel).apply();

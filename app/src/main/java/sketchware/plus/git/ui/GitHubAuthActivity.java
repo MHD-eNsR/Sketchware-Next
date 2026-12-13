@@ -205,7 +205,7 @@ public class GitHubAuthActivity extends AppCompatActivity {
         String url = "https://github.com/settings/tokens/new?scopes=repo,user&description=Sketchware%20Plus";
         new MaterialAlertDialogBuilder(this)
                 .setTitle(R.string.ui_generate_personal_access_token)
-                .setMessage("Opening GitHub in your browser with 'repo' and 'user' permissions pre-selected.\n\n1. Tap 'Generate token' on GitHub\n2. Copy the generated token\n3. Return to Sketchware-Next to auto-paste and verify")
+                .setMessage(Helper.getResString(R.string.code_opening_github_in_your_browser))
                 .setPositiveButton(getString(R.string.ui_open_github),  (d, w) -> {
                     Intent intent = new Intent(Intent.ACTION_VIEW, Uri.parse(url));
                     startActivity(intent);

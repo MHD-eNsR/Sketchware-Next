@@ -214,8 +214,7 @@ public class ManageAssetsActivity extends BaseAppCompatActivity {
     private void showDeleteDialog(int position) {
         new MaterialAlertDialogBuilder(this)
                 .setTitle(getString(R.string.common_word_delete) + assetsAdapter.getFileName(position) + "?")
-                .setMessage(getString(R.string.ui_are_you_sure_you_want_to_delete_this) + (assetsAdapter.isFolder(position) ? "folder" : "file") + "? "
-                        + "This action cannot be undone.")
+                .setMessage(getString(R.string.code_delete_asset_message, getString(assetsAdapter.isFolder(position) ? R.string.code_folder_word : R.string.code_file_word)))
                 .setPositiveButton(R.string.common_word_delete, (dialog, which) -> {
                     FileUtil.deleteFile(assetsAdapter.getItem(position));
                     refresh();

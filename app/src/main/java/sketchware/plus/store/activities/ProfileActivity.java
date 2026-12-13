@@ -1,5 +1,6 @@
 package sketchware.plus.store.activities;
 
+import mod.hey.studios.util.Helper;
 import android.app.Activity;
 import android.content.Context;
 import android.content.Intent;
@@ -284,7 +285,7 @@ public class ProfileActivity extends AppCompatActivity {
     private void confirmDelete(StoreItem item, int position) {
         new MaterialAlertDialogBuilder(this)
                 .setTitle(getString(R.string.ui_delete_pack))
-                .setMessage(getString(R.string.ui_are_you_sure_you_want_to_delete_2) + item.getName() + "'? This action cannot be undone.")
+                .setMessage(getString(R.string.code_profile_delete_message, item.getName()))
                 .setPositiveButton(getString(R.string.common_word_delete),  (dialog, which) -> {
                     repository.deleteItem(item.getId(), new RepositoryCallback<Boolean>() {
                         @Override

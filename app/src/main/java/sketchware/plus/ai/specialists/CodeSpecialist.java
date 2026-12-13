@@ -208,8 +208,7 @@ public class CodeSpecialist extends BaseSpecialist {
                         if (iterationCount > MAX_ITERATIONS + 1) {
                             log("[CodeSpecialist.process] MAX_ITERATIONS reached (" + iterationCount + "). Aborting logic sequence.");
                             activity.runOnUiThread(() -> {
-                                fragment.addSystemMessage("Stopped after " + MAX_ITERATIONS +
-                                        " steps without a completion signal. Reply to continue or rephrase the goal.");
+                                fragment.addSystemMessage(Helper.getResString(R.string.code_stopped_after_steps, MAX_ITERATIONS));
                                 refinedGoal = null;
                                 originalPrompt = null;
                                 isProcessing = false;
@@ -651,10 +650,10 @@ public class CodeSpecialist extends BaseSpecialist {
                         if (success) {
                             log("[CodeSpecialist.applyLogicIrWithGuardrails] SUCCESS: Logic saved to project file!");
                             fragment.setUndoVisible(true);
-                            fragment.addSystemMessage(" Logic applied successfully to " + eventKey + " (" + validation.blockCount + " blocks).");
+                            fragment.addSystemMessage(Helper.getResString(R.string.code_logic_applied, eventKey, validation.blockCount));
                         } else {
                             log("[CodeSpecialist.applyLogicIrWithGuardrails] ERROR: Failed to save logic! Restoring original blocks...");
-                            fragment.addSystemMessage(" Failed to persist logic. Restoring original blocks.");
+                            fragment.addSystemMessage(Helper.getResString(R.string.code_failed_to_persist_logic));
                             if (originalBlocks != null) {
                                 eC manager = jC.a(scId);
                                 if (manager != null) {

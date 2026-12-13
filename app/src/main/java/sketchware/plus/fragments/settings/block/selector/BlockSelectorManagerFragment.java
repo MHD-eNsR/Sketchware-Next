@@ -145,7 +145,7 @@ public class BlockSelectorManagerFragment extends qA {
         }
 
         MaterialAlertDialogBuilder dialog = new MaterialAlertDialogBuilder(requireActivity());
-        dialog.setTitle(!isEdit ? "New selector" : "Edit selector");
+        dialog.setTitle(!isEdit ? Helper.getResString(R.string.code_new_selector) : Helper.getResString(R.string.code_edit_selector));
         dialog.setView(dialogBinding.getRoot());
         dialog.setPositiveButton(!isEdit ? "Create" : "Save", (v, which) -> {
             String selectorName = Helper.getText(dialogBinding.palettesPath);
