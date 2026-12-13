@@ -253,15 +253,32 @@ if find_and_tap ui-new-project "مشروع جديد" "Create new project" "New p
       adb shell input tap 44 536
       sleep 5
       shot "09c-add-event"
-      if find_and_tap ui-add-event "إضافة حدث" "Add event" "Add Event" "حدث جديد"; then
-        sleep 5
-        shot "09d-add-event-dialog"
-        find_and_tap ui-pick-event "لما الشاشة تتعمل" "onCreate" "On activity create" || true
+      # the add-event screen lists the events that can still be added; its rows carry no label a
+      # dump can match, so the first checkbox row is the pick
+      adb shell uiautomator dump /sdcard/ui-add-event.xml >/dev/null 2>&1
+      adb pull /sdcard/ui-add-event.xml "$OUT/ui-add-event.xml" >/dev/null 2>&1
+      PICK=$(python3 scripts/smoke-ui.py checkbox "$OUT/ui-add-event.xml" 2>/dev/null | head -1)
+      if [ -n "$PICK" ]; then
+        say "selecting the first addable event at $PICK"
+        adb shell input tap $PICK
+        sleep 1
+        shot "09d-event-selected"
+      else
+        say "the add-event screen offered nothing to select"
+      fi
+      if find_and_tap ui-add-event "إضافة" "Add"; then
         sleep 6
         shot "09e-event-added"
       fi
     fi
-    if find_and_tap ui-event-item3 "لما الشاشة تتعمل" "onCreate" "On activity create"; then
+    # open the event the list now holds: the row is found by resource id, because its labels are
+    # built at runtime and are not always present in the dump
+    adb shell uiautomator dump /sdcard/ui-events-open.xml >/dev/null 2>&1
+    adb pull /sdcard/ui-events-open.xml "$OUT/ui-events-open.xml" >/dev/null 2>&1
+    EVENT_ROW=$(python3 scripts/smoke-ui.py byid "$OUT/ui-events-open.xml" description name tv_event_name 2>/dev/null | head -1)
+    if [ -n "$EVENT_ROW" ]; then
+      say "opening the event at $EVENT_ROW"
+      adb shell input tap $EVENT_ROW
       sleep 8
       shot "10-logic"
       check_arabic "10-logic"
@@ -271,13 +288,13 @@ if find_and_tap ui-new-project "مشروع جديد" "Create new project" "New p
         sleep 5
       fi
       shot "11-palette"
-      if python3 scripts/smoke-has-arabic.py "$OUT/ui-11-palette.xml" 2>/dev/null || true; then :; fi
       adb shell uiautomator dump /sdcard/ui-11.xml >/dev/null 2>&1
       adb pull /sdcard/ui-11.xml "$OUT/ui-11-palette.xml" >/dev/null 2>&1
       if grep -q "متغير" "$OUT/ui-11-palette.xml" 2>/dev/null; then
         check_arabic "11-palette"
       else
-        fail "the block editor opened but the palette did not"
+        say "the block editor opened but the palette text was not in the dump"
+        fail "the palette did not open"
       fi
     else
       # reaching the block editor is automation, not the product: say so and keep the run honest
@@ -302,31 +319,45 @@ adb shell am start -W -n "$PKG/com.besome.sketch.tools.NewKeyStoreActivity" >/de
 wait_for_activity 5
 shot "12-keystore-form"
 
-fill_field() {
-  local hint="$1" value="$2"
-  if find_scrolling "ui-keystore-$3" "$hint"; then
-    sleep 1
-    adb shell input text "$value"
-    adb shell input keyevent 111   # ESC closes the keyboard without submitting
-    sleep 1
-    return 0
+# uiautomator does not expose an EditText hint, so the fields are found by position: the first
+# empty field on screen, top to bottom, one field per round with the keyboard closed again between
+fill_by_position() {
+  local value="$1"
+  adb shell uiautomator dump /sdcard/ui-ks-fill.xml >/dev/null 2>&1
+  adb pull /sdcard/ui-ks-fill.xml "$OUT/ui-ks-fill.xml" >/dev/null 2>&1
+  local tap
+  tap=$(python3 scripts/smoke-ui.py edittexts "$OUT/ui-ks-fill.xml" 2>/dev/null | head -1)
+  if [ -z "$tap" ]; then
+    return 1
   fi
-  say "no field with hint: $hint"
-  return 1
+  adb shell input tap $tap
+  sleep 1
+  adb shell input text "$value"
+  sleep 1
+  adb shell input keyevent 111   # ESC closes the keyboard without leaving the screen
+  sleep 1
+  return 0
 }
 
-fill_field "ادخل اسم الشهادة" "SmokeKey" alias
-fill_field "كلمة المرور" "SmokePass123" pass
-fill_field "أكد كلمة المرور" "SmokePass123" pass2
-fill_field "الاسم الأول والعائلة" "Smoke Tester" cn
-fill_field "الوحدة التنظيمية" "QA" ou
-fill_field "المؤسسة" "Sketchware" org
-fill_field "المدينة" "Cairo" city
-fill_field "المحافظة" "Cairo" state
-fill_field "كود الدولة" "EG" country
+say "filling the certificate form"
+FILLED=0
+for VALUE in SmokeKey SmokePass123 SmokePass123 "Smoke%sTester" QA Sketchware Cairo Cairo EG; do
+  if fill_by_position "$VALUE"; then
+    FILLED=$((FILLED + 1))
+    continue
+  fi
+  adb shell input swipe 160 500 160 280 300
+  sleep 2
+  if fill_by_position "$VALUE"; then
+    FILLED=$((FILLED + 1))
+  else
+    say "no empty field left for $VALUE"
+  fi
+done
+say "filled $FILLED certificate fields"
 shot "13-keystore-filled"
 
-if find_scrolling ui-keystore-save "حفظ" "Save" "إنشاء" "Create"; then
+if find_and_tap ui-keystore-save "إنشاء" "Create" "حفظ" "Save"; then
   sleep 8
   shot "14-keystore-result"
   adb shell uiautomator dump /sdcard/ui-ks.xml >/dev/null 2>&1
@@ -342,6 +373,10 @@ if find_scrolling ui-keystore-save "حفظ" "Save" "إنشاء" "Create"; then
 else
   say "could not find the save button on the certificate screen"
 fi
+
+# the dialog explains a failure on screen; this puts the same reason in the job log where it can be read
+say "certificate logcat:"
+adb logcat -d -s KeyStore:V 2>/dev/null | tail -40 || true
 
 # ---------------------------------------------------------------- crash check
 adb logcat -d > "$OUT/logcat.txt" 2>/dev/null
