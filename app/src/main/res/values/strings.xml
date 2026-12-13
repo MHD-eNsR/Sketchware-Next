@@ -2456,9 +2456,8 @@ Switch to one of the tabs or clear the log</string>
     <string name="main_whats_new_description">Meet Sketchware-Next %1$s
 AI Remote Bridge (MCP) integration and stability improvements</string>
     <string name="main_whats_new_view_changes">View changes</string>
-    <string name="main_storage_title">Android 11 storage access</string>
-    <string name="main_storage_message">Starting with Android 11 Sketchware-Next needs one more permission so builds do not take forever
-We still only touch storage the way the permission you already granted allows</string>
+    <string name="main_storage_title">Storage access on Android 11</string>
+    <string name="main_storage_message">From Android 11 on, Sketchware-Next needs one more permission so builds do not take forever\nWe only touch storage the way the permission you already granted allows</string>
     <string name="main_storage_skip">Skip</string>
     <string name="main_storage_dont_show">Don\'t show again</string>
     <string name="design_launch_failed">Failed to launch app: %1$s</string>
@@ -2562,7 +2561,7 @@ Update the URL in Gemini, Claude, Cursor or Windsurf</string>
     <string name="update_checking_title">Checking for updates…</string>
     <string name="update_checking_message">This takes a moment</string>
     <string name="update_state_latest_message">There is nothing newer to install right now</string>
-    <string name="update_state_no_manifest_message">No updates are published yet\nYou are on the newest build</string>
+    <string name="update_state_no_manifest_message">No updates are published yet</string>
     <string name="update_state_failed_title">We could not finish the update</string>
     <string name="update_state_ready_title">The file is ready</string>
     <string name="update_state_ready_message">Finish installing from the system screen</string>

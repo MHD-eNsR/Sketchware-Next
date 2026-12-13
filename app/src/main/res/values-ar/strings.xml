@@ -808,9 +808,8 @@ Firebase ممكن ميعملش صح لو غيّرت اسم الحزمة</string>
     <string name="main_whats_new_description">Sketchware-Next %1$s معاك
 جسر الذكاء الاصطناعي MCP وتحسينات في الاستقرار</string>
     <string name="main_whats_new_view_changes">شوف التغييرات</string>
-    <string name="main_storage_title">صلاحية التخزين في Android 11</string>
-    <string name="main_storage_message">من Android 11 محتاجين صلاحية كمان عشان البناء ميبقاش بطيء
-مش بنلمس التخزين أكتر من اللي الصلاحية اللي اديتهالنا بتسمح بيه</string>
+    <string name="main_storage_title">صلاحية التخزين على Android 11</string>
+    <string name="main_storage_message">من Android 11 وطالع محتاجين صلاحية زيادة عشان البناء ميطولش\nمش بنوصل لأي حاجة في التخزين غير اللي الصلاحية اللي انت ادتهالنا بتسمح بيها</string>
     <string name="main_storage_skip">تخطي</string>
     <string name="main_storage_dont_show">متظهرهاش تاني</string>
     <string name="design_launch_failed">فتح التطبيق فشل: %1$s</string>
@@ -917,7 +916,7 @@ Sketchware-Next يقدر يعمله %1$s</string>
     <string name="update_checking_title">بنحقق من التحديثات…</string>
     <string name="update_checking_message">استنى شوية</string>
     <string name="update_state_latest_message">مفيش حاجة أحدث تنزّلها دلوقتي</string>
-    <string name="update_state_no_manifest_message">مفيش تحديثات منشورة لسه\nإنت على آخر نسخة</string>
+    <string name="update_state_no_manifest_message">مفيش تحديثات منشورة لسه</string>
     <string name="update_state_failed_title">مش قادرين نكمّل التحديث</string>
     <string name="update_state_ready_title">جهزنا الملف</string>
     <string name="update_state_ready_message">كمّل التثبيت من شاشة النظام</string>
