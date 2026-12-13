@@ -375,10 +375,33 @@ BROKEN
   dismiss
   find_and_tap ui-open-project "SmokeTest" || true
   sleep 6
+  # opening a project can raise the "restore project data" recovery dialog, which covers the
+  # design screen until it is answered; say no and keep the project as it is
+  for _ in 1 2 3; do
+    adb shell uiautomator dump /sdcard/ui-open-dialog.xml >/dev/null 2>&1
+    adb pull /sdcard/ui-open-dialog.xml "$OUT/ui-open-dialog.xml" >/dev/null 2>&1
+    DIALOG_TAP=$(python3 scripts/smoke-find.py "$OUT/ui-open-dialog.xml" \
+          "لأ" "لا" "No" "إلغاء" "Cancel" "تجاهل" 2>/dev/null)
+    if [ -z "$DIALOG_TAP" ]; then
+      break
+    fi
+    say "answering the project dialog at $DIALOG_TAP"
+    adb shell input tap $DIALOG_TAP
+    sleep 4
+  done
+  sleep 4
   shot "15-project-open"
-  adb shell uiautomator dump /sdcard/ui-run.xml >/dev/null 2>&1
-  adb pull /sdcard/ui-run.xml "$OUT/ui-run.xml" >/dev/null 2>&1
-  RUN_TAP=$(python3 scripts/smoke-ui.py byid "$OUT/ui-run.xml" btn_run 2>/dev/null | head -1)
+  RUN_TAP=""
+  for _ in 1 2 3 4; do
+    adb shell uiautomator dump /sdcard/ui-run.xml >/dev/null 2>&1
+    adb pull /sdcard/ui-run.xml "$OUT/ui-run.xml" >/dev/null 2>&1
+    RUN_TAP=$(python3 scripts/smoke-ui.py byid "$OUT/ui-run.xml" btn_run 2>/dev/null | head -1)
+    if [ -n "$RUN_TAP" ]; then
+      break
+    fi
+    # the design screen builds its views after the project loads, so give it time and retry
+    sleep 6
+  done
   if [ -z "$RUN_TAP" ]; then
     fail "the design screen had no run button, the project was never built"
   else
