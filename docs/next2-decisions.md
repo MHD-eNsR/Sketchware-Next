@@ -10,19 +10,20 @@ its own application id, and reads its own workspace.
 | --- | --- | --- |
 | applicationId | `sketchware.next` | `sketchware.next2` |
 | Label | Sketchware Next | Sketchware Next 2 |
-| Workspace root | `.sketchware` | `.sketchwareNext2` |
+| Workspace root | `.sketchware` | `.sketchware`, shared |
 
 Two APKs with the same application id cannot be installed together, so the second version needs
-its own id. The workspace root moves with it because both apps writing one project folder would
-corrupt projects for whoever has both installed.
+its own id. Everything else stays shared on purpose: both versions read and write the same
+`.sketchware` folder, so every project already on the phone is there on first launch, with nothing
+to import and nothing to lose.
 
-The cost of that split is that the new app opens with an empty project list. It is handled on
-first launch, not left to be discovered:
+That is safe because both apps are built from this same code base and write the same project
+format; a project edited in one is simply visible in the other. Per-app state stays per-app:
+settings and installed component packs belong to each app. Editing one project in both apps at the
+same time is the thing to avoid, the same way two editors on one file would clash.
 
-* The first launch offers to import from Sketchware Next: it copies the whole `.sketchware`
-  folder into `.sketchwareNext2` with a progress dialog, and leaves the original exactly as it
-  was. Skipping is allowed and the offer stays reachable from Settings.
-* Projects imported this way are copies. Editing them in the new app does not touch the originals.
+The alternative, a separate root plus a copy-on-first-launch import, was dropped: workspace paths
+are built in about thirty files, and a half-moved workspace is worse than a shared one.
 
 ## What ships inside, what is downloaded
 
