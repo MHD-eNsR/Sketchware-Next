@@ -282,6 +282,10 @@ if find_and_tap ui-new-project "مشروع جديد" "Create new project" "New p
     adb pull /sdcard/ui-events-open.xml "$OUT/ui-events-open.xml" >/dev/null 2>&1
     EVENT_ROW=$(python3 scripts/smoke-ui.py byid "$OUT/ui-events-open.xml" tv_event_name 2>/dev/null | head -1)
     if [ -z "$EVENT_ROW" ]; then
+      # the row's labels are built at runtime and can be blank, so the card itself is the target
+      EVENT_ROW=$(python3 scripts/smoke-ui.py cardrow "$OUT/ui-events-open.xml" 2>/dev/null | head -1)
+    fi
+    if [ -z "$EVENT_ROW" ]; then
       # the rail picks the event category; tapping it reloads the pane next to it
       say "selecting the screen category in the events rail"
       find_and_tap ui-rail-screen "شاشة" || true
@@ -289,6 +293,9 @@ if find_and_tap ui-new-project "مشروع جديد" "Create new project" "New p
       adb shell uiautomator dump /sdcard/ui-events-open2.xml >/dev/null 2>&1
       adb pull /sdcard/ui-events-open2.xml "$OUT/ui-events-open2.xml" >/dev/null 2>&1
       EVENT_ROW=$(python3 scripts/smoke-ui.py byid "$OUT/ui-events-open2.xml" tv_event_name 2>/dev/null | head -1)
+      if [ -z "$EVENT_ROW" ]; then
+        EVENT_ROW=$(python3 scripts/smoke-ui.py cardrow "$OUT/ui-events-open2.xml" 2>/dev/null | head -1)
+      fi
     fi
     if [ -n "$EVENT_ROW" ]; then
       say "opening the event at $EVENT_ROW"
@@ -336,6 +343,13 @@ shot "12-keystore-form"
 # Every field on this screen has its own id, so each one is found by id and scrolled into view when
 # it is off screen. The dump puts the hint in the text attribute, which is why searching for an
 # empty field finds nothing here.
+hide_keyboard() {
+  if adb shell dumpsys input_method 2>/dev/null | grep -q "mInputShown=true"; then
+    adb shell input keyevent 4
+    sleep 1
+  fi
+}
+
 fill_by_id() {
   local field="$1" value="$2"
   local attempt tap
@@ -350,12 +364,14 @@ fill_by_id() {
       sleep 1
       adb shell input keyevent 111   # ESC closes the keyboard without leaving the screen
       sleep 1
+      hide_keyboard
       return 0
     fi
+    hide_keyboard
     case $attempt in
-      1) adb shell input swipe 160 480 160 260 300 ;;
-      2) adb shell input swipe 160 260 160 480 300 ;;
-      *) adb shell input swipe 160 480 160 260 300 ;;
+      1) adb shell input swipe 160 400 160 180 600 ;;
+      2) adb shell input swipe 160 180 160 400 600 ;;
+      *) adb shell input swipe 160 400 160 180 600 ;;
     esac
     sleep 2
   done

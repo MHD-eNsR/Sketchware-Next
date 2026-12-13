@@ -8,6 +8,7 @@ by position or by resource id instead and print "x y" for the centre of the widg
   smoke-ui.py edittexts <dump.xml>          the empty EditTexts on screen, top to bottom
   smoke-ui.py checkbox <dump.xml>           the checkboxes on screen, top to bottom
   smoke-ui.py byid <dump.xml> <suffix>...   first node whose resource-id ends with a suffix
+  smoke-ui.py cardrow <dump.xml>            centre of the first event card in the list
 """
 import re
 import sys
@@ -67,6 +68,20 @@ def main(argv):
             if c:
                 points.append(c)
         return emit(points)
+
+    if mode == 'cardrow':
+        # an event row is a card holding the event icon and its menu; its labels can be blank, so
+        # the card itself is what gets tapped, in the middle where no button sits
+        for node in nodes:
+            if 'CardView' not in (node.get('class') or ''):
+                continue
+            if not any((d.get('resource-id') or '').endswith('img_icon') for d in node.iter('node')):
+                continue
+            c = centre(node)
+            if c:
+                print('%d %d' % c)
+                return 0
+        return 1
 
     if mode == 'byid':
         # the id after "package:id/" has to match whole, or "name" would land on "file_name"
