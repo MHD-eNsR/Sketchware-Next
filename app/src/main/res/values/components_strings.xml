@@ -19,4 +19,7 @@
     <string name="components_gradle_title">Gradle</string>
     <string name="components_gradle_intro">Gradle versions for exported projects. This app builds with its own compiler, so a downloaded Gradle pins the version the exported project uses.</string>
     <string name="components_refresh_gradle">Download the Gradle list</string>
+    <string name="project_files_title">Project files</string>
+    <string name="project_files_note">Every file the build generates for this project. Files under app/src/main are written again on the next build, so edits there are temporary; assets and resources you add are kept.</string>
+    <string name="project_files_missing">No files yet. Build the project once.</string>
 </resources>

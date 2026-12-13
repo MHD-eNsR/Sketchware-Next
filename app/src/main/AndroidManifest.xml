@@ -86,6 +86,11 @@
             android:configChanges="orientation|screenSize"
             android:label="@string/components_title"
             android:theme="@style/Theme.SketchwarePro" />
+        <activity
+            android:name="sketchware.plus.ide.ProjectFilesActivity"
+            android:configChanges="orientation|screenSize"
+            android:label="@string/project_files_title"
+            android:theme="@style/Theme.SketchwarePro" />
         <activity android:name="com.besome.sketch.help.LicenseActivity" />
         <activity android:name="com.besome.sketch.help.ProgramInfoActivity" />
         <activity

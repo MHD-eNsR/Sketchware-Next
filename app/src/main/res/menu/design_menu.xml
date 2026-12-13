@@ -16,6 +16,12 @@
         app:showAsAction="always" />
 
     <item
+        android:id="@+id/design_option_menu_files"
+        android:orderInCategory="115"
+        android:title="@string/project_files_title"
+        app:showAsAction="never" />
+
+    <item
         android:id="@+id/design_option_menu_sdk"
         android:orderInCategory="120"
         android:title="@string/components_platforms_title"

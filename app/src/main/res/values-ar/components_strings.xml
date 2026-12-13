@@ -19,4 +19,7 @@
     <string name="components_gradle_title">Gradle</string>
     <string name="components_gradle_intro">نسخ Gradle للمشاريع المصدّرة. التطبيق بيبني بمترجمه الخاص، فـ Gradle اللي تنزّلها بتحدد النسخة اللي المشروع المصدّر هيستخدمها.</string>
     <string name="components_refresh_gradle">نزّل قائمة Gradle</string>
+    <string name="project_files_title">ملفات المشروع</string>
+    <string name="project_files_note">كل الملفات اللي البناء بيولّدها للمشروع. الملفات اللي جوه app/src/main بتتكتب تاني مع كل بناء، فأي تعديل فيها مؤقت؛ الأصول والموارد اللي بتضيفها بتفضل.</string>
+    <string name="project_files_missing">لسه مفيش ملفات. ابني المشروع مرة.</string>
 </resources>
