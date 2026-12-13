@@ -37,8 +37,10 @@
                     android:layout_height="wrap_content"
                     android:layout_marginHorizontal="16dp"
                     android:layout_marginTop="8dp"
-                    app:cardBackgroundColor="?colorSurfaceContainer"
-                    app:cardCornerRadius="50dp">
+                    app:cardBackgroundColor="?colorSurfaceContainerHigh"
+                    app:cardCornerRadius="50dp"
+                    app:strokeColor="?attr/colorOutlineVariant"
+                    app:strokeWidth="1dp">
 
                     <com.google.android.material.appbar.MaterialToolbar
                         android:id="@+id/toolbar"
@@ -47,11 +49,21 @@
                         android:layout_marginHorizontal="4dp"
                         tools:menu="@menu/projects_fragment_menu">
 
+                        <ImageView
+                            android:layout_width="22dp"
+                            android:layout_height="22dp"
+                            android:layout_marginStart="14dp"
+                            android:contentDescription="@string/search_menu_title"
+                            app:srcCompat="@drawable/ic_mtrl_search"
+                            app:tint="?attr/colorPrimary" />
+
                         <TextView
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
+                            android:layout_marginStart="12dp"
                             android:text="@string/ui_search_for_projects"
-                            android:textColor="?attr/colorOnSurfaceVariant" />
+                            android:textColor="?attr/colorOnSurfaceVariant"
+                            android:textSize="16sp" />
                     </com.google.android.material.appbar.MaterialToolbar>
                 </com.google.android.material.card.MaterialCardView>
             </FrameLayout>

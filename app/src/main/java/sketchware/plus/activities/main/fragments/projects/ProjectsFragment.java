@@ -311,6 +311,10 @@ public class ProjectsFragment extends DA {
                     projectsList.clear();
                     projectsList.addAll(loadedProjects);
                     diffResult.dispatchUpdatesTo(projectsAdapter);
+                    // A count under the heading, so the screen says how much is here at a glance.
+                    binding.projectsCount.setVisibility(projectsList.isEmpty() ? View.GONE : View.VISIBLE);
+                    binding.projectsCount.setText(getResources().getQuantityString(
+                            sketchware.next.R.plurals.projects_count, projectsList.size(), projectsList.size()));
                     if (projectsSearchView != null)
                         projectsAdapter.filterData(projectsSearchView.getQuery().toString());
                 });

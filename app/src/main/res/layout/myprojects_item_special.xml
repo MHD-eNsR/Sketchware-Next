@@ -6,8 +6,8 @@
     android:layout_marginTop="12dp"
     android:clickable="true"
     android:focusable="true"
-    app:cardBackgroundColor="?attr/colorSurfaceContainer"
-    app:cardCornerRadius="20dp">
+    app:cardBackgroundColor="?attr/colorPrimaryContainer"
+    app:cardCornerRadius="24dp">
 
     <LinearLayout
         android:id="@+id/project_one"
@@ -44,7 +44,8 @@
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:text="@string/myprojects_list_menu_title_restore_projects"
-                android:textAppearance="?attr/textAppearanceBodyLargeEmphasized" />
+                android:textAppearance="?attr/textAppearanceBodyLargeEmphasized"
+                android:textColor="?attr/colorOnPrimaryContainer" />
 
             <TextView
                 android:id="@+id/tv_create_new_description"
@@ -53,7 +54,7 @@
                 android:layout_marginTop="4dp"
                 android:text="@string/ui_get_your_projects_in_a_couple_of_clicks"
                 android:textAppearance="?attr/textAppearanceBodySmall"
-                android:textColor="?attr/colorOnSurfaceVariant" />
+                android:textColor="?attr/colorOnPrimaryContainer" />
         </LinearLayout>
 
         <ImageView
@@ -61,6 +62,6 @@
             android:layout_height="wrap_content"
             android:layout_marginEnd="12dp"
             android:src="@drawable/ic_chevron_right_white_24dp"
-            app:tint="?attr/colorControlNormal" />
+            app:tint="?attr/colorOnPrimaryContainer" />
     </LinearLayout>
 </com.google.android.material.card.MaterialCardView>
