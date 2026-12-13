@@ -105,6 +105,8 @@ def translation_exempt(key, value):
         return 'URL'
     if IDENTIFIER.match(text):
         return 'code identifier'
+    if not re.search(r'[A-Za-z\u0600-\u06FF]', text):
+        return 'operator or number'
     return None
 
 
