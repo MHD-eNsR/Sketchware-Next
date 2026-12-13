@@ -412,7 +412,11 @@ BROKEN
     # only place that says whether javac accepted the project
     adb shell uiautomator dump /sdcard/ui-snack.xml >/dev/null 2>&1
     adb pull /sdcard/ui-snack.xml "$OUT/ui-snack.xml" >/dev/null 2>&1
-    LOG_TAP=$(python3 scripts/smoke-find.py "$OUT/ui-snack.xml" "عرض" "View" "Show" "سجل البناء" 2>/dev/null)
+    # "عرض" alone is the rail's view category too, so the snackbar action is taken by id first
+    LOG_TAP=$(python3 scripts/smoke-ui.py byid "$OUT/ui-snack.xml" snackbar_action 2>/dev/null | head -1)
+    if [ -z "$LOG_TAP" ]; then
+      LOG_TAP=$(python3 scripts/smoke-find.py "$OUT/ui-snack.xml" "اعرض سجل البناء" 2>/dev/null)
+    fi
     if [ -n "$LOG_TAP" ]; then
       say "opening the build log at $LOG_TAP"
       adb shell input tap $LOG_TAP
