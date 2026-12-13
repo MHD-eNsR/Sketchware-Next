@@ -82,11 +82,11 @@ button that installs everything required. The same card is reachable from the Li
 
 ## Size budget
 
-Measured, not estimated. Current APK: 185,053,911 bytes.
+Measured, not estimated. The current app's 7.0.9 APK: 185,161,519 bytes, 185.16 MB.
 
 | step | APK |
 | --- | --- |
-| today | 185.1 MB |
+| today, the current app's 7.0.9 APK | 185.16 MB (185,161,519 bytes) |
 | strip the 130 optional libraries and their dex copies from the shipped archives | 133.9 MB |
 | drop the x86 AAPT2 build (emulators use x86_64, which stays) | 132.0 MB |
 | new screens and features for this version | 136 to 142 MB |
@@ -152,16 +152,24 @@ screen would only truncate.
 
 ## How any of this is proven
 
-`scripts/next2-emulator.sh` runs on every push to the branch: it installs the current app and this
-version side by side on an API 33 image, creates a throwaway project, hashes the workspace, opens
-that project in this version and changes nothing, then hashes again. A second hash proves the
-current app still reads the project afterwards. It then installs a component pack from the
-Components screen, and takes screenshots of the home screen, the design screen, the Components
-screen and the drawer.
+`scripts/next2-emulator.sh` answers two questions on an API 33 image with both apps installed side
+by side, throwaway projects only. Data safety: it creates a project in the current app, hashes the
+workspace, opens that project in this version and changes nothing, hashes again, then reopens the
+project in the current app to prove the round trip. Components: it installs a pack from the
+Components screen and proves the install from the filesystem rather than from a label. It
+screenshots the home screen, the design screen, the Components screen and the drawer as it goes.
+
+The pass does not run on every push. It runs when `scripts/next2-emulator.sh` or its workflow
+changes, or when someone dispatches it by hand. A build that only moves layouts can therefore ship
+without a pass until one is asked for, so a pass is evidence about the commit it ran on, not about
+the tip of the branch.
 
 The pass finishes by switching the device to Arabic and re-shooting the same screens, tapping only
-by resource id, so the right-to-left layout is proven too rather than assumed. The locale switch is
-advisory: if it does not take, the run says so and the Arabic shots are simply wrong, not missing.
+by resource id, so the right-to-left layout is proven rather than assumed. Two things need retries
+there: the Components screen often is not up on the first start after the locale reboot and is
+retried up to three times, and the Arabic drawer shot is the design screen's drawer, which only
+exists once a project is open, not the home screen's. The locale switch is advisory: if it does not
+take, the run says so and the Arabic shots are wrong rather than missing.
 
 None of it is proven from a success label. Installs are proven from the filesystem, and the screens
-are proven from the screenshots in the run's artifacts.
+from the screenshots in the run's artifacts.
