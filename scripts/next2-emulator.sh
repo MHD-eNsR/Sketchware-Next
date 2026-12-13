@@ -82,6 +82,21 @@ sleep 2
 tap_text dismiss3 "Close" "إغلاق" "Done" || true
 shot "01-next1-home"
 
+# the dismissals can leave the app on the about screen, so walk back to the project list first
+FOUND=""
+for _ in 1 2 3; do
+  dump home
+  if grep -q 'Create new project\|مشروع جديد\|New project\|Projects\|المشاريع' "$OUT/ui-home.xml" 2>/dev/null; then
+    FOUND="yes"
+    break
+  fi
+  say "not on the project list yet, going back"
+  adb shell input keyevent 4
+  sleep 4
+done
+if [ -z "$FOUND" ]; then
+  advisory "could not find the project list, see 01-next1-home.png and ui-home.xml"
+fi
 tap_text newproject "مشروع جديد" "Create new project" "New project" "New Project" "Create a new project" \
     || tap_text newproject2 "مشروع جديد" "Create new project" "New project" "New Project" \
     || fail "no new project entry"
