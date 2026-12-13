@@ -407,14 +407,26 @@ BROKEN
   else
     say "building the project at $RUN_TAP"
     adb shell input tap $RUN_TAP
-    sleep 20
+    sleep 12
+    # the build announces itself with a snackbar whose action opens the build log; the log is the
+    # only place that says whether javac accepted the project
+    adb shell uiautomator dump /sdcard/ui-snack.xml >/dev/null 2>&1
+    adb pull /sdcard/ui-snack.xml "$OUT/ui-snack.xml" >/dev/null 2>&1
+    LOG_TAP=$(python3 scripts/smoke-find.py "$OUT/ui-snack.xml" "عرض" "View" "Show" "سجل البناء" 2>/dev/null)
+    if [ -n "$LOG_TAP" ]; then
+      say "opening the build log at $LOG_TAP"
+      adb shell input tap $LOG_TAP
+      sleep 6
+    else
+      say "no build snackbar was found"
+    fi
     shot "16-build-started"
     # the build runs a real javac/d8 pass in the app; give it time and watch the screen
     for _ in $(seq 1 24); do
       sleep 10
       adb shell uiautomator dump /sdcard/ui-build.xml >/dev/null 2>&1
       adb pull /sdcard/ui-build.xml "$OUT/ui-build.xml" >/dev/null 2>&1
-      if grep -q "البناء نجح\|Build finished\|تم البناء\|نجح البناء\|APK" "$OUT/ui-build.xml" 2>/dev/null; then
+      if grep -q "BUILD SUCCESSFUL\|البناء نجح\|تم البناء\|نجح البناء" "$OUT/ui-build.xml" 2>/dev/null; then
         break
       fi
       if grep -q "فشل\|failed\|error" "$OUT/ui-build.xml" 2>/dev/null; then
