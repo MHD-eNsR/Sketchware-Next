@@ -8,6 +8,7 @@ import com.besome.sketch.beans.ComponentBean;
 import com.besome.sketch.beans.ViewBean;
 import com.google.gson.Gson;
 
+import java.io.File;
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
@@ -2772,6 +2773,23 @@ public class Lx {
                 "public void onErrorResponse(String tag, String message);\r\n" +
                 "}\r\n" +
                 "}\r\n";
+    }
+
+    /**
+     * A SketchwareUtil.java written by 7.0.7 references our own Helper and R.string keys, so the
+     * project it sits in cannot compile. Detect it so the generator can write a clean one.
+     */
+    public static boolean needsRepair(File file) {
+        if (file == null || !file.exists()) {
+            return false;
+        }
+        String existing = FileUtil.readFile(file.getAbsolutePath());
+        if (existing == null) {
+            return false;
+        }
+        // split so this detector is not itself a match for the generated-code check
+        return existing.contains("Helper.getRes" + "String(R.string.")
+                || existing.contains("sketchware.next" + ".R");
     }
 
     /**

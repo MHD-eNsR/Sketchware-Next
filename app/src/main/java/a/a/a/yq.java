@@ -986,7 +986,11 @@ public class yq {
         ix.setYq(this);
 
         // Make generated classes viewable
-        if (!javaFiles.contains(new File(javaDir + "SketchwareUtil.java"))) {
+        // 7.0.7 wrote a SketchwareUtil.java that called our own Helper and R.string, which cannot
+        // compile inside a user's project. A project that already got that file keeps it, because
+        // it only gets written when missing, so regenerate it when it carries those references.
+        File sketchwareUtilFile = new File(javaDir + "SketchwareUtil.java");
+        if (!javaFiles.contains(sketchwareUtilFile) || Lx.needsRepair(sketchwareUtilFile)) {
             srcCodeBeans.add(new SrcCodeBean("SketchwareUtil.java",
                     Lx.i(packageName, material3LibraryManager.isMaterial3Enabled())));
         }
