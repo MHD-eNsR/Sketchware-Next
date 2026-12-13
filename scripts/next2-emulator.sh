@@ -43,6 +43,32 @@ tap_id() {
   return 1
 }
 
+tap_id_low() {
+  local name="$1" id="$2"
+  dump "$name"
+  local at
+  at=$(python3 - "$OUT/ui-$name.xml" "$id" <<'PY'
+import re, sys, xml.etree.ElementTree as ET
+path, suffix = sys.argv[1], sys.argv[2]
+root = ET.parse(path).getroot()
+for node in root.iter('node'):
+    if (node.get('resource-id') or '').endswith(suffix):
+        m = re.match(r'\[(\d+),(\d+)\]\[(\d+),(\d+)\]', node.get('bounds') or '')
+        if m:
+            x1, y1, x2, y2 = map(int, m.groups())
+            print('%d %d' % ((x1 + x2) // 2, y2 - 8))
+            break
+PY
+)
+  if [ -n "$at" ]; then
+    say "tapping $at for id $id (lower edge)"
+    adb shell input tap $at
+    return 0
+  fi
+  say "no element with id $id"
+  return 1
+}
+
 tap_text() {
   local name="$1"; shift
   dump "$name"
@@ -164,9 +190,11 @@ if tap_id screen-name file_name; then
       sleep 1
       adb shell input text "SecondScreen"
       sleep 2
-      # tap the form title to commit the typed text before reading it back
-      adb shell input tap 160 62
-      sleep 1
+      # With the keyboard up, the name field and Save overlap (the window scrolls under the keyboard),
+      # so a tap taken from that dump lands on the field and the save never happens. Close the
+      # keyboard first, then read the form and tap Save from a layout that is not moving.
+      adb shell input keyevent 111
+      sleep 2
       dump add-view-check
       if grep -q 'text="SecondScreen"' "$OUT/ui-add-view-check.xml"; then
         say "the name field holds SecondScreen"
@@ -175,9 +203,11 @@ if tap_id screen-name file_name; then
         tap_id add-view-name ed_name || true
         adb shell input text "SecondScreen"
         sleep 2
+        adb shell input keyevent 111
+        sleep 2
       fi
-      tap_id add-view-save btn_save || true
-      sleep 3
+      tap_id_low add-view-save btn_save || true
+      sleep 4
       dump add-view-after-save
       shot "02b4-add-view-after-save"
       sleep 6
@@ -204,16 +234,23 @@ if [ -z "$SC" ]; then
 fi
 say "throwaway project id $SC"
 
-say "layouts on disk after adding a screen:"
-# the app keeps a project's screens in files/resource/layout, next to the resources editor's files
-adb shell 'd=/storage/emulated/0/.sketchware/data/'"$SC"'/files/resource/layout; if [ -d "$d" ]; then ls "$d" | tr "\n" " "; else echo NO_LAYOUT_DIR; fi' > "$OUT/screens-after-add.txt" 2>&1
-cat "$OUT/screens-after-add.txt"
-if ! grep -q "main.xml" "$OUT/screens-after-add.txt"; then
-  fail "could not list the project's screens at files/resource/layout, so the second screen cannot be checked: $(cat "$OUT/screens-after-add.txt")"
-elif grep -qi "second_screen" "$OUT/screens-after-add.txt"; then
-  say "the second screen exists as a layout in the project"
+# The project's screens are not loose files under a path worth guessing: the app keeps them in its own
+# project store. So the proof is the app's own list of screens - the selector behind the file name in
+# the top bar - which showed only main.xml before the screen was added.
+say "asking the app for the project's screens again:"
+if tap_id add-view-list file_name; then
+  sleep 4
+  dump add-view-list
+  shot "02d-screen-list-after"
+  grep -o 'text="[^"]\{2,\}"' "$OUT/ui-add-view-list.xml" 2>/dev/null | sort -u > "$OUT/screens-after-add.txt"
+  cat "$OUT/screens-after-add.txt"
+  if grep -qi "second_screen" "$OUT/screens-after-add.txt"; then
+    say "the app lists the second screen in the project"
+  else
+    fail "the app's screen list has no second screen (${ADDED_SCREEN:-the add-screen entry was never reached}), see 02b-screen-list.png, 02b3-add-view-form.png, 02b4-add-view-after-save.png, 02d-screen-list-after.png"
+  fi
 else
-  fail "no second screen on disk (${ADDED_SCREEN:-the add-screen entry was never reached}), see 02b-screen-list.png, 02b2-add-view-options.png, 02b3-add-view-form.png, 02b4-add-view-after-save.png, 02c-second-screen.png"
+  fail "could not reopen the screen selector to check for the second screen"
 fi
 
 hash_workspace "$OUT/hash-before.txt"
