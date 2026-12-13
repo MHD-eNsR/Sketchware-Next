@@ -19,14 +19,19 @@
             <com.google.android.material.appbar.AppBarLayout
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
+                android:background="?attr/colorSurfaceContainerHigh"
                 android:fitsSystemWindows="true">
 
                 <androidx.appcompat.widget.Toolbar
                     android:id="@+id/toolbar"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
+                    android:background="@android:color/transparent"
                     app:navigationIcon="?attr/homeAsUpIndicator"
-                    app:subtitleTextColor="?attr/colorSecondary"
+                    app:subtitleTextAppearance="?attr/textAppearanceLabelMedium"
+                    app:subtitleTextColor="?attr/colorOnSurfaceVariant"
+                    app:titleTextAppearance="?attr/textAppearanceTitleMedium"
+                    app:titleTextColor="?attr/colorOnSurface"
                     tools:menu="@menu/design_menu"
                     tools:subtitle="605"
                     tools:title="InternalDemo" />
@@ -37,15 +42,20 @@
                     android:layout_height="wrap_content"
                     android:background="@android:color/transparent"
                     app:tabGravity="fill"
+                    app:tabIndicatorColor="?attr/colorPrimary"
+                    app:tabIndicatorFullWidth="false"
                     app:tabMode="fixed"
                     app:tabMinWidth="0dp"
                     app:tabPaddingEnd="6dp"
-                    app:tabPaddingStart="6dp" />
+                    app:tabPaddingStart="6dp"
+                    app:tabSelectedTextColor="?attr/colorPrimary"
+                    app:tabTextAppearance="?attr/textAppearanceTitleSmall"
+                    app:tabTextColor="?attr/colorOnSurfaceVariant" />
 
                 <com.google.android.material.divider.MaterialDivider
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    app:dividerColor="?attr/colorSurfaceContainerHighest" />
+                    app:dividerColor="?attr/colorOutlineVariant" />
             </com.google.android.material.appbar.AppBarLayout>
 
             <androidx.coordinatorlayout.widget.CoordinatorLayout
