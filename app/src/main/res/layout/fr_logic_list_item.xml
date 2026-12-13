@@ -4,7 +4,12 @@
     style="?attr/materialCardViewElevatedStyle"
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
-    android:layout_margin="8dp">
+    android:layout_margin="8dp"
+    app:cardBackgroundColor="?attr/colorSurfaceContainerHigh"
+    app:cardCornerRadius="14dp"
+    app:cardElevation="0dp"
+    app:strokeColor="?attr/colorOutlineVariant"
+    app:strokeWidth="1dp">
 
     <LinearLayout
         android:layout_width="match_parent"
@@ -108,7 +113,7 @@
                 android:focusable="true"
                 android:padding="14dp"
                 android:src="@drawable/ic_arrow_drop_down_24px"
-                app:tint="?attr/colorControlNormal" />
+                app:tint="?attr/colorOnSurfaceVariant" />
         </RelativeLayout>
 
         <LinearLayout
