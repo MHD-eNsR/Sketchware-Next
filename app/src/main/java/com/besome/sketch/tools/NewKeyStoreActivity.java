@@ -166,8 +166,18 @@ public class NewKeyStoreActivity extends BaseAppCompatActivity implements OnClic
                 name.setLocality(Helper.getText(locality));
                 name.setState(Helper.getText(state));
                 name.setCountry(Helper.getText(country));
-                CertCreator.createKeystoreAndKey(target.getAbsolutePath(), text.toCharArray(), "RSA", 2048,
-                        Helper.getText(alias), text.toCharArray(), "SHA1withRSA", validityInYears, name);
+                // Spongy Castle formats the certificate's dates with the phone's default locale.
+                // In Arabic that produces Arabic-Indic digits, which it then fails to read back,
+                // so creating a certificate threw "invalid date string" for anyone using the app
+                // in Arabic. The dates are formatted in a Latin-digit locale for this call only.
+                java.util.Locale previous = java.util.Locale.getDefault();
+                try {
+                    java.util.Locale.setDefault(java.util.Locale.US);
+                    CertCreator.createKeystoreAndKey(target.getAbsolutePath(), text.toCharArray(), "RSA", 2048,
+                            Helper.getText(alias), text.toCharArray(), "SHA1withRSA", validityInYears, name);
+                } finally {
+                    java.util.Locale.setDefault(previous);
+                }
                 showDoneDialog(true, text, null);
             } catch (Throwable e) {
                 // the generator throws everything from file errors to missing crypto classes, and
