@@ -161,10 +161,26 @@ if tap_id screen-name file_name; then
       sleep 5
       shot "02b3-add-view-form"
       tap_id add-view-name ed_name || true
-      adb shell input text "SecondScreen"
       sleep 1
+      adb shell input text "SecondScreen"
+      sleep 2
+      # tap the form title to commit the typed text before reading it back
+      adb shell input tap 160 62
+      sleep 1
+      dump add-view-check
+      if grep -q 'text="SecondScreen"' "$OUT/ui-add-view-check.xml"; then
+        say "the name field holds SecondScreen"
+      else
+        advisory "the name field did not keep the typed name, typing it again"
+        tap_id add-view-name ed_name || true
+        adb shell input text "SecondScreen"
+        sleep 2
+      fi
       tap_id add-view-save btn_save || true
-      sleep 8
+      sleep 3
+      dump add-view-after-save
+      shot "02b4-add-view-after-save"
+      sleep 6
       shot "02c-second-screen"
       ADDED_SCREEN="tried"
     else
@@ -189,12 +205,15 @@ fi
 say "throwaway project id $SC"
 
 say "layouts on disk after adding a screen:"
-adb shell "ls /storage/emulated/0/.sketchware/data/$SC/files/res/layout 2>/dev/null | tr '\n' ' '" > "$OUT/screens-after-add.txt" 2>&1
+# the app keeps a project's screens in files/resource/layout, next to the resources editor's files
+adb shell 'd=/storage/emulated/0/.sketchware/data/'"$SC"'/files/resource/layout; if [ -d "$d" ]; then ls "$d" | tr "\n" " "; else echo NO_LAYOUT_DIR; fi' > "$OUT/screens-after-add.txt" 2>&1
 cat "$OUT/screens-after-add.txt"
-if grep -qi "second_screen" "$OUT/screens-after-add.txt"; then
+if ! grep -q "main.xml" "$OUT/screens-after-add.txt"; then
+  fail "could not list the project's screens at files/resource/layout, so the second screen cannot be checked: $(cat "$OUT/screens-after-add.txt")"
+elif grep -qi "second_screen" "$OUT/screens-after-add.txt"; then
   say "the second screen exists as a layout in the project"
 else
-  fail "no second screen on disk (${ADDED_SCREEN:-the add-screen entry was never reached}), see 02b-screen-list.png, 02b2-add-view-options.png, 02b3-add-view-form.png, 02c-second-screen.png"
+  fail "no second screen on disk (${ADDED_SCREEN:-the add-screen entry was never reached}), see 02b-screen-list.png, 02b2-add-view-options.png, 02b3-add-view-form.png, 02b4-add-view-after-save.png, 02c-second-screen.png"
 fi
 
 hash_workspace "$OUT/hash-before.txt"
@@ -304,6 +323,21 @@ say "capturing the drawer"
 adb shell am force-stop "$PKG2"
 adb shell monkey -p "$PKG2" -c android.intent.category.LAUNCHER 1 >/dev/null 2>&1
 sleep 12
+# a cold start lands on the project list, so the design drawer only exists after opening the project
+for _ in 1 2 3; do
+  dump n2-drawer-storage
+  if grep -q "Storage access\|الوصول للتخزين" "$OUT/ui-n2-drawer-storage.xml" 2>/dev/null; then
+    say "answering Next 2's storage sheet"
+    tap_text n2-drawer-storage2 "Don't show again" "متظهرهاش تاني" "Skip" "تخطي" || true
+    sleep 4
+  else
+    break
+  fi
+done
+tap_id n2-drawer-project project_name || tap_text n2-drawer-project2 "Next2Pass" || advisory "Next 2's project list did not show the throwaway project"
+sleep 8
+tap_text n2-drawer-recover "No" "لا" "لأ" || true
+sleep 5
 if ! tap_id n2-drawer-id design_actionbar_titleopen_drawer && ! tap_text n2-drawer "Navigate up" "Open navigation" "Menu" "Show navigation"; then
   say "swiping from the left edge to open the drawer"
   adb shell input swipe 5 300 260 300 400

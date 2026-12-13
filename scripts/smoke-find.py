@@ -20,8 +20,11 @@ def main():
             nodes.append((node, label))
 
     # An exact label wins over a substring: "Create" must not land on "Tap to create new Icon".
-    for node, label in nodes:
-        for needle in needles:
+    # The order of the labels is the caller's order of preference, so it decides between two exact
+    # matches: asking for "Don't show again" before "Skip" must tap the first one, whatever order the
+    # dialog happens to lay them out in.
+    for needle in needles:
+        for node, label in nodes:
             if needle in (label, (node.get('text') or '').lower().strip()):
                 bounds = re.match(r'\[(\d+),(\d+)\]\[(\d+),(\d+)\]', node.get('bounds') or '')
                 if bounds:
@@ -30,8 +33,8 @@ def main():
                     return 0
 
     best = None
-    for node, label in nodes:
-        for needle in needles:
+    for needle in needles:
+        for node, label in nodes:
             if needle in label:
                 bounds = re.match(r'\[(\d+),(\d+)\]\[(\d+),(\d+)\]', node.get('bounds') or '')
                 if not bounds:
