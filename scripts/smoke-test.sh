@@ -91,6 +91,34 @@ dismiss() {
   fi
 }
 
+find_and_tap() {
+  local dump="$1"
+  shift
+  adb shell uiautomator dump "/sdcard/$dump.xml" >/dev/null 2>&1
+  adb pull "/sdcard/$dump.xml" "$OUT/$dump.xml" >/dev/null 2>&1
+  local tap
+  tap=$(python3 scripts/smoke-find.py "$OUT/$dump.xml" "$@" 2>/dev/null)
+  if [ -n "$tap" ]; then
+    say "tapping $tap"
+    adb shell input tap $tap
+    return 0
+  fi
+  say "no match for: $*"
+  return 1
+}
+
+# the mirror of check_arabic: a screen we expect to be English must not carry Arabic already
+check_no_arabic() {
+  local name="$1"
+  adb shell uiautomator dump "/sdcard/ui-$name.xml" >/dev/null 2>&1
+  adb pull "/sdcard/ui-$name.xml" "$OUT/ui-$name.xml" >/dev/null 2>&1
+  if python3 scripts/smoke-has-arabic.py "$OUT/ui-$name.xml" 2>/dev/null; then
+    fail "$name: the screen is still Arabic"
+  else
+    say "$name: the screen is English"
+  fi
+}
+
 # ---------------------------------------------------------------- English launch
 adb logcat -c
 adb shell monkey -p "$PKG" -c android.intent.category.LAUNCHER 1 >/dev/null 2>&1
@@ -114,43 +142,45 @@ else
   say "no drawer handle found in the UI dump"
 fi
 
-# ---------------------------------------------------------------- Arabic
-say "switching the app to Arabic through its own preference"
+# ---------------------------------------------------------------- Arabic, through the app's own setting
+# The switch has to work the way he would use it: App Settings, the Language row, then Arabic.
+say "switching the app to Arabic through its own setting"
 adb shell am force-stop "$PKG"
 sleep 2
-cat > "$OUT/app_language.xml" <<'PREFS'
-<?xml version='1.0' encoding='utf-8' standalone='yes' ?>
-<map>
-    <string name="language">ar</string>
-</map>
-PREFS
-adb push "$OUT/app_language.xml" /data/local/tmp/app_language.xml >/dev/null 2>&1
-adb shell "run-as $PKG mkdir -p shared_prefs" >/dev/null 2>&1
-adb shell "run-as $PKG cp /data/local/tmp/app_language.xml shared_prefs/app_language.xml" >/dev/null 2>&1 || fail "writing the language preference"
-adb shell monkey -p "$PKG" -c android.intent.category.LAUNCHER 1 >/dev/null 2>&1
-wait_for_activity 15
+# start from the system language so the switch has something to change
+adb shell "run-as $PKG rm -f shared_prefs/app_language.xml" >/dev/null 2>&1
+adb shell "run-as $PKG rm -f shared_prefs/androidx.appcompat.app.AppCompatDelegate.xml" >/dev/null 2>&1
+
+say "opening App Settings in English"
+adb shell am start -W -n "$PKG/mod.hilal.saif.activities.tools.AppSettings" >/dev/null 2>&1 || fail "AppSettings did not start"
+wait_for_activity 6
 dismiss
-shot "03-main-arabic"
+shot "02-settings-english"
+check_no_arabic "02-settings-english"
 
-# the switch only counts if the screen really is Arabic
-adb shell uiautomator dump /sdcard/ui-ar.xml >/dev/null 2>&1
-adb pull /sdcard/ui-ar.xml "$OUT/ui-ar-check.xml" >/dev/null 2>&1
-if ! python3 scripts/smoke-has-arabic.py "$OUT/ui-ar-check.xml"; then
-  say "the app is still not in Arabic, switching the device locale instead"
-  adb shell "setprop persist.sys.locale ar-EG" >/dev/null 2>&1
-  adb shell "setprop ctl.restart zygote" >/dev/null 2>&1 || adb shell "stop; start" >/dev/null 2>&1
-  adb wait-for-device
-  sleep 25
-  adb shell monkey -p "$PKG" -c android.intent.category.LAUNCHER 1 >/dev/null 2>&1
-  wait_for_activity 15
-  dismiss
-  shot "03-main-arabic"
+if find_and_tap ui-language-row "Language" "اللغة"; then
+  sleep 3
+  shot "02b-language-dialog"
+  if find_and_tap ui-language-choice "العربية" "Arabic"; then
+    sleep 6
+    shot "03-settings-arabic"
+    check_arabic "03-settings-arabic"
+  else
+    fail "the language dialog had no Arabic choice"
+  fi
+else
+  fail "App Settings had no Language row"
 fi
 
-# a re-render, not a cached frame: the Arabic screenshot must differ from the English one
-if cmp -s "$OUT/01-main-english.png" "$OUT/03-main-arabic.png"; then
-  fail "the Arabic screenshot is identical to the English one - the app did not re-render"
-fi
+# the choice has to survive a restart, not only redraw the screen it was made on
+say "restarting to check the choice survived"
+adb shell am force-stop "$PKG"
+sleep 2
+adb shell monkey -p "$PKG" -c android.intent.category.LAUNCHER 1 >/dev/null 2>&1
+wait_for_activity 12
+dismiss
+shot "04-main-arabic"
+check_arabic "04-main-arabic"
 
 # an English render is not an Arabic check: the captured screen must contain Arabic glyphs
 adb shell uiautomator dump /sdcard/ui-verify.xml >/dev/null 2>&1
@@ -169,14 +199,14 @@ adb pull /sdcard/ui.xml "$OUT/ui-arabic.xml" >/dev/null 2>&1
 say "opening App Settings"
 adb shell am start -W -n "$PKG/mod.hilal.saif.activities.tools.AppSettings" >/dev/null 2>&1 || fail "AppSettings did not start"
 wait_for_activity 6
-shot "04-app-settings-arabic"
-check_arabic "04-app-settings-arabic"
+shot "05-app-settings-arabic"
+check_arabic "05-app-settings-arabic"
 
 say "opening the update screen"
 adb shell am start -W -n "$PKG/sketchware.plus.updater.UpdateActivity" >/dev/null 2>&1 || fail "UpdateActivity did not start"
 wait_for_activity 10
-shot "05-update-arabic"
-check_arabic "05-update-arabic"
+shot "06-update-arabic"
+check_arabic "06-update-arabic"
 
 # ---------------------------------------------------------------- block editor palette
 # The block editor is the heart of the app, and its text comes from block specs rather than from
@@ -189,34 +219,18 @@ adb shell monkey -p "$PKG" -c android.intent.category.LAUNCHER 1 >/dev/null 2>&1
 wait_for_activity 12
 dismiss
 
-find_and_tap() {
-  local dump="$1"
-  shift
-  adb shell uiautomator dump "/sdcard/$dump.xml" >/dev/null 2>&1
-  adb pull "/sdcard/$dump.xml" "$OUT/$dump.xml" >/dev/null 2>&1
-  local tap
-  tap=$(python3 scripts/smoke-find.py "$OUT/$dump.xml" "$@" 2>/dev/null)
-  if [ -n "$tap" ]; then
-    say "tapping $tap"
-    adb shell input tap $tap
-    return 0
-  fi
-  say "no match for: $*"
-  return 1
-}
-
 if find_and_tap ui-new-project "مشروع جديد" "Create new project" "New project" "New Project"; then
   sleep 3
-  shot "06-new-project-dialog"
+  shot "07-new-project-dialog"
   adb shell input text "SmokeTest"
   sleep 1
   find_and_tap ui-create-project "إنشاء" "Create" "تمام" "OK" "حفظ" "Save" || true
   sleep 12
-  shot "07-design"
+  shot "08-design"
   if find_and_tap ui-design-tabs "الأحداث" "Event" "المنطق" "Logic"; then
     sleep 8
-    shot "08-palette"
-    check_arabic "08-palette"
+    shot "09-palette"
+    check_arabic "09-palette"
   else
     fail "the design screen showed no way into the logic editor"
   fi
