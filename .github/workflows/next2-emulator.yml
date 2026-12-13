@@ -47,8 +47,24 @@ jobs:
           mkdir -p apks
           curl -sSL "https://github.com/MHD-eNsR/Sketchware-Next/releases/latest/download/app-release.apk" -o apks/next1.apk
           if [ -z "$NEXT2_URL" ]; then
-            NEXT2_URL="$(gh release list --limit 40 --json tagName,isPrerelease --jq '.[] | select(.isPrerelease and (.tagName | startswith("next2-preview-"))) | .tagName' | head -1)"
-            NEXT2_URL="https://github.com/MHD-eNsR/Sketchware-Next/releases/download/${NEXT2_URL}/app-release.apk"
+            # The APK under test has to be the one built from this same commit, otherwise the pass is
+            # evidence about some other commit: the previews are published per commit, so wait for
+            # this commit's preview to appear before falling back to whatever is newest.
+            OWN="next2-preview-${GITHUB_SHA}"
+            for _ in $(seq 1 30); do
+              if gh release view "$OWN" >/dev/null 2>&1; then
+                echo "using the preview built from this commit: $OWN"
+                NEXT2_URL="https://github.com/MHD-eNsR/Sketchware-Next/releases/download/${OWN}/app-release.apk"
+                break
+              fi
+              echo "waiting for $OWN"
+              sleep 30
+            done
+            if [ -z "${NEXT2_URL:-}" ]; then
+              NEWEST="$(gh release list --limit 40 --json tagName,isPrerelease --jq '.[] | select(.isPrerelease and (.tagName | startswith("next2-preview-"))) | .tagName' | head -1)"
+              echo "::warning::no preview was published for $GITHUB_SHA; falling back to $NEWEST, so these screenshots are not from this commit"
+              NEXT2_URL="https://github.com/MHD-eNsR/Sketchware-Next/releases/download/${NEWEST}/app-release.apk"
+            fi
           fi
           echo "Next 2 APK: $NEXT2_URL"
           curl -sSL "$NEXT2_URL" -o apks/next2.apk
