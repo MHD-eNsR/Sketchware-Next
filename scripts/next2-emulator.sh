@@ -101,6 +101,8 @@ tap_text dismiss2 "Skip" "تخطي" "Not now" "متظهرهاش تاني" "Don't
 sleep 2
 tap_text dismiss3 "Close" "إغلاق" "Done" || true
 shot "01-next1-home"
+sleep 2
+shot "01b-next1-home-clean"
 
 # the dismissals can leave the app on the about screen, so walk back to the project list first
 FOUND=""
@@ -167,6 +169,7 @@ say "opening the project in Next 2 and leaving it alone"
 adb shell am force-stop "$PKG2"
 adb shell monkey -p "$PKG2" -c android.intent.category.LAUNCHER 1 >/dev/null 2>&1
 sleep 20
+shot "03a-next2-home-clean"
 tap_text n2-dismiss "View changes" "شوف التغييرات" "Got it" "تمام" "Skip" "تخطي" "Skip tour" || true
 sleep 2
 tap_text n2-dismiss2 "Skip" "تخطي" "Not now" "Got it" "تمام" || true
