@@ -235,10 +235,25 @@ if find_and_tap ui-new-project "مشروع جديد" "Create new project" "New p
   find_and_tap ui-create-project "Create" "إنشاء" || true
   sleep 15
   shot "08-design"
-  if find_and_tap ui-design-tabs "الأحداث" "Event" "المنطق" "Logic"; then
-    sleep 8
-    shot "09-palette"
-    check_arabic "09-palette"
+  if find_and_tap ui-design-tabs "الأحداث" "Event"; then
+    sleep 6
+    shot "09-events"
+    check_arabic "09-events"
+    # an event opens the block editor, which is where the palette lives
+    if find_and_tap ui-event-item "لما الشاشة تتعمل" "onCreate" "On activity create"; then
+      sleep 8
+      shot "10-logic"
+      # the palette is behind the add button in the block editor
+      if find_and_tap ui-palette-open "إضافة بلوك" "Add block" "البلوكات" "Blocks" "Add"; then
+        sleep 5
+        shot "11-palette"
+        check_arabic "11-palette"
+      else
+        fail "the block editor showed no way to open the palette"
+      fi
+    else
+      fail "the events tab listed no event to open"
+    fi
   else
     fail "the design screen showed no way into the logic editor"
   fi
