@@ -39,6 +39,7 @@ public class ComponentActivity extends AppCompatActivity {
     private TextView status;
     private final List<String> preselected = new ArrayList<>();
     private String scId;
+    private boolean refreshedOnce;
 
     @Override
     protected void onCreate(@Nullable Bundle savedInstanceState) {
@@ -72,6 +73,47 @@ public class ComponentActivity extends AppCompatActivity {
         content.addView(status);
 
         render();
+        refreshIndexesQuietly();
+    }
+
+    /**
+     * Keeps the lists current without the user hunting for a refresh button: the packs manifest is
+     * re-read from the release, and the SDK and Gradle indexes are fetched the first time they are
+     * needed. Failures are silent, because the bundled manifest and any cached index still work.
+     */
+    private void refreshIndexesQuietly() {
+        if (refreshedOnce) {
+            return;
+        }
+        refreshedOnce = true;
+        new Thread(() -> {
+            boolean changed = false;
+            try {
+                ComponentManifest.fetch(this);
+                changed = true;
+            } catch (Exception e) {
+                LogUtil.w(TAG, "Could not refresh the component manifest", e);
+            }
+            if (SdkRepository.load(this).isEmpty()) {
+                try {
+                    SdkRepository.fetch(this);
+                    changed = true;
+                } catch (Exception e) {
+                    LogUtil.w(TAG, "Could not refresh the SDK index", e);
+                }
+            }
+            if (GradleRepository.load(this).isEmpty()) {
+                try {
+                    GradleRepository.fetch(this);
+                    changed = true;
+                } catch (Exception e) {
+                    LogUtil.w(TAG, "Could not refresh the Gradle index", e);
+                }
+            }
+            if (changed) {
+                runOnUiThread(this::render);
+            }
+        }, "component-refresh").start();
     }
 
     @Override
