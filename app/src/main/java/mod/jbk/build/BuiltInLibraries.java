@@ -29,6 +29,7 @@ import a.a.a.Jp;
 import a.a.a.ProjectBuilder;
 import mod.jbk.util.LogUtil;
 import sketchware.plus.SketchApplication;
+import sketchware.plus.components.ComponentInstaller;
 
 public class BuiltInLibraries {
     private static final String TAG = "BuiltInLibraries";
@@ -731,6 +732,14 @@ public class BuiltInLibraries {
 
             ensureDirectoryArchive(TESTKEY_ARCHIVE, new File(EXTRACTED_COMPILE_ASSETS_PATH, "testkey"),
                     "Extracting built-in signing keys...", 6, progressReceivers);
+
+            // Installed component packs unpack into these same directories, and the swap above just
+            // replaced them with the bundled archives. Put the packs back before anything builds.
+            try {
+                ComponentInstaller.restoreInstalled(SketchApplication.getContext());
+            } catch (Throwable t) {
+                LogUtil.w(TAG, "Could not restore installed components", t);
+            }
         }
     }
 

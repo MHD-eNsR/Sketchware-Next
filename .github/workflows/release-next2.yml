@@ -71,6 +71,7 @@ jobs:
         env:
           SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
           SUPABASE_ANON_KEY: ${{ secrets.SUPABASE_ANON_KEY }}
+          COMPONENT_MANIFEST_URL: https://github.com/${{ github.repository }}/releases/download/next2-preview-${{ github.sha }}/components.json
         run: ./gradlew assembleRelease --stacktrace
 
       - name: Collect the APK
@@ -108,7 +109,7 @@ jobs:
           SHORT_SHA: ${{ steps.apk.outputs.short_sha }}
         run: |
           set -euo pipefail
-          TAG="next2-preview-${SHORT_SHA}"
+          TAG="next2-preview-${GITHUB_SHA}"
           NOTES="Preview build of Sketchware Next 2 at commit ${GITHUB_SHA}.
           Install this APK, then let it fetch the component packs from the same release.
           This is not a public release."

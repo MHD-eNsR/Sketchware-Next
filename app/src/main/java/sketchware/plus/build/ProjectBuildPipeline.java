@@ -40,6 +40,8 @@ public final class ProjectBuildPipeline {
     public static final int MISSING_FILE = 2;
     public static final int COMPILER = 3;
     public static final int INTERNAL = 4;
+    /** The project uses libraries that live in a component pack nobody installed yet. */
+    public static final int MISSING_COMPONENTS = 5;
 
     /** What the pipeline needs back from its caller while it runs. */
     public interface Callbacks {
@@ -57,12 +59,21 @@ public final class ProjectBuildPipeline {
         public final String error;
         public final MissingFileException missingFile;
         public final long durationMs;
+        /** Pack ids to install, when {@link #kind} is {@link #MISSING_COMPONENTS}. */
+        public final java.util.List<String> missingComponentIds;
 
         public Outcome(int kind, String error, MissingFileException missingFile, long durationMs) {
+            this(kind, error, missingFile, durationMs, java.util.Collections.emptyList());
+        }
+
+        public Outcome(int kind, String error, MissingFileException missingFile, long durationMs,
+                       java.util.List<String> missingComponentIds) {
             this.kind = kind;
             this.error = error;
             this.missingFile = missingFile;
             this.durationMs = durationMs;
+            this.missingComponentIds = missingComponentIds == null
+                    ? java.util.Collections.emptyList() : missingComponentIds;
         }
 
         public boolean isSuccess() {
@@ -82,6 +93,8 @@ public final class ProjectBuildPipeline {
                     return "Canceled";
                 case MISSING_FILE:
                     return "Failed (Missing File)";
+                case MISSING_COMPONENTS:
+                    return "Failed (Missing Components)";
                 case COMPILER:
                     return "Failed (Compiler)";
                 default:
@@ -154,6 +167,19 @@ public final class ProjectBuildPipeline {
             BuildStatsManager.recordStat("Lib Extraction", System.currentTimeMillis() - start);
 
             if (callbacks.isCanceled()) return canceled(buildStartTime);
+
+            // Everything this project links against has to be on disk before aapt2 or javac run,
+            // otherwise the failure reads as missing packages instead of a pack to install.
+            java.util.List<String> neededLibraries = new java.util.ArrayList<>();
+            for (var library : builder.getBuiltInLibraryManager().getLibraries()) {
+                neededLibraries.add(library.getName());
+            }
+            java.util.List<sketchware.plus.components.ComponentManifest.Component> missingComponents =
+                    sketchware.plus.components.ComponentInstaller.resolveMissing(context, neededLibraries);
+            if (!missingComponents.isEmpty()) {
+                return missingComponents(buildStartTime, missingComponents);
+            }
+
             builder.compileResources();
             BuildStatsManager.recordStat("AAPT2", System.currentTimeMillis() - start);
 
@@ -243,6 +269,29 @@ public final class ProjectBuildPipeline {
             LogUtil.e("BuildService", "Failed to build project", tr);
             return new Outcome(INTERNAL, Log.getStackTraceString(tr), null, System.currentTimeMillis() - buildStartTime);
         }
+    }
+
+    private static Outcome missingComponents(long buildStartTime,
+                                             java.util.List<sketchware.plus.components.ComponentManifest.Component> components) {
+        StringBuilder titles = new StringBuilder();
+        java.util.List<String> ids = new java.util.ArrayList<>();
+        for (sketchware.plus.components.ComponentManifest.Component component : components) {
+            if (titles.length() > 0) {
+                titles.append(", ");
+            }
+            titles.append(component.title)
+                    .append(" (")
+                    .append(sketchware.plus.components.ComponentManifest.formatSize(component.size))
+                    .append(')');
+            ids.add(component.id);
+        }
+        BuildStatsManager.updateMemoryStats();
+        BuildStatsManager.setResult("Failed (Missing Components)");
+        BuildStatsManager.setTotalTime(System.currentTimeMillis() - buildStartTime);
+        return new Outcome(MISSING_COMPONENTS,
+                "This project needs components that are not installed: " + titles
+                        + ". Open Components to install them.",
+                null, System.currentTimeMillis() - buildStartTime, ids);
     }
 
     private static Outcome canceled(long buildStartTime) {

@@ -12,6 +12,13 @@ if (localPropertiesFile.exists()) {
 def supabaseUrl = System.getenv("SUPABASE_URL") ?: localProperties.getProperty("SUPABASE_URL", "") ?: ""
 def supabaseAnonKey = System.getenv("SUPABASE_ANON_KEY") ?: localProperties.getProperty("SUPABASE_ANON_KEY", "") ?: ""
 
+// Where the app reads the component pack manifest from. A preview build points this at its own
+// release so its packs can be installed and tested before the version is published.
+def componentManifestUrl = System.getenv("COMPONENT_MANIFEST_URL")
+if (componentManifestUrl == null || componentManifestUrl.isEmpty()) {
+    componentManifestUrl = "https://github.com/MHD-eNsR/Sketchware-Next/releases/latest/download/components.json"
+}
+
 apply plugin: "com.android.application"
 apply plugin: "kotlin-android"
 apply plugin: "org.jetbrains.kotlin.plugin.compose"
@@ -47,6 +54,7 @@ android {
         buildConfigField("String", "SKETCHUB_API_KEY", "\"${System.getenv("SKETCHUB_API_KEY") ?: ""}\"")
         buildConfigField("String", "SUPABASE_URL", "\"${supabaseUrl}\"")
         buildConfigField("String", "SUPABASE_ANON_KEY", "\"${supabaseAnonKey}\"")
+        buildConfigField("String", "COMPONENT_MANIFEST_URL", "\"${componentManifestUrl}\"")
 
         externalNativeBuild {
             cmake {

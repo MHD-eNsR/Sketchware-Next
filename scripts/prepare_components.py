@@ -356,7 +356,7 @@ def main():
         entries = {}
         for library in lib_groups.get(group_id, []):
             for name, data in libs[library]:
-                entries[name] = data
+                entries["libs/" + name] = data
         for library in dex_groups.get(group_id, []):
             for name, data in dexs[library]:
                 entries["dexs/" + name] = data

@@ -190,6 +190,13 @@ public class BuildService extends Service implements BuildProgressReceiver {
                 FloatingBuildProgressManager.getInstance(this).showBuildError(message);
                 if (resultListener != null) resultListener.onMissingFile(outcome.missingFile);
             }
+            case ProjectBuildPipeline.MISSING_COMPONENTS -> {
+                String message = outcome.error != null && !outcome.error.isEmpty()
+                        ? outcome.error
+                        : "This project needs components that are not installed.";
+                FloatingBuildProgressManager.getInstance(this).showBuildError(message);
+                if (resultListener != null) resultListener.onBuildError(outcome.error);
+            }
             case ProjectBuildPipeline.COMPILER -> {
                 String errMsg = outcome.error;
                 FloatingBuildProgressManager.getInstance(this).showBuildError(
