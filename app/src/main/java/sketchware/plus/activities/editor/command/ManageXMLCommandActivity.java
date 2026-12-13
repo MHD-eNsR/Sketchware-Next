@@ -226,7 +226,7 @@ public class ManageXMLCommandActivity extends BaseAppCompatActivity {
                     }
                 });
         dialog.show();
-        binding.title.setText(!edit ? "Add new command" : "Edit command");
+        binding.title.setText(!edit ? Helper.getResString(R.string.code_add_new_command) : Helper.getResString(R.string.code_edit_command));
 
         if (edit) {
             var command = commands.get(position);
@@ -299,7 +299,7 @@ public class ManageXMLCommandActivity extends BaseAppCompatActivity {
         MaterialAlertDialogBuilder dialog = new MaterialAlertDialogBuilder(this);
         dialog.setTitle(getString(R.string.ui_confirmation));
         dialog.setMessage(
-                "Would you like to enable the new XML Command? It will speed up XML generation and compilation, but this change cannot be undone. Don’t worry, your previous changes with the XML Command Block will transfered here so it will remain unaffected.");
+                Helper.getResString(R.string.code_would_you_like_to_enable));
         dialog.setPositiveButton(
                 R.string.common_word_yes,
                 (d, w) -> {
@@ -349,7 +349,7 @@ public class ManageXMLCommandActivity extends BaseAppCompatActivity {
                                         editor.setText(
                                                 !source.isEmpty()
                                                         ? source
-                                                        : "Failed to generate source.");
+                                                        : Helper.getResString(R.string.code_failed_to_generate_source));
                                         editor.getComponent(Magnifier.class)
                                                 .setWithinEditorForcibly(true);
 

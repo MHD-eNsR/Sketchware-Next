@@ -280,7 +280,7 @@ public class ExportProjectActivity extends BaseAppCompatActivity {
         export_aab_button.setOnClickListener(view -> {
             MaterialAlertDialogBuilder confirmationDialog = new MaterialAlertDialogBuilder(this);
             confirmationDialog.setTitle(R.string.ui_important_note);
-            confirmationDialog.setMessage("The generated .aab file must be signed.\nCopy your keystore to /Internal storage/sketchware/keystore/release_key.jks and enter the alias' password.");
+            confirmationDialog.setMessage(Helper.getResString(R.string.code_the_generated_aab_file_must));
             confirmationDialog.setIcon(R.drawable.ic_mtrl_info);
 
             confirmationDialog.setPositiveButton(getString(R.string.ui_understood),  (v, which) -> {
@@ -815,7 +815,7 @@ public class ExportProjectActivity extends BaseAppCompatActivity {
                 MaterialAlertDialogBuilder dialog = new MaterialAlertDialogBuilder(activity.get());
                 dialog.setIcon(R.drawable.open_box_48);
                 dialog.setTitle(Helper.getResString(R.string.ui_finished_exporting_aab));
-                dialog.setMessage("You can find the generated, signed AAB file at:\n" +
+                dialog.setMessage(Helper.getResString(R.string.code_you_can_find_the_generated) +
                         "/Internal storage/sketchware/signed_aab/" + aabFilename);
                 dialog.setPositiveButton(Helper.getResString(R.string.common_word_ok), null);
                 dialog.show();

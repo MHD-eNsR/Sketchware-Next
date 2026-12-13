@@ -92,7 +92,7 @@ public class FirebaseActivity extends BaseAppCompatActivity implements View.OnCl
             } else {
                 // Validate Firebase credentials
                 if (isEmpty(firebaseSettings.reserved1) || isEmpty(firebaseSettings.reserved2)) {
-                    bB.a(this, "Firebase App ID / API Key is empty", bB.TOAST_NORMAL).show();
+                    bB.a(this, Helper.getResString(R.string.code_firebase_app_id_api_key), bB.TOAST_NORMAL).show();
                     return;
                 }
                 firebaseSettings.useYn = ProjectLibraryBean.LIB_USE_Y;

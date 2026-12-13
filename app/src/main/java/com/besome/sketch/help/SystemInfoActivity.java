@@ -183,7 +183,7 @@ public class SystemInfoActivity extends BaseAppCompatActivity {
         long otherUsed = Math.max(0, totalDeviceUsed - sketchwareSize);
 
         if (deviceSummaryStats != null) {
-            deviceSummaryStats.setText(getString(R.string.ui_device_storage) + formatSize(totalDeviceUsed) + " used of " + formatSize(deviceTotal) + " (" + formatPercent(totalDeviceUsed, deviceTotal) + ")");
+            deviceSummaryStats.setText(getString(R.string.ui_device_storage) + formatSize(totalDeviceUsed) + Helper.getResString(R.string.code_used_of) + formatSize(deviceTotal) + " (" + formatPercent(totalDeviceUsed, deviceTotal) + ")");
         }
 
         if (sketchwareStats != null) {
@@ -251,7 +251,7 @@ public class SystemInfoActivity extends BaseAppCompatActivity {
     private void showClearCacheConfirmationDialog() {
         new MaterialAlertDialogBuilder(this)
                 .setTitle(getString(R.string.ui_clear_sketchware_cache))
-                .setMessage("This will clean temporary files, build bins, and download APK caches inside the .sketchware folder.\n\nYour projects, source code, blocks, and user files will NOT be affected.")
+                .setMessage(Helper.getResString(R.string.code_this_will_clean_temporary_files))
                 .setPositiveButton(getString(R.string.ui_clear),  (dialog, which) -> clearSketchwareCache())
                 .setNegativeButton(getString(R.string.common_word_cancel),  null)
                 .show();

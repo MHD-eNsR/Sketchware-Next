@@ -1,5 +1,6 @@
 package com.besome.sketch.tools;
 
+import mod.hey.studios.util.Helper;
 import android.annotation.SuppressLint;
 import android.content.ClipData;
 import android.content.ClipboardManager;
@@ -40,7 +41,7 @@ public class CollectErrorActivity extends BaseAppCompatActivity {
 
         var dialogBuilder = new MaterialAlertDialogBuilder(this)
                 .setTitle(R.string.common_error_an_error_occurred)
-                .setMessage("An error occurred while running Sketchware-Next. Would you like to send this crash report?\n\n" + error)
+                .setMessage(Helper.getResString(R.string.code_an_error_occurred_while_running) + error)
                 .setPositiveButton(getString(R.string.ui_send),  (dialogInterface, which) -> sendCrashReport(error))
                 .setNeutralButton(getString(R.string.common_word_copy),  null)
                 .setNegativeButton(getString(R.string.common_word_cancel),  (dialogInterface, which) -> finish())

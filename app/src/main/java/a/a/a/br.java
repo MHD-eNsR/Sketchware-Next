@@ -236,7 +236,7 @@ public class br extends qA implements View.OnClickListener {
                             screenConfigHandler.a(javaName, eventKey, currentBlocks);
                             screenConfigHandler.k();
                         }
-                        bB.a(requireContext(), "Custom imports saved successfully!", 0).show();
+                        bB.a(requireContext(), Helper.getResString(R.string.code_custom_imports_saved_successfully), 0).show();
                     })
                     .setNegativeButton(Helper.getResString(R.string.common_word_cancel),  null)
                     .show();

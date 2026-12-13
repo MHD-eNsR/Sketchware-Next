@@ -76,7 +76,7 @@ public class ManageGoogleMapActivity extends BaseAppCompatActivity implements Vi
         intent.putExtra("google_map", googleMapLibraryBean);
         setResult(RESULT_OK, intent);
         if (Helper.getText(editApiKey).isEmpty() && libSwitch.isChecked()) {
-            bB.a(getApplicationContext(), "Api key can't be empty!", Toast.LENGTH_SHORT).show();
+            bB.a(getApplicationContext(), Helper.getResString(R.string.code_api_key_can_t_be), Toast.LENGTH_SHORT).show();
         } else {
             super.onBackPressed();
         }

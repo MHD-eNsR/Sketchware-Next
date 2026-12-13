@@ -51,9 +51,10 @@ public class BackupRestoreManager {
 
     public static String getRestoreIntegratedLocalLibrariesMessage(boolean restoringMultipleBackups, int currentRestoringIndex, int totalAmountOfBackups, String filename) {
         if (!restoringMultipleBackups) {
-            return "Looks like the backup file you selected contains some Local libraries. Do you want to copy them to your local_libs directory (if they do not already exist)?";
+            return Helper.getResString(R.string.backup_restore_local_libs_message);
         } else {
-            return "Looks like backup file " + filename + " (" + (currentRestoringIndex + 1) + " out of " + totalAmountOfBackups + ") contains some Local libraries. Do you want to copy them to your local_libs directory (if they do not already exist)?";
+            return String.format(Helper.getResString(R.string.backup_restore_local_libs_message_multiple),
+                    filename, currentRestoringIndex + 1, totalAmountOfBackups);
         }
     }
 
@@ -305,7 +306,7 @@ public class BackupRestoreManager {
             if (activity == null || activity.isFinishing()) return;
 
             loadingDialogBinding = ProgressMsgBoxBinding.inflate(LayoutInflater.from(activity));
-            loadingDialogBinding.tvProgress.setText(forceRestore ? "Initializing force restore..." : "Initializing restore...");
+            loadingDialogBinding.tvProgress.setText(forceRestore ? Helper.getResString(R.string.code_initializing_force_restore) : Helper.getResString(R.string.code_initializing_restore));
             if (loadingDialogBinding.tvPercent != null) {
                 loadingDialogBinding.tvPercent.setText("0%");
             }
@@ -320,7 +321,7 @@ public class BackupRestoreManager {
                 loadingDialogBinding.progressBar.setProgress(0);
             }
             dlg = new MaterialAlertDialogBuilder(activity)
-                    .setTitle(forceRestore ? "Force Restoring Project" : "Restoring Project")
+                    .setTitle(forceRestore ? Helper.getResString(R.string.code_force_restoring_project) : Helper.getResString(R.string.code_restoring_project))
                     .setCancelable(false)
                     .setView(loadingDialogBinding.getRoot())
                     .create();
@@ -377,13 +378,13 @@ public class BackupRestoreManager {
             if (!bm.isRestoreSuccess() || error) {
                 String failureReason = (bm.getError() != null && !bm.getError().isEmpty())
                         ? bm.getError()
-                        : "Unknown error occurred during restore.";
+                        : Helper.getResString(R.string.code_unknown_error_occurred_during_restore);
 
                 if (!forceRestore) {
                     new MaterialAlertDialogBuilder(activity)
                             .setTitle(Helper.getResString(R.string.ui_restore_failed))
-                            .setMessage("Failed to restore project.\n\nReason: " + failureReason
-                                    + "\n\nWould you like to force restore? Note: The restored project could be corrupted or missing data.")
+                            .setMessage(Helper.getResString(R.string.code_failed_to_restore_project_n) + failureReason
+                                    + Helper.getResString(R.string.code_n_nwould_you_like_to))
                             .setPositiveButton(Helper.getResString(R.string.ui_force_restore),  (dialog, which) ->
                                     new RestoreAsyncTask(activityWeakReference, file, restoreLocalLibs, true, projectsFragment).execute(""))
                             .setNegativeButton(Helper.getResString(R.string.common_word_cancel), null)
@@ -391,7 +392,7 @@ public class BackupRestoreManager {
                 } else {
                     new MaterialAlertDialogBuilder(activity)
                             .setTitle(Helper.getResString(R.string.ui_force_restore_failed))
-                            .setMessage("Force restore failed as well.\n\nReason: " + failureReason)
+                            .setMessage(Helper.getResString(R.string.code_force_restore_failed_as_well) + failureReason)
                             .setPositiveButton(Helper.getResString(R.string.common_word_ok), null)
                             .show();
                 }
@@ -403,15 +404,15 @@ public class BackupRestoreManager {
                     if (bm.getError() != null && !bm.getError().isEmpty()) {
                         new MaterialAlertDialogBuilder(activity)
                                 .setTitle(Helper.getResString(R.string.ui_project_restored_with_warnings))
-                                .setMessage("Project was force-restored, but some warnings were reported:\n\n"
+                                .setMessage(Helper.getResString(R.string.code_project_was_force_restored_but)
                                         + bm.getError()
-                                        + "\n\nNote: The restored project could be corrupted or incomplete.")
+                                        + Helper.getResString(R.string.code_n_nnote_the_restored_project))
                                 .setPositiveButton(Helper.getResString(R.string.common_word_ok), null)
                                 .show();
                     } else {
                         new MaterialAlertDialogBuilder(activity)
                                 .setTitle(Helper.getResString(R.string.ui_project_force_restored))
-                                .setMessage("Project was force restored successfully.\n\nNote: The project could be corrupted or missing some original data.")
+                                .setMessage(Helper.getResString(R.string.code_project_was_force_restored_successfully))
                                 .setPositiveButton(Helper.getResString(R.string.common_word_ok), null)
                                 .show();
                     }

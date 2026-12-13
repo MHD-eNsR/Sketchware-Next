@@ -2267,6 +2267,30 @@ Please try again later"</string>
     <string name="design_drawer_menu_subtitle_logcat_reader">Read logs from enabled projects</string>
     <string name="myprojects_list_menu_title_restore_projects">Restore Projects</string>
     <string name="sort_projects">Sort projects</string>
+    <string name="code_add_new_command">Add new command</string>
+    <string name="code_additionally_you_can_format_your">Additionally, you can format your own time like this using Java\'s date formatter syntax:\n</string>
+    <string name="code_an_error_occurred_while_running">An error occurred while running Sketchware-Next. Would you like to send this crash report?\n\n</string>
+    <string name="code_api_key_can_t_be">Api key can\'t be empty!</string>
+    <string name="code_available_variables_n">Available variables:\n</string>
+    <string name="code_custom_imports_saved_successfully">Custom imports saved successfully!</string>
+    <string name="code_details_invalid_data_type_of">(Details: Invalid data type of \\"title\\")</string>
+    <string name="code_details_invalid_data_type_of_2">(Details: Invalid data type of \\"description\\")</string>
+    <string name="code_edit_command">Edit command</string>
+    <string name="code_failed_to_generate_source">Failed to generate source.</string>
+    <string name="code_failed_to_generate_source_code">Failed to generate source code</string>
+    <string name="code_failed_to_restore_project_n">Failed to restore project.\n\nReason: </string>
+    <string name="code_firebase_app_id_api_key">Firebase App ID / API Key is empty</string>
+    <string name="code_force_restore_failed_as_well">Force restore failed as well.\n\nReason: </string>
+    <string name="code_force_restoring_project">Force Restoring Project</string>
+    <string name="code_initializing_force_restore">Initializing force restore...</string>
+    <string name="code_initializing_restore">Initializing restore...</string>
+    <string name="code_n_nnote_the_restored_project">\n\nNote: The restored project could be corrupted or incomplete.</string>
+    <string name="code_n_nwould_you_like_to">\n\nWould you like to force restore? Note: The restored project could be corrupted or missing data.</string>
+    <string name="code_pkgname_app_package_name_n"> - $pkgName - App package name\n</string>
+    <string name="code_project_was_force_restored_but">Project was force-restored, but some warnings were reported:\n\n</string>
+    <string name="code_project_was_force_restored_successfully">Project was force restored successfully.\n\nNote: The project could be corrupted or missing some original data.</string>
+    <string name="code_projectname_project_name_n"> - $projectName - Project name\n</string>
+    <string name="code_restoring_project">Restoring Project</string>
     <string name="code_shrinker_use_r8">Use R8</string>
     <string name="code_shrinker_obfuscate_def">Activating R8/ProGuard will minimize and obfuscate your project by renaming existing classes and methods on compilation time.</string>
     <string name="code_shrinker_warning">Using R8/ProGuard might be risky to some extent. Make sure to provide a proper rules configuration file in order not to break your project.</string>
@@ -2380,7 +2404,19 @@ Please try again later"</string>
     <string name="used_custom_blocks">Used Custom Blocks</string>
     <string name="property_enter_value">Enter %s value</string>
 
+    <string name="code_the_default_directory_is_internal">The default directory is /Internal storage/.sketchware/backups/.</string>
+    <string name="code_the_generated_aab_file_must">The generated .aab file must be signed.\nCopy your keystore to /Internal storage/sketchware/keystore/release_key.jks and enter the alias\' password.</string>
+    <string name="code_this_defines_how_swb_backup">This defines how SWB backup files get named.\n</string>
+    <string name="code_this_will_clean_temporary_files">This will clean temporary files, build bins, and download APK caches inside the .sketchware folder.\n\nYour projects, source code, blocks, and user files will NOT be affected.</string>
+    <string name="code_timeinms_time_during_backup_in"> - $timeInMs - Time during backup in milliseconds\n</string>
+    <string name="code_unknown_error_occurred_during_restore">Unknown error occurred during restore.</string>
+    <string name="code_used_of"> used of </string>
+    <string name="code_versioncode_app_version_code_n"> - $versionCode - App version code\n</string>
+    <string name="code_versionname_app_version_name_n"> - $versionName - App version name\n</string>
     <string name="code_viewer">Code Viewer</string>
+    <string name="code_we_ve_messed_something_up">We\'ve messed something up, sorry for the inconvenience!\n</string>
+    <string name="code_would_you_like_to_enable">Would you like to enable the new XML Command? It will speed up XML generation and compilation, but this change cannot be undone. Don’t worry, your previous changes with the XML Command Block will transfered here so it will remain unaffected.</string>
+    <string name="code_you_can_find_the_generated">You can find the generated, signed AAB file at:\n</string>
     <string name="block_name">Block Name</string>
 
     <string name="resources_manager_xml_load_failed_message">data loading failed in \"%s\" \nPlease open the code editor to fix the issue manually</string>
@@ -4094,4 +4130,6 @@ Update the URL in Gemini, Claude, Cursor or Windsurf</string>
     <string name="myprojects_sign_apk_error_no_reason">No technical detail was returned</string>
     <string name="myprojects_sign_apk_error_copy_details">Copy details</string>
     <string name="myprojects_sign_apk_error_details_copied">Details copied</string>
+    <string name="backup_restore_local_libs_message">Looks like the backup file you selected contains some Local libraries. Do you want to copy them to your local_libs directory (if they do not already exist)?</string>
+    <string name="backup_restore_local_libs_message_multiple">Looks like backup file %1$s (%2$d out of %3$d) contains some Local libraries. Do you want to copy them to your local_libs directory (if they do not already exist)?</string>
 </resources>

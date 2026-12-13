@@ -1,0 +1,134 @@
+#!/usr/bin/env python3
+"""Finds user-visible text written straight into Java instead of into strings.xml.
+
+The Arabic audit reads strings.xml, so a sentence built in code is invisible to it: the restore
+backup dialog shipped in English for exactly that reason. This walks the Java sources for the
+calls that put text on screen, reads the whole argument list of each one, and reports the string
+literals inside it, including the pieces of a concatenation.
+
+A literal counts as user visible when it looks like words rather than a key, a path, a format
+specifier, a log tag or an identifier.
+
+Usage: check-java-strings.py [--json] [paths...]
+Exit code 1 when anything is found.
+"""
+import json
+import os
+import re
+import sys
+
+# calls that put text in front of a person
+CALLS = [
+    '.setMessage(', '.setTitle(', '.setText(', '.setHint(', '.setError(',
+    '.setPositiveButton(', '.setNegativeButton(', '.setNeutralButton(',
+    'Toast.makeText(', 'SketchwareUtil.showMessage(', 'bB.a(', 'bB.b(',
+]
+
+SKIP_PATTERNS = [
+    r'^[\w./:-]*/[\w./-]*$',        # paths
+    r'^https?://',
+    r'^[a-z_]+$',                    # identifiers, keys, tags
+    r'^[A-Z_]+$',                    # constants
+    r'^[\d.%sdfn]+$',                # format specifiers only
+    r'^android\.',
+    r'^[\w.]+\.(java|xml|json|zip|apk|jks|txt|png|aab)$',
+    r'^\s*$',
+]
+
+
+def looks_visible(text):
+    """Prose for a person: at least two words, letters, and not a path, key or format."""
+    stripped = text.strip()
+    if len(stripped) < 4 or ' ' not in stripped:
+        return False
+    for pattern in SKIP_PATTERNS:
+        if re.match(pattern, stripped):
+            return False
+    if stripped.startswith(('#', '@id/', '.', '%', '/', 'http')):
+        return False
+    if not re.search(r'[A-Za-z\u0600-\u06FF]', stripped):
+        return False
+    return True
+
+
+def argument_list(source, start):
+    """Returns the text between the parenthesis at start and its matching close."""
+    depth = 0
+    i = start
+    in_string = False
+    escaped = False
+    while i < len(source):
+        ch = source[i]
+        if in_string:
+            if escaped:
+                escaped = False
+            elif ch == '\\':
+                escaped = True
+            elif ch == '"':
+                in_string = False
+        else:
+            if ch == '"':
+                in_string = True
+            elif ch == '(':
+                depth += 1
+            elif ch == ')':
+                depth -= 1
+                if depth == 0:
+                    return source[start + 1:i]
+        i += 1
+    return ''
+
+
+def literals_in(text):
+    out = []
+    for match in re.finditer(r'"((?:[^"\\]|\\.)*)"', text):
+        value = match.group(1)
+        if looks_visible(value):
+            out.append(value)
+    return out
+
+
+def scan(path):
+    try:
+        source = open(path, encoding='utf-8').read()
+    except Exception:
+        return []
+    hits = []
+    seen = set()
+    for call in CALLS:
+        for match in re.finditer(re.escape(call), source):
+            args = argument_list(source, match.end() - 1)
+            for text in literals_in(args):
+                line = source[:match.start()].count('\n') + 1
+                key = (line, text)
+                if key in seen:
+                    continue
+                seen.add(key)
+                hits.append({'file': path, 'line': line, 'text': text})
+    return hits
+
+
+def main(argv):
+    as_json = '--json' in argv
+    roots = [a for a in argv[1:] if not a.startswith('--')] or ['app/src/main/java']
+    hits = []
+    for root in roots:
+        if os.path.isfile(root):
+            hits.extend(scan(root))
+            continue
+        for dirpath, _, files in os.walk(root):
+            for name in files:
+                if name.endswith('.java'):
+                    hits.extend(scan(os.path.join(dirpath, name)))
+    hits.sort(key=lambda h: (h['file'], h['line']))
+    if as_json:
+        print(json.dumps(hits, ensure_ascii=False, indent=2))
+    else:
+        for hit in hits:
+            print('%s:%d: %s' % (hit['file'], hit['line'], hit['text'][:140]))
+        print('\ninline user-visible literals in code: %d' % len(hits))
+    return 1 if hits else 0
+
+
+if __name__ == '__main__':
+    sys.exit(main(sys.argv))

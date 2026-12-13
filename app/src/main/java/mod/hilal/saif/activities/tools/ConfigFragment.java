@@ -188,7 +188,7 @@ public class ConfigFragment extends qA {
 
     private void updateBackupDirSummary() {
         String path = ConfigActivity.getBackupPath();
-        binding.tvBackupDirSummary.setText(path.isEmpty() ? "The default directory is /Internal storage/.sketchware/backups/." : path);
+        binding.tvBackupDirSummary.setText(path.isEmpty() ? Helper.getResString(R.string.code_the_default_directory_is_internal) : path);
     }
 
     private void updateBackupFilenameSummary() {
@@ -233,15 +233,15 @@ public class ConfigFragment extends qA {
         AlertDialog dialog = new MaterialAlertDialogBuilder(requireContext())
                 .setView(dialogBinding.getRoot())
                 .setTitle(Helper.getResString(R.string.ui_backup_filename_format))
-                .setMessage("This defines how SWB backup files get named.\n" +
-                        "Available variables:\n" +
-                        " - $projectName - Project name\n" +
-                        " - $versionCode - App version code\n" +
-                        " - $versionName - App version name\n" +
-                        " - $pkgName - App package name\n" +
-                        " - $timeInMs - Time during backup in milliseconds\n" +
+                .setMessage(Helper.getResString(R.string.code_this_defines_how_swb_backup) +
+                        Helper.getResString(R.string.code_available_variables_n) +
+                        Helper.getResString(R.string.code_projectname_project_name_n) +
+                        Helper.getResString(R.string.code_versioncode_app_version_code_n) +
+                        Helper.getResString(R.string.code_versionname_app_version_name_n) +
+                        Helper.getResString(R.string.code_pkgname_app_package_name_n) +
+                        Helper.getResString(R.string.code_timeinms_time_during_backup_in) +
                         "\n" +
-                        "Additionally, you can format your own time like this using Java's date formatter syntax:\n" +
+                        Helper.getResString(R.string.code_additionally_you_can_format_your) +
                         "$time(yyyy-MM-dd'T'HHmmss)\n")
                 .setNegativeButton(R.string.common_word_cancel, null)
                 .setPositiveButton(R.string.common_word_save, null)
