@@ -22,8 +22,6 @@ import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 import androidx.appcompat.widget.SearchView;
 import androidx.core.view.MenuProvider;
-import androidx.core.view.WindowInsetsCompat;
-import androidx.core.widget.NestedScrollView;
 import androidx.fragment.app.FragmentActivity;
 import androidx.recyclerview.widget.DiffUtil;
 
@@ -45,7 +43,6 @@ import java.util.stream.IntStream;
 import a.a.a.DA;
 import a.a.a.DB;
 import a.a.a.lC;
-import dev.chrisbanes.insetter.Insetter;
 import mod.hey.studios.project.ProjectTracker;
 import mod.hey.studios.project.backup.BackupRestoreManager;
 import sketchware.next.R;
@@ -176,20 +173,19 @@ public class ProjectsFragment extends DA {
     }
 
     public void setupFab() {
+        if (binding == null) return;
+        // The new-project action now lives in the home header. The floating
+        // button stays in the layout for Explore, which uses it to upload a
+        // pack, so this screen only has to keep it off.
         Activity activity = getActivity();
-        if (activity == null || !isAdded()) return;
-        ExtendedFloatingActionButton fab = activity.findViewById(R.id.create_new_project);
-        if (fab != null) {
-            fab.setText(Helper.getResString(R.string.ui_new_project));
-            fab.setIconResource(R.drawable.ic_mtrl_add);
-            fab.setOnClickListener((v) -> {
-                v.performHapticFeedback(HapticFeedbackConstants.KEYBOARD_TAP);
-                toProjectSettingsActivity();
-            });
-            Insetter.builder().margin(WindowInsetsCompat.Type.navigationBars()).applyToView(fab);
-            fab.show();
-            fab.extend();
+        if (activity != null) {
+            ExtendedFloatingActionButton fab = activity.findViewById(R.id.create_new_project);
+            if (fab != null) fab.hide();
         }
+        binding.newProjectButton.setOnClickListener((v) -> {
+            v.performHapticFeedback(HapticFeedbackConstants.KEYBOARD_TAP);
+            toProjectSettingsActivity();
+        });
     }
 
     @Override
@@ -209,20 +205,6 @@ public class ProjectsFragment extends DA {
         UI.addSystemWindowInsetToPadding(binding.loadingContainer, true, false, true, true);
         UI.addSystemWindowInsetToPadding(binding.titleContainer, true, false, true, false);
         UI.addSystemWindowInsetToPadding(binding.myprojects, true, false, true, true);
-
-        binding.nestedScroll.setOnScrollChangeListener((NestedScrollView.OnScrollChangeListener) (v, scrollX, scrollY, oldScrollX, oldScrollY) -> {
-            Activity activity = getActivity();
-            if (activity != null) {
-                ExtendedFloatingActionButton fab = activity.findViewById(R.id.create_new_project);
-                if (fab != null) {
-                    if (scrollY > oldScrollY) {
-                        fab.shrink();
-                    } else if (scrollY < oldScrollY) {
-                        fab.extend();
-                    }
-                }
-            }
-        });
 
         binding.iconSort.setOnClickListener(v -> showProjectSortingDialog());
         binding.specialAction.getRoot().setOnClickListener(v -> restoreProject());

@@ -24,6 +24,89 @@
                 android:layout_height="match_parent"
                 android:orientation="vertical">
 
+                <!-- The home header: what is here, and the one action that starts everything. -->
+                <FrameLayout
+                    android:id="@+id/title_container"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content">
+
+                    <com.google.android.material.card.MaterialCardView
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginHorizontal="16dp"
+                        android:layout_marginTop="8dp"
+                        app:cardBackgroundColor="?attr/colorPrimaryContainer"
+                        app:cardCornerRadius="28dp"
+                        app:cardElevation="0dp"
+                        app:strokeWidth="0dp">
+
+                        <LinearLayout
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:orientation="vertical"
+                            android:paddingHorizontal="20dp"
+                            android:paddingTop="20dp"
+                            android:paddingBottom="20dp">
+
+                            <LinearLayout
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:gravity="center_vertical"
+                                android:orientation="horizontal">
+
+                                <LinearLayout
+                                    android:layout_width="0dp"
+                                    android:layout_height="wrap_content"
+                                    android:layout_weight="1"
+                                    android:orientation="vertical">
+
+                                    <TextView
+                                        android:layout_width="wrap_content"
+                                        android:layout_height="wrap_content"
+                                        android:text="@string/ui_projects"
+                                        android:textAppearance="?attr/textAppearanceHeadlineLarge"
+                                        android:textColor="?attr/colorOnPrimaryContainer" />
+
+                                    <TextView
+                                        android:id="@+id/projects_count"
+                                        android:layout_width="wrap_content"
+                                        android:layout_height="wrap_content"
+                                        android:layout_marginTop="2dp"
+                                        android:textAppearance="?attr/textAppearanceBodyMedium"
+                                        android:textColor="?attr/colorOnPrimaryContainer"
+                                        android:visibility="gone"
+                                        tools:text="12 projects"
+                                        tools:visibility="visible" />
+                                </LinearLayout>
+
+                                <ImageView
+                                    android:id="@+id/icon_sort"
+                                    android:layout_width="@dimen/mtrl_min_touch_target_size"
+                                    android:layout_height="@dimen/mtrl_min_touch_target_size"
+                                    android:background="?attr/selectableItemBackgroundBorderless"
+                                    android:contentDescription="@string/ui_sort_options"
+                                    android:scaleType="centerInside"
+                                    app:srcCompat="@drawable/ic_mtrl_sort"
+                                    app:tint="?attr/colorOnPrimaryContainer" />
+                            </LinearLayout>
+
+                            <com.google.android.material.button.MaterialButton
+                                android:id="@+id/new_project_button"
+                                android:layout_width="match_parent"
+                                android:layout_height="56dp"
+                                android:layout_marginTop="18dp"
+                                android:text="@string/ui_new_project"
+                                android:textAppearance="?attr/textAppearanceTitleMedium"
+                                android:textColor="?attr/colorOnPrimary"
+                                app:backgroundTint="?attr/colorPrimary"
+                                app:cornerRadius="18dp"
+                                app:icon="@drawable/ic_mtrl_add"
+                                app:iconGravity="textStart"
+                                app:iconTint="?attr/colorOnPrimary" />
+                        </LinearLayout>
+                    </com.google.android.material.card.MaterialCardView>
+                </FrameLayout>
+
                 <FrameLayout
                     android:id="@+id/special_action_container"
                     android:layout_width="match_parent"
@@ -38,49 +121,6 @@
                     android:layout_width="match_parent"
                     android:layout_height="match_parent"
                     android:orientation="vertical">
-
-                    <LinearLayout
-                        android:id="@+id/title_container"
-                        android:layout_width="match_parent"
-                        android:layout_height="wrap_content"
-                        android:layout_marginTop="20dp"
-                        android:layout_marginBottom="6dp"
-                        android:layout_marginStart="20dp"
-                        android:layout_marginEnd="8dp"
-                        android:gravity="center_vertical"
-                        android:orientation="horizontal">
-
-                        <LinearLayout
-                            android:layout_width="0dp"
-                            android:layout_height="wrap_content"
-                            android:layout_weight="1"
-                            android:orientation="vertical">
-
-                            <TextView
-                                android:layout_width="wrap_content"
-                                android:layout_height="wrap_content"
-                                android:text="@string/ui_projects"
-                                android:textAppearance="?attr/textAppearanceHeadlineSmall"
-                                android:textColor="?attr/colorOnSurface" />
-
-                            <TextView
-                                android:id="@+id/projects_count"
-                                android:layout_width="wrap_content"
-                                android:layout_height="wrap_content"
-                                android:textAppearance="?attr/textAppearanceBodySmall"
-                                android:textColor="?attr/colorOnSurfaceVariant"
-                                android:visibility="gone"
-                                tools:text="12 projects" />
-                        </LinearLayout>
-
-                        <ImageView
-                            android:id="@+id/icon_sort"
-                            android:layout_width="@dimen/mtrl_min_touch_target_size"
-                            android:layout_height="@dimen/mtrl_min_touch_target_size"
-                            android:background="?attr/selectableItemBackgroundBorderless"
-                            android:scaleType="centerInside"
-                            app:srcCompat="@drawable/ic_mtrl_sort" />
-                    </LinearLayout>
 
                     <FrameLayout
                         android:id="@+id/loading_container"
