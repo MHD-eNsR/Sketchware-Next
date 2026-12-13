@@ -959,7 +959,9 @@ public class DesignActivity extends BaseAppCompatActivity implements View.OnClic
         super.onPostCreate(savedInstanceState);
 
         HashMap<String, Object> projectInfo = lC.b(sc_id);
-        getSupportActionBar().setTitle(yB.c(projectInfo, "my_ws_name"));
+        // The bar already carries five actions, so a project name here only truncates on a narrow
+        // screen. The name is one tap back in the project list, and the id stays as the subtitle.
+        getSupportActionBar().setDisplayShowTitleEnabled(false);
         q = new yq(getApplicationContext(), wq.d(sc_id), projectInfo);
 
         try {
