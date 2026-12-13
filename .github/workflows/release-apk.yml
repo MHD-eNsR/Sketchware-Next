@@ -311,17 +311,36 @@ jobs:
               python3 .github/scripts/verify_patch.py "$patch" prev/app-release.apk "$ASSET_NAME"
             fi
           done
+          # the per-entry patch, which is the small one; it is proved with the app's own applier
+          # rather than a Python copy of it, so the thing that ships is the thing that was tested
+          python3 .github/scripts/make_delta2.py prev/app-release.apk "$ASSET_NAME" out "${PREV_VERSION:-0}" "$NEW_VERSION"
+          mkdir -p /tmp/applier
+          javac -d /tmp/applier app/src/main/java/sketchware/plus/updater/DeltaPatcherV2.java \
+                .github/scripts/DeltaPatcherV2Check.java
+          PATCH2="$(python3 -c "import json;print(json.load(open('out/update.json')).get('patch2',{}).get('name',''))")"
+          if [ -n "$PATCH2" ]; then
+            java -cp /tmp/applier DeltaPatcherV2Check prev/app-release.apk "out/$PATCH2" /tmp/rebuilt-v2.apk > /tmp/v2.txt
+            cat /tmp/v2.txt
+            WANT="$(python3 -c "import json;print(json.load(open('out/update.json'))['sha256'])")"
+            GOT="$(sed -n 's/^sha256=//p' /tmp/v2.txt)"
+            if [ "$GOT" != "$WANT" ]; then
+              echo "the per-entry patch rebuilt something that is not the published APK: $GOT vs $WANT"
+              exit 1
+            fi
+            echo "the app's own applier rebuilt the APK from $PATCH2, sha256 matches"
+          fi
           gh release upload "$RELEASE_TAG" out/update.json --clobber
-          for patch in out/patch-*.bin; do
+          for patch in out/patch-*.bin out/patch2-*.bin; do
             [ -e "$patch" ] && gh release upload "$RELEASE_TAG" "$patch" --clobber
           done
           # only the patch the manifest names is useful; older ones piled up as dead weight
-          KEEP="$(python3 -c "import json;print(json.load(open('out/update.json')).get('patch',{}).get('name',''))")"
-          echo "keeping patch asset: ${KEEP:-none}"
+          KEEP1="$(python3 -c "import json;print(json.load(open('out/update.json')).get('patch',{}).get('name',''))")"
+          KEEP2="$(python3 -c "import json;print(json.load(open('out/update.json')).get('patch2',{}).get('name',''))")"
+          echo "keeping patch assets: ${KEEP1:-none} ${KEEP2:-none}"
           gh release view "$RELEASE_TAG" --json assets --jq '.assets[].name' | while read -r asset; do
             case "$asset" in
               patch-*.bin)
-                if [ "$asset" != "$KEEP" ]; then
+                if [ "$asset" != "$KEEP1" ] && [ "$asset" != "$KEEP2" ]; then
                   echo "removing stale patch asset $asset"
                   gh release delete-asset "$RELEASE_TAG" "$asset" --yes || true
                 fi
