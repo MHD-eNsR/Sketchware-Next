@@ -478,9 +478,12 @@ BROKEN
     PROJECT_NAME="NewProject"
   fi
   APK_PATH="$DATA_DIR/bin/$PROJECT_NAME.apk"
+  LOG_PATH="$DATA_DIR/compile_log"
   adb shell rm -f "$APK_PATH" 2>/dev/null
+  adb shell rm -f "$LOG_PATH" 2>/dev/null
   BUILD_START=$(date +%s)
   say "build output to watch: $APK_PATH"
+  say "compile log to watch: $LOG_PATH"
 
   adb shell am force-stop "$PKG"
   sleep 1
@@ -520,32 +523,66 @@ BROKEN
     adb shell input tap $RUN_TAP
     sleep 10
     shot "16-build-started"
-    BUILT=0
-    for _ in $(seq 1 24); do
+
+    # the app writes .sketchware/data/<sc>/compile_log while it builds; watch that file, not a
+    # snackbar, so the answer is what javac said rather than whether a label appeared
+    LAST_SIZE=-1
+    STABLE=0
+    for _ in $(seq 1 30); do
       sleep 10
-      EXISTS=$(adb shell "[ -f $APK_PATH ] && echo yes || echo no" | tr -d '\r')
-      if [ "$EXISTS" = "yes" ]; then
-        MTIME=$(adb shell "stat -c %Y $APK_PATH 2>/dev/null" | tr -d '\r')
-        if [ -n "$MTIME" ] && [ "$MTIME" -ge "$BUILD_START" ] 2>/dev/null; then
-          BUILT=1
+      SIZE=$(adb shell "stat -c %s $LOG_PATH 2>/dev/null || echo 0" | tr -d '\r')
+      case "$SIZE" in ''|*[!0-9]*) SIZE=0 ;; esac
+      if [ "$SIZE" -gt 0 ] && [ "$SIZE" = "$LAST_SIZE" ]; then
+        STABLE=$((STABLE + 1))
+        if [ "$STABLE" -ge 2 ]; then
           break
         fi
+      else
+        STABLE=0
       fi
+      LAST_SIZE="$SIZE"
     done
     shot "17-build-result"
-    if [ "$BUILT" = "1" ]; then
+    adb pull "$LOG_PATH" "$OUT/compile_log.txt" >/dev/null 2>&1
+    LOG_SIZE=$(adb shell "stat -c %s $LOG_PATH 2>/dev/null || echo 0" | tr -d '\r')
+    say "compile log is ${LOG_SIZE:-0} bytes"
+    if [ -s "$OUT/compile_log.txt" ]; then
+      say "last lines of the compile log:"
+      tail -25 "$OUT/compile_log.txt"
+    else
+      say "the app wrote no compile log at all"
+    fi
+
+    if grep -q "error:\|cannot find symbol\|Helper cannot be resolved" "$OUT/compile_log.txt" 2>/dev/null; then
+      fail "the project build reported errors, see compile_log.txt"
+    elif grep -q "BUILD SUCCESSFUL\|BUILD SUCCESS" "$OUT/compile_log.txt" 2>/dev/null; then
+      say "the compile log says the build succeeded"
+    elif [ -s "$OUT/compile_log.txt" ]; then
+      say "the compile log has no error line and no success banner, see compile_log.txt"
+    else
+      fail "the build never wrote a compile log, so it never reached compilation"
+    fi
+
+    EXISTS=$(adb shell "[ -f $APK_PATH ] && echo yes || echo no" | tr -d '\r')
+    if [ "$EXISTS" = "yes" ]; then
+      MTIME=$(adb shell "stat -c %Y $APK_PATH 2>/dev/null" | tr -d '\r')
       SIZE=$(adb shell "stat -c %s $APK_PATH" | tr -d '\r')
-      say "the project built: $APK_PATH is $SIZE bytes and newer than the build start"
-      adb pull "$APK_PATH" "$OUT/project-built.apk" >/dev/null 2>&1
-      if unzip -l "$OUT/project-built.apk" > "$OUT/project-built-zip.txt" 2>&1; then
-        say "the built APK is a valid zip with $(grep -c 'AndroidManifest.xml' "$OUT/project-built-zip.txt") manifest entries"
+      if [ -n "$MTIME" ] && [ "$MTIME" -ge "$BUILD_START" ] 2>/dev/null; then
+        say "a fresh APK exists: $APK_PATH is $SIZE bytes and newer than the build start"
+        adb pull "$APK_PATH" "$OUT/project-built.apk" >/dev/null 2>&1
+        if unzip -l "$OUT/project-built.apk" > "$OUT/project-built-zip.txt" 2>&1; then
+          say "the built APK is a valid zip"
+        else
+          fail "the built APK is not a valid zip"
+        fi
       else
-        fail "the built APK is not a valid zip"
+        fail "the APK in bin/ is older than the build start"
       fi
     else
-      fail "no fresh APK appeared in the project's bin folder, the build did not finish"
+      fail "no APK appeared in the project's bin folder"
       adb shell "ls -l $DATA_DIR/bin 2>/dev/null" > "$OUT/project-bin-listing.txt" 2>&1
     fi
+
     adb pull "$JAVA_DIR/SketchwareUtil.java" "$OUT/sketchwareutil-after-build.java" >/dev/null 2>&1
     AFTER_SUM=$(adb shell "sha256sum $JAVA_DIR/SketchwareUtil.java 2>/dev/null" | tr -d '\r' | awk '{print $1}')
     say "SketchwareUtil.java after the build sha256 $AFTER_SUM"
