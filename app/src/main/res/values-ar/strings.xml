@@ -1590,10 +1590,8 @@ Sketchware-Next يقدر يعمله %1$s</string>
     <string name="ui_either_enter_a_hex_color_code_or_pick_a_color_fr">اكتب كود اللون HEX أو اختار لون من اللي تحت</string>
     <string name="ui_remove_all_direct_xml_edits_for_this_project_ske">تشيل كل تعديلات XML المباشرة للمشروع ده؟ سكتشوير هيعمل المانيفست من إعدادات المشروع والحقن الحالية</string>
     <string name="ui_bridge_is_offline_tap_start_ai_bridge_first_to_g">الجسر مقفول. اضغط \'شغّل جسر الذكاء الاصطناعي\' الأول عشان نطلع لينك HTTPS لـ Gemini</string>
-    <string name="ui_1_open_gemini_google_com_settings_connected_apps">١. افتح gemini.google.com ← الإعدادات ← التطبيقات المربوطة ← تطبيقات مخصصة ← ضيف تطبيق مخصص (أو gemini.google.com/devmode ← إنشاء جديد).
-٢. الصق لينك سيرفر MCP واضغط Next. OAuth 2.1 بيتسجل تلقائي أو افتح الخيارات المتقدمة والصق معرّف العميل والتوكن.
-٣. في شاشة موافقة Sketchware-Next الصق التوكن واضغط اسمح واربط.
-٤. في أي شات Gemini ويب أو موبايل اكتب @ واختار Sketchware-Next.</string>
+    <string name="ui_1_open_gemini_google_com_settings_connected_apps">١) افتح gemini.google.com ← الإعدادات ← التطبيقات المربوطة ← تطبيقات مخصصة ← ضيف تطبيق مخصص
+٢) أو افتح gemini.google.com/devmode ← إنشاء جديد</string>
     <string name="ui_the_access_token_authenticates_your_ai_assistant">التوكن بيسجّل دخول مساعدك (Gemini وClaude وCursor وWindsurf). لو غيّرته أو عملت واحد جديد الجلسات المفتوحة هتتقفل</string>
     <string name="ui_help_us_maintain_quality_by_reporting_harmful_st">ساعدنا نحافظ على الجودة وبلّغ عن الحزم الضارة أو المسروقة أو البايظة</string>
     <string name="ui_no_snapshots_available_for_this_project_yet_nena">مفيش نسخ للمشروع ده لسه.
@@ -1767,7 +1765,7 @@ Sketchware-Next يقدر يعمله %1$s</string>
     <string name="ui_failed">فشل:</string>
     <string name="ui_select_json_widgets_files">اختار ملفات ويدجتس .json</string>
     <string name="ui_imported">اتستورد!</string>
-    <string name="ui_component">مكوّن.</string>
+    <string name="ui_component">مكوّن</string>
     <string name="ui_new_selector_item">عنصر قائمة جديد</string>
     <string name="ui_saved_2">اتحفظ!</string>
     <string name="ui_some_required_fields_are_empty">فيه حقول مطلوبة فاضية!</string>
@@ -1868,7 +1866,7 @@ Sketchware-Next يقدر يعمله %1$s</string>
     <string name="ui_edit_value">عدّل القيمة</string>
     <string name="ui_permission">الصلاحية</string>
     <string name="ui_delete_this_attribute">تحذف الخاصية دي؟</string>
-    <string name="ui_this_action_cannot_be_undone">ده ما ينفعش يترجع.</string>
+    <string name="ui_this_action_cannot_be_undone">ده ما ينفعش يترجع</string>
     <string name="ui_failed_to_get_custom_blocks_for_project">جلب البلوكات المخصصة للمشروع فشل </string>
     <string name="ui_invalid_name_entry_in_custom_block">اسم غلط في البلوك المخصص #</string>
     <string name="ui_invalid_color_in_custom_block">لون غلط في البلوك المخصص #</string>

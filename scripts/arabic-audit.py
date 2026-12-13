@@ -78,6 +78,49 @@ def load_arrays(path):
     return out
 
 
+# Keys whose English value is not prose and must stay English, with the reason. Anything else that
+# has no Arabic value is a gap: the two string files are compared key by key, not only through the
+# strings some screen happens to reference today.
+TRANSLATION_EXEMPT_KEYS = {
+    'app_name': 'product name',
+    'title_sketchware': 'product name',
+    'appbar_scrolling_view_behavior': 'framework identifier',
+    'strings_xml': 'framework identifier',
+}
+# A value that is a Java identifier (onAdClosed, moreBlockName) or a bare URL is code, not copy.
+IDENTIFIER = re.compile(r'^[a-z]+[A-Z]\w*$|^[A-Z][a-z0-9]+[A-Z]\w*$')
+
+
+def translation_exempt(key, value):
+    if key in TRANSLATION_EXEMPT_KEYS:
+        return TRANSLATION_EXEMPT_KEYS[key]
+    if key.startswith('link_'):
+        return 'URL'
+    text = value.strip()
+    if not text:
+        return 'empty value'
+    if text.startswith(('http://', 'https://')):
+        return 'URL'
+    if IDENTIFIER.match(text):
+        return 'code identifier'
+    return None
+
+
+# The house style for Arabic copy: no commas and no full stops, parts go on their own line.
+STYLE_ALLOW = {'ui_default_is_projectname_v_versionname_pkgname_ver'}
+
+
+def style_violations():
+    out = []
+    for key, (value, _) in AR.items():
+        if key in STYLE_ALLOW:
+            continue
+        text = value.strip()
+        if text.endswith('.') or ',' in value:
+            out.append((key, value))
+    return out
+
+
 EN = load_strings(RES / 'values/strings.xml')
 AR = load_strings(RES / 'values-ar/strings.xml')
 EN_ARRAYS = load_arrays(RES / 'values/arrays.xml')
@@ -247,11 +290,27 @@ def main():
     print('%-56s %6d %6d %6d %6d' % ('TOTAL', sum(totals.values()), totals['ok'], totals['missing'],
                                      totals['hardcoded']))
 
+    untranslated = {key: value for key, (value, _) in EN.items()
+                    if key not in AR and not translation_exempt(key, value)}
+    print('\nuntranslated string resources: %d' % len(untranslated))
+    if untranslated:
+        by_prefix = collections.Counter(key.split('_')[0] for key in untranslated)
+        print('  by prefix: ' + ', '.join('%s %d' % (k, v) for k, v in by_prefix.most_common()))
+    exempt = {key: translation_exempt(key, value) for key, (value, _) in EN.items()
+              if key not in AR and translation_exempt(key, value)}
+    print('kept in English on purpose: %d (%s)' % (len(exempt), ', '.join(
+        '%s %d' % (reason, sum(1 for r in exempt.values() if r == reason))
+        for reason in sorted(set(exempt.values())))))
+    style = style_violations()
+    print('Arabic values that break the house style: %d' % len(style))
+    for key, value in style[:20]:
+        print('  ', key, '|', value[:80])
+
     missing_keys = sorted({r['key'] for rows in screens.values() for r in rows if r['state'] == 'missing'})
     hard = [r for rows in screens.values() for r in rows if r['state'] == 'hardcoded']
     print('\nmissing translation keys: %d' % len(missing_keys))
     print('hardcoded literals: %d' % len(hard))
-    if strict and (missing_keys or hard):
+    if strict and (missing_keys or hard or untranslated or style):
         return 1
     return 0
 
