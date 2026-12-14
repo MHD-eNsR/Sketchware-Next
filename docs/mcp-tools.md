@@ -14,6 +14,7 @@ from `McpToolExecutor`, beside the original `AssistantToolRegistry` tools.
 
 | Manager screen | MCP tool | Backing code |
 | --- | --- | --- |
+| Signing key (keystore) | `keystore_manager` | `CertCreator` (the app's own keystore screen), `BuildSettings` custom-signing values read by `ProjectBuilder` |
 | Project screen (new project) | `project_manager` | `lC` project metadata, `wq#a` folders, `oB` template copy, the same sequence `MyProjectSettingActivity` runs |
 | Library Manager | `library_manager` | `iC` library slots, `LocalLibrariesUtil`, same save sequence as `ManageLibraryActivity#saveLibraryConfiguration` |
 | Library Manager - Download a dependency | `library_download` | `DependencyResolver` + `BuiltInLibraries.maybeExtractAndroidJar`, then `LocalLibrariesUtil.rewriteLocalLibFile` |
@@ -57,6 +58,24 @@ name, version code and name, and the five theme colours - and rewrites `strings.
 `colors.xml` so the launcher label and the theme match the metadata. `list` reports every project
 on the device. The launcher activity is not one of these fields: a project's start screen is its
 `main` screen, which the template provides.
+
+## Signing keys
+
+`keystore_manager` creates a keystore with the same `CertCreator` call the app's own "new keystore"
+screen makes (RSA 2048, SHA1withRSA, validity in years, the dates formatted in a Latin-digit locale
+because Spongy Castle fails to read Arabic-Indic digits back), and writes it beside the app's own
+keystore in the keystore folder.
+
+A created key can be used straight away: `apply` (and `create` with `use_for_project`) writes the
+four build settings `ProjectBuilder` reads when the signing type is `custom` - keystore path, store
+password, alias, alias password - so the next build signs the zipaligned APK with it. The password
+is never returned in a response. When the caller does not supply one it is generated and saved in
+those settings, which is where the app already keeps keystore passwords, so the secret never enters
+the conversation; `list` reports the files without touching their passwords.
+
+A keystore is an app's identity. A build signed with a new key cannot update an app installed from
+a build signed with the old one, and the keystore plus its password are the only way to update that
+app ever again. Both facts are in the tool's description and repeated as warnings in every response.
 
 ## Image upload and the app icon
 
