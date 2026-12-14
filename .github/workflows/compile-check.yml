@@ -63,6 +63,11 @@ jobs:
       - name: Check the Arabic house style
         run: python3 scripts/arabic-audit.py --strict
 
+      # A Latin word inside an Arabic string needs Unicode isolates around it, or the punctuation
+      # next to it flips and the phrase reads backwards on the phone.
+      - name: Check Arabic strings isolate their Latin runs
+        run: python3 scripts/check-bidi.py
+
       # Generated code is written into the user's own project and has to compile there.
       - name: Check generated code does not use app resources
         run: python3 scripts/check-generated-strings.py

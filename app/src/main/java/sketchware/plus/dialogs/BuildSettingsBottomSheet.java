@@ -29,6 +29,7 @@ import static mod.hey.studios.build.BuildSettings.SETTING_TEST_RUN_SIGN_V2;
 import static mod.hey.studios.build.BuildSettings.SETTING_TEST_RUN_SIGN_V3;
 
 import android.os.Bundle;
+import android.view.Gravity;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
@@ -126,7 +127,13 @@ public class BuildSettingsBottomSheet extends BottomSheetDialogFragment {
         binding.tilClasspath.getEditText().setText(projectSettings.getValue(SETTING_CLASSPATH, ""));
 
         setRadioGroupOptions(binding.rgDexer, new String[]{"Dx", "D8"}, SETTING_DEXER, "Dx");
-        setRadioGroupOptions(binding.rgJavaVersion, getAvailableJavaVersions(), SETTING_JAVA_VERSION, "1.7");
+        // Newest first, so the row reads 17, 11, 10 ... from the reading edge in Arabic as well.
+        String[] javaVersions = getAvailableJavaVersions();
+        String[] newestFirst = new String[javaVersions.length];
+        for (int i = 0; i < javaVersions.length; i++) {
+            newestFirst[i] = javaVersions[javaVersions.length - 1 - i];
+        }
+        setRadioGroupOptions(binding.rgJavaVersion, newestFirst, SETTING_JAVA_VERSION, "1.7");
 
         setCheckboxValue(binding.cbNoWarnings, SETTING_NO_WARNINGS, true);
         setCheckboxValue(binding.cbNoHttpLegacy, SETTING_NO_HTTP_LEGACY, false);
@@ -226,6 +233,10 @@ public class BuildSettingsBottomSheet extends BottomSheetDialogFragment {
             radioButton.setText(option);
             radioButton.setId(View.generateViewId());
             radioButton.setLayoutParams(new RadioGroup.LayoutParams(0, -2, 1f));
+            // Each button keeps its own slice of the row, but the label has to stay next to its
+            // circle: without this the label sits on one edge of the slice and the circle on the
+            // other, which reads as "the labels are on the wrong side" in a right-to-left layout.
+            radioButton.setGravity(Gravity.START | Gravity.CENTER_VERTICAL);
             if (value.equals(option)) {
                 radioButton.setChecked(true);
             }
