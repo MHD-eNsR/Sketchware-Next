@@ -186,7 +186,7 @@ final class McpKeystoreTools {
         out.addProperty("how_to_open", "Open a file manager and go to " + folderPath
                 + " - the same folder the app's own new-keystore screen writes to.");
         String settingsPath = scId != null && !scId.isEmpty()
-                ? wq.a(scId) + File.separator + "project_config" : "";
+                ? new mod.hey.studios.project.ProjectSettings(scId).getPath() : "";
         if (generated) {
             out.addProperty("password_saved_in", applied
                     ? "A password was generated and saved in Build Settings -> Custom keystore on this project, and in "
@@ -423,7 +423,7 @@ final class McpKeystoreTools {
     private static List<McpLog.FileSnapshot> settingsSnapshot(String scId, boolean used) {
         List<McpLog.FileSnapshot> snapshots = new ArrayList<>();
         if (!used || scId == null || scId.isEmpty()) return snapshots;
-        File settings = new File(wq.a(scId) + File.separator + "project_config");
+        File settings = new File(new mod.hey.studios.project.ProjectSettings(scId).getPath());
         snapshots.add(McpLog.captureSnapshot(settings));
         return snapshots;
     }

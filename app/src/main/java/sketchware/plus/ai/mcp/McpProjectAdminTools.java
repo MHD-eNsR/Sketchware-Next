@@ -154,7 +154,8 @@ final class McpProjectAdminTools {
         data.put("my_sc_pkg_name", packageName);
         data.put("my_ws_name", name);
         data.put("my_app_name", appName);
-        data.put("my_sc_reg_dt", new nB().a("yyyyMMddHHmmss"));
+        // Latin digits whatever the phone's locale is: this string is compared and sorted as text.
+        data.put("my_sc_reg_dt", new java.text.SimpleDateFormat("yyyyMMddHHmmss", java.util.Locale.US).format(new java.util.Date()));
         data.put("custom_icon", false);
         data.put("isIconAdaptive", false);
         data.put("sc_ver_code", versionCode);
