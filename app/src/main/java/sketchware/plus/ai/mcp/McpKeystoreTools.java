@@ -63,8 +63,10 @@ final class McpKeystoreTools {
                         + "password is never returned, so pass the one you want: leaving it out means a generated one, "
                         + "saved in the project's build settings, and the response says where to read it. create also returns the "
                         + "file itself as base64, so it can be handed to the user in the chat as well as kept on the "
-                        + "phone; pass include_file false to leave it out. If the user needs the password somewhere "
-                        + "other than the app, have them set their own instead of using a generated one.");
+                        + "phone; pass include_file false to leave it out. The password is also written, in plain text, "
+                        + "into a .txt beside the keystore with the alias and fingerprint, so the key and its password "
+                        + "stay together - which also means anyone who copies that folder can sign updates to the app. "
+                        + "The response gives the path of that file and never the password itself.");
         McpProjectTools.prop(manager, "action", "string", "create | apply | list");
         McpProjectTools.prop(manager, "alias", "string", "create/apply: key alias, letters, digits, dot, dash and underscore (default release)");
         McpProjectTools.prop(manager, "password", "string", "create/apply: the store and key password. Supply the password you want - that is the normal way, and it means the password never has to travel anywhere. Leave it out on create and one is generated, saved in the project's build settings and never returned");
@@ -191,6 +193,14 @@ final class McpKeystoreTools {
                     : "The password you supplied was not saved anywhere, because the project was not pointed at this key.");
         }
         out.addProperty("project_signs_with_it", applied);
+        File passwordFile = writePasswordFile(target, alias, password, certificate, generated);
+        if (passwordFile != null) {
+            out.addProperty("password_file", passwordFile.getAbsolutePath());
+            out.addProperty("password_file_note", "The password is in that file in plain text, next to the keystore.");
+        } else {
+            out.addProperty("password_file", "");
+            out.addProperty("password_file_error", "The keystore was created but its password file could not be written.");
+        }
         if (McpProjectTools.bool(args, "include_file", true)) addFileBytes(out, target);
         out.add("warnings", warnings());
         String summary = "Created keystore " + target.getName() + " (alias " + alias + ")"
@@ -311,6 +321,46 @@ final class McpKeystoreTools {
                     ? ((java.security.interfaces.RSAPublicKey) certificate.getPublicKey()).getModulus().bitLength() : 0);
         }
         return out;
+    }
+
+    /**
+     * Writes the password, alias and fingerprint next to the keystore, so the key and the password
+     * that opens it stay together in one folder. That is a real trade: whoever copies the folder can
+     * sign updates to the apps this key signs, which is why the file says so in its own text.
+     */
+    private static File writePasswordFile(File keystore, String alias, String password,
+                                          X509Certificate certificate, boolean generated) {
+        try {
+            String name = keystore.getName();
+            int dot = name.lastIndexOf('.');
+            String base = dot > 0 ? name.substring(0, dot) : name;
+            File target = new File(keystore.getParentFile(), base + ".txt");
+            SimpleDateFormat stamp = new SimpleDateFormat("yyyy-MM-dd HH:mm", Locale.US);
+            SimpleDateFormat day = new SimpleDateFormat("yyyy-MM-dd", Locale.US);
+            StringBuilder text = new StringBuilder();
+            text.append("Sketchware Next signing key\n");
+            text.append("===========================\n\n");
+            text.append("Keystore: ").append(name).append('\n');
+            text.append("Folder:   ").append(keystore.getParentFile() != null ? keystore.getParentFile().getAbsolutePath() : "").append('\n');
+            text.append("Alias:    ").append(alias).append('\n');
+            text.append("Password: ").append(password).append(generated ? "   (generated)" : "").append('\n');
+            if (certificate != null) {
+                text.append("SHA-256:  ").append(fingerprint(certificate)).append('\n');
+                text.append("Subject:  ").append(certificate.getSubjectX500Principal().getName()).append('\n');
+                text.append("Valid:    ").append(day.format(new Date(certificate.getNotBefore().getTime())))
+                        .append(" to ").append(day.format(new Date(certificate.getNotAfter().getTime()))).append('\n');
+            }
+            text.append("Created:  ").append(stamp.format(new Date())).append("\n\n");
+            text.append("This is the signing key for the app it was made for. The password above is in plain text,\n");
+            text.append("in the same folder as the keystore, so the two stay together.\n\n");
+            text.append("Keep both safe and backed up: without this keystore and this password the app can never\n");
+            text.append("be updated again under the same package name. And because the password sits next to the\n");
+            text.append("key, anyone who copies this folder can sign an update to that app.\n");
+            FileUtil.writeFile(target.getAbsolutePath(), text.toString());
+            return target;
+        } catch (Throwable t) {
+            return null;
+        }
     }
 
     /**
