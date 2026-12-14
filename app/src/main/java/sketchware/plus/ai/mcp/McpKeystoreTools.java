@@ -1,5 +1,7 @@
 package sketchware.plus.ai.mcp;
 
+import android.util.Base64;
+
 import com.google.gson.JsonArray;
 import com.google.gson.JsonObject;
 
@@ -23,6 +25,7 @@ import kellinwood.security.zipsigner.optional.CertCreator;
 import kellinwood.security.zipsigner.optional.DistinguishedNameValues;
 import mod.hey.studios.build.BuildSettings;
 import sketchware.plus.SketchApplication;
+import sketchware.plus.utility.FileUtil;
 
 /**
  * Signing keys: create a keystore, point a project at one, and list the ones already on the device.
@@ -58,7 +61,10 @@ final class McpKeystoreTools {
                         + "only way to ever update that app again, so back both up. The file is written into the "
                         + "keystore folder a file manager can open, and the response gives its exact path. The "
                         + "password is never returned: when you do not supply one it is generated and saved in the "
-                        + "project's build settings, and the response says where to read it.");
+                        + "project's build settings, and the response says where to read it. create also returns the "
+                        + "file itself as base64, so it can be handed to the user in the chat as well as kept on the "
+                        + "phone; pass include_file false to leave it out. If the user needs the password somewhere "
+                        + "other than the app, have them set their own instead of using a generated one.");
         McpProjectTools.prop(manager, "action", "string", "create | apply | list");
         McpProjectTools.prop(manager, "alias", "string", "create/apply: key alias, letters, digits, dot, dash and underscore (default release)");
         McpProjectTools.prop(manager, "password", "string", "create/apply: store and key password. Omit on create to have one generated and saved; it is never returned either way");
@@ -73,6 +79,7 @@ final class McpKeystoreTools {
         McpProjectTools.prop(manager, "keystore_path", "string", "apply: path of an existing keystore file");
         McpProjectTools.prop(manager, "overwrite", "boolean", "create: replace a keystore file that already exists (default false)");
         McpProjectTools.prop(manager, "use_for_project", "boolean", "create/apply: make this project's builds sign with it (default true)");
+        McpProjectTools.prop(manager, "include_file", "boolean", "create: also return the keystore bytes as base64, so the file can be handed over (default true); apply: default false");
         McpProjectTools.prop(manager, "sc_id", "string", "apply: project to point at the key (default: the project this server is bound to)");
         McpProjectTools.require(manager, "action");
         out.add(manager);
@@ -174,6 +181,7 @@ final class McpKeystoreTools {
                         + wq.a(scId) + File.separator + "project_config). Read it there when you need it; it is not returned here."
                 : "nowhere: the project was not pointed at this key, so set the password yourself when you use it.");
         out.addProperty("project_signs_with_it", applied);
+        if (McpProjectTools.bool(args, "include_file", true)) addFileBytes(out, target);
         out.add("warnings", warnings());
         String summary = "Created keystore " + target.getName() + " (alias " + alias + ")"
                 + (applied ? " and pointed this project at it" : "");
@@ -207,6 +215,7 @@ final class McpKeystoreTools {
         out.addProperty("success", true);
         out.addProperty("project_signs_with_it", true);
         out.addProperty("sc_id", targetProject);
+        if (McpProjectTools.bool(args, "include_file", false)) addFileBytes(out, file);
         out.add("warnings", warnings());
         return McpProjectTools.ok(out.toString(), "Project " + targetProject + " now signs with " + file.getName(), settingsSnapshot(targetProject, true));
     }
@@ -292,6 +301,33 @@ final class McpKeystoreTools {
                     ? ((java.security.interfaces.RSAPublicKey) certificate.getPublicKey()).getModulus().bitLength() : 0);
         }
         return out;
+    }
+
+    /**
+     * The file itself, so the caller can save it somewhere else or hand it to the user in a chat.
+     * A keystore is a couple of kilobytes, so base64 in the response costs nothing.
+     */
+    private static void addFileBytes(JsonObject out, File file) {
+        try (FileInputStream stream = new FileInputStream(file)) {
+            byte[] bytes = FileUtil.readFromInputStream(stream);
+            out.addProperty("file_base64", Base64.encodeToString(bytes, Base64.NO_WRAP));
+            out.addProperty("file_base64_size_bytes", bytes.length);
+            out.addProperty("file_sha256", sha256(bytes));
+        } catch (Throwable t) {
+            out.addProperty("file_base64", "");
+            out.addProperty("file_base64_error", describe(t));
+        }
+    }
+
+    private static String sha256(byte[] bytes) {
+        try {
+            byte[] digest = MessageDigest.getInstance("SHA-256").digest(bytes);
+            StringBuilder text = new StringBuilder();
+            for (byte b : digest) text.append(String.format("%02x", b));
+            return text.toString();
+        } catch (Throwable t) {
+            return "";
+        }
     }
 
     private static JsonArray warnings() {
