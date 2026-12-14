@@ -63,7 +63,8 @@ final class McpKeystoreTools {
                         + "password is never returned, so pass the one you want: leaving it out means a generated one, "
                         + "saved in the project's build settings, and the response says where to read it. create also returns the "
                         + "file itself as base64, so it can be handed to the user in the chat as well as kept on the "
-                        + "phone; pass include_file false to leave it out. The password is also written, in plain text, "
+                        + "phone; pass include_file false to leave it out. The .jks goes into its own folder inside the "
+                        + "keystore folder, named after the file, with the password .txt beside it. The password is also written, in plain text, "
                         + "into a .txt beside the keystore with the alias and fingerprint, so the key and its password "
                         + "stay together - which also means anyone who copies that folder can sign updates to the app. "
                         + "The response gives the path of that file and never the password itself.");
@@ -126,10 +127,16 @@ final class McpKeystoreTools {
         if (!fileName.endsWith(".jks") && !fileName.endsWith(".keystore")) fileName = fileName + ".jks";
 
         File appKeystore = new File(wq.j());
-        File folder = appKeystore.getParentFile();
-        if (folder == null) return McpProjectTools.fail("Could not work out the keystore folder from " + appKeystore.getAbsolutePath());
+        File keystoreRoot = appKeystore.getParentFile();
+        if (keystoreRoot == null) return McpProjectTools.fail("Could not work out the keystore folder from " + appKeystore.getAbsolutePath());
+        String base = fileName;
+        int dot = base.lastIndexOf('.');
+        if (dot > 0) base = base.substring(0, dot);
+        // One folder per key inside the keystore folder, so the .jks and the password file that
+        // belongs to it stay side by side and nothing is loose among other people's keys.
+        File folder = new File(keystoreRoot, base);
         if (!folder.exists() && !folder.mkdirs()) return McpProjectTools.fail("Could not create " + folder.getAbsolutePath());
-        File target = new File(folder, fileName);
+        File target = new File(folder, base + ".jks");
         if (target.exists() && !McpProjectTools.bool(args, "overwrite", false)) {
             return McpProjectTools.fail(target.getAbsolutePath() + " already exists. Pass overwrite: true to replace it, "
                     + "but a replaced key can no longer update the app it signed.");
