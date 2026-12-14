@@ -22,6 +22,10 @@ on:
         description: 'Caption for the Telegram post, used verbatim. Leave empty to build one from the commits.'
         type: string
         default: ''
+      caption_en:
+        description: 'English changelog for update.json: a title line, then one item per line starting with "- ". Never posted to Telegram. Required whenever caption is set.'
+        type: string
+        default: ''
       preview:
         description: 'Preview build: publish the APK to its own preview-<sha> prerelease and skip the apk-latest release and the Telegram post'
         type: boolean
@@ -52,6 +56,24 @@ jobs:
         uses: actions/checkout@v4
         with:
           fetch-depth: 0
+
+      - name: Check the changelog inputs
+        if: ${{ env.POST_ONLY != 'true' && github.event_name == 'workflow_dispatch' }}
+        env:
+          MANUAL_CAPTION: ${{ inputs.caption }}
+          MANUAL_CAPTION_EN: ${{ inputs.caption_en }}
+        run: |
+          set -euo pipefail
+          # update.json carries the changelog in Arabic and in English. Half of it is worse than a
+          # failed release, so say so here, in seconds, instead of after the build.
+          if [ -n "${MANUAL_CAPTION:-}" ] && [ -z "${MANUAL_CAPTION_EN:-}" ]; then
+            echo "::error::caption was supplied without caption_en. update.json needs the changelog in Arabic and in English."
+            exit 1
+          fi
+          if [ -n "${MANUAL_CAPTION_EN:-}" ] && [ -z "${MANUAL_CAPTION:-}" ]; then
+            echo "::error::caption_en was supplied without caption. Pass both, or neither to build them from the commits."
+            exit 1
+          fi
 
       - name: Set up JDK 17
         if: ${{ env.POST_ONLY != 'true' }}
@@ -134,11 +156,16 @@ jobs:
           VERSION: ${{ steps.apk.outputs.version }}
           SHORT_SHA: ${{ steps.apk.outputs.short_sha }}
           MANUAL_CAPTION: ${{ inputs.caption }}
+          MANUAL_CAPTION_EN: ${{ inputs.caption_en }}
         run: |
           set -euo pipefail
           if [ -n "${MANUAL_CAPTION:-}" ]; then
             printf '%s' "$MANUAL_CAPTION" > /tmp/manual_caption.txt
             echo "Using the supplied caption verbatim"
+          fi
+          if [ -n "${MANUAL_CAPTION_EN:-}" ]; then
+            printf '%s' "$MANUAL_CAPTION_EN" > /tmp/caption_en.txt
+            echo "Using the supplied English changelog for update.json"
           fi
           # Hidden markers in the last release notes: the last build (build-marker) and the last
           # build that was actually posted to Telegram (posted-marker). "What's new" is measured
@@ -267,29 +294,41 @@ jobs:
           fi
           python3 - <<'PY' > /tmp/changelog.json
           import json, os, re
-          ar_title, ar_items = "", []
-          try:
-              caption = open('/tmp/caption.txt', encoding='utf-8').read().splitlines()
-              for line in caption:
+
+          def parse(text):
+              title, items = "", []
+              for line in text.splitlines():
                   line = line.strip()
                   if not line:
                       continue
                   if line.startswith('•') or line.startswith('-'):
-                      ar_items.append(line.lstrip('•- ').strip())
-                  elif not ar_title and not line.lower().startswith('download') and 'http' not in line:
-                      ar_title = line
-          except FileNotFoundError:
-              pass
-          en_items = []
+                      items.append(line.lstrip('•- ').strip())
+                  elif not title and not line.lower().startswith('download') and 'http' not in line:
+                      title = line
+              return title, items
+
+          ar_title, ar_items = "", []
           try:
-              en_items = [l.strip() for l in open('/tmp/subjects.txt', encoding='utf-8') if l.strip()]
+              ar_title, ar_items = parse(open('/tmp/caption.txt', encoding='utf-8').read())
           except FileNotFoundError:
               pass
-          # commit subjects never reach the app: the changelog is the hand-written caption, or
-          # nothing at all. en_items is deliberately unused here.
+
+          # The app shows the changelog in the reader's language, so both lists are part of the
+          # release and neither may go out empty. caption_en is the English wording; an automatic
+          # build has no caption at all, and then the English commit subjects are the English list.
+          en_title, en_items = "", []
+          try:
+              en_title, en_items = parse(open('/tmp/caption_en.txt', encoding='utf-8').read())
+          except FileNotFoundError:
+              pass
+          if not en_items:
+              if os.path.exists('/tmp/subjects.txt'):
+                  en_items = [l.strip() for l in open('/tmp/subjects.txt', encoding='utf-8') if l.strip()]
+              en_title = en_title or ar_title
+
           print(json.dumps({
               "ar": {"title": ar_title or "تحديث جديد", "items": ar_items[:12]},
-              "en": {"title": "", "items": []},
+              "en": {"title": en_title or ar_title or "Sketchware-Next update", "items": en_items[:12]},
           }, ensure_ascii=False))
           PY
           cat /tmp/changelog.json

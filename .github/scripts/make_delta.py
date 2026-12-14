@@ -9,7 +9,10 @@ Output, next to the APK in the release:
   update.json            versionCode, sha256 and size of the APK, the patch, and a bilingual changelog
   patch-<from>-<to>.bin  the binary delta
 
-Usage: make_delta.py OLD_APK NEW_APK OUT_DIR FROM_VERSION TO_VERSION VERSION_NAME [CHANGELOG_JSON]
+Usage: make_delta.py OLD_APK NEW_APK OUT_DIR FROM_VERSION TO_VERSION VERSION_NAME CHANGELOG_JSON
+
+CHANGELOG_JSON is required and must hold a title and at least one item for every language
+("ar" and "en"); the manifest is not written otherwise.
 """
 
 import hashlib
@@ -29,6 +32,38 @@ def sha256(path):
         for chunk in iter(lambda: handle.read(1 << 20), b""):
             digest.update(chunk)
     return digest.hexdigest()
+
+
+LANGUAGES = ("ar", "en")
+
+
+def validate_changelog(changelog):
+    """A manifest with half the text is worse than a failed step, so refuse to write one.
+
+    The app shows the changelog in the reader's language, so every release carries both. An empty
+    title or an empty item list for either language means the caller forgot to supply it, and the
+    update screen would come up blank in that language.
+    """
+    problems = []
+    if not isinstance(changelog, dict):
+        problems.append("the changelog is not a JSON object")
+    else:
+        for language in LANGUAGES:
+            entry = changelog.get(language)
+            if not isinstance(entry, dict):
+                problems.append("%s: missing" % language)
+                continue
+            title = entry.get("title")
+            if not isinstance(title, str) or not title.strip():
+                problems.append("%s: empty title" % language)
+            items = entry.get("items")
+            if not isinstance(items, list) or not [item for item in items if str(item).strip()]:
+                problems.append("%s: empty item list" % language)
+    if problems:
+        raise SystemExit(
+            "Refusing to write update.json: the changelog is incomplete (%s).\n"
+            "Every language (%s) needs a title and at least one item."
+            % ("; ".join(problems), ", ".join(LANGUAGES)))
 
 
 def build_patch(old_path, new_path):
@@ -107,6 +142,8 @@ def main():
     if len(sys.argv) > 7 and os.path.exists(sys.argv[7]):
         with open(sys.argv[7], encoding="utf-8") as handle:
             changelog = json.load(handle)
+    # Before any APK work: a half-filled changelog fails here, not in someone's update screen.
+    validate_changelog(changelog)
 
     os.makedirs(out_dir, exist_ok=True)
     new_sha = sha256(new_apk)
