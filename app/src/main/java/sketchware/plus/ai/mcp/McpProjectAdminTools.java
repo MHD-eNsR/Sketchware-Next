@@ -161,17 +161,23 @@ final class McpProjectAdminTools {
         data.put("sc_ver_name", versionName);
         data.put("sketchware_ver", GB.d(context));
 
-        // The template's own colours become the project's colours, so the project screen shows the
-        // same five values the editor will use instead of leaving them unset.
-        Map<String, String> templateColors = readColors(scId);
-        for (int i = 0; i < THEME_KEYS.length; i++) {
-            String hex = templateColors.get(THEME_COLOR_NAMES[i]);
-            if (hex != null) data.put(THEME_KEYS[i], parseColor(hex));
-        }
-
         lC.a(scId, data);
         wq.a(context, scId);
         new oB().b(wq.b(scId));
+
+        // The template's own colours become the project's colours, so the project screen shows the
+        // same five values the editor will use instead of leaving them unset. Read after the
+        // template is copied, because colors.xml comes from it.
+        Map<String, String> templateColors = readColors(scId);
+        boolean hasColors = false;
+        for (int i = 0; i < THEME_KEYS.length; i++) {
+            String hex = templateColors.get(THEME_COLOR_NAMES[i]);
+            if (hex != null) {
+                data.put(THEME_KEYS[i], parseColor(hex));
+                hasColors = true;
+            }
+        }
+        if (hasColors) lC.b(scId, data);
 
         patchAppName(scId, appName);
         ProjectSettings settings = new ProjectSettings(scId);
