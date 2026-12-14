@@ -181,7 +181,7 @@ final class McpKeystoreTools {
         JsonObject out = describeKey(target, alias, certificate);
         out.addProperty("success", true);
         out.addProperty("password_generated", generated);
-        String folderPath = file.getParentFile() != null ? file.getParentFile().getAbsolutePath() : "";
+        String folderPath = target.getParentFile() != null ? target.getParentFile().getAbsolutePath() : "";
         out.addProperty("folder", folderPath);
         out.addProperty("how_to_open", "Open a file manager and go to " + folderPath
                 + " - the same folder the app's own new-keystore screen writes to.");
@@ -254,18 +254,17 @@ final class McpKeystoreTools {
         File folder = appKeystore.getParentFile();
         JsonArray items = new JsonArray();
         if (folder != null && folder.isDirectory()) {
-            File[] files = folder.listFiles();
-            if (files != null) {
-                for (File file : files) {
-                    if (!file.isFile()) continue;
-                    String name = file.getName().toLowerCase(Locale.US);
-                    if (!name.endsWith(".jks") && !name.endsWith(".keystore")) continue;
-                    JsonObject item = new JsonObject();
-                    item.addProperty("file", file.getName());
-                    item.addProperty("path", file.getAbsolutePath());
-                    item.addProperty("size_bytes", file.length());
-                    item.addProperty("modified_at", file.lastModified());
-                    items.add(item);
+            // A key now lives in its own folder inside the keystore folder, so look one level in.
+            File[] entries = folder.listFiles();
+            if (entries != null) {
+                for (File entry : entries) {
+                    if (entry.isFile()) {
+                        addKeystoreItem(items, entry);
+                    } else if (entry.isDirectory()) {
+                        File[] inside = entry.listFiles();
+                        if (inside == null) continue;
+                        for (File file : inside) addKeystoreItem(items, file);
+                    }
                 }
             }
         }
@@ -279,6 +278,19 @@ final class McpKeystoreTools {
     }
 
     // ------------------------------------------------------------------ helpers
+
+    private static void addKeystoreItem(JsonArray items, File file) {
+        if (!file.isFile()) return;
+        String name = file.getName().toLowerCase(Locale.US);
+        if (!name.endsWith(".jks") && !name.endsWith(".keystore")) return;
+        JsonObject item = new JsonObject();
+        item.addProperty("file", file.getName());
+        item.addProperty("path", file.getAbsolutePath());
+        item.addProperty("folder", file.getParentFile() != null ? file.getParentFile().getName() : "");
+        item.addProperty("size_bytes", file.length());
+        item.addProperty("modified_at", file.lastModified());
+        items.add(item);
+    }
 
     /** Writes the settings the build reads when its signing type is custom. */
     private static boolean pointProjectAtKey(String scId, String path, String alias, String password) {
