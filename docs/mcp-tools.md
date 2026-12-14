@@ -14,6 +14,7 @@ from `McpToolExecutor`, beside the original `AssistantToolRegistry` tools.
 
 | Manager screen | MCP tool | Backing code |
 | --- | --- | --- |
+| Project screen (new project) | `project_manager` | `lC` project metadata, `wq#a` folders, `oB` template copy, the same sequence `MyProjectSettingActivity` runs |
 | Library Manager | `library_manager` | `iC` library slots, `LocalLibrariesUtil`, same save sequence as `ManageLibraryActivity#saveLibraryConfiguration` |
 | Library Manager - Download a dependency | `library_download` | `DependencyResolver` + `BuiltInLibraries.maybeExtractAndroidJar`, then `LocalLibrariesUtil.rewriteLocalLibFile` |
 | Library Manager - Supabase | `supabase_manager` | `library_download` for the `io.github.jan-tennert.supabase` client artifacts |
@@ -39,6 +40,23 @@ from `McpToolExecutor`, beside the original `AssistantToolRegistry` tools.
 | Java Command Manager | `java_commands` | same file and shape |
 | Logcat Reader | `logcat_reader` | exported logs under `/.sketchware/logcat/<package>` |
 | Collection Manager | `collection_manager` | `Op`, `Qp`, `Np` collections |
+
+## Projects
+
+Every other tool works inside a project the app already has. `project_manager` closes that gap:
+`create` writes the metadata through `lC.a`, creates the folders with `wq.a`, copies the template
+with `oB.b`, switches on the new XML command and view binding, and rewrites `app_name` in the
+project's `strings.xml`, which is the same sequence the new-project screen runs. The project opens
+in the editor like one made by hand, with its `main` screen, and the MCP server can be handed over
+to it (`activate`, on by default) instead of being restarted: the server keeps one project for the
+life of the service, so the hand-over writes the preference the service reads and restarts the
+listener a moment later, after the call's own response is written.
+
+`update` changes the same fields the project screen changes - workspace name, app name, package
+name, version code and name, and the five theme colours - and rewrites `strings.xml` and
+`colors.xml` so the launcher label and the theme match the metadata. `list` reports every project
+on the device. The launcher activity is not one of these fields: a project's start screen is its
+`main` screen, which the template provides.
 
 ## Image upload and the app icon
 
