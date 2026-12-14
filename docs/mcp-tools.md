@@ -19,6 +19,8 @@ from `McpToolExecutor`, beside the original `AssistantToolRegistry` tools.
 | Library Manager - Supabase | `supabase_manager` | `library_download` for the `io.github.jan-tennert.supabase` client artifacts |
 | View Manager | `view_manager` | `hC` project file manager, `ProjectFileBean`, `j()/l()` save |
 | Image Manager | `image_manager` | `kC` resource manager (`b` list), `Op` collection, `FileUtil` copy |
+| Image Manager - upload an image | `image_upload` | `kC` (`b` list) + `ProjectResourceBean`, `FileUtil` write, the import screen's name rule |
+| App icon | `app_icon` | `lC` project metadata (`custom_icon`, `isIconAdaptive`), `<external>/.sketchware/resources/icons/<sc_id>/icon.png` |
 | Sound Manager | `sound_manager` | `kC` (`c` list), `Qp` collection |
 | Font Manager | `font_manager` | `kC` (`d` list), `Np` collection |
 | Java/Kotlin Manager | `java_manager` | `FilePathUtil#getPathJava`, `FileResConfig#listJavaManifest`, `getManifestJava` |
@@ -38,6 +40,34 @@ from `McpToolExecutor`, beside the original `AssistantToolRegistry` tools.
 | Logcat Reader | `logcat_reader` | exported logs under `/.sketchware/logcat/<package>` |
 | Collection Manager | `collection_manager` | `Op`, `Qp`, `Np` collections |
 
+## Image upload and the app icon
+
+`image_manager` could only list, copy from the collection and delete, so an image the AI already
+had could not get into a project, and the launcher icon could not be set remotely. Two tools
+close that gap and touch the same files the screens touch:
+
+* **`image_upload`** takes the bytes inline (`data`, plain base64 or a `data:` URI) or reads an
+  image file on the device (`path`), checks the magic bytes really are PNG, JPEG, GIF, WebP or
+  SVG, writes the file into `<external>/.sketchware/resources/images/<sc_id>/`, then appends a
+  `ProjectResourceBean` of type `PROJECT_RES_TYPE_FILE` to the resource manager's `b` list and
+  saves it through the same sequence the Image Manager uses. Names follow the Image Manager's own
+  validator (`^[a-z][a-z0-9_]*$`, with `app_icon` and `default_image` reserved). The call returns
+  the stored name and file, so `image_manager`, the layouts and `app_icon` can all use it.
+* **`app_icon`** owns the launcher icon. `set` decodes one of the project's images, writes it as
+  PNG to `<external>/.sketchware/resources/icons/<sc_id>/icon.png` (the file the project screen's
+  icon picker writes) and turns `custom_icon` on in the project metadata. `ProjectBuildPipeline`
+  then copies that file to `res/mipmap-xhdpi/ic_launcher.png` on the next build, which is what
+  `android:icon="@mipmap/ic_launcher"` in the generated manifest points at. `get` reports the
+  metadata, the icon file, its size and the project's images; `clear` turns `custom_icon` back off.
+
+Both tools snapshot every file they change (the `resource` list, the image file, `icon.png`, the
+project metadata), so `undo_action` and the 1-tap undo in the MCP Manager restore them.
+
+Evidence: a 512x512 transparent PNG uploaded with `image_upload`, set with `app_icon`, then built
+with aapt2, d8, zipalign and apksigner produced an APK whose `res/mipmap-xhdpi-v4/ic_launcher.png`
+is that image pixel for pixel, and `aapt2 dump badging` reports it as the application icon.
+Clearing the icon with `app_icon clear` and building again leaves the template's default icon.
+
 ## Deliberate gaps
 
 * **Logcat Reader live capture.** The screen is a broadcast receiver plus a list; there is no
@@ -50,6 +80,9 @@ from `McpToolExecutor`, beside the original `AssistantToolRegistry` tools.
 * **Built-in library versions.** `library_manager` turns AppCompat/Firebase/AdMob/Google Maps on
   and off; it does not change their version fields, because the screen's version pickers write
   values the generator resolves itself.
+* **Adaptive icons.** `app_icon` can switch to an adaptive icon only when the project already has
+  the `mipmaps` folder the icon creator produces; it does not compose background and foreground
+  layers itself. Without that folder it sets a single bitmap and says so.
 
 ## CI
 
