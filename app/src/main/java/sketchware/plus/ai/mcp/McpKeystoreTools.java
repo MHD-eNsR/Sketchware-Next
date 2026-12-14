@@ -60,14 +60,14 @@ final class McpKeystoreTools {
                         + "uninstalled first, which loses its data. The keystore file and its password are also the "
                         + "only way to ever update that app again, so back both up. The file is written into the "
                         + "keystore folder a file manager can open, and the response gives its exact path. The "
-                        + "password is never returned: when you do not supply one it is generated and saved in the "
-                        + "project's build settings, and the response says where to read it. create also returns the "
+                        + "password is never returned, so pass the one you want: leaving it out means a generated one, "
+                        + "saved in the project's build settings, and the response says where to read it. create also returns the "
                         + "file itself as base64, so it can be handed to the user in the chat as well as kept on the "
                         + "phone; pass include_file false to leave it out. If the user needs the password somewhere "
                         + "other than the app, have them set their own instead of using a generated one.");
         McpProjectTools.prop(manager, "action", "string", "create | apply | list");
         McpProjectTools.prop(manager, "alias", "string", "create/apply: key alias, letters, digits, dot, dash and underscore (default release)");
-        McpProjectTools.prop(manager, "password", "string", "create/apply: store and key password. Omit on create to have one generated and saved; it is never returned either way");
+        McpProjectTools.prop(manager, "password", "string", "create/apply: the store and key password. Supply the password you want - that is the normal way, and it means the password never has to travel anywhere. Leave it out on create and one is generated, saved in the project's build settings and never returned");
         McpProjectTools.prop(manager, "validity_years", "integer", "create: how long the certificate stays valid (default 25, 1 to 100)");
         McpProjectTools.prop(manager, "file_name", "string", "create: file to write in the keystore folder (default <package>-release.jks)");
         McpProjectTools.prop(manager, "common_name", "string", "create: certificate common name (default the app name)");
@@ -176,10 +176,20 @@ final class McpKeystoreTools {
         out.addProperty("folder", folderPath);
         out.addProperty("how_to_open", "Open a file manager and go to " + folderPath
                 + " - the same folder the app's own new-keystore screen writes to.");
-        out.addProperty("password_saved_in", applied
-                ? "Build Settings -> Custom keystore, on this project (stored in "
-                        + wq.a(scId) + File.separator + "project_config). Read it there when you need it; it is not returned here."
-                : "nowhere: the project was not pointed at this key, so set the password yourself when you use it.");
+        String settingsPath = scId != null && !scId.isEmpty()
+                ? wq.a(scId) + File.separator + "project_config" : "";
+        if (generated) {
+            out.addProperty("password_saved_in", applied
+                    ? "A password was generated and saved in Build Settings -> Custom keystore on this project, and in "
+                            + settingsPath + ". Read it there; it is not in this response."
+                    : "A password was generated but the project was not pointed at this key, so it was not saved anywhere. "
+                            + "Create the key again with the password you want.");
+        } else {
+            out.addProperty("password_saved_in", applied
+                    ? "The password you supplied is saved in Build Settings -> Custom keystore on this project, and in "
+                            + settingsPath + "."
+                    : "The password you supplied was not saved anywhere, because the project was not pointed at this key.");
+        }
         out.addProperty("project_signs_with_it", applied);
         if (McpProjectTools.bool(args, "include_file", true)) addFileBytes(out, target);
         out.add("warnings", warnings());
