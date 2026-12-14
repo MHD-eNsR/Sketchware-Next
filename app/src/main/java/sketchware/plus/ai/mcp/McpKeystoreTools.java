@@ -55,8 +55,10 @@ final class McpKeystoreTools {
                         + "A keystore is an app's identity: a build signed with a new key cannot update an app that "
                         + "is already installed from a build signed with the old one - the old copy has to be "
                         + "uninstalled first, which loses its data. The keystore file and its password are also the "
-                        + "only way to ever update that app again, so back both up. The password is never returned: "
-                        + "when you do not supply one it is generated and saved in the project's build settings.");
+                        + "only way to ever update that app again, so back both up. The file is written into the "
+                        + "keystore folder a file manager can open, and the response gives its exact path. The "
+                        + "password is never returned: when you do not supply one it is generated and saved in the "
+                        + "project's build settings, and the response says where to read it.");
         McpProjectTools.prop(manager, "action", "string", "create | apply | list");
         McpProjectTools.prop(manager, "alias", "string", "create/apply: key alias, letters, digits, dot, dash and underscore (default release)");
         McpProjectTools.prop(manager, "password", "string", "create/apply: store and key password. Omit on create to have one generated and saved; it is never returned either way");
@@ -163,8 +165,13 @@ final class McpKeystoreTools {
         JsonObject out = describeKey(target, alias, certificate);
         out.addProperty("success", true);
         out.addProperty("password_generated", generated);
+        String folderPath = file.getParentFile() != null ? file.getParentFile().getAbsolutePath() : "";
+        out.addProperty("folder", folderPath);
+        out.addProperty("how_to_open", "Open a file manager and go to " + folderPath
+                + " - the same folder the app's own new-keystore screen writes to.");
         out.addProperty("password_saved_in", applied
-                ? "this project's Build Settings, under Custom keystore. Read it there when you need it; it is not returned here."
+                ? "Build Settings -> Custom keystore, on this project (stored in "
+                        + wq.a(scId) + File.separator + "project_config). Read it there when you need it; it is not returned here."
                 : "nowhere: the project was not pointed at this key, so set the password yourself when you use it.");
         out.addProperty("project_signs_with_it", applied);
         out.add("warnings", warnings());
@@ -270,6 +277,7 @@ final class McpKeystoreTools {
     private static JsonObject describeKey(File file, String alias, X509Certificate certificate) {
         JsonObject out = new JsonObject();
         out.addProperty("path", file.getAbsolutePath());
+        out.addProperty("folder", file.getParentFile() != null ? file.getParentFile().getAbsolutePath() : "");
         out.addProperty("file", file.getName());
         out.addProperty("size_bytes", file.length());
         out.addProperty("alias", alias);
