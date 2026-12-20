@@ -6,6 +6,9 @@ the manual path produce identical project state. Every tool records an action in
 log and, where the change touches files, stores a snapshot so `undo_action` (and the 1-tap undo
 in the MCP Manager screen) restores them.
 
+Every tool takes an optional `sc_id` naming the project the call is for. Without it the call
+works on the project the bridge is bound to.
+
 Tools are defined in `McpProjectTools` and its siblings (`McpLibraryTools`, `McpFileTools`,
 `McpMediaTools`, `McpMiscTools`, `McpManifestTools`, `McpResourceEditorTools`) and dispatched
 from `McpToolExecutor`, beside the original `AssistantToolRegistry` tools.
@@ -48,16 +51,35 @@ Every other tool works inside a project the app already has. `project_manager` c
 `create` writes the metadata through `lC.a`, creates the folders with `wq.a`, copies the template
 with `oB.b`, switches on the new XML command and view binding, and rewrites `app_name` in the
 project's `strings.xml`, which is the same sequence the new-project screen runs. The project opens
-in the editor like one made by hand, with its `main` screen, and the MCP server can be handed over
-to it (`activate`, on by default) instead of being restarted: the server keeps one project for the
-life of the service, so the hand-over writes the preference the service reads and restarts the
-listener a moment later, after the call's own response is written.
+in the editor like one made by hand, with its `main` screen, and it can become the project the
+bridge works on by default (`activate`, on by default) without restarting the listener.
 
 `update` changes the same fields the project screen changes - workspace name, app name, package
 name, version code and name, and the five theme colours - and rewrites `strings.xml` and
 `colors.xml` so the launcher label and the theme match the metadata. `list` reports every project
 on the device. The launcher activity is not one of these fields: a project's start screen is its
 `main` screen, which the template provides.
+
+## More than one project
+
+The bridge is not tied to one project. Every tool takes an optional `sc_id`, so one connection can
+create a project, edit another and build a third without being restarted or re-bound.
+`project_manager` covers what that needs: `list` reports every project on the device, `current`
+reports the project a call without `sc_id` works on, and `switch` moves that default (`create`
+does it too, through `activate`, on by default). None of these restarts the listener; the default
+is also written to the preference the service reads when it starts again.
+
+Calls run one at a time. The editor managers (`jC`) are one set for the whole app, so a call for
+another project loads that project's managers and saves and closes the previous project's ones
+first - the same sequence opening another project goes through. One build runs at a time as well:
+a call that names a different project while a build is running is refused, with the `sc_id` of
+the project being built, instead of pulling that project's managers out from under the build.
+
+A change to a project's identity (`update`, `create`) reaches the open editor, the project list
+card and the next build straight away. The editor builds its workspace from the metadata it read
+when the project opened, and the Run button used to build with that copy, so a new version number
+only took effect after leaving the project and opening it again; the Run button now rebuilds the
+workspace from disk first, and `update` pushes the change into the open screen.
 
 ## Signing keys
 
