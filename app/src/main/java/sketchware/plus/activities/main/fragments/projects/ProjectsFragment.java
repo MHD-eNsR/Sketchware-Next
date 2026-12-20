@@ -55,6 +55,8 @@ import sketchware.next.databinding.SortProjectDialogBinding;
 import sketchware.plus.utility.UI;
 
 public class ProjectsFragment extends DA {
+    /** The fragment on screen, so a change made elsewhere can refresh the card it shows. */
+    private static java.lang.ref.WeakReference<ProjectsFragment> liveInstance = null;
     private final ExecutorService executorService = Executors.newSingleThreadExecutor();
     private final List<HashMap<String, Object>> projectsList = new ArrayList<>();
     private MyprojectsBinding binding;
@@ -172,7 +174,24 @@ public class ProjectsFragment extends DA {
     public void onDestroyView() {
         super.onDestroyView();
         removeMenuProviderSafely();
+        synchronized (ProjectsFragment.class) {
+            if (liveInstance != null && liveInstance.get() == this) liveInstance = null;
+        }
         binding = null; // avoid memory leaks
+    }
+
+    /**
+     * Redraws one project's card after something outside this list changed that project, such as
+     * the MCP project tools changing its version or app name. Does nothing when the list is not on
+     * screen; it is read again the next time it opens.
+     */
+    public static void notifyProjectChanged(String scId) {
+        if (scId == null || scId.isEmpty()) return;
+        ProjectsFragment fragment;
+        synchronized (ProjectsFragment.class) {
+            fragment = liveInstance != null ? liveInstance.get() : null;
+        }
+        if (fragment != null) fragment.updateProject(scId);
     }
 
     public void setupFab() {
@@ -194,6 +213,9 @@ public class ProjectsFragment extends DA {
 
     @Override
     public void onViewCreated(@NonNull View view, @Nullable Bundle savedInstanceState) {
+        synchronized (ProjectsFragment.class) {
+            liveInstance = new java.lang.ref.WeakReference<>(this);
+        }
         preference = new DB(requireContext(), "project");
 
         setupFab();
