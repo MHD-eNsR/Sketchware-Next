@@ -59,6 +59,11 @@ final class McpBuildTools {
     private McpBuildTools() {
     }
 
+    /** The project whose build is running, or null when no build is. */
+    static String runningProject() {
+        return running ? runningScId : null;
+    }
+
     static List<JsonObject> definitions() {
         List<JsonObject> out = new ArrayList<>();
 
@@ -384,6 +389,8 @@ final class McpBuildTools {
         out.addProperty("success", true);
         out.addProperty("running", running);
         out.addProperty("sc_id", scId);
+        out.addProperty("running_sc_id", running ? runningScId : null);
+        out.addProperty("this_project_is_building", running && scId != null && scId.equals(runningScId));
         out.addProperty("current_step", currentStep);
         out.addProperty("current_step_number", currentStepNumber);
         out.addProperty("total_steps", 20);
