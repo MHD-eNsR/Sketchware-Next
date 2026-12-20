@@ -19,6 +19,7 @@ import a.a.a.nB;
 import a.a.a.oB;
 import a.a.a.wq;
 import a.a.a.yB;
+import com.besome.sketch.design.DesignActivity;
 import mod.hey.studios.project.ProjectSettings;
 import sketchware.plus.SketchApplication;
 import sketchware.plus.utility.FileUtil;
@@ -33,8 +34,9 @@ import sketchware.plus.utility.FileUtil;
  * copied by {@link oB}, and the two project settings the editor needs are switched on. The
  * project then opens in the app like one made by hand.
  *
- * The MCP server is bound to one project at a time, so {@code create} can hand the server over to
- * the project it just made ({@code activate}, on by default) instead of asking for a restart.
+ * The bridge keeps a default project, but it is not limited to it: any tool call may name the
+ * project it works on ({@code sc_id}), {@code switch} moves the default, and {@code create} binds
+ * the bridge to the project it just made ({@code activate}, on by default) without a restart.
  */
 final class McpProjectAdminTools {
 
@@ -53,19 +55,22 @@ final class McpProjectAdminTools {
         List<JsonObject> out = new ArrayList<>();
 
         JsonObject manager = McpProjectTools.def("project_manager",
-                "Project manager: list the projects on this device, create a new project from scratch, or change an "
-                        + "existing project's name, app name, package name, version or theme colours. Creating one runs the "
-                        + "same steps the new-project screen runs, so the result opens in the editor like a project made by "
-                        + "hand, with its main screen ready. Actions: list | create | update.");
-        McpProjectTools.prop(manager, "action", "string", "list | create | update");
+                "Project manager: list the projects on this device, report which one the bridge works on by default, "
+                        + "switch that default, create a new project from scratch, or change an existing project's name, "
+                        + "app name, package name, version or theme colours. Creating one runs the same steps the "
+                        + "new-project screen runs, so the result opens in the editor like a project made by hand, with "
+                        + "its main screen ready. A change to the identity takes effect in the open editor and in the next "
+                        + "build straight away, with no need to leave and reopen the project. "
+                        + "Actions: list | current | switch | create | update.");
+        McpProjectTools.prop(manager, "action", "string", "list | current | switch | create | update");
         McpProjectTools.prop(manager, "name", "string", "create/update: workspace name, the name shown in the project list (default: NewProjectN)");
         McpProjectTools.prop(manager, "package_name", "string", "create/update: application id, at least two parts, e.g. com.example.myapp");
         McpProjectTools.prop(manager, "app_name", "string", "create/update: the name shown under the launcher icon (default: the workspace name)");
         McpProjectTools.prop(manager, "version_code", "string", "create/update: version code, e.g. 1");
         McpProjectTools.prop(manager, "version_name", "string", "create/update: version name, e.g. 1.0");
         McpProjectTools.prop(manager, "theme", "object", "update: colours by name, e.g. {\"colorPrimary\":\"#3F51B5\"}; names are colorAccent, colorPrimary, colorPrimaryDark, colorControlHighlight, colorControlNormal");
-        McpProjectTools.prop(manager, "sc_id", "string", "update: project to change (default: the project this server is bound to)");
-        McpProjectTools.prop(manager, "activate", "boolean", "create: hand the MCP server over to the new project, so the next call works on it (default true)");
+        McpProjectTools.prop(manager, "sc_id", "string", "switch/update: project to work on (default: the project this bridge is bound to)");
+        McpProjectTools.prop(manager, "activate", "boolean", "create: make the new project the bridge's default, so the next call without sc_id works on it (default true)");
         McpProjectTools.require(manager, "action");
         out.add(manager);
 
@@ -81,9 +86,11 @@ final class McpProjectAdminTools {
             if (!"project_manager".equals(name)) return McpProjectTools.fail("Unknown tool: " + name);
             String action = McpProjectTools.str(args, "action", "list");
             if ("list".equals(action)) return list();
+            if ("current".equals(action)) return current();
+            if ("switch".equals(action)) return switchProject(args);
             if ("create".equals(action)) return create(args);
             if ("update".equals(action)) return update(scId, args);
-            return McpProjectTools.fail("Unknown action '" + action + "'. Use list, create or update.");
+            return McpProjectTools.fail("Unknown action '" + action + "'. Use list, current, switch, create or update.");
         } catch (Throwable t) {
             return McpProjectTools.fail("project_manager failed: "
                     + (t.getMessage() != null ? t.getMessage() : t.getClass().getSimpleName()));
@@ -192,7 +199,7 @@ final class McpProjectAdminTools {
         }
 
         boolean activated = false;
-        if (activate) activated = handServerOver(scId);
+        if (activate) activated = bindServerTo(scId);
 
         JsonObject out = new JsonObject();
         out.addProperty("success", true);
@@ -205,8 +212,8 @@ final class McpProjectAdminTools {
         out.addProperty("project_dir", wq.b(scId));
         out.addProperty("server_switched", activated);
         if (activate && !activated) {
-            out.addProperty("note", "The project was created but the MCP server could not switch to it; "
-                    + "start the server inside the project to work on it.");
+            out.addProperty("note", "The project was created but the bridge could not make it the default; "
+                    + "name it with sc_id on the next call instead.");
         }
         List<McpLog.FileSnapshot> snaps = new ArrayList<>();
         snaps.add(McpLog.captureSnapshot(new File(wq.c(scId) + File.separator + "project")));
@@ -290,6 +297,11 @@ final class McpProjectAdminTools {
             patchColors(scId, colors);
         }
 
+        // The editor builds its workspace from the metadata it read when the project opened, and the
+        // Run button builds with that copy. Push the change into the open screen, so the version,
+        // package name and colours are the ones the next build uses without leaving the project.
+        DesignActivity.refreshProjectMetadata(scId);
+
         HashMap<String, Object> written = lC.b(scId);
         JsonObject out = new JsonObject();
         out.addProperty("success", true);
@@ -302,38 +314,68 @@ final class McpProjectAdminTools {
         JsonArray fields = new JsonArray();
         for (String field : changed) fields.add(field);
         out.add("changed", fields);
-        out.addProperty("note", "Open the project again in the app to see the change in the editor.");
+        out.addProperty("note", "The open editor and the next build use the new values; there is no need to leave "
+                + "and reopen the project.");
         return McpProjectTools.ok(out.toString(), "Updated " + scId + ": " + String.join(", ", changed), snaps);
     }
 
     // ------------------------------------------------------------------ helpers
 
     /**
-     * Points the running MCP server at {@code scId}. The server keeps its project for the life of
-     * the service, so this writes the same preference the service reads and restarts the listener
-     * a moment later, after this call's own response has been written.
+     * Makes {@code scId} the project the bridge works on when a call names none. The default lives
+     * in the running server and in the preference the service reads on a restart, so nothing is
+     * stopped, restarted or handed over: calls that name another project keep working meanwhile.
      */
-    private static boolean handServerOver(String scId) {
+    private static boolean bindServerTo(String scId) {
         try {
+            McpServer.getInstance().setActiveScId(scId);
             Context context = SketchApplication.getContext();
             SharedPreferences preferences = context.getSharedPreferences("sw_mcp_service_state", Context.MODE_PRIVATE);
-            final int port = preferences.getInt("port", McpServer.DEFAULT_PORT);
-            String storedKey = preferences.getString("api_key", "");
-            final String apiKey = storedKey != null && !storedKey.isEmpty() ? storedKey : McpServer.getInstance().getApiKey();
             preferences.edit().putString("sc_id", scId).apply();
-            Thread thread = new Thread(() -> {
-                try {
-                    Thread.sleep(1500);
-                    McpServer.getInstance().start(scId, port, apiKey);
-                } catch (Throwable ignored) {
-                }
-            }, "mcp-project-switch");
-            thread.setDaemon(true);
-            thread.start();
             return true;
         } catch (Throwable t) {
             return false;
         }
+    }
+
+    // ------------------------------------------------------------------ current / switch
+
+    private static McpProjectTools.Result current() {
+        String scId = McpServer.getInstance().getActiveScId();
+        JsonObject out = new JsonObject();
+        out.addProperty("success", true);
+        out.addProperty("sc_id", scId);
+        HashMap<String, Object> project = scId != null && !scId.isEmpty() ? lC.b(scId) : null;
+        if (project != null) {
+            out.addProperty("name", yB.c(project, "my_ws_name"));
+            out.addProperty("app_name", yB.c(project, "my_app_name"));
+            out.addProperty("package_name", yB.c(project, "my_sc_pkg_name"));
+            out.addProperty("version_code", yB.c(project, "sc_ver_code"));
+            out.addProperty("version_name", yB.c(project, "sc_ver_name"));
+        }
+        out.addProperty("project_count", lC.a().size());
+        out.addProperty("note", "Any tool call can name another project with sc_id; this is only the default.");
+        return McpProjectTools.ok(out.toString(), "Bridge bound to project " + scId);
+    }
+
+    private static McpProjectTools.Result switchProject(JsonObject args) {
+        String scId = McpProjectTools.str(args, "sc_id", "").trim();
+        if (scId.isEmpty()) {
+            return McpProjectTools.fail("Missing 'sc_id'. Call project_manager action=list to see the projects on the device.");
+        }
+        HashMap<String, Object> project = lC.b(scId);
+        if (project == null) return McpProjectTools.fail("No project with sc_id " + scId);
+        if (!bindServerTo(scId)) return McpProjectTools.fail("Could not switch the bridge to project " + scId);
+        JsonObject out = new JsonObject();
+        out.addProperty("success", true);
+        out.addProperty("sc_id", scId);
+        out.addProperty("name", yB.c(project, "my_ws_name"));
+        out.addProperty("app_name", yB.c(project, "my_app_name"));
+        out.addProperty("package_name", yB.c(project, "my_sc_pkg_name"));
+        out.addProperty("version_code", yB.c(project, "sc_ver_code"));
+        out.addProperty("version_name", yB.c(project, "sc_ver_name"));
+        out.addProperty("server_restarted", false);
+        return McpProjectTools.ok(out.toString(), "Bridge switched to project " + scId);
     }
 
     /** The same rewrite the project screen does, so the launcher label matches the metadata. */
