@@ -118,6 +118,47 @@ public final class McpServer {
         return activeScId;
     }
 
+    /**
+     * Points the server at another project without restarting it. Calls that name no project of
+     * their own work on this one from now on.
+     */
+    public void setActiveScId(String scId) {
+        if (scId == null || scId.trim().isEmpty()) return;
+        if (scId.equals(activeScId)) return;
+        this.activeScId = scId;
+        notifyStatus(null);
+    }
+
+    /**
+     * The project a tool call is for: the one the call names, or the project the server is bound
+     * to. A named project has to exist on the device, so an argument that only happens to be
+     * called sc_id (or project_id, or project) is left to the tool itself.
+     */
+    private String resolveProjectScId(JsonObject args) {
+        if (args != null) {
+            String[] keys = {"sc_id", "project_id", "project"};
+            for (String key : keys) {
+                if (!args.has(key) || args.get(key).isJsonNull()) continue;
+                String value = "";
+                try {
+                    value = args.get(key).getAsString().trim();
+                } catch (Exception ignored) {
+                }
+                if (value.isEmpty()) continue;
+                if (isKnownProject(value)) return value;
+            }
+        }
+        return activeScId;
+    }
+
+    private static boolean isKnownProject(String scId) {
+        try {
+            return a.a.a.lC.b(scId) != null;
+        } catch (Throwable t) {
+            return false;
+        }
+    }
+
     public String getApiKey() {
         return apiKey;
     }
@@ -580,8 +621,15 @@ public final class McpServer {
                     result.add("capabilities", caps);
                     JsonObject serverInfo = new JsonObject();
                     serverInfo.addProperty("name", "sketchware-plus-mcp");
-                    serverInfo.addProperty("version", "1.1.0");
+                    serverInfo.addProperty("version", "1.2.0");
                     result.add("serverInfo", serverInfo);
+                    result.addProperty("instructions",
+                            "This bridge is not limited to one project. Any tool takes an optional sc_id naming the "
+                                    + "project to work on; without it the call uses the project the bridge is bound to. "
+                                    + "project_manager action=list lists the projects on the device, action=current "
+                                    + "reports the bound one, and action=switch moves the bridge to another project "
+                                    + "without restarting it. One build runs at a time; a call for another project while "
+                                    + "a build is running is refused until the build finishes.");
                     break;
                 }
                 case "ping": {
@@ -598,7 +646,9 @@ public final class McpServer {
                     JsonObject toolArgs = (params.has("arguments") && params.get("arguments").isJsonObject())
                             ? params.getAsJsonObject("arguments")
                             : new JsonObject();
-                    result = McpToolExecutor.execute(activeScId, toolName, toolArgs);
+                    // A call can name any project; without one it works on the project the
+                    // bridge is bound to.
+                    result = McpToolExecutor.execute(resolveProjectScId(toolArgs), toolName, toolArgs);
                     break;
                 }
                 case "resources/list": {
