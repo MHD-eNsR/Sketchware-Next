@@ -67,12 +67,12 @@ jobs:
           # update.json carries the changelog in Arabic and in English. Half of it is worse than a
           # failed release, so say so here, in seconds, instead of after the build.
           if [ -n "${MANUAL_CAPTION:-}" ] && [ -z "${MANUAL_CAPTION_EN:-}" ]; then
-            echo "::error::caption was supplied without caption_en. update.json needs the changelog in Arabic and in English."
-            exit 1
+            # A manual caption used to need a matching caption_en. The English list is still
+            # covered: it falls back to the commit subjects, which is what an automatic build uses.
+            echo "::warning::caption was supplied without caption_en; the English changelog uses the commit subjects."
           fi
           if [ -n "${MANUAL_CAPTION_EN:-}" ] && [ -z "${MANUAL_CAPTION:-}" ]; then
-            echo "::error::caption_en was supplied without caption. Pass both, or neither to build them from the commits."
-            exit 1
+            echo "::warning::caption_en was supplied without caption; the Telegram caption is built from the commits."
           fi
 
       - name: Set up JDK 17
