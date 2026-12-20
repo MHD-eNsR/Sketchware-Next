@@ -188,11 +188,13 @@ jobs:
         run: |
           set -euo pipefail
           if [ -n "${MANUAL_CAPTION:-}" ]; then
-            printf '%s' "$MANUAL_CAPTION" > /tmp/manual_caption.txt
+            # The "Run workflow" form gives a single-line input, so a caption with several lines
+            # is supplied with a literal \n where each line break goes.
+            printf '%b' "$MANUAL_CAPTION" > /tmp/manual_caption.txt
             echo "Using the supplied caption verbatim"
           fi
           if [ -n "${MANUAL_CAPTION_EN:-}" ]; then
-            printf '%s' "$MANUAL_CAPTION_EN" > /tmp/caption_en.txt
+            printf '%b' "$MANUAL_CAPTION_EN" > /tmp/caption_en.txt
             echo "Using the supplied English changelog for update.json"
           fi
           # Hidden markers in the last release notes: the last build (build-marker) and the last
