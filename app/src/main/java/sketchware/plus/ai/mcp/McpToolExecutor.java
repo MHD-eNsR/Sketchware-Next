@@ -14,6 +14,7 @@ import org.json.JSONArray;
 import org.json.JSONObject;
 
 import java.util.List;
+import java.util.concurrent.locks.ReentrantLock;
 
 import a.a.a.jC;
 import com.besome.sketch.design.DesignActivity;
@@ -186,8 +187,50 @@ public final class McpToolExecutor {
         return schema;
     }
 
+    /**
+     * The editor managers are one set for the whole app: a call for another project loads that
+     * project's managers and saves and closes the previous ones. Calls therefore run one at a
+     * time, so two projects can be worked on through the same bridge without the two sets of
+     * managers being swapped out from under each other.
+     */
+    private static final ReentrantLock PROJECT_LOCK = new ReentrantLock(true);
+
     public static JsonObject execute(String scId, String toolName, JsonObject args) {
         if (args == null) args = new JsonObject();
+        if (skipsProjectLock(toolName, args)) {
+            return executeForProject(scId, toolName, args);
+        }
+        PROJECT_LOCK.lock();
+        try {
+            return executeForProject(scId, toolName, args);
+        } finally {
+            PROJECT_LOCK.unlock();
+        }
+    }
+
+    /** Polling a build must not wait behind the lock a running build holds. */
+    private static boolean skipsProjectLock(String toolName, JsonObject args) {
+        if (!"build".equals(toolName)) return false;
+        String action = "status";
+        try {
+            if (args.has("action") && !args.get("action").isJsonNull()) action = args.get("action").getAsString();
+        } catch (Exception ignored) {
+        }
+        return !"start".equals(action);
+    }
+
+    private static JsonObject executeForProject(String scId, String toolName, JsonObject args) {
+        String building = McpBuildTools.runningProject();
+        if (building != null && scId != null && !scId.isEmpty() && !scId.equals(building)) {
+            // A build owns the managers of its project; touching another one mid-build would pull
+            // them out from under it.
+            JsonObject busy = new JsonObject();
+            busy.addProperty("success", false);
+            busy.addProperty("error", "A build of project " + building + " is running. Wait for it to finish "
+                    + "(build action=status or action=wait) before working on project " + scId + ".");
+            busy.addProperty("running_sc_id", building);
+            return toolTextResult(GSON.toJson(busy), true);
+        }
         try {
             if ("get_action_log".equals(toolName)) {
                 List<McpLog.Entry> entries = McpLog.getEntries(scId);
