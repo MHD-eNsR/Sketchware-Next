@@ -82,8 +82,36 @@ jobs:
           java-version: '17'
           distribution: temurin
 
-      - name: Accept Android SDK licenses and install packages
+      # The SDK packages this build needs are the slowest part of a cold run (the NDK alone is over
+      # a gigabyte). The cache key names the exact package list, so a run only downloads them when
+      # that list changes; a cache miss installs them exactly as before.
+      - name: Locate the Android SDK
         if: ${{ env.POST_ONLY != 'true' }}
+        id: sdk
+        run: |
+          SDK_DIR="${ANDROID_HOME:-${ANDROID_SDK_ROOT:-/usr/local/lib/android/sdk}}"
+          echo "dir=$SDK_DIR" >> "$GITHUB_OUTPUT"
+          echo "Using the Android SDK at $SDK_DIR"
+
+      - name: Cache the Android SDK packages
+        if: ${{ env.POST_ONLY != 'true' }}
+        id: sdk-cache
+        uses: actions/cache@v4
+        with:
+          path: |
+            ${{ steps.sdk.outputs.dir }}/platforms
+            ${{ steps.sdk.outputs.dir }}/build-tools
+            ${{ steps.sdk.outputs.dir }}/ndk
+            ${{ steps.sdk.outputs.dir }}/cmake
+            ${{ steps.sdk.outputs.dir }}/licenses
+          key: android-sdk-${{ runner.os }}-platforms-37-build-tools-37.0.0-ndk-27.3.13750724-cmake-3.22.1
+
+      - name: Report the Android SDK cache state
+        if: ${{ env.POST_ONLY != 'true' }}
+        run: echo "Android SDK cache hit: ${{ steps.sdk-cache.outputs.cache-hit }}"
+
+      - name: Accept Android SDK licenses and install packages
+        if: ${{ env.POST_ONLY != 'true' && steps.sdk-cache.outputs.cache-hit != 'true' }}
         run: |
           set -u
           SDKMANAGER="$(command -v sdkmanager || echo "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager")"
