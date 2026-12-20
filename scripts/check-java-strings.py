@@ -142,7 +142,16 @@ def literals_in(text):
 VARIABLES = ('desc', 'description', 'message', 'msg', 'body', 'summary', 'hint', 'subtitle')
 
 
+# MCP tool results are protocol text for the AI client: tool names, JSON keys and result
+# summaries are English there by design, and the MCP manager screen lists them beside those English
+# tool names. The variable heuristic therefore does not apply to that package; the setMessage and
+# Toast scan above still does, because that text is a real dialog.
+MCP_PACKAGE = 'sketchware/plus/ai/mcp/'
+
+
 def scan_built_text(path, source):
+    if MCP_PACKAGE in path.replace('\\', '/'):
+        return []
     hits = []
     pattern = re.compile(
         r'\b(?:String\s+)?(%s)\s*(?:\+)?=\s*([^;]*);' % '|'.join(VARIABLES))
