@@ -108,7 +108,7 @@ jobs:
 
       - name: Report the Android SDK cache state
         if: ${{ env.POST_ONLY != 'true' }}
-        run: echo "Android SDK cache hit: ${{ steps.sdk-cache.outputs.cache-hit }}"
+        run: echo "Android SDK cache hit is ${{ steps.sdk-cache.outputs.cache-hit }}"
 
       - name: Accept Android SDK licenses and install packages
         if: ${{ env.POST_ONLY != 'true' && steps.sdk-cache.outputs.cache-hit != 'true' }}
