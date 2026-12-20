@@ -138,6 +138,7 @@ import sketchware.plus.security.SecurityGuardHandler;
 import mod.hey.studios.util.Helper;
 import mod.hey.studios.util.SystemLogPrinter;
 import sketchware.plus.activities.main.fragments.explore.views.ProfilerUIHelper;
+import sketchware.plus.activities.main.fragments.projects.ProjectsFragment;
 import mod.hilal.saif.activities.android_manifest.AndroidManifestInjection;
 import mod.hilal.saif.activities.tools.ConfigActivity;
 import mod.jbk.build.BuildProgressReceiver;
@@ -188,6 +189,45 @@ public class DesignActivity extends BaseAppCompatActivity implements View.OnClic
             }
         });
     }
+    /**
+     * Rebuilds the project workspace from the metadata on disk. The workspace is made when the
+     * project opens, and the Run button builds with it, so without this a change made while the
+     * project is open - the MCP project tools, the project settings screen - would only reach a
+     * build after leaving the project and opening it again.
+     */
+    public void reloadProjectWorkspace() {
+        HashMap<String, Object> info = lC.b(sc_id);
+        if (info == null) return;
+        q = new yq(getApplicationContext(), wq.d(sc_id), info);
+        try {
+            if (getSupportActionBar() != null) {
+                getSupportActionBar().setTitle(yB.c(info, "my_ws_name"));
+            }
+        } catch (Throwable ignored) {
+        }
+    }
+
+    /**
+     * Applies a change made outside this screen without reopening the project: the open editor
+     * shows the new values, the project list redraws its card, and the next build uses them.
+     */
+    public static void refreshProjectMetadata(String scId) {
+        new Handler(Looper.getMainLooper()).post(() -> {
+            try {
+                if (scId == null || scId.isEmpty()) return;
+                ProjectsFragment.notifyProjectChanged(scId);
+                if (activeInstance == null) return;
+                DesignActivity activity = activeInstance.get();
+                if (activity == null || activity.isFinishing() || activity.isDestroyed()) return;
+                if (!scId.equals(DesignActivity.sc_id)) return;
+                activity.reloadProjectWorkspace();
+                activity.invalidateAllTabs();
+                activity.refresh(true);
+            } catch (Throwable ignored) {
+            }
+        });
+    }
+
     private final Handler handler = new Handler(Looper.getMainLooper());
     private FirebaseCrashlytics crashlytics;
     private ImageView xmlLayoutOrientation;
@@ -1588,6 +1628,9 @@ public class DesignActivity extends BaseAppCompatActivity implements View.OnClic
                         progressBar.setIndeterminate(true);
                     });
                 } else if (!service.isBuilding()) {
+                    // Build with the project as it is on disk now, not with the copy this screen
+                    // read when it opened.
+                    activity.reloadProjectWorkspace();
                     service.startBuild(DesignActivity.sc_id, activity.q);
                 }
             }
