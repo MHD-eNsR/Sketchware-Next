@@ -882,7 +882,12 @@ public class ToolOrchestrator {
                 }
                 if (!ComponentSpecialist.isValidComponentType(typeId)) {
                     String query = args.optString("componentType", args.optString("type", ""));
-                    return "Error: Component type '" + query + "' does not exist. Use search_components to find valid component types.";
+                    return "Error: Component type '" + query + "' does not exist."
+                            + (query.toLowerCase(java.util.Locale.ROOT).contains("service")
+                                    ? " A Service is not one of the editor's components: add it with service_manager,"
+                                      + " action=create with the class name, which writes files/service/<Name>.java and"
+                                      + " its <service> entry in one step."
+                                    : " Use search_components to find valid component types.");
                 }
                 fragment.undoSnapshot = new ProjectSnapshot(fragment.scId, fragment.projectFile != null ? fragment.projectFile.getXmlName() : "main.xml");
                 fragment.setUndoVisible(true);
