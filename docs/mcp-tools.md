@@ -101,6 +101,30 @@ check with a class that can never exist. `manifest_edit` now rewrites that mista
 `activity`, `service`, `receiver` or `provider` entry it is given - and a bare `Foo`, which Android
 reads as a class in the default package - and reports what it rewrote in `component_names_fixed`.
 
+## Downloading a dependency
+
+`library_download` runs the same `DependencyResolver` the Library Manager's "Download a dependency"
+dialog runs, and adds two things the dialog never needed: it finishes in a call the client will wait
+for, and it tells a leaf artifact apart from a broken one.
+
+- `action=start` (the default) begins the job and waits up to `timeout_seconds` (25 by default) for
+  it, so a small coordinate still answers inline and a big one answers with a job.
+- `action=status` reports the phase (`resolving`, `downloading`, `dexing`), the artifact being
+  worked on, how many dependencies have been resolved and downloaded, and the dexing counters.
+- `action=wait` blocks up to `timeout_seconds` (60 by default) and then reports.
+- `action=cancel` stops the job at the next artifact boundary.
+
+A single coordinate is rarely a single artifact: `com.google.android.gms:play-services-auth:21.2.0`
+resolves to around ninety, and downloading and dexing them takes minutes. One tool call cannot sit
+through that, which is why it is a job.
+
+The resolver reports `onDependenciesNotFound` for every artifact whose own dependency list is empty,
+which is what a leaf looks like. That is not a failure. Only the artifact that was asked for has to
+resolve cleanly; a transitive artifact that is missing, has an unreadable POM or an unusable
+packaging is listed under `warnings` and skipped, and `test`/`provided`/`optional` dependencies are
+skipped on purpose. A download that produces no bytes, and any dexing failure, still fails the call,
+because a library registered with an empty jar breaks the project's build later.
+
 ## Signing keys
 
 `keystore_manager` creates a keystore with the same `CertCreator` call the app's own "new keystore"
