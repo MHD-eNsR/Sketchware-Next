@@ -89,7 +89,9 @@ final class McpManifestTools {
                 sketchware.plus.utility.FileUtil.getExternalStorageDir() + "/.sketchware/data/" + scId
                         + "/Injection/androidmanifest/direct-edits.json")));
 
+        List<String> renamed = new ArrayList<>();
         if (!content.trim().isEmpty()) {
+            content = normalizeComponentNames(content, renamed);
             result = SketchwareManifestAiHelper.applyDirectXmlEdit(SketchApplication.getContext(), scId, content, null);
         } else {
             String reference = McpProjectTools.str(args, "reference", "");
@@ -97,6 +99,7 @@ final class McpManifestTools {
             if (reference.isEmpty() || input.isEmpty()) {
                 return McpProjectTools.fail("Pass either 'content' or both 'reference' and 'input_code'");
             }
+            input = normalizeComponentNames(input, renamed);
             result = SketchwareManifestAiHelper.applyXmlPatch(
                     SketchApplication.getContext(), scId, reference,
                     McpProjectTools.num(args, "distance", 0),
@@ -114,7 +117,49 @@ final class McpManifestTools {
         JsonObject out = new JsonObject();
         out.addProperty("status", status);
         out.addProperty("message", message);
+        if (!renamed.isEmpty()) {
+            JsonArray fixed = new JsonArray();
+            for (String note : renamed) fixed.add(note);
+            out.add("component_names_fixed", fixed);
+            out.addProperty("component_names_note", "A component name is a class name, not a file name: the name was "
+                    + "written the way Android resolves it, as .ClassName.");
+        }
         return McpProjectTools.ok(out.toString(), "Edited AndroidManifest.xml", snaps);
+    }
+
+    // ------------------------------------------------------------------ component names
+
+    /**
+     * A component name in the manifest is a class name, never a file name. A model that reads the
+     * project's file list and writes {@code <service android:name="SolveService.java">} produces a
+     * manifest whose class can never exist, so the build fails the DEX check after a successful
+     * compile. The same happens with a bare {@code Foo}, which Android reads as a class in the
+     * default package. Both are rewritten here, and the reply says what was rewritten.
+     */
+    static String normalizeComponentNames(String xml, List<String> notes) {
+        if (xml == null || xml.isEmpty()) return xml;
+        java.util.regex.Pattern pattern = java.util.regex.Pattern.compile(
+                "(<(?:activity|service|receiver|provider)\\b[^>]*?android:name\\s*=\\s*\")([^\"]+)(\")");
+        java.util.regex.Matcher matcher = pattern.matcher(xml);
+        StringBuffer out = new StringBuffer();
+        while (matcher.find()) {
+            String original = matcher.group(2);
+            String fixed = componentClassName(original);
+            if (!fixed.equals(original) && notes != null) notes.add(original + " -> " + fixed);
+            matcher.appendReplacement(out,
+                    java.util.regex.Matcher.quoteReplacement(matcher.group(1) + fixed + matcher.group(3)));
+        }
+        matcher.appendTail(out);
+        return out.toString();
+    }
+
+    /** {@code SolveService.java} becomes {@code .SolveService}; a fully qualified name is left alone. */
+    static String componentClassName(String name) {
+        String value = name == null ? "" : name.trim();
+        if (value.endsWith(".java")) value = value.substring(0, value.length() - 5);
+        else if (value.endsWith(".kt")) value = value.substring(0, value.length() - 3);
+        if (value.isEmpty()) return value;
+        return value.contains(".") ? value : "." + value;
     }
 
     // ------------------------------------------------------------------ supabase
