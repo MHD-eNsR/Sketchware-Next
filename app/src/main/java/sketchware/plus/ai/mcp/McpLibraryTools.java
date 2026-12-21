@@ -45,11 +45,18 @@ final class McpLibraryTools {
 
         JsonObject dl = McpProjectTools.def("library_download",
                 "Download a Gradle dependency into the project, exactly like the Library Manager's "
-                        + "'Download a dependency' dialog: resolves the coordinate, downloads it, dexes it and enables "
-                        + "the resulting local libraries. Returns the downloaded library names or the error.");
-        McpProjectTools.prop(dl, "dependency", "string", "Maven coordinate, group:artifact:version, e.g. com.squareup.okhttp3:okhttp:4.12.0");
+                        + "'Download a dependency' dialog: resolves the coordinate and its transitive dependencies, "
+                        + "downloads them, dexes them and enables the resulting local libraries. "
+                        + "A coordinate with a large dependency tree (play-services-auth) takes minutes, so the call "
+                        + "starts a job and returns: poll it with action=status or block with action=wait. "
+                        + "Artifacts that simply have no dependencies of their own are not errors; anything skipped "
+                        + "is listed under warnings.");
+        McpProjectTools.prop(dl, "dependency", "string", "Maven coordinate, group:artifact:version, e.g. com.squareup.okhttp3:okhttp:4.12.0 (needed for action=start)");
+        McpProjectTools.prop(dl, "action", "string", "start | status | wait | cancel, default start");
+        McpProjectTools.prop(dl, "timeout_seconds", "integer",
+                "start: how long to wait inline before returning the running job (default 25, max 300). "
+                        + "wait: how long to block (default 60, max 300)");
         McpProjectTools.prop(dl, "skip_subdependencies", "boolean", "skip downloading sub-dependencies, default false");
-        McpProjectTools.require(dl, "dependency");
         out.add(dl);
 
         return out;
@@ -203,6 +210,19 @@ final class McpLibraryTools {
     // ------------------------------------------------------------------ library_download
 
     private static McpProjectTools.Result download(String scId, JsonObject args) {
+        String action = McpProjectTools.str(args, "action", "start").trim().toLowerCase();
+        if ("status".equals(action)) return McpDependencyDownloader.status();
+        if ("cancel".equals(action)) return McpDependencyDownloader.cancel();
+        if ("wait".equals(action)) {
+            int timeout = McpProjectTools.num(args, "timeout_seconds", 60);
+            if (timeout <= 0) timeout = 60;
+            if (timeout > 300) timeout = 300;
+            return McpDependencyDownloader.waitFor(timeout);
+        }
+        if (!"start".equals(action)) {
+            return McpProjectTools.fail("Unknown action '" + action + "'. Use start, status, wait or cancel.");
+        }
+
         String dependency = McpProjectTools.str(args, "dependency", "").trim();
         boolean skip = McpProjectTools.bool(args, "skip_subdependencies", false);
         if (dependency.isEmpty()) return McpProjectTools.fail("Missing 'dependency' (group:artifact:version)");
@@ -210,9 +230,12 @@ final class McpLibraryTools {
         if (parts.length != 3) {
             return McpProjectTools.fail("Invalid dependency '" + dependency + "'. Expected group:artifact:version");
         }
+        int grace = McpProjectTools.num(args, "timeout_seconds", 25);
+        if (grace < 0) grace = 0;
+        if (grace > 300) grace = 300;
         try {
             McpProjectTools.ensureProject(scId);
-            return McpDependencyDownloader.download(scId, dependency, parts[0], parts[1], parts[2], skip);
+            return McpDependencyDownloader.start(scId, dependency, parts[0], parts[1], parts[2], skip, grace);
         } catch (Throwable t) {
             return McpProjectTools.fail("library_download failed: " + msg(t));
         }
