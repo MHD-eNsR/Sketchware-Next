@@ -1048,7 +1048,12 @@ public class ProjectBuilder {
             StringBuilder errorMsg = new StringBuilder();
             errorMsg.append("Build failed: Manifest-referenced class(es) missing from DEX files in APK:\n");
             for (String missing : missingClasses) {
-                errorMsg.append(" - ").append(missing).append("\n");
+                errorMsg.append(" - ").append(missing);
+                if (missing.endsWith(".java") || missing.endsWith(".kt")) {
+                    errorMsg.append(" (this is a file name; android:name takes the class name, "
+                            + "for example .SolveService)");
+                }
+                errorMsg.append("\n");
             }
             errorMsg.append("DEX files included in APK:\n");
             for (String summary : dexSummaryList) {
