@@ -87,8 +87,9 @@ public class DependencyResolver {
     );
 
     private final AtomicBoolean cancelled = new AtomicBoolean(false);
-    private final Map<String, String> repoUrls = new HashMap<>();
+    private final Map<String, String> repoUrls = new LinkedHashMap<>();
     private final List<File> createdDirs = new ArrayList<>();
+    private final Map<String, String> repoHintByGroup = new HashMap<>();
 
     public DependencyResolver(String groupId, String artifactId, String version, boolean skipDependencies, BuildSettings buildSettings) {
         this.groupId = groupId;
@@ -214,6 +215,8 @@ public class DependencyResolver {
         /** total == -1 means unknown (indeterminate), e.g. while merging. */
         public void onDexingProgress(Artifact dep, int processed, int total) {}
         public void onTaskCompleted(List<String> artifacts) {}
+        /** The artifact downloaded, but it carries no classes (a resources-only aar). */
+        public void onResourceOnly(Artifact artifact) {}
         public void dexingFailed(Artifact dependency, Exception e) {}
         public void invalidPackaging(Artifact artifact) {}
         public void onSearchingRepository(String repoName) {}
@@ -288,6 +291,8 @@ public class DependencyResolver {
             if (jar != null) {
                 jars.put(folderName(mainDep), jar);
                 classpath.add(jar);
+            } else {
+                callback.onResourceOnly(mainDep);
             }
         } catch (Exception e) {
             if (!isCancelled()) callback.onDownloadError(mainDep, e);
@@ -334,6 +339,13 @@ public class DependencyResolver {
                     callback.onVersionNotFound(dep);
                     continue;
                 }
+                if (dep.getVersion().startsWith("[") || dep.getVersion().startsWith("(")
+                        || dep.getVersion().startsWith("${")) {
+                    // A range or property the resolver could not pin down: downloading it would
+                    // create a folder named after the range, so report it and move on.
+                    callback.onVersionNotFound(dep);
+                    continue;
+                }
 
                 String key = folderName(dep);
                 if (toProcess.containsKey(key)) continue;
@@ -343,7 +355,9 @@ public class DependencyResolver {
                     if (isCancelled()) return false;
                     toProcess.put(key, dep);
                     if (jar == null) {
-                        callback.onDependenciesNotFound(dep);
+                        // Downloaded, but nothing to dex: a resources-only aar. Registering it is
+                        // right; treating it as a failed dependency is not.
+                        callback.onResourceOnly(dep);
                     } else {
                         jars.put(key, jar);
                         classpath.add(jar);
@@ -411,6 +425,13 @@ public class DependencyResolver {
 
         downloadArtifactFile(a, archive, callback);
         if (isCancelled()) return null;
+        if (!archive.isFile() || archive.length() == 0) {
+            // Artifact.downloadTo creates the target file before it fetches, so a download that
+            // failed inside the resolver leaves an empty file behind and reports nothing.
+            if (archive.exists()) archive.delete();
+            throw new IOException("Downloaded no bytes for '" + a + "'. The coordinate or the "
+                    + "repositories in .sketchware/libs/repositories.json may be wrong.");
+        }
 
         Path dirPath = dir.toPath();
 
@@ -504,6 +525,7 @@ public class DependencyResolver {
                         callback.onDownloadProgress(artifact, bytesReadTotal, totalBytes > 0 ? totalBytes : bytesReadTotal);
                     }
                     callback.onDownloadEnd(artifact);
+                    repoHintByGroup.put(artifact.getGroupId(), trimSlash(repoUrl));
                     return;
                 }
             } catch (IOException | RuntimeException e) {
@@ -547,13 +569,37 @@ public class DependencyResolver {
         callback.onDownloadEnd(artifact);
     }
 
+    /**
+     * The repositories in the order repositories.json lists them, with the one that last served this
+     * group first. Probing eleven repositories for every artifact is most of what made a big tree
+     * take minutes.
+     */
+    private static String trimSlash(String url) {
+        if (url == null) return null;
+        return url.endsWith("/") ? url.substring(0, url.length() - 1) : url;
+    }
+
+    private List<Map.Entry<String, String>> reposFor(String groupId) {
+        List<Map.Entry<String, String>> ordered = new ArrayList<>();
+        String hint = repoHintByGroup.get(groupId);
+        if (hint != null) {
+            for (Map.Entry<String, String> entry : repoUrls.entrySet()) {
+                if (hint.equals(entry.getValue())) ordered.add(entry);
+            }
+        }
+        for (Map.Entry<String, String> entry : repoUrls.entrySet()) {
+            if (!ordered.contains(entry)) ordered.add(entry);
+        }
+        return ordered;
+    }
+
     private boolean tryDirectDownloadFromAllRepos(Artifact artifact, File destFile, String extension, DependencyResolverCallback callback) {
         String subPath = artifact.getGroupId().replace('.', '/') + "/" +
                 artifact.getArtifactId() + "/" +
                 artifact.getVersion() + "/" +
                 artifact.getArtifactId() + "-" + artifact.getVersion() + "." + extension;
 
-        for (Map.Entry<String, String> entry : repoUrls.entrySet()) {
+        for (Map.Entry<String, String> entry : reposFor(artifact.getGroupId())) {
             if (isCancelled()) return false;
             String repoName = entry.getKey();
             String repoUrl = entry.getValue();
@@ -603,6 +649,7 @@ public class DependencyResolver {
                         callback.onDownloadProgress(artifact, bytesReadTotal, totalBytes > 0 ? totalBytes : bytesReadTotal);
                     }
                     callback.onDownloadEnd(artifact);
+                    repoHintByGroup.put(artifact.getGroupId(), trimSlash(repoUrl));
                     return true;
                 }
             } catch (Exception ignored) {
