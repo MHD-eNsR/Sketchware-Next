@@ -81,6 +81,26 @@ when the project opened, and the Run button used to build with that copy, so a n
 only took effect after leaving the project and opening it again; the Run button now rebuilds the
 workspace from disk first, and `update` pushes the change into the open screen.
 
+## Services
+
+A Service is not one of the editor's components: the component model holds the objects the block
+editor can create, and a Service is not one of them, which is why `add_component` answers that the
+type does not exist. The build knows about services already - `ProjectBuilder.compileJavaCode`
+compiles `files/service` beside `files/java` and `files/broadcast` - so a service is a source file
+plus one `<service>` line in the manifest, and `service_manager` writes both:
+
+- `list` and `read` show the service sources in the project's `files/service` folder.
+- `create` and `write` put the class there (an empty `content` writes a minimal `Service` skeleton
+  in the project's package) and register the `<service android:name=".ClassName">` entry, with
+  `android:exported` and `android:foregroundServiceType` when they are asked for.
+- `delete` removes the source, `unregister` removes the manifest entry.
+
+The reply always names the class the way the manifest has to spell it, `.ClassName`, because a
+manifest that names the file (`android:name="SolveService.java"`) compiles and then fails the DEX
+check with a class that can never exist. `manifest_edit` now rewrites that mistake in any
+`activity`, `service`, `receiver` or `provider` entry it is given - and a bare `Foo`, which Android
+reads as a class in the default package - and reports what it rewrote in `component_names_fixed`.
+
 ## Signing keys
 
 `keystore_manager` creates a keystore with the same `CertCreator` call the app's own "new keystore"
